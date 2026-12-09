@@ -90,10 +90,34 @@ await pool(syms, 6, async s => {
       const step = Math.max(1, Math.ceil(pts.length / 80));
       pts = pts.filter((_, i) => i % step === 0 || i === pts.length - 1).map(p => [p[0], r6(p[1])]);
       const px = m.regularMarketPrice, pc = m.chartPreviousClose ?? m.previousClose;
-      q[s] = { s, name: m.shortName || m.longName || s, px: r6(px), pc: r6(pc), p: pc ? (px / pc - 1) * 100 : null, cur: m.currency, t: (m.regularMarketTime || 0) * 1e3, pts };
+      q[s] = { s, name: m.shortName || m.longName || s, px: r6(px), pc: r6(pc), p: pc ? (px / pc - 1) * 100 : null, cur: m.currency, t: (m.regularMarketTime || 0) * 1e3, pts,
+        dh: r6(m.regularMarketDayHigh), dl: r6(m.regularMarketDayLow), yh: r6(m.fiftyTwoWeekHigh), yl: r6(m.fiftyTwoWeekLow), ex: m.exchangeName || m.fullExchangeName || '' };
       return;
     } catch (e) { q[s] = { s, err: String(e.message || e).slice(0, 60) }; }
   }
 });
 await fs.writeFile(OUT + '/markets.json', JSON.stringify({ t: Date.now(), q }));
+
+// ---------- Verlauf (1 Monat / 1 Jahr / 5 Jahre) für die Detailansicht ----------
+const hist = {};
+await pool(syms.filter(s => !q[s]?.err), 6, async s => {
+  const h = {};
+  for (const [k, qs, max] of [['y', 'interval=1d&range=1y', 130], ['f', 'interval=1wk&range=5y', 130]]) {
+    for (const host of ['query1', 'query2']) {
+      try {
+        const j = JSON.parse((await get(`https://${host}.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s)}?${qs}`, 15000)).toString('utf8'));
+        const r = j.chart?.result?.[0]; if (!r) throw new Error('leer');
+        const cl = r.indicators?.quote?.[0]?.close || [], ts = r.timestamp || [];
+        let pts = ts.map((t, i) => [t * 1e3, cl[i]]).filter(p => p[1] != null);
+        if (k === 'y') h.m = pts.slice(-23).map(p => [p[0], r6(p[1])]);
+        const step = Math.max(1, Math.ceil(pts.length / max));
+        h[k] = pts.filter((_, i) => i % step === 0 || i === pts.length - 1).map(p => [p[0], r6(p[1])]);
+        break;
+      } catch (e) { }
+    }
+  }
+  if (h.y || h.f) hist[s] = h;
+});
+await fs.writeFile(OUT + '/history.json', JSON.stringify({ t: Date.now(), h: hist }));
+console.log('Verlauf:', Object.keys(hist).length);
 console.log('Kurse:', Object.values(q).filter(x => !x.err).length, '/', syms.length);

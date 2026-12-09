@@ -278,6 +278,58 @@ body[data-mv=news] .more{display:flex;flex-wrap:wrap;gap:8px}
  .side{top:86px}
  .notch{display:none}
 }
+
+/* Detailansicht */
+.dv{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:20px}
+.dv[hidden]{display:none}
+.dsheet{width:min(760px,100%);max-height:calc(100vh - 40px);overflow-y:auto;border-radius:30px;padding:18px 22px 24px;border:1px solid var(--edge);background:radial-gradient(120% 60% at 100% 0%,rgba(94,92,230,.35),transparent 60%),radial-gradient(100% 50% at 0% 0%,rgba(10,132,255,.3),transparent 60%),#0b0b0f;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:dIn .22s ease-out}
+@keyframes dIn{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.dtop{display:flex;align-items:center;gap:12px}
+.dtop .ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#dName{font:700 22px/1.2 -apple-system,"SF Pro Display",Inter,sans-serif}
+#dSub{font-size:13px;color:var(--mute)}
+.dpx{margin-top:16px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+#dPx{font:700 46px/1.05 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+#dCh{font-weight:700;font-size:15px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.1)}
+#dCh.up{background:var(--mint);color:#002b0f}#dCh.dn{background:var(--rose);color:#fff}
+#dWhen{font-size:13px;color:var(--mute);margin-top:6px;min-height:18px}
+.seg{display:flex;gap:4px;padding:4px;margin-top:14px;border-radius:999px;background:rgba(118,118,128,.24)}
+.seg button{flex:1;min-height:36px;border:0;background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;font-weight:600;font-size:14px;color:var(--mute)}
+.seg button.on{background:var(--g-blue);color:#fff;box-shadow:0 4px 14px rgba(10,132,255,.4)}
+.dfig{position:relative;height:260px;margin-top:12px;touch-action:pan-y}
+.dfig svg{position:absolute;inset:0;width:100%;height:100%}
+.dstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.dstats div{padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.dstats small{display:block;font-size:12px;color:var(--mute)}.dstats b{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dlh{font-size:14px;color:var(--mute);font-weight:600;margin:20px 2px 8px}
+.dlinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dlinks a{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:12px 14px;border-radius:16px;text-decoration:none;font-weight:600;font-size:14px;background:rgba(255,255,255,.08);border:1px solid var(--edge)}
+.dlinks a::after{content:"↗";opacity:.7}
+.dlinks a:hover{background:rgba(255,255,255,.14)}
+.dlinks a:first-child{background:var(--g-blue);border-color:transparent;color:#fff}
+.fig{cursor:pointer}
+.row[data-s]{cursor:pointer}
+@media(max-width:700px){
+ .dv{padding:0;align-items:stretch}
+ .dsheet{max-height:none;height:100%;width:100%;border-radius:0;border:0;padding:calc(env(safe-area-inset-top) + 10px) max(16px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+ #dPx{font-size:40px}
+ .dfig{height:230px}
+ .dstats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dlinks{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Einstellungen: eigene Kopfzeile, nur das Blatt scrollt */
+.panel{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-top:0}
+.phead{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;margin:0 -22px 6px;padding:14px 18px 12px;background:#16161a;border-bottom:.5px solid rgba(255,255,255,.12)}
+.phead h2{flex:1;margin:0!important;font-size:19px!important}
+.phead .ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.phead .pri{min-height:38px;padding:0 18px}
+body.lock{position:fixed;left:0;right:0;overflow:hidden}
+@media(max-width:700px){
+ .ov{padding:0!important;background:#000}
+ .panel{height:100%;height:100dvh;max-height:none;padding-top:0!important}
+ .phead{margin:0 calc(-1 * max(20px,env(safe-area-inset-right))) 6px calc(-1 * max(20px,env(safe-area-inset-left)));padding:calc(env(safe-area-inset-top) + 8px) max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left))}
+}
 </style>
 </head>
 <body>
@@ -318,9 +370,17 @@ body[data-mv=news] .more{display:flex;flex-wrap:wrap;gap:8px}
 <nav class="bbar glass" id="bbar"><button data-m="top"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>Top</span></button><button data-m="news"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9h10M7 13h10M7 17h6"/></svg><span>Nachrichten</span></button><button data-m="boerse"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Börse</span></button><button data-m="voc"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6M9 12h4"/></svg><span>Vokabeln</span></button></nav>
 <nav class="side glass" id="side"><button data-m="top"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>Top</span></button><button data-m="news"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9h10M7 13h10M7 17h6"/></svg><span>Nachrichten</span></button><button data-m="boerse"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Börse</span></button><button data-m="voc"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6M9 12h4"/></svg><span>Vokabeln</span></button></nav>
 <div class="notch"></div>
+<div class="dv" id="dv" hidden><div class="dsheet" role="dialog" aria-modal="true" aria-labelledby="dName">
+  <div class="dtop"><button id="dBack" class="ib" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dti"><div id="dName"></div><div id="dSub"></div></div></div>
+  <div class="dpx"><b id="dPx"></b><span id="dCh"></span></div><div id="dWhen"></div>
+  <div class="seg" id="dRange"></div>
+  <div class="dfig" id="dFig"><svg id="dChart" aria-label="Kursverlauf"></svg></div>
+  <div class="dstats" id="dStats"></div>
+  <h3 class="dlh">Mehr ansehen</h3><div class="dlinks" id="dLinks"></div>
+</div></div>
 <div class="ov" id="ov" hidden>
   <div class="panel glass" role="dialog" aria-label="Einstellungen">
-    <h2>Einstellungen</h2>
+    <div class="phead"><button id="bBack" class="ib" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Einstellungen</h2><button class="pri" id="bDone">Fertig</button></div>
     <label for="sWl">Watchlist (Yahoo-Kürzel, mit Komma getrennt)</label>
     <input type="text" id="sWl">
     <p class="hint">Beispiele: DB1.DE (Deutsche Börse), SAP.DE, AAPL, ^GDAXI. Verfügbar sind alle DAX-40-Werte und große US- und Europa-Aktien, weitere in config.json ergänzen.</p>
@@ -387,7 +447,7 @@ async function load(force){
       for(const i of n.items||[])if(safeUrl(i.link))items.set(i.link,Object.assign({},i,{fresh:fresh&&i.t>Date.now()-9e5}));
       feedsInfo=n.feeds||[];score();newsAlerts();newsReady=true;renderNews()}
     for(const k in m.q){const q=m.q[k];Q[k]=q.err?{s:k,err:q.err}:Object.assign({},q,{pts:(q.pts||[]).map(p=>[p[0],p[1]])})}
-    dataT=Math.min(n.t,m.t);loadErr='';marketAlerts();renderMarkets();
+    dataT=Math.min(n.t,m.t);loadErr='';marketAlerts();renderMarkets();if(typeof renderDetail==='function')renderDetail();
   }catch(e){loadErr='Daten noch nicht verfügbar ('+e.message+'). Der erste Abruf kann ein paar Minuten dauern.'}
   renderStat();
 }
@@ -780,7 +840,7 @@ function renderMarkets(){
     $('tiles').innerHTML=[...new Set(MKT.map(m=>m.g))].map(g=>`<div class="lbl">${esc(g)}</div><div class="tiles">${MKT.filter(m=>m.g===g).map(tile).join('')}</div>`).join('');renderTopK();
   const w=wlSyms();
   $('wl').innerHTML=w.length?w.map(s=>{const q=Q[s]||{};const c=q.p>0?'up':q.p<0?'dn':'';
-    return `<div class="row"><span class="nm" title="${esc(s)}">${esc(q.name&&q.name!==s?q.name:s)}</span><span class="v">${esc(fmt(q.px))}</span><span class="v ${c}">${q.err?'<span class="err">Fehler</span>':esc(pctS(q.p))}</span></div>`}).join(''):'<div class="empty">Keine Werte. In den Einstellungen hinzufügen.</div>';
+    return `<div class="row" data-s="${esc(s)}"><span class="nm" title="${esc(s)}">${esc(q.name&&q.name!==s?q.name:s)}</span><span class="v">${esc(fmt(q.px))}</span><span class="v ${c}">${q.err?'<span class="err">Fehler</span>':esc(pctS(q.p))}</span></div>`}).join(''):'<div class="empty">Keine Werte. In den Einstellungen hinzufügen.</div>';
   drawHero();
 }
 function drawHero(){
@@ -839,7 +899,7 @@ function renderStat(){
 function updateBadge(){}
 
 /* ---------- Bedienung ---------- */
-$('tiles').onclick=e=>{const b=e.target.closest('[data-s]');if(b){S.hero=b.dataset.s;sv('u2d.s',S);renderMarkets()}};
+$('tiles').onclick=e=>{const b=e.target.closest('[data-s]');if(b){S.hero=b.dataset.s;sv('u2d.s',S);renderMarkets();openDetail(b.dataset.s)}};
 $('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;lastSeen[tab]=Date.now();tab=b.dataset.t;renderNews();$('mh').textContent=(CATS.find(c=>c[0]===tab)||[])[1]||'';setTimeout(()=>{lastSeen[tab]=Date.now();sv('u2d.seen',lastSeen)},4000)};
 $('chips').onclick=e=>{const b=e.target.closest('[data-c]');if(b){chip=b.dataset.c;renderNews()}};
 $('bRef').onclick=async()=>{$('bRef').classList.add('spin');await load(true);setTimeout(()=>$('bRef').classList.remove('spin'),400)};
@@ -882,13 +942,83 @@ $('qa').innerHTML=QA.map(([k,l,ic])=>`<button data-q="${k}"><i class="c-${k==='b
 $('qa').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const k=b.dataset.q;
   if(k==='boerse'||k==='voc'){mv=k}else{mv='news';nsub=k==='vk'?'region':k;if(k==='vk')chip='verkehr';else if(k==='region')chip='alle';sv('u2d.nsub',nsub)}
   sv('u2d.mv2',mv);applyMv(true)};
-$('mhero').onclick=e=>{const b=e.target.closest('[data-s]');if(b){S.hero=b.dataset.s;sv('u2d.s',S);mv='boerse';sv('u2d.mv2',mv);applyMv(true);renderMarkets()}};
+$('mhero').onclick=e=>{const b=e.target.closest('[data-s]');if(b)openDetail(b.dataset.s)};
 const navClick=e=>{const b=e.target.closest('[data-m]');if(!b)return;mv=b.dataset.m;sv('u2d.mv2',mv);applyMv(true)};
 $('bbar').onclick=navClick;$('side').onclick=navClick;
 $('more').onclick=e=>{const b=e.target.closest('[data-sub]');if(!b)return;nsub=b.dataset.sub;sv('u2d.nsub',nsub);applyMv(false)};
-$('topk').onclick=e=>{const b=e.target.closest('[data-s]');if(b){S.hero=b.dataset.s;sv('u2d.s',S);mv='boerse';sv('u2d.mv2',mv);applyMv(true);renderMarkets()}};
+$('topk').onclick=e=>{const b=e.target.closest('[data-s]');if(b)openDetail(b.dataset.s)};
 function tick(){const d=new Date();$('clk').textContent=d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});$('dt').textContent=d.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short',year:'numeric'})}
 tick();setInterval(tick,15e3);
+
+/* ---------- Detailansicht ---------- */
+let HIST=null,histT=0,dSym=null,dRng='d';
+async function loadHist(){if(HIST&&Date.now()-histT<3e5)return;try{const j=await getJSON('data/history.json');HIST=j.h||{};histT=Date.now()}catch(e){HIST=HIST||{}}}
+const RNG=[['d','1 Tag'],['m','1 Monat'],['y','1 Jahr'],['f','5 Jahre']];
+function dSeries(){const q=Q[dSym]||{},h=(HIST||{})[dSym]||{};return dRng==='d'?(q.pts||[]):(h[dRng]||[])}
+function openDetail(sym){dSym=sym;dRng='d';$('dv').hidden=false;lockBg(true);renderDetail();loadHist().then(renderDetail)}
+function closeDetail(){$('dv').hidden=true;lockBg(false)}
+function renderDetail(){
+  if(!dSym||$('dv').hidden)return;
+  const q=Q[dSym]||{},m=MKT.find(x=>x.s===dSym)||{},d=m.d||2,name=m.n||(q.name&&q.name!==dSym?q.name:dSym);
+  $('dName').textContent=name;
+  $('dSub').textContent=[m.g,q.ex,q.cur,dSym].filter(Boolean).join(' · ');
+  const pts=dSeries(),base=dRng==='d'?q.pc:(pts[0]||[])[1],last=q.px!=null?q.px:(pts[pts.length-1]||[])[1];
+  const ch=base?(last/base-1)*100:null;
+  $('dPx').textContent=fmt(last,d);
+  $('dCh').textContent=ch!=null?pctS(ch)+' ('+(last-base>0?'+':'')+fmt(last-base,d)+')':'–';
+  $('dCh').className=ch>0?'up':ch<0?'dn':'';
+  $('dWhen').textContent=(dRng==='d'?'Heute':RNG.find(r=>r[0]===dRng)[1])+(q.t?' · Stand '+hm(q.t)+' Uhr':'');
+  $('dRange').innerHTML=RNG.map(([k,l])=>`<button data-r="${k}" class="${k===dRng?'on':''}">${l}</button>`).join('');
+  drawDetail(pts,base,d);
+  const st=[['Vortag',fmt(q.pc,d)],['Tageshoch',fmt(q.dh,d)],['Tagestief',fmt(q.dl,d)],['52 W. Hoch',fmt(q.yh,d)],['52 W. Tief',fmt(q.yl,d)],['Währung',q.cur||'–']];
+  $('dStats').innerHTML=st.map(([a,b])=>`<div><small>${a}</small><b>${esc(b)}</b></div>`).join('');
+  const t=encodeURIComponent(name), y=encodeURIComponent(dSym);
+  $('dLinks').innerHTML=[['finanzen.net','https://www.finanzen.net/suchergebnis.asp?_search='+t],['onvista','https://www.onvista.de/suche/?searchValue='+t],['Yahoo Finance','https://finance.yahoo.com/quote/'+y]]
+    .map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${l}</a>`).join('');
+}
+function drawDetail(pts,base,d){
+  const s=$('dChart'),W=s.clientWidth,H=s.clientHeight;
+  if(!pts||pts.length<2||!W){s.innerHTML=`<text x="${W/2||150}" y="${H/2||100}" text-anchor="middle" fill="rgba(235,235,245,.5)" font-size="14">${HIST||dRng==='d'?'Für diesen Zeitraum gibt es noch keine Daten.':'Lädt …'}</text>`;s._p=null;return}
+  const ys=pts.map(p=>p[1]).concat(base!=null?[base]:[]),mn=Math.min(...ys),mx=Math.max(...ys),r=mx-mn||1;
+  const L=6,R=W-62,T=12,B=H-26,t0=pts[0][0],t1=pts[pts.length-1][0]||t0+1;
+  const X=t=>L+(t-t0)/((t1-t0)||1)*(R-L),Y=v=>B-(v-mn)/r*(B-T);
+  const line=pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ');
+  const up=pts[pts.length-1][1]>=(base!=null?base:pts[0][1]),col=up?'#30d158':'#ff453a';
+  const lf=t=>dRng==='d'?hm(t):new Date(t).toLocaleDateString('de-DE',dRng==='f'?{month:'short',year:'numeric'}:{day:'numeric',month:'short'});
+  const g='rgba(235,235,245,.45)';
+  s.innerHTML=`<defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".35"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
+  ${[0,.5,1].map(f=>{const v=mn+r*f;return `<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,.07)"/><text x="${W-2}" y="${Y(v)+4}" text-anchor="end" fill="${g}" font-size="11">${esc(fmt(v,d))}</text>`}).join('')}
+  ${base!=null&&dRng==='d'?`<line x1="${L}" x2="${R}" y1="${Y(base)}" y2="${Y(base)}" stroke="rgba(235,235,245,.35)" stroke-dasharray="3 5"/>`:''}
+  <polygon points="${X(t0)},${B} ${line} ${X(t1)},${B}" fill="url(#dg)"/>
+  <polyline points="${line}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="${L}" y="${H-6}" fill="${g}" font-size="11">${esc(lf(t0))}</text><text x="${R}" y="${H-6}" text-anchor="end" fill="${g}" font-size="11">${esc(lf(t1))}</text>
+  <g id="dCur" visibility="hidden"><line id="dCl" y1="${T}" y2="${B}" stroke="rgba(255,255,255,.5)"/><circle id="dCc" r="5" fill="${col}" stroke="#fff" stroke-width="2"/></g>`;
+  s._p={pts,X,Y,L,R,lf,d,base};
+}
+function scrub(e){const s=$('dChart'),P=s._p;if(!P)return;const b=s.getBoundingClientRect(),x=Math.max(P.L,Math.min(P.R,e.clientX-b.left));
+  let best=P.pts[0];for(const p of P.pts)if(Math.abs(P.X(p[0])-x)<Math.abs(P.X(best[0])-x))best=p;
+  const cx=P.X(best[0]),cy=P.Y(best[1]);$('dCur').setAttribute('visibility','visible');$('dCl').setAttribute('x1',cx);$('dCl').setAttribute('x2',cx);$('dCc').setAttribute('cx',cx);$('dCc').setAttribute('cy',cy);
+  $('dPx').textContent=fmt(best[1],P.d);$('dWhen').textContent=dRng==='d'?hm(best[0])+' Uhr':new Date(best[0]).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'long',year:'numeric'})}
+$('dFig').addEventListener('pointermove',scrub);$('dFig').addEventListener('pointerdown',scrub);
+$('dFig').addEventListener('pointerleave',()=>renderDetail());$('dFig').addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')setTimeout(renderDetail,1200)});
+$('dRange').onclick=e=>{const b=e.target.closest('[data-r]');if(b){dRng=b.dataset.r;renderDetail()}};
+$('dBack').onclick=closeDetail;
+$('dv').onclick=e=>{if(e.target===$('dv'))closeDetail()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dv').hidden)closeDetail()});
+new ResizeObserver(()=>renderDetail()).observe($('dFig'));
+$('wl').onclick=e=>{const b=e.target.closest('[data-s]');if(b)openDetail(b.dataset.s)};
+$('fig').onclick=()=>openDetail(S.hero);
+
+/* Hintergrund sperren, solange ein Blatt offen ist (iOS) */
+let lockY=0;
+function lockBg(on){const b=document.body;if(on&&!b.classList.contains('lock')){lockY=scrollY;b.style.top=-lockY+'px';b.classList.add('lock')}
+  else if(!on&&b.classList.contains('lock')&&$('ov').hidden&&$('dv').hidden){b.classList.remove('lock');b.style.top='';scrollTo(0,lockY)}}
+const closeSet=()=>{$('ov').hidden=true;lockBg(false)};
+$('bSet').onclick=()=>{fillSet();$('ov').hidden=false;$('ov').querySelector('.panel').scrollTop=0;lockBg(true)};
+$('bClose').onclick=closeSet;$('bBack').onclick=closeSet;
+$('ov').onclick=e=>{if(e.target===$('ov'))closeSet()};
+const doSave=$('bSave').onclick;$('bSave').onclick=()=>{doSave();lockBg(false)};$('bDone').onclick=$('bSave').onclick;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('ov').hidden)closeSet()}});
 /* ---------- Start ---------- */
 applyMv(false);renderAlerts();load();
 setInterval(load,6e4);setInterval(()=>{renderStat();if(newsReady)renderNews()},6e4);
