@@ -1,0 +1,99 @@
+// Holt alle Nachrichten-Feeds und Kurse und schreibt sie als JSON nach site/data.
+// Läuft per GitHub Actions alle 10 Minuten (siehe .github/workflows/update.yml).
+import { XMLParser } from 'fast-xml-parser';
+import fs from 'node:fs/promises';
+
+const cfg = JSON.parse(await fs.readFile('config.json', 'utf8'));
+const OUT = 'site/data';
+await fs.mkdir(OUT, { recursive: true });
+const UA = 'Mozilla/5.0 (compatible; up2date-newsreader/1.0)';
+
+async function get(url, ms = 20000) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), ms);
+  try {
+    const r = await fetch(url, { headers: { 'user-agent': UA, 'accept-language': 'de,en;q=0.8,sq;q=0.6' }, signal: ctl.signal, redirect: 'follow' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return Buffer.from(await r.arrayBuffer());
+  } finally { clearTimeout(t); }
+}
+function decode(buf) {
+  const head = buf.subarray(0, 300).toString('latin1');
+  const m = head.match(/encoding=["']([\w-]+)/i);
+  try { return new TextDecoder(m ? m[1] : 'utf-8').decode(buf); } catch { return buf.toString('utf8'); }
+}
+async function pool(list, n, fn) {
+  let i = 0;
+  await Promise.all(Array.from({ length: n }, async () => { while (i < list.length) { const x = list[i++]; await fn(x); } }));
+}
+
+const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '–', mdash: '—', hellip: '…', bdquo: '„', ldquo: '“', rdquo: '”', lsquo: '‘', rsquo: '’', laquo: '«', raquo: '»', euro: '€', auml: 'ä', ouml: 'ö', uuml: 'ü', Auml: 'Ä', Ouml: 'Ö', Uuml: 'Ü', szlig: 'ß', euml: 'ë', Euml: 'Ë', ccedil: 'ç', Ccedil: 'Ç' };
+const unent = s => s.replace(/&(#x?[0-9a-f]+|\w+);/gi, (m, e) => e[0] === '#' ? String.fromCodePoint(parseInt(e[1].toLowerCase() === 'x' ? e.slice(2) : e.slice(1), e[1].toLowerCase() === 'x' ? 16 : 10)) : (ENT[e] ?? m));
+const strip = h => unent(unent(String(h ?? '')).replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
+const val = v => v == null ? '' : typeof v === 'object' ? (Array.isArray(v) ? val(v[0]) : (v['#t'] ?? v['@_href'] ?? '')) : String(v);
+const arr = v => v == null ? [] : Array.isArray(v) ? v : [v];
+const safeUrl = u => /^https:\/\/[^\s'"`<>]+$/.test(u);
+
+const parser = new XMLParser({ ignoreAttributes: false, textNodeName: '#t', processEntities: false, htmlEntities: false, cdataPropName: false });
+
+function parseFeed(xml, feed) {
+  const d = parser.parse(xml);
+  const raw = [...arr(d?.rss?.channel?.item), ...arr(d?.['rdf:RDF']?.item), ...arr(d?.feed?.entry)];
+  const out = [];
+  for (const el of raw.slice(0, 40)) {
+    let title = strip(val(el.title));
+    let link = '';
+    for (const l of arr(el.link)) { const h = typeof l === 'object' ? (l['@_href'] || l['#t']) : l; if (h && (!link || (typeof l === 'object' && (l['@_rel'] ?? 'alternate') === 'alternate'))) link = String(h).trim(); }
+    link = link.replace(/^http:\/\//, 'https://');
+    if (!title || !safeUrl(link)) continue;
+    let src = feed.name;
+    if (feed.url.includes('news.google.com')) {
+      const s = strip(val(el.source));
+      const m = title.match(/^(.*) - ([^-]+)$/);
+      if (m) { title = m[1]; src = s || m[2].trim(); } else if (s) src = s;
+    }
+    const t = Date.parse(val(el.pubDate) || val(el['dc:date']) || val(el.published) || val(el.updated)) || Date.now();
+    let desc = feed.url.includes('news.google.com') ? '' : strip(val(el.description) || val(el.summary) || val(el['content:encoded']) || val(el.content));
+    if (desc.length > 400) desc = desc.slice(0, 400).replace(/\s+\S*$/, '') + ' …';
+    out.push({ title, link, src, t: Math.min(t, Date.now()), desc, cat: feed.cat });
+  }
+  return out;
+}
+
+// ---------- Nachrichten ----------
+const status = {}, seen = new Map();
+await pool(cfg.feeds, 8, async f => {
+  try {
+    const list = parseFeed(decode(await get(f.url)), f);
+    status[f.id] = { ok: true, n: list.length };
+    for (const it of list) if (!seen.has(it.link)) seen.set(it.link, it);
+  } catch (e) { status[f.id] = { ok: false, msg: String(e.message || e).slice(0, 80) }; }
+});
+const now = Date.now();
+const items = [...seen.values()].filter(i => now - i.t < 2 * 864e5).sort((a, b) => b.t - a.t);
+const perCat = {};
+const keep = items.filter(i => (perCat[i.cat] = (perCat[i.cat] || 0) + 1) <= 150);
+await fs.writeFile(OUT + '/news.json', JSON.stringify({ t: now, items: keep, feeds: cfg.feeds.map(f => ({ id: f.id, cat: f.cat, name: f.name, ...status[f.id] })) }));
+console.log('Nachrichten:', keep.length, 'aus', Object.values(status).filter(s => s.ok).length, '/', cfg.feeds.length, 'Feeds');
+
+// ---------- Kurse ----------
+const r6 = v => v == null ? null : +(+v).toPrecision(7);
+const syms = [...new Set([...cfg.markets.map(m => m.s), ...cfg.extraSymbols])];
+const q = {};
+await pool(syms, 6, async s => {
+  for (const host of ['query1', 'query2']) {
+    try {
+      const j = JSON.parse((await get(`https://${host}.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s)}?interval=5m&range=1d`, 15000)).toString('utf8'));
+      const r = j.chart?.result?.[0]; if (!r) throw new Error('leer');
+      const m = r.meta, cl = r.indicators?.quote?.[0]?.close || [], ts = r.timestamp || [];
+      let pts = ts.map((t, i) => [t * 1e3, cl[i]]).filter(p => p[1] != null);
+      const step = Math.max(1, Math.ceil(pts.length / 80));
+      pts = pts.filter((_, i) => i % step === 0 || i === pts.length - 1).map(p => [p[0], r6(p[1])]);
+      const px = m.regularMarketPrice, pc = m.chartPreviousClose ?? m.previousClose;
+      q[s] = { s, name: m.shortName || m.longName || s, px: r6(px), pc: r6(pc), p: pc ? (px / pc - 1) * 100 : null, cur: m.currency, t: (m.regularMarketTime || 0) * 1e3, pts };
+      return;
+    } catch (e) { q[s] = { s, err: String(e.message || e).slice(0, 60) }; }
+  }
+});
+await fs.writeFile(OUT + '/markets.json', JSON.stringify({ t: Date.now(), q }));
+console.log('Kurse:', Object.values(q).filter(x => !x.err).length, '/', syms.length);

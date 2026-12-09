@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>up2date</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="up2date">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ruhig, schlicht, modern wie ein aktuelles iPhone-Systemapp
+   IDEA: Liquid Glass: Schwarz als Grund, darauf schwebende Glasflächen, die Licht brechen
+   PICTURE: großer Tageschart in einer Glaskarte, Zahlen groß in seiner leeren Ecke
+   COLOUR and TYPE: Schwarz, Weiß, Systemgrün/-rot für Kurse, Systemblau als Akzent; SF Pro (System) mit Inter als Ersatz
+   LAYOUT: Glas-Navigationsleiste, Chartkarte, Kursraster, darunter Nachrichten und Seitenkarten, alles klar getrennt */
+:root{color-scheme:dark;--bg:#000;--ink:#f5f5f7;--mute:rgba(235,235,245,.62);--dusk:rgba(235,235,245,.38);--rose:#ff453a;--mint:#30d158;--blue:#0a84ff;--amber:#ffd60a;
+ --glass:rgba(255,255,255,.065);--glass2:rgba(255,255,255,.11);--edge:rgba(255,255,255,.14);--line:rgba(255,255,255,.08);--r:24px}
+*{box-sizing:border-box;min-width:0}
+html{background:#000}
+body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;
+ background:radial-gradient(900px 600px at 12% -10%,rgba(10,132,255,.22),transparent 60%),radial-gradient(700px 500px at 95% 10%,rgba(191,90,242,.16),transparent 60%),radial-gradient(800px 600px at 60% 110%,rgba(48,209,88,.10),transparent 60%),#000;background-attachment:fixed}
+a{color:inherit}
+button,select,input{font:inherit;color:inherit}
+.glass{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.035));-webkit-backdrop-filter:blur(28px) saturate(170%);backdrop-filter:blur(28px) saturate(170%);
+ border:1px solid var(--edge);border-radius:var(--r);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.04),0 10px 40px rgba(0,0,0,.45)}
+button{background:var(--glass2);border:1px solid var(--edge);border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.15);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);transition:background .2s}
+button:hover{background:rgba(255,255,255,.16)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.pri{background:var(--blue);border-color:rgba(255,255,255,.25);color:#fff;font-weight:600}
+.pri:hover{background:#3395ff}
+.top{position:sticky;top:max(10px,env(safe-area-inset-top));z-index:5;display:flex;align-items:center;gap:10px;margin:10px max(2.4vw,12px) 0;padding:8px 10px 8px 18px;border-radius:999px;app-region:drag}
+.top.mac{margin-top:8px;padding-left:84px}
+.top button{app-region:no-drag;min-height:36px}
+.brand{font:700 21px/1 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.02em}
+.brand b{color:var(--blue)}
+.stat{color:var(--mute);font-size:13px;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{padding:16px max(2.4vw,12px) 40px;display:grid;gap:16px}
+.lbl{font-size:13px;font-weight:600;color:var(--mute);margin:0 4px 8px}
+.tiles+.lbl{margin-top:18px}
+.hero{padding:20px 22px 14px}
+.fig{position:relative;min-height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.float{position:absolute;left:0;top:0;pointer-events:none}
+.float .nm{color:var(--mute);font-size:14px;font-weight:500}
+.float .px{font:600 clamp(40px,6vw,64px)/1.05 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.float .ch{font:600 17px/1.3 -apple-system,Inter,sans-serif;white-space:nowrap}
+.up{color:var(--mint)}.dn{color:var(--rose)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
+.tile{display:block;text-align:left;border-radius:20px;padding:12px 14px;min-height:90px;background:var(--glass)}
+.tile.on{background:rgba(10,132,255,.18);border-color:rgba(10,132,255,.6)}
+.tile .t1{display:flex;justify-content:space-between;gap:6px;font-size:13px;color:var(--mute)}
+.tile .t1 span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tile .t1 span:last-child{font-weight:600;white-space:nowrap}
+.tile .t2{font:600 18px/1.25 -apple-system,Inter,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums;margin-top:2px}
+.tile svg{width:100%;height:24px;display:block;margin-top:6px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+.news{padding:12px 18px 6px}
+.tabs{display:flex;gap:2px;overflow-x:auto;padding:3px;border-radius:999px;background:rgba(118,118,128,.24);position:sticky;top:72px;z-index:3;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+.tabs button{flex:1 0 auto;border:0;background:transparent;box-shadow:none;min-height:34px;font-size:14px;font-weight:500;-webkit-backdrop-filter:none;backdrop-filter:none}
+.tabs button.on{background:rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 2px 8px rgba(0,0,0,.35);font-weight:600}
+.tabs .n{color:var(--blue);font-size:12px;margin-left:5px;font-weight:600}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 0}
+.chips button{min-height:32px;font-size:13px}
+.chips button.on{background:var(--blue);border-color:transparent}
+.list{list-style:none;margin:6px 0 0;padding:0}
+.it{padding:14px 2px;border-bottom:1px solid var(--line);display:grid;gap:4px}
+.it:last-child{border:0}
+.meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px;color:var(--dusk);align-items:center}
+.meta .src{color:var(--mute);font-weight:600}
+.tag{border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:600;background:rgba(255,255,255,.1)}
+.tag.hot{background:rgba(255,69,58,.2);color:#ff6961}.tag.vk{background:rgba(255,214,10,.16);color:var(--amber)}
+.it a.h{font:600 16.5px/1.35 -apple-system,"SF Pro Display",Inter,sans-serif;text-decoration:none;letter-spacing:-.01em}
+.it a.h:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--blue)}
+.it .new{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);margin-right:8px;vertical-align:2px}
+.it p{margin:0;color:var(--mute);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.it .sum{margin:6px 0 2px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.055);border:1px solid var(--line);color:rgba(245,245,247,.88);font-size:14.5px;line-height:1.5;display:block;-webkit-line-clamp:unset;overflow:visible}
+.it .sum b{display:block;font-size:11.5px;font-weight:600;color:var(--blue);margin-bottom:2px}
+.empty{color:var(--mute);padding:24px 0}
+aside{display:grid;gap:16px;position:sticky;top:76px}
+@media(max-width:900px){aside{position:static}}
+aside section{padding:14px 18px}
+aside h2,.panel h2{font:700 20px/1.2 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.01em;margin:4px 0 8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.row .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.row .v.up,.row .v.dn{font-weight:600;min-width:72px;padding:1px 8px;border-radius:8px;color:#fff;text-align:center;font-size:13.5px}
+.row .v.up{background:rgba(48,209,88,.85)}.row .v.dn{background:rgba(255,69,58,.85)}
+.al{font-size:13.5px;padding:9px 0;border-bottom:1px solid var(--line)}
+.al:last-child{border:0}
+.al time{color:var(--dusk);margin-right:8px;font-variant-numeric:tabular-nums}
+.gate{max-width:600px;margin:10vh auto;padding:36px 28px;text-align:center}
+.gate h1{font:700 clamp(38px,7vw,58px)/1.05 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.03em;margin:0 0 12px}
+.gate h1 b{color:var(--blue)}
+.gate p{color:var(--mute);font-size:16px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);z-index:20;display:flex;justify-content:flex-end;padding:10px}
+.panel{width:min(520px,100%);height:100%;overflow-y:auto;padding:22px 22px 40px;border-radius:28px;background:linear-gradient(180deg,rgba(40,40,46,.82),rgba(20,20,24,.86))}
+.panel label{display:block;margin:16px 0 6px;color:var(--mute);font-size:13.5px}
+.panel input[type=text],.panel input[type=number],.panel select{width:100%;min-height:44px;font-size:16px;background:rgba(118,118,128,.24);border:1px solid var(--line);border-radius:12px;padding:6px 12px}
+.panel .hint{font-size:12.5px;color:var(--dusk);margin:6px 0 0}
+.fd{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.fd input{accent-color:var(--mint);width:18px;height:18px}
+.fd small{color:var(--dusk)}
+.ok{color:var(--mint)}.err{color:var(--rose)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+[hidden]{display:none!important}
+.voc .prog{display:flex;gap:4px;margin:2px 0 12px}.voc .prog i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.12)}.voc .prog i.d{background:var(--mint)}.voc .prog i.c{background:var(--blue)}
+.card{display:block;width:100%;text-align:left;border-radius:18px;padding:16px;min-height:120px;background:rgba(10,132,255,.10);border-color:rgba(10,132,255,.35)}
+.card .w{font:700 22px/1.2 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.01em}
+.card .k{font-size:12px;color:var(--mute);margin-top:2px}
+.card .de{margin-top:10px;font-size:14.5px}.card .ex{margin-top:8px;font-size:13.5px;color:var(--mute);font-style:italic}
+.card .tap{margin-top:12px;font-size:12.5px;color:var(--blue)}
+.voc .act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.voc .act .no{background:rgba(255,69,58,.18)}.voc .act .yes{background:rgba(48,209,88,.2)}
+.voc .done{color:var(--mute);font-size:14px}
+@media(max-width:600px){.fig{min-height:230px}.stat{display:none}.hero{padding:16px}.top{padding-left:14px}}
+@media(prefers-reduced-motion:no-preference){.it.fresh{animation:in .8s ease}@keyframes in{from{background:rgba(10,132,255,.14)}to{background:transparent}}}
+</style>
+</head>
+<body>
+<header class="top glass" id="top">
+  <div class="brand">up<b>2</b>date</div>
+  <div class="stat" id="stat">Startet …</div>
+  <button id="bRef" title="Jetzt neu laden">Neu laden</button>
+  <button id="bSet">Einstellungen</button>
+</header>
+
+<main id="app" class="wrap">
+  <section class="hero glass">
+    <div class="fig" id="fig"><svg id="chart" aria-label="Intraday-Chart"></svg>
+      <div class="float"><div class="nm" id="hName">DAX</div><div class="px" id="hPx">–</div><div class="ch" id="hCh"></div></div>
+    </div>
+  </section>
+  <section id="tiles"></section>
+  <div class="cols">
+    <div class="news glass">
+      <nav class="tabs" id="tabs"></nav>
+      <div class="chips" id="chips" hidden></div>
+      <ul class="list" id="list"></ul>
+    </div>
+    <aside>
+      <section class="glass voc"><h2>Vokabeln</h2><div id="voc"></div></section>
+      <section class="glass"><h2>Watchlist</h2><div id="wl"></div></section>
+      <section class="glass"><h2>Hinweise</h2><div id="alerts"><div class="empty">Noch keine Meldungen heute.</div></div></section>
+    </aside>
+  </div>
+</main>
+
+<div class="ov" id="ov" hidden>
+  <div class="panel glass" role="dialog" aria-label="Einstellungen">
+    <h2>Einstellungen</h2>
+    <label for="sWl">Watchlist (Yahoo-Kürzel, mit Komma getrennt)</label>
+    <input type="text" id="sWl">
+    <p class="hint">Beispiele: DB1.DE (Deutsche Börse), SAP.DE, AAPL, ^GDAXI. Verfügbar sind alle DAX-40-Werte und große US- und Europa-Aktien, weitere in config.json ergänzen.</p>
+    <label for="sStock">Hinweis, wenn eine Watchlist-Aktie so viel Prozent am Tag bewegt</label>
+    <input type="number" id="sStock" min="1" max="20" step="0.5">
+    <label for="sMkt">Börsen-Hinweise in der App (Kasten „Hinweise“)</label>
+    <select id="sMkt"><option value="0.7">Viele (früh melden)</option><option value="1">Normal</option><option value="1.5">Wenige (nur große Bewegungen)</option><option value="0">Aus</option></select>
+    <label for="sNews">Als „sehr wichtig“ markieren</label>
+    <select id="sNews"><option value="4">Viele</option><option value="6">Normal</option><option value="8">Nur Weltgeschehen</option><option value="99">Nie</option></select>
+    <h2 style="margin-top:24px">Quellen</h2>
+    <div id="feeds"></div>
+    <p class="hint">Quellen ändern: in der Datei config.json im GitHub-Repository.</p>
+    <h2 style="margin-top:24px">Aufs iPhone legen</h2><p class="hint" style="font-size:14px">In Safari öffnen, unten auf Teilen tippen, dann „Zum Home-Bildschirm“. Danach startet up2date wie eine App.</p>
+    <div class="btns"><button class="pri" id="bSave">Speichern</button><button id="bClose">Schließen</button></div>
+  </div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CATS=[['top','Top'],['boerse','Börse'],['welt','Welt'],['de','Deutschland'],['region','Region'],['en','English'],['sq','Shqip']];
+const DEF={wl:'DB1.DE, SAP.DE, SIE.DE, ALV.DE, RHM.DE, NVDA',stock:3,mkt:'1',news:'6',hero:'^GDAXI'};
+const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let S=Object.assign({},DEF,ld('u2d.s',{}));
+let sent=ld('u2d.sent',{}), alerts=ld('u2d.alerts',[]), lastSeen=ld('u2d.seen',{});
+const items=new Map(), Q={};
+let MKT=[], feedsInfo=[], tab='top', chip='alle', newsReady=false, dataT=0, loadErr='', lastNewsT=0;
+const VK=/\b(stau|sperrung|gesperrt|unfall|verkehr|baustelle|s-bahn|mvg|u-bahn|tram|bahn|zug|meridian|brb|streik|a8|a93|a99|b15|umleitung|glätte|blitzer|ampel)\w*/i;
+const KW3=/(eilmeldung|\+\+\+|kriegserklärung|krieg\b|invasion|einmarsch|atomwaffe|nuklear|anschlag|terror|putsch|staatsstreich|erdbeben|tsunami|pandemie|leitzins|zinsentscheid|zinssenkung|zinserhöhung|crash|kurssturz|börsenbeben|rücktritt|regierungskrise|misstrauensvotum|neuwahl|notstand|waffenstillstand|zölle|staatspleite|bankenkrise|ausnahmezustand)/i;
+const KW1=/(ezb|fed\b|notenbank|lagarde|powell|inflation|rezession|nato|bundeskanzler|kanzler|sanktion|taiwan|russland|ukraine|iran|israel|china|opec|ölpreis|gaspreis|insolvenz|gewinnwarnung|übernahme|rekordhoch|allzeithoch|bundesregierung|dax)/i;
+const STOP=new Set('nicht diese dieser dieses einen einer eines nach über unter wieder heute gegen seine ihren ihrer werden wurde wurden sollen könnte zwischen mehr noch schon sowie damit dass deutschland'.split(' '));
+
+const fmt=(v,d=2)=>v==null||isNaN(v)?'–':v.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pctS=p=>p==null||isNaN(p)?'':(p>0?'+':'')+fmt(p,2)+' %';
+const ago=t=>{const m=Math.round((Date.now()-t)/6e4);if(m<1)return'gerade';if(m<60)return'vor '+m+' Min.';const h=Math.round(m/60);if(h<24)return'vor '+h+' Std.';return new Date(t).toLocaleDateString('de-DE',{day:'numeric',month:'short'})};
+const hm=t=>new Date(t).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const safeUrl=u=>/^https:\/\/[^\s'"`$\\<>]+$/.test(u);
+
+const norm=s=>s.toLowerCase().replace(/[^\p{L}\p{N} ]/gu,' ').replace(/\s+/g,' ').trim();
+const toks=s=>new Set(norm(s).split(' ').filter(w=>w.length>4&&!STOP.has(w)));
+function score(){
+  const arr=[...items.values()].filter(i=>Date.now()-i.t<36e6);
+  for(const i of arr)i.tk=i.tk||toks(i.title);
+  for(const a of arr){
+    const srcs=new Set([a.src]);
+    for(const b of arr){if(a===b||srcs.has(b.src))continue;let c=0;for(const w of a.tk)if(b.tk.has(w))c++;if(c>=3||(c>=2&&a.tk.size<=5))srcs.add(b.src)}
+    a.n=srcs.size;
+    const s=a.title+' '+a.desc;
+    a.sc=(KW3.test(a.title)?4:KW3.test(s)?2:0)+(KW1.test(s)?1:0)+Math.min(a.n-1,6)*1.2+(a.cat==='region'?-2:0);
+    a.vk=a.cat==='region'&&VK.test(s);
+  }
+}
+
+/* ---------- Daten laden (von GitHub Actions erzeugt) ---------- */
+async function getJSON(p){const r=await fetch(p+'?v='+Math.floor(Date.now()/3e4),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
+async function load(force){
+  try{
+    if(!MKT.length){const c=await getJSON('config.json');MKT=c.markets||[];renderMarkets()}
+    const [n,m]=await Promise.all([getJSON('data/news.json'),getJSON('data/markets.json')]);
+    if(n.t!==lastNewsT){lastNewsT=n.t;const fresh=newsReady;items.clear();
+      for(const i of n.items||[])if(safeUrl(i.link))items.set(i.link,Object.assign({},i,{fresh:fresh&&i.t>Date.now()-9e5}));
+      feedsInfo=n.feeds||[];score();newsAlerts();newsReady=true;renderNews()}
+    for(const k in m.q){const q=m.q[k];Q[k]=q.err?{s:k,err:q.err}:Object.assign({},q,{pts:(q.pts||[]).map(p=>[p[0],p[1]])})}
+    dataT=Math.min(n.t,m.t);loadErr='';marketAlerts();renderMarkets();
+  }catch(e){loadErr='Daten noch nicht verfügbar ('+e.message+'). Der erste Abruf kann ein paar Minuten dauern.'}
+  renderStat();
+}
+function newsAlerts(){
+  const th=+S.news, cand=[...items.values()].filter(i=>i.sc>=th&&Date.now()-i.t<54e5).sort((a,b)=>b.sc-a.sc);
+  for(const i of cand){
+    const key='n|'+norm(i.title).slice(0,60);
+    if(sent[key])continue;
+    sent[key]=Date.now();
+    if(!newsReady)continue; // beim Start nicht alles auf einmal melden
+    notify('Sehr wichtig: '+i.title+' ('+i.src+(i.n>1?', '+i.n+' Quellen':'')+')','news');
+    break;
+  }
+  sv('u2d.sent',sent);
+}
+
+const wlSyms=()=>S.wl.split(/[,\s]+/).map(s=>s.trim().toUpperCase()).filter(s=>/^[A-Z0-9.^=\-]{1,15}$/.test(s)).slice(0,25);
+function marketAlerts(){
+  const f=+S.mkt;if(!f)return;
+  const d=today(), lab=s=>(MKT.find(m=>m.s===s)?.n)||Q[s]?.name||s;
+  const check=(s,lv,fast)=>{
+    const q=Q[s];if(!q||q.p==null||q.err)return;
+    if(q.t&&Date.now()-q.t>36e5*20)return; // alter Kurs (Wochenende)
+    const dir=q.p>0?'+':'-';let hit=0;
+    for(const l of lv)if(Math.abs(q.p)>=l*f)hit=l*f;
+    if(hit){const k=s+'|'+d+'|'+dir+hit;if(!sent[k]){sent[k]=Date.now();notify(lab(s)+' '+(q.p>0?'steigt':'fällt')+' '+pctS(q.p)+' auf '+fmt(q.px,MKT.find(m=>m.s===s)?.d||2)+' (seit Vortag)','mkt')}}
+    if(fast&&q.pts.length>7){const a=q.pts[q.pts.length-7][1],b=q.pts[q.pts.length-1][1],ch=(b/a-1)*100;
+      if(Math.abs(ch)>=fast*f){const k=s+'|fast|'+Math.floor(Date.now()/18e5);if(!sent[k]){sent[k]=Date.now();notify(lab(s)+': schnelle Bewegung '+pctS(ch)+' in 30 Minuten, jetzt '+fmt(b),'mkt')}}}
+  };
+  for(const m of MKT)check(m.s,m.lv,m.fast);
+  const st=+S.stock||3;for(const s of wlSyms())check(s,[st,st*2,st*3]);
+  for(const k in sent)if(Date.now()-sent[k]>3*864e5)delete sent[k];
+  sv('u2d.sent',sent);
+}
+
+function notify(body,kind){alerts.unshift({t:Date.now(),body,kind});alerts=alerts.slice(0,40);sv('u2d.alerts',alerts);renderAlerts()}
+
+/* ---------- English: Vokabeln mit Wiederholung (Leitner) ---------- */
+const VOC_EN=[
+['bull market','Bullenmarkt: Phase steigender Kurse','Analysts say the bull market still has room to run.'],
+['bear market','Bärenmarkt: Kurse fallen 20 % oder mehr vom Hoch','The index slipped into a bear market on Friday.'],
+['earnings call','Telefonkonferenz zu Quartalszahlen mit Analysten','Shares jumped after the earnings call.'],
+['guidance','Prognose des Unternehmens für die Zukunft','The company raised its full-year guidance.'],
+['profit warning','Gewinnwarnung','The retailer issued a profit warning.'],
+['dividend yield','Dividendenrendite','The stock offers a dividend yield of 4 %.'],
+['yield curve','Zinsstrukturkurve','An inverted yield curve often signals a recession.'],
+['rate hike','Zinserhöhung','Markets are pricing in another rate hike.'],
+['rate cut','Zinssenkung','The ECB delivered a surprise rate cut.'],
+['sell-off','Ausverkauf, starke Verkaufswelle','Tech stocks led the sell-off.'],
+['rally','kräftiger Kursanstieg','European stocks rallied on the news.'],
+['short selling','Leerverkauf: auf fallende Kurse wetten','Short selling was banned during the crisis.'],
+['margin call','Nachschussforderung des Brokers','The hedge fund faced a margin call.'],
+['IPO (initial public offering)','Börsengang','The IPO was oversubscribed.'],
+['blue chip','Standardwert, großes solides Unternehmen','Investors fled to blue chips.'],
+['market cap','Börsenwert','Its market cap topped $1 trillion.'],
+['P/E ratio','Kurs-Gewinn-Verhältnis (KGV)','The stock trades at a P/E ratio of 25.'],
+['volatility','Schwankungsbreite','Volatility spiked ahead of the vote.'],
+['to hedge','absichern','Airlines hedge against rising fuel prices.'],
+['liquidity','Liquidität, Handelbarkeit','Liquidity dried up in the bond market.'],
+['bond yield','Anleiherendite','The 10-year bond yield rose to 2.6 %.'],
+['spread','Abstand, z. B. Renditeabstand','The spread between Italian and German bonds widened.'],
+['to beat / to miss estimates','Erwartungen übertreffen / verfehlen','Revenue beat estimates, but earnings missed.'],
+['headwinds','Gegenwind, belastende Faktoren','The automaker cited headwinds from tariffs.'],
+['tailwinds','Rückenwind','Lower energy prices provide tailwinds.'],
+['consensus estimate','durchschnittliche Analystenschätzung','Profit came in above the consensus estimate.'],
+['upgrade / downgrade','Hochstufung / Herabstufung','Goldman downgraded the stock to sell.'],
+['price target','Kursziel','The bank lifted its price target to €250.'],
+['share buyback','Aktienrückkauf','The board approved a €5 billion share buyback.'],
+['stock split','Aktiensplit','The stock split takes effect next week.'],
+['core inflation','Kerninflation ohne Energie und Lebensmittel','Core inflation remained sticky.'],
+['soft landing','sanfte Landung der Konjunktur','Investors are betting on a soft landing.'],
+['recession','Rezession','Germany narrowly avoided a recession.'],
+['quantitative easing','Anleihekäufe der Notenbank','The Fed ended quantitative easing.'],
+['safe haven','sicherer Hafen','Gold rose as investors sought safe havens.'],
+['risk-off','Anleger meiden Risiko','A risk-off mood gripped markets.'],
+['all-time high','Rekordhoch','The DAX hit an all-time high.'],
+['correction','Korrektur: Rückgang um etwa 10 %','The Nasdaq is in correction territory.'],
+['circuit breaker','automatische Handelsunterbrechung','A circuit breaker halted trading.'],
+['pre-market / after-hours','vorbörslich / nachbörslich','The stock fell 5 % in after-hours trading.'],
+['futures','Terminkontrakte','Dow futures point to a lower open.'],
+['options','Optionen','Options traders are betting on a rebound.'],
+['ETF (exchange-traded fund)','börsengehandelter Indexfonds','Inflows into ETFs hit a record.'],
+['asset allocation','Aufteilung des Vermögens auf Anlageklassen','Review your asset allocation once a year.'],
+['net worth','Nettovermögen','Her net worth is estimated at $2 billion.'],
+['wealth management','Vermögensverwaltung','The bank is expanding its wealth management arm.'],
+['capital gains','Kursgewinne, Veräußerungsgewinne','Capital gains are taxed at 25 %.'],
+['due diligence','sorgfältige Prüfung vor einem Deal','The buyer is still conducting due diligence.'],
+['fiscal year','Geschäftsjahr','Sales grew 8 % in the fiscal year.'],
+['revenue','Umsatz','Quarterly revenue rose to $12 billion.'],
+['profit margin','Gewinnmarge','Profit margins came under pressure.'],
+['merger','Fusion','The merger needs regulatory approval.'],
+['takeover bid','Übernahmeangebot','The board rejected the takeover bid.'],
+['stake','Beteiligung, Anteil','The fund bought a 5 % stake.'],
+['shareholder','Aktionär','Shareholders voted against the plan.'],
+['bid-ask spread','Geld-Brief-Spanne','Tight bid-ask spreads mean high liquidity.'],
+['order book','Orderbuch','The order book showed heavy selling.'],
+['limit order','limitierte Order','Place a limit order at €100.'],
+['stop-loss','Verlustbegrenzung, Stop-Loss-Order','His stop-loss was triggered at the open.'],
+['ticker symbol','Börsenkürzel','Deutsche Börse trades under the ticker symbol DB1.'],
+['trading volume','Handelsvolumen','Trading volume was thin before the holiday.'],
+['market maker','Market Maker, stellt laufend Kurse','Market makers widened their quotes.'],
+['clearing house','Clearingstelle','Eurex Clearing acts as the clearing house.'],
+['settlement','Abwicklung, Erfüllung eines Geschäfts','Settlement moves to T+1 in Europe.'],
+['benchmark','Vergleichsindex','The fund beat its benchmark.'],
+['to outperform','besser abschneiden als','Small caps outperformed large caps.'],
+['overweight / underweight','übergewichten / untergewichten','We are overweight European banks.'],
+['headline inflation','Gesamtinflation','Headline inflation eased to 2.1 %.'],
+['to price in','in den Kursen einpreisen','The rate cut is already priced in.'],
+['dead cat bounce','kurze Erholung nach starkem Fall','Was it a recovery or a dead cat bounce?']];
+const VOC_SQ=[
+['qeveria','die Regierung','Qeveria miratoi buxhetin e ri.'],
+['kryeministri','der Premierminister','Kryeministri foli për ekonominë.'],
+['presidenti / presidentja','der Präsident / die Präsidentin','Presidentja priti ambasadorin gjerman.'],
+['Kuvendi','das Parlament (Kosovo und Albanien)','Kuvendi do të votojë nesër.'],
+['zgjedhjet','die Wahlen','Zgjedhjet mbahen në qershor.'],
+['partia','die Partei','Partia fitoi shumicën e votave.'],
+['opozita','die Opposition','Opozita kërkon zgjedhje të reja.'],
+['ministri','der Minister','Ministri tha se situata është nën kontroll.'],
+['ligji','das Gesetz','Ligji hyn në fuqi sot.'],
+['vendimi','die Entscheidung','Gjykata mori vendimin.'],
+['gjykata','das Gericht','Gjykata e Apelit e hodhi poshtë kërkesën.'],
+['prokuroria','die Staatsanwaltschaft','Prokuroria nisi një hetim.'],
+['hetimi','die Ermittlung','Hetimi është ende në vazhdim.'],
+['korrupsioni','die Korruption','Lufta kundër korrupsionit është prioritet.'],
+['policia','die Polizei','Policia njoftoi për një aksident.'],
+['arrestohet','wird festgenommen','Një person arrestohet në Prishtinë.'],
+['aksidenti','der Unfall','Aksidenti ndodhi në autostradë.'],
+['të lënduar','Verletzte','Sipas policisë, nuk ka të lënduar.'],
+['trafiku','der Verkehr','Trafiku është i rënduar në qendër.'],
+['kufiri','die Grenze','Pritjet në kufi janë të gjata.'],
+['Bashkimi Evropian (BE)','die Europäische Union','Kosova synon anëtarësimin në BE.'],
+['marrëveshja','das Abkommen','Marrëveshja u nënshkrua në Bruksel.'],
+['dialogu','der Dialog','Dialogu me Serbinë vazhdon.'],
+['bisedimet','die Gespräche, Verhandlungen','Bisedimet përfunduan pa rezultat.'],
+['pavarësia','die Unabhängigkeit','Kosova shpalli pavarësinë në vitin 2008.'],
+['njohja','die Anerkennung','Një shtet tjetër njohu pavarësinë e Kosovës.'],
+['veriu','der Norden','Situata në veri është e qetë.'],
+['siguria','die Sicherheit','Siguria në rajon është e rëndësishme.'],
+['ushtria','die Armee','Ushtria mori pjesë në stërvitje.'],
+['ekonomia','die Wirtschaft','Ekonomia u rrit me 4 për qind.'],
+['çmimet','die Preise','Çmimet e ushqimeve u rritën.'],
+['inflacioni','die Inflation','Inflacioni ra në 3 për qind.'],
+['rritja','der Anstieg, das Wachstum','Rritja ekonomike ishte e fortë.'],
+['ulja','die Senkung, der Rückgang','Ulja e çmimit të naftës ndihmon qytetarët.'],
+['tregu','der Markt','Tregu i punës po ndryshon.'],
+['bursa','die Börse','Bursa mbylli me rritje.'],
+['Banka Qendrore','die Zentralbank','Banka Qendrore uli normën e interesit.'],
+['norma e interesit','der Zinssatz','Norma e interesit mbetet e pandryshuar.'],
+['buxheti','der Haushalt','Buxheti për vitin e ardhshëm u miratua.'],
+['tatimi','die Steuer','Tatimi mbi pronën do të rritet.'],
+['investimi','die Investition','Investimi i huaj u rrit këtë vit.'],
+['papunësia','die Arbeitslosigkeit','Papunësia mbetet e lartë.'],
+['paga','der Lohn, das Gehalt','Pagat do të rriten nga janari.'],
+['pensioni','die Rente','Pensionet do të rriten pak.'],
+['mërgimtarët','die Auswanderer, Diaspora','Shumë mërgimtarë vijnë për festa.'],
+['qytetarët','die Bürger','Qytetarët protestuan para Kuvendit.'],
+['komuna','die Gemeinde (Kosovo)','Komuna e Prishtinës hapi një park të ri.'],
+['bashkia','die Gemeinde (Albanien)','Bashkia e Tiranës njoftoi punime në rrugë.'],
+['kryetari','der Bürgermeister, Vorsitzende','Kryetari i komunës takoi banorët.'],
+['protesta','der Protest, die Demo','Protesta ishte paqësore.'],
+['deklarata','die Erklärung','Ministria publikoi një deklaratë.'],
+['sipas','laut, gemäß','Sipas raportit, eksportet u rritën.'],
+['njoftoi','teilte mit, gab bekannt','Ministria njoftoi masa të reja.'],
+['tha','sagte','Ai tha se do të japë dorëheqje.'],
+['dorëheqja','der Rücktritt','Ministri dha dorëheqje.'],
+['sot / dje / nesër','heute / gestern / morgen','Takimi ishte dje, vendimi vjen nesër.'],
+['i rëndësishëm / e rëndësishme','wichtig','Ky është një lajm i rëndësishëm.'],
+['zyrtar','offiziell; der Beamte','Rezultatet zyrtare dalin nesër.'],
+['shëndetësia','das Gesundheitswesen','Shëndetësia ka nevojë për më shumë mjekë.'],
+['arsimi','die Bildung','Reforma në arsim nis në shtator.'],
+['moti','das Wetter','Moti do të jetë me diell.'],
+['reshjet','die Niederschläge','Reshjet e shiut vazhdojnë sot.'],
+['energjia elektrike / rryma','der Strom','Rryma u ndërpre në disa zona.'],
+['karburanti','der Kraftstoff','Çmimi i karburantit ra.'],
+['lajmet e fundit','die neuesten Nachrichten','Lexo lajmet e fundit nga Kosova.']];
+const BOXI=[0,1,2,4,7,14,30], PER_DAY=6;
+const DECKS={en:{n:'English',list:VOC_EN,key:'u2d.voc',doc:'vocab'},sq:{n:'Shqip',list:VOC_SQ,key:'u2d.voc.sq',doc:'vocab_sq'}};
+let deck=ld('u2d.deck','en'), VOC=DECKS[deck].list, VS=ld(DECKS[deck].key,{}), vShow=false;
+function setDeck(d){deck=d;sv('u2d.deck',d);VOC=DECKS[d].list;VS=ld(DECKS[d].key,{});vShow=false;renderVoc()}
+const dnum=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};
+function vPlan(extra=0){
+  const t=dnum();
+  if(VS._day===t&&VS._list&&!extra)return VS._list;
+  const due=VOC.map((v,i)=>i).filter(i=>VS[i]&&VS[i].due<=t).sort((a,b)=>VS[a].box-VS[b].box);
+  const fresh=VOC.map((v,i)=>i).filter(i=>!VS[i]);
+  const keep=VS._day===t?VS._list||[]:[];
+  let list=[...keep,...due.filter(i=>!keep.includes(i))];
+  const want=Math.max(PER_DAY,keep.length+extra)-list.length;
+  if(want>0)list=list.concat(fresh.slice(0,want));
+  if(!list.length)list=VOC.map((v,i)=>i).sort((a,b)=>(VS[a]?.due||0)-(VS[b]?.due||0)).slice(0,3);
+  VS._day=t;VS._list=list;if(!extra)VS._done=VS._done&&VS._dd===t?VS._done:[];VS._dd=t;
+  return list;
+}
+function vSave(){sv(DECKS[deck].key,VS);}
+function renderVoc(){
+  const list=vPlan(), done=VS._done||[], open=list.filter(i=>!done.includes(i));
+  const sw=`<div class="tabs" style="position:static;margin-bottom:10px">${Object.entries(DECKS).map(([k,d])=>`<button id="vd-${k}" class="${deck===k?'on':''}">${d.n}</button>`).join('')}</div>`;
+  const prog=list.map(i=>`<i class="${done.includes(i)?'d':i===open[0]?'c':''}"></i>`).join('');
+  if(!open.length){$('voc').innerHTML=`${sw}<div class="prog">${prog}</div><p class="done">Für heute geschafft: ${list.length} Begriffe. Morgen kommen fällige Wiederholungen und neue Wörter.</p><div class="act"><button id="vMore">3 weitere Wörter</button><button id="vAgain">Heute nochmal</button></div>`;return}
+  const i=open[0], v=VOC[i], st=VS[i];
+  $('voc').innerHTML=`${sw}<div class="prog">${prog}</div><button class="card glass" id="vCard"><div class="w">${esc(v[0])}</div><div class="k">${st?'Wiederholung · Stufe '+st.box:'Neues Wort'}</div>${vShow?`<div class="de">${esc(v[1])}</div><div class="ex">„${esc(v[2])}“</div>`:'<div class="tap">Antippen zum Aufdecken</div>'}</button>${vShow?'<div class="act"><button class="no" id="vNo">Nochmal</button><button class="yes" id="vYes">Wusste ich</button></div>':''}`;
+}
+$('voc').onclick=e=>{
+  const id=e.target.closest('button')?.id;if(!id)return;if(id.startsWith('vd-')){setDeck(id.slice(3));return}
+  const list=vPlan(), done=VS._done||(VS._done=[]), i=list.find(x=>!done.includes(x));
+  if(id==='vCard'){vShow=!vShow}
+  else if(id==='vYes'||id==='vNo'){
+    const st=VS[i]||{box:0,due:0};
+    if(id==='vYes'){if(!(st.due>dnum())){st.box=Math.min(st.box+1,BOXI.length-1);st.due=dnum()+BOXI[st.box]}done.push(i)}
+    else{st.box=1;st.due=dnum()+1;VS._list=list.filter(x=>x!==i).concat(i)} // ans Ende, heute nochmal
+    VS[i]=st;vShow=false;vSave();
+  }
+  else if(id==='vMore'){vPlan(3);vSave()}
+  else if(id==='vAgain'){VS._done=[];vSave()}
+  renderVoc();
+};
+renderVoc();
+
+/* ---------- Darstellung ---------- */
+function spark(pts,pc){
+  if(!pts||pts.length<2)return'';
+  const ys=pts.map(p=>p[1]).concat(pc?[pc]:[]),mn=Math.min(...ys),mx=Math.max(...ys)||1,r=mx-mn||1;
+  const d=pts.map((p,i)=>(i/(pts.length-1)*100).toFixed(1)+','+(20-(p[1]-mn)/r*18).toFixed(1)).join(' ');
+  const up=pts[pts.length-1][1]>=(pc||pts[0][1]);
+  return `<svg viewBox="0 0 100 22" preserveAspectRatio="none"><polyline points="${d}" fill="none" stroke="${up?'#30d158':'#ff453a'}" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>`;
+}
+function renderMarkets(){
+  const tile=m=>{const q=Q[m.s]||{};const c=q.p>0?'up':q.p<0?'dn':'';
+    return `<button class="tile glass${S.hero===m.s?' on':''}" data-s="${esc(m.s)}"><div class="t1"><span>${esc(m.n)}</span><span class="${c}">${q.err?'!':esc(pctS(q.p))}</span></div><div class="t2">${esc(fmt(q.px,m.d||2))}</div>${spark(q.pts,q.pc)}</button>`};
+  $('tiles').innerHTML=[...new Set(MKT.map(m=>m.g))].map(g=>`<div class="lbl">${esc(g)}</div><div class="tiles">${MKT.filter(m=>m.g===g).map(tile).join('')}</div>`).join('');
+  const w=wlSyms();
+  $('wl').innerHTML=w.length?w.map(s=>{const q=Q[s]||{};const c=q.p>0?'up':q.p<0?'dn':'';
+    return `<div class="row"><span class="nm" title="${esc(s)}">${esc(q.name&&q.name!==s?q.name:s)}</span><span class="v">${esc(fmt(q.px))}</span><span class="v ${c}">${q.err?'<span class="err">Fehler</span>':esc(pctS(q.p))}</span></div>`}).join(''):'<div class="empty">Keine Werte. In den Einstellungen hinzufügen.</div>';
+  drawHero();
+}
+function drawHero(){
+  const s=$('chart'),q=Q[S.hero]||{},m=MKT.find(x=>x.s===S.hero)||{n:S.hero};
+  $('hName').textContent=m.n+(q.t?' · '+hm(q.t)+' Uhr':'');
+  $('hPx').textContent=fmt(q.px,m.d||2);
+  $('hCh').textContent=q.p!=null?pctS(q.p)+' ('+(q.px-q.pc>0?'+':'')+fmt(q.px-q.pc,m.d||2)+')':'';
+  $('hCh').className='ch '+(q.p>0?'up':q.p<0?'dn':'');
+  const W=s.clientWidth,H=s.clientHeight,pts=q.pts||[];if(pts.length&&q.pc==null)q.pc=pts[0][1];
+  if(pts.length<2||!W){s.innerHTML='';return}
+  const pad=W<520?8:84, top=H*.38, bot=H-24;
+  const ys=pts.map(p=>p[1]).concat([q.pc]),mn=Math.min(...ys),mx=Math.max(...ys),r=mx-mn||1;
+  const t0=pts[0][0],t1=Math.max(pts[pts.length-1][0],t0+1);
+  const X=t=>(t-t0)/(t1-t0)*(W-pad-8)+8, Y=v=>bot-(v-mn)/r*(bot-top);
+  const line=pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ');
+  const up=q.px>=q.pc, col=up?'#30d158':'#ff453a';
+  let lab='';
+  if(W>=520){lab=`<text x="${W-4}" y="${Y(mx)+4}" text-anchor="end" fill="rgba(235,235,245,.45)" font-size="12">${esc(fmt(mx,m.d||2))}</text><text x="${W-4}" y="${Y(mn)+4}" text-anchor="end" fill="rgba(235,235,245,.45)" font-size="12">${esc(fmt(mn,m.d||2))}</text>`}
+  lab+=`<text x="8" y="${H-4}" fill="rgba(235,235,245,.45)" font-size="12">${hm(t0)}</text><text x="${X(t1)}" y="${H-4}" text-anchor="end" fill="rgba(235,235,245,.45)" font-size="12">${hm(t1)}</text>`;
+  s.innerHTML=`<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".28"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
+  <line x1="8" x2="${W-pad}" y1="${Y(q.pc)}" y2="${Y(q.pc)}" stroke="rgba(235,235,245,.35)" stroke-dasharray="3 5"/>
+  <text x="${W-pad-4}" y="${Y(q.pc)-6}" text-anchor="end" fill="rgba(235,235,245,.45)" font-size="12">Vortag</text>
+  <polygon points="${X(t0)},${bot} ${line} ${X(pts[pts.length-1][0])},${bot}" fill="url(#g)"/>
+  <polyline points="${line}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"/>${lab}`;
+}
+const heroRO=new ResizeObserver(drawHero);heroRO.observe($('fig'));
+function view(){
+  let a=[...items.values()];
+  if(tab==='top'){score();a=a.filter(i=>i.sc>=3&&Date.now()-i.t<36e6).sort((x,y)=>y.sc-x.sc||y.t-x.t);
+    const seen=[];a=a.filter(i=>{if(seen.some(t=>{let c=0;for(const w of i.tk)if(t.has(w))c++;return c>=3}))return false;seen.push(i.tk);return true}).slice(0,40)}
+  else{a=a.filter(i=>i.cat===tab);
+    if(tab==='region'&&chip!=='alle')a=a.filter(i=>chip==='verkehr'?i.vk:new RegExp(chip,'i').test(i.title+' '+i.desc+' '+i.src));
+    a.sort((x,y)=>y.t-x.t);a=a.slice(0,120)}
+  return a;
+}
+function renderNews(){
+  const cnt=c=>c==='top'?'':[...items.values()].filter(i=>i.cat===c&&i.t>(lastSeen[c]||0)).length||'';
+  $('tabs').innerHTML=CATS.map(([k,l])=>`<button data-t="${k}" class="${tab===k?'on':''}">${l}<span class="n">${cnt(k)}</span></button>`).join('');
+  $('chips').hidden=tab!=='region';
+  $('chips').innerHTML=[['alle','Alle'],['verkehr','Verkehr'],['rosenheim','Rosenheim'],['münchen','München']].map(([k,l])=>`<button data-c="${k}" class="${chip===k?'on':''}">${l}</button>`).join('');
+  const a=view(), ls=lastSeen[tab]||0;
+  $('list').innerHTML=a.length?a.map(i=>`<li class="it${i.fresh?' fresh':''}"><div class="meta"><span class="src">${esc(i.src)}</span><span>${esc(ago(i.t))}</span>${i.sc>=+S.news&&i.sc<99?'<span class="tag hot">sehr wichtig</span>':i.n>2?`<span class="tag">${i.n} Quellen</span>`:''}${i.vk?'<span class="tag vk">Verkehr</span>':''}</div><a class="h" href="${esc(i.link)}" target="_blank" rel="noopener">${i.t>ls&&ls?'<span class="new"></span>':''}${esc(i.title)}</a>${i.desc&&i.desc!==i.title?`<p class="teaser">${esc(i.desc)}</p>`:''}</li>`).join('')
+    :`<li class="empty">${newsReady?'Hier gibt es gerade nichts. Prüfe die Quellen in den Einstellungen.':'Nachrichten werden geladen …'}</li>`;
+  for(const i of items.values())i.fresh=false;
+  updateBadge();
+}
+function renderAlerts(){
+  $('alerts').innerHTML=alerts.length?alerts.slice(0,12).map(a=>`<div class="al"><time>${esc(new Date(a.t).toDateString()===new Date().toDateString()?hm(a.t):new Date(a.t).toLocaleDateString('de-DE',{day:'numeric',month:'short'}))}</time>${esc(a.body)}</div>`).join(''):'<div class="empty">Noch keine Meldungen.</div>';
+}
+function renderStat(){
+  if(!dataT){$('stat').textContent=loadErr||'Lädt …';return}
+  const bad=feedsInfo.filter(f=>f.ok===false).length, age=Math.round((Date.now()-dataT)/6e4);
+  $('stat').textContent='Stand '+hm(dataT)+' Uhr'+(age>40?' · Daten sind '+age+' Min. alt':'')+(bad?' · '+bad+' Quelle'+(bad>1?'n':'')+' gestört':'');
+}
+function updateBadge(){}
+
+/* ---------- Bedienung ---------- */
+$('tiles').onclick=e=>{const b=e.target.closest('[data-s]');if(b){S.hero=b.dataset.s;sv('u2d.s',S);renderMarkets()}};
+$('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;lastSeen[tab]=Date.now();tab=b.dataset.t;renderNews();setTimeout(()=>{lastSeen[tab]=Date.now();sv('u2d.seen',lastSeen)},4000)};
+$('chips').onclick=e=>{const b=e.target.closest('[data-c]');if(b){chip=b.dataset.c;renderNews()}};
+$('bRef').onclick=()=>load(true);
+function fillSet(){
+  $('sWl').value=S.wl;$('sStock').value=S.stock;$('sMkt').value=S.mkt;$('sNews').value=S.news;
+  $('feeds').innerHTML=feedsInfo.map(f=>`<div class="fd"><span></span><span>${esc(f.name)}<br><small>${esc((CATS.find(c=>c[0]===f.cat)||[])[1])}</small></span><span class="${f.ok?'ok':'err'}">${f.ok?esc(f.n)+' Meldungen':esc(f.msg||'Fehler')}</span></div>`).join('')||'<p class="hint">Noch keine Daten.</p>';
+}
+$('bSet').onclick=()=>{fillSet();$('ov').hidden=false};
+$('bClose').onclick=()=>{$('ov').hidden=true};
+$('ov').onclick=e=>{if(e.target===$('ov'))$('ov').hidden=true};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('ov').hidden=true});
+$('bSave').onclick=()=>{
+  Object.assign(S,{wl:$('sWl').value,stock:+$('sStock').value||3,mkt:$('sMkt').value,news:$('sNews').value});
+  sv('u2d.s',S);$('ov').hidden=true;renderMarkets();marketAlerts();score();renderNews();
+};
+
+
+/* ---------- Start ---------- */
+renderNews();renderAlerts();load();
+setInterval(load,6e4);setInterval(()=>{renderStat();if(newsReady)renderNews()},6e4);
+const mark=()=>{lastSeen[tab]=Date.now();sv('u2d.seen',lastSeen)};
+setTimeout(mark,8000);window.addEventListener('focus',()=>{load();setTimeout(mark,4000)});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,585 @@
+{
+ "site": "https://multifunktionsmuselmann.github.io/up2date",
+ "feeds": [
+  {
+   "id": "f0",
+   "cat": "boerse",
+   "name": "tagesschau Wirtschaft",
+   "url": "https://www.tagesschau.de/wirtschaft/index~rss2.xml"
+  },
+  {
+   "id": "f1",
+   "cat": "boerse",
+   "name": "tagesschau Finanzen",
+   "url": "https://www.tagesschau.de/wirtschaft/finanzen/index~rss2.xml"
+  },
+  {
+   "id": "f2",
+   "cat": "boerse",
+   "name": "Handelsblatt Finanzen",
+   "url": "https://www.handelsblatt.com/contentexport/feed/finanzen"
+  },
+  {
+   "id": "f3",
+   "cat": "boerse",
+   "name": "Handelsblatt Unternehmen",
+   "url": "https://www.handelsblatt.com/contentexport/feed/unternehmen"
+  },
+  {
+   "id": "f4",
+   "cat": "boerse",
+   "name": "n-tv Wirtschaft",
+   "url": "https://www.n-tv.de/wirtschaft/rss"
+  },
+  {
+   "id": "f5",
+   "cat": "boerse",
+   "name": "Google News: DAX und Börse",
+   "url": "https://news.google.com/rss/search?hl=de&gl=DE&ceid=DE:de&q=DAX%20OR%20B%C3%B6rse%20OR%20Aktien%20when%3A1d"
+  },
+  {
+   "id": "f6",
+   "cat": "boerse",
+   "name": "Google News: Geldanlage",
+   "url": "https://news.google.com/rss/search?hl=de&gl=DE&ceid=DE:de&q=Geldanlage%20OR%20ETF%20OR%20Anleihen%20OR%20Verm%C3%B6gen%20when%3A2d"
+  },
+  {
+   "id": "f7",
+   "cat": "welt",
+   "name": "tagesschau Ausland",
+   "url": "https://www.tagesschau.de/ausland/index~rss2.xml"
+  },
+  {
+   "id": "f8",
+   "cat": "welt",
+   "name": "Spiegel Ausland",
+   "url": "https://www.spiegel.de/ausland/index.rss"
+  },
+  {
+   "id": "f9",
+   "cat": "welt",
+   "name": "n-tv Politik",
+   "url": "https://www.n-tv.de/politik/rss"
+  },
+  {
+   "id": "f10",
+   "cat": "de",
+   "name": "tagesschau Inland",
+   "url": "https://www.tagesschau.de/inland/index~rss2.xml"
+  },
+  {
+   "id": "f11",
+   "cat": "de",
+   "name": "Spiegel Schlagzeilen",
+   "url": "https://www.spiegel.de/schlagzeilen/index.rss"
+  },
+  {
+   "id": "f12",
+   "cat": "de",
+   "name": "BR24",
+   "url": "https://feeds.br24.de/rss/nachrichten"
+  },
+  {
+   "id": "f13",
+   "cat": "region",
+   "name": "BR24 Oberbayern",
+   "url": "https://nachrichtenfeeds.br.de/rdf/boards/UZlJdU"
+  },
+  {
+   "id": "f14",
+   "cat": "region",
+   "name": "rosenheim24",
+   "url": "https://www.rosenheim24.de/rssfeed.rdf"
+  },
+  {
+   "id": "f15",
+   "cat": "region",
+   "name": "OVB Rosenheim",
+   "url": "https://www.ovb-online.de/rosenheim/rssfeed.rdf"
+  },
+  {
+   "id": "f16",
+   "cat": "region",
+   "name": "Merkur München",
+   "url": "https://www.merkur.de/lokales/muenchen/rssfeed.rdf"
+  },
+  {
+   "id": "f17",
+   "cat": "region",
+   "name": "tz München",
+   "url": "https://www.tz.de/muenchen/rssfeed.rdf"
+  },
+  {
+   "id": "f18",
+   "cat": "region",
+   "name": "Google News: Rosenheim",
+   "url": "https://news.google.com/rss/search?hl=de&gl=DE&ceid=DE:de&q=Rosenheim%20when%3A2d"
+  },
+  {
+   "id": "f19",
+   "cat": "region",
+   "name": "Google News: München",
+   "url": "https://news.google.com/rss/search?hl=de&gl=DE&ceid=DE:de&q=M%C3%BCnchen%20when%3A1d"
+  },
+  {
+   "id": "f20",
+   "cat": "region",
+   "name": "Google News: Verkehr Rosenheim",
+   "url": "https://news.google.com/rss/search?hl=de&gl=DE&ceid=DE:de&q=(Rosenheim%20OR%20Inntal%20OR%20A8%20OR%20A93)%20(Stau%20OR%20Sperrung%20OR%20Unfall%20OR%20Bahn%20OR%20Verkehr)%20when%3A2d"
+  },
+  {
+   "id": "f21",
+   "cat": "region",
+   "name": "Google News: Verkehr München",
+   "url": "https://news.google.com/rss/search?hl=de&gl=DE&ceid=DE:de&q=M%C3%BCnchen%20(S-Bahn%20OR%20MVG%20OR%20Stau%20OR%20Sperrung%20OR%20Streik%20OR%20Verkehr)%20when%3A1d"
+  },
+  {
+   "id": "f22",
+   "cat": "en",
+   "name": "BBC Business",
+   "url": "https://feeds.bbci.co.uk/news/business/rss.xml"
+  },
+  {
+   "id": "f23",
+   "cat": "en",
+   "name": "BBC World",
+   "url": "https://feeds.bbci.co.uk/news/world/rss.xml"
+  },
+  {
+   "id": "f24",
+   "cat": "en",
+   "name": "CNBC Top News",
+   "url": "https://www.cnbc.com/id/100003114/device/rss/rss.html"
+  },
+  {
+   "id": "f25",
+   "cat": "en",
+   "name": "CNBC Finance",
+   "url": "https://www.cnbc.com/id/10000664/device/rss/rss.html"
+  },
+  {
+   "id": "f26",
+   "cat": "en",
+   "name": "Financial Times Markets",
+   "url": "https://www.ft.com/markets?format=rss"
+  },
+  {
+   "id": "f27",
+   "cat": "en",
+   "name": "The Guardian Business",
+   "url": "https://www.theguardian.com/uk/business/rss"
+  },
+  {
+   "id": "f28",
+   "cat": "en",
+   "name": "MarketWatch",
+   "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories"
+  },
+  {
+   "id": "f29",
+   "cat": "en",
+   "name": "Reuters (Google News)",
+   "url": "https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q=site%3Areuters.com%20(markets%20OR%20stocks%20OR%20economy)%20when%3A1d"
+  },
+  {
+   "id": "f30",
+   "cat": "sq",
+   "name": "Telegrafi (Kosova)",
+   "url": "https://telegrafi.com/feed/"
+  },
+  {
+   "id": "f31",
+   "cat": "sq",
+   "name": "Gazeta Express (Kosova)",
+   "url": "https://www.gazetaexpress.com/feed/"
+  },
+  {
+   "id": "f32",
+   "cat": "sq",
+   "name": "Koha (Kosova)",
+   "url": "https://www.koha.net/feed"
+  },
+  {
+   "id": "f33",
+   "cat": "sq",
+   "name": "Kallxo (Kosova)",
+   "url": "https://kallxo.com/feed/"
+  },
+  {
+   "id": "f34",
+   "cat": "sq",
+   "name": "Top Channel (Shqipëri)",
+   "url": "https://top-channel.tv/feed/"
+  },
+  {
+   "id": "f35",
+   "cat": "sq",
+   "name": "BalkanWeb (Shqipëri)",
+   "url": "https://www.balkanweb.com/feed/"
+  },
+  {
+   "id": "f36",
+   "cat": "sq",
+   "name": "Google News: Kosova",
+   "url": "https://news.google.com/rss/search?hl=sq&gl=AL&ceid=AL:sq&q=Kosova%20when%3A1d"
+  },
+  {
+   "id": "f37",
+   "cat": "sq",
+   "name": "Google News: Shqipëri",
+   "url": "https://news.google.com/rss/search?hl=sq&gl=AL&ceid=AL:sq&q=Shqip%C3%ABri%20when%3A1d"
+  }
+ ],
+ "markets": [
+  {
+   "g": "Europa",
+   "s": "^GDAXI",
+   "n": "DAX",
+   "lv": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "fast": 0.7
+  },
+  {
+   "g": "Europa",
+   "s": "^MDAXI",
+   "n": "MDAX",
+   "lv": [
+    1.5,
+    3,
+    5
+   ]
+  },
+  {
+   "g": "Europa",
+   "s": "^STOXX50E",
+   "n": "Euro Stoxx 50",
+   "lv": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "fast": 0.7
+  },
+  {
+   "g": "Europa",
+   "s": "^FTSE",
+   "n": "FTSE 100",
+   "lv": [
+    1.5,
+    3,
+    5
+   ]
+  },
+  {
+   "g": "Europa",
+   "s": "^FCHI",
+   "n": "CAC 40",
+   "lv": [
+    1.5,
+    3,
+    5
+   ]
+  },
+  {
+   "g": "Europa",
+   "s": "^SSMI",
+   "n": "SMI",
+   "lv": [
+    1.5,
+    3,
+    5
+   ]
+  },
+  {
+   "g": "Europa",
+   "s": "FTSEMIB.MI",
+   "n": "FTSE MIB",
+   "lv": [
+    2,
+    4
+   ]
+  },
+  {
+   "g": "Europa",
+   "s": "^IBEX",
+   "n": "IBEX 35",
+   "lv": [
+    2,
+    4
+   ]
+  },
+  {
+   "g": "Amerika",
+   "s": "^DJI",
+   "n": "Dow Jones",
+   "lv": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "fast": 0.7
+  },
+  {
+   "g": "Amerika",
+   "s": "^GSPC",
+   "n": "S&P 500",
+   "lv": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "fast": 0.7
+  },
+  {
+   "g": "Amerika",
+   "s": "^IXIC",
+   "n": "Nasdaq",
+   "lv": [
+    1.5,
+    3,
+    5
+   ],
+   "fast": 1
+  },
+  {
+   "g": "Amerika",
+   "s": "^RUT",
+   "n": "Russell 2000",
+   "lv": [
+    2,
+    4
+   ]
+  },
+  {
+   "g": "Amerika",
+   "s": "^VIX",
+   "n": "VIX (Angst)",
+   "lv": [
+    15,
+    30
+   ]
+  },
+  {
+   "g": "Amerika",
+   "s": "^GSPTSE",
+   "n": "TSX Kanada",
+   "lv": [
+    2,
+    4
+   ]
+  },
+  {
+   "g": "Amerika",
+   "s": "^BVSP",
+   "n": "Bovespa",
+   "lv": [
+    2.5,
+    5
+   ]
+  },
+  {
+   "g": "Asien und Pazifik",
+   "s": "^N225",
+   "n": "Nikkei 225",
+   "lv": [
+    2,
+    4
+   ]
+  },
+  {
+   "g": "Asien und Pazifik",
+   "s": "^HSI",
+   "n": "Hang Seng",
+   "lv": [
+    2,
+    4
+   ]
+  },
+  {
+   "g": "Asien und Pazifik",
+   "s": "000001.SS",
+   "n": "Shanghai",
+   "lv": [
+    2,
+    4
+   ]
+  },
+  {
+   "g": "Asien und Pazifik",
+   "s": "^KS11",
+   "n": "KOSPI",
+   "lv": [
+    2.5,
+    5
+   ]
+  },
+  {
+   "g": "Asien und Pazifik",
+   "s": "^NSEI",
+   "n": "Nifty 50 Indien",
+   "lv": [
+    2,
+    4
+   ]
+  },
+  {
+   "g": "Asien und Pazifik",
+   "s": "^AXJO",
+   "n": "ASX 200",
+   "lv": [
+    2,
+    4
+   ]
+  },
+  {
+   "g": "Asien und Pazifik",
+   "s": "^TWII",
+   "n": "Taiex",
+   "lv": [
+    2.5,
+    5
+   ]
+  },
+  {
+   "g": "Devisen, Zinsen, Rohstoffe, Krypto",
+   "s": "EURUSD=X",
+   "n": "EUR/USD",
+   "lv": [
+    0.8,
+    1.5
+   ],
+   "d": 4
+  },
+  {
+   "g": "Devisen, Zinsen, Rohstoffe, Krypto",
+   "s": "EURCHF=X",
+   "n": "EUR/CHF",
+   "lv": [
+    0.8,
+    1.5
+   ],
+   "d": 4
+  },
+  {
+   "g": "Devisen, Zinsen, Rohstoffe, Krypto",
+   "s": "^TNX",
+   "n": "US-Zins 10 J.",
+   "lv": [
+    4,
+    8
+   ],
+   "d": 3
+  },
+  {
+   "g": "Devisen, Zinsen, Rohstoffe, Krypto",
+   "s": "GC=F",
+   "n": "Gold",
+   "lv": [
+    2,
+    4
+   ]
+  },
+  {
+   "g": "Devisen, Zinsen, Rohstoffe, Krypto",
+   "s": "SI=F",
+   "n": "Silber",
+   "lv": [
+    3,
+    6
+   ]
+  },
+  {
+   "g": "Devisen, Zinsen, Rohstoffe, Krypto",
+   "s": "BZ=F",
+   "n": "Öl Brent",
+   "lv": [
+    3,
+    6
+   ]
+  },
+  {
+   "g": "Devisen, Zinsen, Rohstoffe, Krypto",
+   "s": "NG=F",
+   "n": "Erdgas",
+   "lv": [
+    5,
+    10
+   ]
+  },
+  {
+   "g": "Devisen, Zinsen, Rohstoffe, Krypto",
+   "s": "BTC-EUR",
+   "n": "Bitcoin",
+   "lv": [
+    5,
+    10
+   ]
+  }
+ ],
+ "extraSymbols": [
+  "ADS.DE",
+  "AIR.DE",
+  "ALV.DE",
+  "BAS.DE",
+  "BAYN.DE",
+  "BEI.DE",
+  "BMW.DE",
+  "BNR.DE",
+  "CBK.DE",
+  "CON.DE",
+  "1COV.DE",
+  "DTG.DE",
+  "DBK.DE",
+  "DB1.DE",
+  "DHL.DE",
+  "DTE.DE",
+  "EOAN.DE",
+  "FRE.DE",
+  "HNR1.DE",
+  "HEI.DE",
+  "HEN3.DE",
+  "IFX.DE",
+  "MBG.DE",
+  "MRK.DE",
+  "MTX.DE",
+  "MUV2.DE",
+  "P911.DE",
+  "PAH3.DE",
+  "QIA.DE",
+  "RHM.DE",
+  "RWE.DE",
+  "SAP.DE",
+  "SRT3.DE",
+  "SIE.DE",
+  "ENR.DE",
+  "SHL.DE",
+  "SY1.DE",
+  "VOW3.DE",
+  "VNA.DE",
+  "ZAL.DE",
+  "AAPL",
+  "MSFT",
+  "NVDA",
+  "AMZN",
+  "GOOGL",
+  "META",
+  "TSLA",
+  "AVGO",
+  "JPM",
+  "BRK-B",
+  "ASML.AS",
+  "NOVO-B.CO",
+  "MC.PA",
+  "NESN.SW",
+  "ROG.SW",
+  "SHEL.L",
+  "TSM"
+ ]
+}
