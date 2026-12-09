@@ -83,7 +83,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .it .sum b{display:block;font-size:11.5px;font-weight:600;color:var(--blue);margin-bottom:2px}
 .empty{color:var(--mute);padding:24px 0}
 aside{display:grid;gap:16px;position:sticky;top:76px}
-@media(max-width:900px){aside{position:static}}
+@media(max-width:900px){aside{position:static;order:-1}.cols{display:flex;flex-direction:column}.al:nth-child(n+5){display:none}}
 aside section{padding:14px 18px}
 aside h2,.panel h2{font:700 20px/1.2 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.01em;margin:4px 0 8px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
