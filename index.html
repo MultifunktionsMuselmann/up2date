@@ -9,7 +9,8 @@
 <link rel="icon" href="icons/icon-192.png">
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="up2date">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -110,41 +111,85 @@ aside h2,.panel h2{font:700 20px/1.2 -apple-system,"SF Pro Display",Inter,sans-s
 .ok{color:var(--mint)}.err{color:var(--rose)}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 
-.bbar,.more,.mh,.scr{display:none}
-.gear{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;display:none}
+/* ---- App-Aufbau: Bildschirme für alle Breiten ---- */
+.mh,.bbar{display:none}
+.notch{position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:#000;z-index:9}
+.top{padding-left:max(18px,env(safe-area-inset-left));gap:12px}
+.clock{display:flex;flex-direction:column;line-height:1.15;margin-left:6px}
+.clock b{font:600 17px/1.1 -apple-system,"SF Pro Display",Inter,sans-serif;font-variant-numeric:tabular-nums}
+.clock span{font-size:12px;color:var(--mute);white-space:nowrap}
+.ib{width:40px;min-height:40px;padding:0;display:flex;align-items:center;justify-content:center;flex:none}
+.ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gear{display:block}
+#bRef.spin svg{animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.scr{padding:4px 4px 0}
+.scr h1{font:700 34px/1.1 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+.scr div{color:var(--mute);font-size:13px;margin-top:2px}
+.news .tabs{display:none}
+body:not([data-mv=boerse]) .hero,body:not([data-mv=boerse]) #tiles{display:none}
+body[data-mv=voc] .news{display:none}
+#boxVoc,#boxWl,#boxAl,#boxTop,.more{display:none}
+body[data-mv=boerse] #boxWl,body[data-mv=boerse] #boxAl,body[data-mv=voc] #boxVoc,body[data-mv=top] #boxTop{display:block}
+body[data-mv=news] .more{display:flex;flex-wrap:wrap;gap:8px}
+.more button{min-height:40px;padding:0 16px;font-size:14px;font-weight:600}
+.more button.on{background:var(--blue);border-color:transparent}
+.topk{padding:14px 18px}
+.topk .tiles{margin-top:4px}
+/* Vokabeln groß + Liste */
+.card{min-height:170px;padding:22px}
+.card .w{font-size:30px}.card .de{font-size:18px;margin-top:14px}.card .ex{font-size:15px}
+.vlist{margin-top:18px}
+.vlist h3{font:600 15px/1.3 -apple-system,Inter,sans-serif;color:var(--mute);margin:0 0 6px}
+.vrow{padding:10px 0;border-bottom:1px solid var(--line)}
+.vrow:last-child{border:0}
+.vrow b{font-size:16px}.vrow .m{color:var(--ink);opacity:.85;font-size:14.5px}
+.vrow .x{color:var(--mute);font-size:13px;font-style:italic}
+.vrow .lv{float:right;font-size:11.5px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:0 8px}
+.vrow.today b::after{content:" · heute";color:var(--blue);font-size:12px;font-weight:500}
+/* Mac/PC: Seitenleiste */
+@media(min-width:701px){
+ .side{display:flex;flex-direction:column;gap:4px;position:fixed;left:max(2.4vw,12px);top:84px;width:200px;padding:8px;border-radius:24px;z-index:6}
+ .side button{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 14px;border:0;background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:16px;font-size:15px;font-weight:500;color:var(--mute);text-align:left}
+ .side button:hover{background:rgba(255,255,255,.08);color:var(--ink)}
+ .side button.on{background:rgba(10,132,255,.22);color:#fff}
+ .side svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ .wrap{margin-left:calc(200px + max(2.4vw,12px));padding-left:16px}
+ .cols{grid-template-columns:minmax(0,1fr)}
+ body[data-mv=boerse] .cols{grid-template-columns:minmax(0,1fr) 340px}
+ body:not([data-mv=boerse]) .cols{max-width:980px}
+ body:not([data-mv=boerse]) aside{position:static}
+ body[data-mv=voc] #boxVoc{max-width:760px}
+ .cols>section,.cols>.news{grid-column:1}
+ body[data-mv=boerse] aside{grid-column:2;grid-row:1/span 3}
+}
+@media(max-width:1000px) and (min-width:701px){body[data-mv=boerse] .cols{grid-template-columns:minmax(0,1fr)}body[data-mv=boerse] aside{grid-column:1;grid-row:auto;position:static}}
+/* Handy */
 @media(max-width:700px){
+ .side{display:none}
  body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
- .top{margin:max(8px,env(safe-area-inset-top)) 12px 0;padding:6px 6px 6px 16px}
+ .top{margin:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));padding:6px 6px 6px 16px;gap:8px}
  .top.mac{padding-left:16px}
- #bRef{display:none}
- #bSet{width:40px;min-height:40px;padding:0;display:flex;align-items:center;justify-content:center;margin-left:auto}
- .gear{display:block}.bl{display:none}
- .wrap{padding:8px 12px 24px;gap:14px}
- .scr{display:block;padding:6px 4px 0}
- .scr h1{font:700 32px/1.1 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.02em;margin:0}
- .scr div{color:var(--mute);font-size:13px;margin-top:2px}
- .bbar{display:flex;position:fixed;z-index:8;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));padding:5px;border-radius:30px;justify-content:space-around}
- .bbar button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:54px;padding:5px 0;border:0;background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--mute);font-size:10.5px;font-weight:500;border-radius:24px}
+ .stat{display:none}
+ .brand{margin-right:auto}
+ .clock{align-items:flex-end;margin:0 4px 0 0}
+ .wrap{padding:8px max(12px,env(safe-area-inset-right)) 24px max(12px,env(safe-area-inset-left));gap:14px}
+ .scr h1{font-size:32px}
+ .bbar{display:flex;position:fixed;z-index:8;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:calc(8px + env(safe-area-inset-bottom));padding:5px;border-radius:30px;justify-content:space-around}
+ .bbar button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:54px;padding:5px 0;border:0;background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--mute);font-size:11px;font-weight:500;border-radius:24px}
  .bbar span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  .bbar svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
  .bbar button.on{color:var(--blue);background:rgba(255,255,255,.1)}
- .news .tabs{display:none}
  .cols{display:flex;flex-direction:column;align-items:stretch;gap:14px;padding:0}
  aside{display:contents}
+ #boxTop{order:-2}#boxWl{order:-1}#boxAl{order:2}
  .news{padding:4px 14px 2px}
- body:not([data-mv=boerse]) .hero,body:not([data-mv=boerse]) #tiles{display:none}
- body[data-mv=alerts] .news,body[data-mv=voc] .news{display:none}
- #sVoc,#sWl,#sAl{display:none}
- body[data-mv=boerse] #sWl,body[data-mv=alerts] #sAl,body[data-mv=voc] #sVoc{display:block}
- #sWl{order:-1}
- .al:nth-child(n+5){display:block}
- body[data-mv=news] .more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
- .more button{min-height:40px;padding:0 6px;font-size:14px;font-weight:600;border-radius:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- .more button.on{background:var(--blue);border-color:transparent}
+ body[data-mv=news] .more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .more button{padding:0 6px;border-radius:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  .chips button{width:100%}
  #tiles .lbl{margin:14px 4px 6px}
  .tiles{grid-template-columns:minmax(0,1fr);gap:0;border-radius:22px;padding:2px 14px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid var(--edge)}
+ .topk .tiles{background:transparent;border:0;padding:0}
  .tile{display:grid;grid-template-columns:minmax(0,1fr) 56px 92px;grid-template-rows:auto auto;column-gap:10px;align-items:center;min-height:58px;padding:8px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
  .tile:last-child{border-bottom:0}
  .tile.on{background:transparent;border-color:var(--line)}.tile.on .t1 span:first-child{color:var(--blue)}
@@ -157,8 +202,10 @@ aside h2,.panel h2{font:700 20px/1.2 -apple-system,"SF Pro Display",Inter,sans-s
  .hero{padding:14px 16px 10px}.fig{min-height:200px}
  .float .px{font-size:40px}
  .it a.h{font-size:16px}
- .ov{padding:0}.panel{border-radius:0;width:100%;padding-top:max(22px,env(safe-area-inset-top))}
+ .card .w{font-size:28px}
+ .ov{padding:0}.panel{border-radius:0;width:100%;padding:max(22px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) calc(30px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
 }
+@media(max-width:360px){.clock span{display:none}}
 [hidden]{display:none!important}
 .voc .prog{display:flex;gap:4px;margin:2px 0 12px}.voc .prog i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.12)}.voc .prog i.d{background:var(--mint)}.voc .prog i.c{background:var(--blue)}
 .card{display:block;width:100%;text-align:left;border-radius:18px;padding:16px;min-height:120px;background:rgba(10,132,255,.10);border-color:rgba(10,132,255,.35)}
@@ -177,8 +224,9 @@ aside h2,.panel h2{font:700 20px/1.2 -apple-system,"SF Pro Display",Inter,sans-s
 <header class="top glass" id="top">
   <div class="brand">up<b>2</b>date</div>
   <div class="stat" id="stat">Startet …</div>
-  <button id="bRef" title="Jetzt neu laden">Neu laden</button>
-  <button id="bSet" aria-label="Einstellungen"><svg class="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="bl">Einstellungen</span></button>
+  <div class="clock"><b id="clk"></b><span id="dt"></span></div>
+  <button id="bRef" class="ib" aria-label="Aktualisieren" title="Aktualisieren"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></button>
+  <button id="bSet" class="ib" aria-label="Einstellungen"><svg class="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
 
 <main id="app" class="wrap">
@@ -190,6 +238,7 @@ aside h2,.panel h2{font:700 20px/1.2 -apple-system,"SF Pro Display",Inter,sans-s
   </section>
   <section id="tiles"></section>
   <div class="cols">
+    <section class="glass topk" id="boxTop"><h2>Wichtige Kurse</h2><div class="tiles" id="topk"></div></section>
     <section class="more" id="more"></section>
     <div class="news glass">
       <h2 class="mh" id="mh"></h2>
@@ -198,14 +247,16 @@ aside h2,.panel h2{font:700 20px/1.2 -apple-system,"SF Pro Display",Inter,sans-s
       <ul class="list" id="list"></ul>
     </div>
     <aside>
-      <section class="glass voc" id="sVoc"><h2>Vokabeln</h2><div id="voc"></div></section>
-      <section class="glass" id="sWl"><h2>Watchlist</h2><div id="wl"></div></section>
-      <section class="glass" id="sAl"><h2>Hinweise</h2><div id="alerts"><div class="empty">Noch keine Meldungen heute.</div></div></section>
+      <section class="glass voc" id="boxVoc"><h2>Vokabeln</h2><div id="voc"></div></section>
+      <section class="glass" id="boxWl"><h2>Watchlist</h2><div id="wl"></div></section>
+      <section class="glass" id="boxAl"><h2>Hinweise</h2><div id="alerts"><div class="empty">Noch keine Meldungen heute.</div></div></section>
     </aside>
   </div>
 </main>
 
-<nav class="bbar glass" id="bbar"><button data-m="top"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>Top</span></button><button data-m="news"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9h10M7 13h10M7 17h6"/></svg><span>Nachrichten</span></button><button data-m="boerse"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Börse</span></button><button data-m="alerts"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Hinweise</span></button><button data-m="voc"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6M9 12h4"/></svg><span>Vokabeln</span></button></nav>
+<nav class="bbar glass" id="bbar"><button data-m="top"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>Top</span></button><button data-m="news"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9h10M7 13h10M7 17h6"/></svg><span>Nachrichten</span></button><button data-m="boerse"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Börse</span></button><button data-m="voc"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6M9 12h4"/></svg><span>Vokabeln</span></button></nav>
+<nav class="side glass" id="side"><button data-m="top"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>Top</span></button><button data-m="news"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9h10M7 13h10M7 17h6"/></svg><span>Nachrichten</span></button><button data-m="boerse"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Börse</span></button><button data-m="voc"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6M9 12h4"/></svg><span>Vokabeln</span></button></nav>
+<div class="notch"></div>
 <div class="ov" id="ov" hidden>
   <div class="panel glass" role="dialog" aria-label="Einstellungen">
     <h2>Einstellungen</h2>
@@ -384,7 +435,88 @@ const VOC_EN=[
 ['overweight / underweight','übergewichten / untergewichten','We are overweight European banks.'],
 ['headline inflation','Gesamtinflation','Headline inflation eased to 2.1 %.'],
 ['to price in','in den Kursen einpreisen','The rate cut is already priced in.'],
-['dead cat bounce','kurze Erholung nach starkem Fall','Was it a recovery or a dead cat bounce?']];
+['dead cat bounce','kurze Erholung nach starkem Fall','Was it a recovery or a dead cat bounce?'],
+["interest rate", "Zinssatz", "The central bank kept interest rates unchanged."],
+["central bank", "Zentralbank", "The central bank signalled further cuts."],
+["monetary policy", "Geldpolitik", "Monetary policy remains tight."],
+["fiscal policy", "Haushalts- und Steuerpolitik", "Fiscal policy is expected to loosen next year."],
+["GDP (gross domestic product)", "Bruttoinlandsprodukt (BIP)", "GDP grew 0.3 % in the third quarter."],
+["unemployment rate", "Arbeitslosenquote", "The unemployment rate fell to 5.8 %."],
+["payrolls", "Beschäftigtenzahlen (USA)", "Nonfarm payrolls beat expectations."],
+["consumer confidence", "Verbrauchervertrauen", "Consumer confidence hit a two-year low."],
+["supply chain", "Lieferkette", "Supply chain problems are easing."],
+["tariff", "Zoll", "The US imposed new tariffs on steel."],
+["trade deficit", "Handelsdefizit", "The trade deficit widened in October."],
+["exchange rate", "Wechselkurs", "A weaker exchange rate helps exporters."],
+["currency", "Währung", "The Swiss franc is seen as a safe currency."],
+["commodity", "Rohstoff", "Commodity prices rallied."],
+["crude oil", "Rohöl", "Crude oil fell below $70 a barrel."],
+["equities", "Aktien als Anlageklasse", "Investors rotated out of equities into bonds."],
+["fixed income", "festverzinsliche Wertpapiere", "Fixed income funds saw strong inflows."],
+["treasuries", "US-Staatsanleihen", "Treasuries rallied after the jobs report."],
+["Bund", "deutsche Bundesanleihe", "The 10-year Bund yield rose to 2.7 %."],
+["credit rating", "Bonitätsnote", "Moody’s cut the country’s credit rating."],
+["default", "Zahlungsausfall", "Investors fear a default."],
+["leverage", "Hebel, Verschuldungsgrad", "High leverage amplifies losses."],
+["hedge fund", "Hedgefonds", "The hedge fund bet against the pound."],
+["private equity", "Beteiligungskapital", "A private equity firm bought the company."],
+["venture capital", "Wagniskapital", "The startup raised venture capital."],
+["valuation", "Bewertung", "Tech valuations look stretched."],
+["earnings per share (EPS)", "Gewinn je Aktie", "EPS rose 12 % year on year."],
+["year on year", "im Vorjahresvergleich", "Sales were up 5 % year on year."],
+["quarter on quarter", "im Vergleich zum Vorquartal", "Growth slowed quarter on quarter."],
+["operating profit", "operativer Gewinn", "Operating profit beat forecasts."],
+["cash flow", "Cashflow, Mittelzufluss", "Free cash flow turned positive."],
+["balance sheet", "Bilanz", "The bank has a strong balance sheet."],
+["write-down", "Abschreibung", "The group took a €2 billion write-down."],
+["restructuring", "Umstrukturierung", "The restructuring will cost 3,000 jobs."],
+["layoffs", "Entlassungen", "The company announced layoffs."],
+["spin-off", "Abspaltung", "The spin-off will list in Frankfurt."],
+["listing", "Börsennotierung", "The company is planning a listing in New York."],
+["free float", "Streubesitz", "The free float is only 20 %."],
+["index rebalancing", "Indexanpassung", "The stock joins the DAX after the rebalancing."],
+["to rebound", "sich erholen", "Stocks rebounded in afternoon trading."],
+["to slump", "einbrechen", "Shares slumped 15 % on the warning."],
+["to soar", "in die Höhe schießen", "Gold prices soared to a record."],
+["to edge higher / lower", "leicht steigen / fallen", "The DAX edged higher at the open."],
+["to plunge", "abstürzen", "Oil plunged after the OPEC meeting."],
+["flat", "unverändert", "European stocks closed flat."],
+["session", "Handelstag", "It was a volatile session."],
+["opening bell / closing bell", "Handelsbeginn / Handelsschluss", "Stocks rose at the opening bell."],
+["investor sentiment", "Anlegerstimmung", "Investor sentiment improved."],
+["risk appetite", "Risikobereitschaft", "Risk appetite is returning."],
+["profit-taking", "Gewinnmitnahmen", "Profit-taking weighed on the index."],
+["to weigh on", "belasten", "Weak data weighed on the euro."],
+["to buoy", "stützen, beflügeln", "Strong earnings buoyed the market."],
+["outlook", "Ausblick", "The outlook remains uncertain."],
+["forecast", "Prognose", "Analysts cut their forecasts."],
+["windfall", "unerwarteter Gewinn", "Energy firms made a windfall profit."],
+["subsidy", "Subvention", "The government announced new subsidies."],
+["stimulus", "Konjunkturpaket", "China unveiled a stimulus package."],
+["regulator", "Aufsichtsbehörde", "The regulator fined the bank."],
+["compliance", "Einhaltung von Regeln", "Compliance costs are rising."],
+["insider trading", "Insiderhandel", "He was charged with insider trading."],
+["annual general meeting (AGM)", "Hauptversammlung", "Shareholders approved the dividend at the AGM."],
+["earnings season", "Berichtssaison", "Earnings season kicks off next week."],
+["ex-dividend date", "Ex-Dividenden-Tag", "The stock trades ex-dividend tomorrow."],
+["yield", "Rendite", "Bond yields climbed."],
+["basis point", "Basispunkt (0,01 %)", "The ECB cut rates by 25 basis points."],
+["hawkish / dovish", "geldpolitisch streng / locker", "The Fed sounded more hawkish."],
+["portfolio", "Depot, Portfolio", "Diversify your portfolio."],
+["diversification", "Streuung des Risikos", "Diversification reduces risk."],
+["compound interest", "Zinseszins", "Compound interest builds wealth over time."],
+["savings plan", "Sparplan", "Many young people use an ETF savings plan."],
+["pension fund", "Pensionsfonds", "Pension funds are buying bonds."],
+["asset manager", "Vermögensverwalter", "BlackRock is the largest asset manager."],
+["trading desk", "Handelsabteilung", "The trading desk was busy all day."],
+["exchange", "Börse (Handelsplatz)", "Deutsche Börse operates the Frankfurt exchange."],
+["derivatives", "Derivate", "Eurex is a derivatives exchange."],
+["clearing", "Verrechnung von Geschäften", "Clearing reduces counterparty risk."],
+["counterparty risk", "Kontrahentenrisiko", "Counterparty risk rose during the crisis."],
+["price discovery", "Preisfindung", "Auctions support price discovery."],
+["closing auction", "Schlussauktion", "Volume spiked in the closing auction."],
+["tick size", "kleinste Preisstufe", "New tick size rules apply from June."],
+["high-frequency trading", "Hochfrequenzhandel", "High-frequency trading adds liquidity."]];
 const VOC_SQ=[
 ['qeveria','die Regierung','Qeveria miratoi buxhetin e ri.'],
 ['kryeministri','der Premierminister','Kryeministri foli për ekonominë.'],
@@ -450,8 +582,80 @@ const VOC_SQ=[
 ['reshjet','die Niederschläge','Reshjet e shiut vazhdojnë sot.'],
 ['energjia elektrike / rryma','der Strom','Rryma u ndërpre në disa zona.'],
 ['karburanti','der Kraftstoff','Çmimi i karburantit ra.'],
-['lajmet e fundit','die neuesten Nachrichten','Lexo lajmet e fundit nga Kosova.']];
-const BOXI=[0,1,2,4,7,14,30], PER_DAY=6;
+['lajmet e fundit','die neuesten Nachrichten','Lexo lajmet e fundit nga Kosova.'],
+["lajmi", "die Nachricht", "Ky është një lajm i mirë."],
+["gazetari", "der Journalist", "Gazetari bëri një pyetje."],
+["intervista", "das Interview", "Ministri dha një intervistë."],
+["konferenca për shtyp", "die Pressekonferenz", "Kryeministri mbajti një konferencë për shtyp."],
+["takimi", "das Treffen", "Takimi zgjati dy orë."],
+["vizita", "der Besuch", "Presidentja është për vizitë në Berlin."],
+["ambasadori", "der Botschafter", "Ambasadori gjerman takoi kryeministrin."],
+["ministria", "das Ministerium", "Ministria e Financave publikoi të dhënat."],
+["votimi", "die Abstimmung", "Votimi u shty për javën tjetër."],
+["vota", "die Stimme (bei Wahlen)", "Partia mori shumë vota."],
+["fushata", "der Wahlkampf", "Fushata zgjedhore filloi sot."],
+["kandidati", "der Kandidat", "Kandidati prezantoi programin."],
+["koalicioni", "die Koalition", "Koalicioni ka shumicën në Kuvend."],
+["deputeti", "der Abgeordnete", "Deputeti kritikoi qeverinë."],
+["seanca", "die Sitzung", "Seanca e Kuvendit filloi në orën 10."],
+["projektligji", "der Gesetzentwurf", "Projektligji kaloi në lexim të parë."],
+["reforma", "die Reform", "Reforma në drejtësi vazhdon."],
+["drejtësia", "die Justiz", "Drejtësia duhet të jetë e pavarur."],
+["gjyqtari", "der Richter", "Gjyqtari shpalli vendimin."],
+["akuza", "die Anklage", "Prokuroria ngriti akuzë."],
+["dënimi", "die Strafe, Verurteilung", "Ai mori dënim me burg."],
+["burgu", "das Gefängnis", "Ai u dërgua në burg."],
+["krimi", "das Verbrechen", "Krimi i organizuar është problem."],
+["vjedhja", "der Diebstahl", "Policia hetoi një vjedhje."],
+["zjarri", "das Feuer, der Brand", "Zjarri u shua pas disa orësh."],
+["zjarrfikësit", "die Feuerwehr", "Zjarrfikësit erdhën shpejt."],
+["spitali", "das Krankenhaus", "I plagosuri u dërgua në spital."],
+["mjeku", "der Arzt", "Mjeku tha se gjendja është stabile."],
+["shkolla", "die Schule", "Shkollat hapen më 1 shtator."],
+["universiteti", "die Universität", "Universiteti i Prishtinës ka shumë studentë."],
+["studentët", "die Studenten", "Studentët protestuan për tarifat."],
+["autostrada", "die Autobahn", "Autostrada drejt Tiranës është e hapur."],
+["aeroporti", "der Flughafen", "Aeroporti i Prishtinës pati rekord udhëtarësh."],
+["fluturimi", "der Flug", "Fluturimi u anulua."],
+["udhëtarët", "die Reisenden", "Udhëtarët pritën në kufi."],
+["turizmi", "der Tourismus", "Turizmi u rrit këtë verë."],
+["bregdeti", "die Küste", "Bregdeti shqiptar ka shumë turistë."],
+["eksporti", "der Export", "Eksporti u rrit me 10 për qind."],
+["importi", "der Import", "Importi i energjisë është i lartë."],
+["biznesi", "das Unternehmen, Geschäft", "Bizneset kërkojnë më pak taksa."],
+["firma", "die Firma", "Firma punëson 200 punëtorë."],
+["punëtorët", "die Arbeiter", "Punëtorët kërkojnë paga më të larta."],
+["greva", "der Streik", "Mësuesit hynë në grevë."],
+["sindikata", "die Gewerkschaft", "Sindikata paralajmëroi grevë."],
+["kredia", "der Kredit", "Kreditë bankare u rritën."],
+["kursimet", "die Ersparnisse", "Qytetarët kanë më shumë kursime."],
+["remitancat", "Geldüberweisungen aus der Diaspora", "Remitancat janë të rëndësishme për ekonominë."],
+["borxhi", "die Schulden", "Borxhi publik u rrit."],
+["fitimi", "der Gewinn", "Banka pati fitim rekord."],
+["humbja", "der Verlust", "Kompania pati humbje."],
+["shitjet", "die Verkäufe, der Umsatz", "Shitjet u rritën në dhjetor."],
+["konsumatorët", "die Verbraucher", "Konsumatorët ankohen për çmimet."],
+["qiraja", "die Miete", "Qiratë në Prishtinë janë rritur."],
+["banesa", "die Wohnung", "Çmimet e banesave u rritën."],
+["ndërtimi", "der Bau", "Ndërtimi i rrugës përfundon vitin tjetër."],
+["projekti", "das Projekt", "Projekti financohet nga BE."],
+["financimi", "die Finanzierung", "Financimi u miratua."],
+["ndihma", "die Hilfe", "Gjermania dha ndihmë për Kosovën."],
+["liberalizimi i vizave", "die Visaliberalisierung", "Liberalizimi i vizave hyri në fuqi në vitin 2024."],
+["tensionet", "die Spannungen", "Tensionet në veri u rritën."],
+["paqja", "der Frieden", "Paqja në rajon është e rëndësishme."],
+["lufta", "der Krieg", "Lufta në Ukrainë vazhdon."],
+["festa", "das Fest, der Feiertag", "Sot është festë zyrtare."],
+["ndeshja", "das Spiel (Sport)", "Kombëtarja fitoi ndeshjen."],
+["Kombëtarja", "die Nationalmannschaft", "Kombëtarja e Kosovës luan sonte."],
+["shpejt", "schnell, bald", "Rezultatet pritet të dalin shpejt."],
+["ende", "noch", "Hetimi ende vazhdon."],
+["tashmë", "bereits", "Ligji tashmë është miratuar."],
+["megjithatë", "dennoch, jedoch", "Megjithatë, opozita nuk pajtohet."],
+["për shkak të", "wegen", "Rruga u mbyll për shkak të borës."],
+["bora", "der Schnee", "Bora shkaktoi probleme në trafik."],
+["temperaturat", "die Temperaturen", "Temperaturat do të bien."]];
+const BOXI=[0,1,2,4,7,14,30], PER_DAY=8;
 const DECKS={en:{n:'English',list:VOC_EN,key:'u2d.voc',doc:'vocab'},sq:{n:'Shqip',list:VOC_SQ,key:'u2d.voc.sq',doc:'vocab_sq'}};
 let deck=ld('u2d.deck','en'), VOC=DECKS[deck].list, VS=ld(DECKS[deck].key,{}), vShow=false;
 function setDeck(d){deck=d;sv('u2d.deck',d);VOC=DECKS[d].list;VS=ld(DECKS[d].key,{});vShow=false;renderVoc()}
@@ -470,13 +674,19 @@ function vPlan(extra=0){
   return list;
 }
 function vSave(){sv(DECKS[deck].key,VS);}
+function vListHTML(){
+  const seen=Object.keys(VS).filter(k=>!k.startsWith('_')&&VOC[k]).sort((a,b)=>(VS[b].seen||0)-(VS[a].seen||0));
+  if(!seen.length)return'<div class="vlist"><h3>Deine Wörter</h3><p class="done">Hier erscheinen alle Wörter, die du schon gelernt hast, zum Nachlesen.</p></div>';
+  const td=new Date().toDateString();
+  return `<div class="vlist"><h3>Deine Wörter (${seen.length} von ${VOC.length})</h3>${seen.map(k=>{const v=VOC[k],st=VS[k];return `<div class="vrow${st.seen&&new Date(st.seen).toDateString()===td?' today':''}"><span class="lv">Stufe ${st.box}</span><b>${esc(v[0])}</b><div class="m">${esc(v[1])}</div><div class="x">„${esc(v[2])}“</div></div>`}).join('')}</div>`;
+}
 function renderVoc(){
   const list=vPlan(), done=VS._done||[], open=list.filter(i=>!done.includes(i));
   const sw=`<div class="tabs" style="position:static;margin-bottom:10px">${Object.entries(DECKS).map(([k,d])=>`<button id="vd-${k}" class="${deck===k?'on':''}">${d.n}</button>`).join('')}</div>`;
   const prog=list.map(i=>`<i class="${done.includes(i)?'d':i===open[0]?'c':''}"></i>`).join('');
-  if(!open.length){$('voc').innerHTML=`${sw}<div class="prog">${prog}</div><p class="done">Für heute geschafft: ${list.length} Begriffe. Morgen kommen fällige Wiederholungen und neue Wörter.</p><div class="act"><button id="vMore">3 weitere Wörter</button><button id="vAgain">Heute nochmal</button></div>`;return}
+  if(!open.length){$('voc').innerHTML=`${sw}<div class="prog">${prog}</div><p class="done">Für heute geschafft: ${list.length} Begriffe. Morgen kommen fällige Wiederholungen und neue Wörter.</p><div class="act"><button id="vMore">3 weitere Wörter</button><button id="vAgain">Heute nochmal</button></div>${vListHTML()}`;return}
   const i=open[0], v=VOC[i], st=VS[i];
-  $('voc').innerHTML=`${sw}<div class="prog">${prog}</div><button class="card glass" id="vCard"><div class="w">${esc(v[0])}</div><div class="k">${st?'Wiederholung · Stufe '+st.box:'Neues Wort'}</div>${vShow?`<div class="de">${esc(v[1])}</div><div class="ex">„${esc(v[2])}“</div>`:'<div class="tap">Antippen zum Aufdecken</div>'}</button>${vShow?'<div class="act"><button class="no" id="vNo">Nochmal</button><button class="yes" id="vYes">Wusste ich</button></div>':''}`;
+  $('voc').innerHTML=`${sw}<div class="prog">${prog}</div><button class="card glass" id="vCard"><div class="w">${esc(v[0])}</div><div class="k">${st?'Wiederholung · Stufe '+st.box:'Neues Wort'}</div>${vShow?`<div class="de">${esc(v[1])}</div><div class="ex">„${esc(v[2])}“</div>`:'<div class="tap">Antippen zum Aufdecken</div>'}</button>${vShow?'<div class="act"><button class="no" id="vNo">Nochmal</button><button class="yes" id="vYes">Wusste ich</button></div>':''}${vListHTML()}`;
 }
 $('voc').onclick=e=>{
   const id=e.target.closest('button')?.id;if(!id)return;if(id.startsWith('vd-')){setDeck(id.slice(3));return}
@@ -486,7 +696,7 @@ $('voc').onclick=e=>{
     const st=VS[i]||{box:0,due:0};
     if(id==='vYes'){if(!(st.due>dnum())){st.box=Math.min(st.box+1,BOXI.length-1);st.due=dnum()+BOXI[st.box]}done.push(i)}
     else{st.box=1;st.due=dnum()+1;VS._list=list.filter(x=>x!==i).concat(i)} // ans Ende, heute nochmal
-    VS[i]=st;vShow=false;vSave();
+    st.seen=Date.now();VS[i]=st;vShow=false;vSave();
   }
   else if(id==='vMore'){vPlan(3);vSave()}
   else if(id==='vAgain'){VS._done=[];vSave()}
@@ -502,10 +712,11 @@ function spark(pts,pc){
   const up=pts[pts.length-1][1]>=(pc||pts[0][1]);
   return `<svg viewBox="0 0 100 22" preserveAspectRatio="none"><polyline points="${d}" fill="none" stroke="${up?'#30d158':'#ff453a'}" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>`;
 }
+function tileHTML(m){const q=Q[m.s]||{};const c=q.p>0?'up':q.p<0?'dn':'';
+    return `<button class="tile glass${S.hero===m.s?' on':''}" data-s="${esc(m.s)}"><div class="t1"><span>${esc(m.n)}</span><span class="${c}">${q.err?'!':esc(pctS(q.p))}</span></div><div class="t2">${esc(fmt(q.px,m.d||2))}</div>${spark(q.pts,q.pc)}</button>`}
 function renderMarkets(){
-  const tile=m=>{const q=Q[m.s]||{};const c=q.p>0?'up':q.p<0?'dn':'';
-    return `<button class="tile glass${S.hero===m.s?' on':''}" data-s="${esc(m.s)}"><div class="t1"><span>${esc(m.n)}</span><span class="${c}">${q.err?'!':esc(pctS(q.p))}</span></div><div class="t2">${esc(fmt(q.px,m.d||2))}</div>${spark(q.pts,q.pc)}</button>`};
-  $('tiles').innerHTML=[...new Set(MKT.map(m=>m.g))].map(g=>`<div class="lbl">${esc(g)}</div><div class="tiles">${MKT.filter(m=>m.g===g).map(tile).join('')}</div>`).join('');
+  const tile=tileHTML;
+    $('tiles').innerHTML=[...new Set(MKT.map(m=>m.g))].map(g=>`<div class="lbl">${esc(g)}</div><div class="tiles">${MKT.filter(m=>m.g===g).map(tile).join('')}</div>`).join('');renderTopK();
   const w=wlSyms();
   $('wl').innerHTML=w.length?w.map(s=>{const q=Q[s]||{};const c=q.p>0?'up':q.p<0?'dn':'';
     return `<div class="row"><span class="nm" title="${esc(s)}">${esc(q.name&&q.name!==s?q.name:s)}</span><span class="v">${esc(fmt(q.px))}</span><span class="v ${c}">${q.err?'<span class="err">Fehler</span>':esc(pctS(q.p))}</span></div>`}).join(''):'<div class="empty">Keine Werte. In den Einstellungen hinzufügen.</div>';
@@ -570,7 +781,7 @@ function updateBadge(){}
 $('tiles').onclick=e=>{const b=e.target.closest('[data-s]');if(b){S.hero=b.dataset.s;sv('u2d.s',S);renderMarkets()}};
 $('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;lastSeen[tab]=Date.now();tab=b.dataset.t;renderNews();$('mh').textContent=(CATS.find(c=>c[0]===tab)||[])[1]||'';setTimeout(()=>{lastSeen[tab]=Date.now();sv('u2d.seen',lastSeen)},4000)};
 $('chips').onclick=e=>{const b=e.target.closest('[data-c]');if(b){chip=b.dataset.c;renderNews()}};
-$('bRef').onclick=()=>load(true);
+$('bRef').onclick=async()=>{$('bRef').classList.add('spin');await load(true);setTimeout(()=>$('bRef').classList.remove('spin'),400)};
 function fillSet(){
   $('sWl').value=S.wl;$('sStock').value=S.stock;$('sMkt').value=S.mkt;$('sNews').value=S.news;
   $('feeds').innerHTML=feedsInfo.map(f=>`<div class="fd"><span></span><span>${esc(f.name)}<br><small>${esc((CATS.find(c=>c[0]===f.cat)||[])[1])}</small></span><span class="${f.ok?'ok':'err'}">${f.ok?esc(f.n)+' Meldungen':esc(f.msg||'Fehler')}</span></div>`).join('')||'<p class="hint">Noch keine Daten.</p>';
@@ -586,23 +797,28 @@ $('bSave').onclick=()=>{
 
 
 
-/* ---------- Handy: App-Bildschirme ---------- */
-const MQ=matchMedia('(max-width:700px)');
-const SCR={top:'Top-Meldungen',news:'Nachrichten',boerse:'Börse',alerts:'Hinweise',voc:'Vokabeln'};
+/* ---------- App-Bildschirme ---------- */
+const SCR={top:'Top',news:'Nachrichten',boerse:'Börse',voc:'Vokabeln'};
 const NSUB=[['alle','Alle'],['welt','Welt'],['de','Deutschland'],['region','Region'],['en','English'],['sq','Shqip']];
+const TOPK=['^GDAXI','^DJI','^GSPC','^IXIC','^STOXX50E','GC=F'];
 let mv=ld('u2d.mv2','top'), nsub=ld('u2d.nsub','alle');
 if(!SCR[mv])mv='top';
 function applyMv(scroll){
   document.body.dataset.mv=mv;
-  if(MQ.matches){const t=mv==='news'?nsub:mv==='boerse'?'boerse':'top';if(tab!==t){lastSeen[tab]=Date.now();sv('u2d.seen',lastSeen);tab=t}}
-  for(const b of $('bbar').children)b.classList.toggle('on',b.dataset.m===mv);
+  const t=mv==='news'?nsub:mv==='boerse'?'boerse':'top';
+  if(tab!==t){lastSeen[tab]=Date.now();sv('u2d.seen',lastSeen);tab=t}
+  for(const b of [...$('bbar').children,...$('side').children])b.classList.toggle('on',b.dataset.m===mv);
   $('more').innerHTML=NSUB.map(([k,l])=>`<button data-sub="${k}" class="glass${nsub===k?' on':''}">${l}</button>`).join('');
-  $('scr').textContent=SCR[mv];
-  renderNews();if(scroll)window.scrollTo({top:0});
+  $('scr').textContent=mv==='top'?'Top-Meldungen':SCR[mv];
+  renderNews();renderTopK();if(scroll)window.scrollTo({top:0});
 }
-$('bbar').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;mv=b.dataset.m;sv('u2d.mv2',mv);applyMv(true)};
+function renderTopK(){if(!MKT.length)return;$('topk').innerHTML=TOPK.map(s=>MKT.find(m=>m.s===s)).filter(Boolean).map(tileHTML).join('')}
+const navClick=e=>{const b=e.target.closest('[data-m]');if(!b)return;mv=b.dataset.m;sv('u2d.mv2',mv);applyMv(true)};
+$('bbar').onclick=navClick;$('side').onclick=navClick;
 $('more').onclick=e=>{const b=e.target.closest('[data-sub]');if(!b)return;nsub=b.dataset.sub;sv('u2d.nsub',nsub);applyMv(false)};
-MQ.addEventListener?.('change',()=>applyMv(false));
+$('topk').onclick=e=>{const b=e.target.closest('[data-s]');if(b){S.hero=b.dataset.s;sv('u2d.s',S);mv='boerse';sv('u2d.mv2',mv);applyMv(true);renderMarkets()}};
+function tick(){const d=new Date();$('clk').textContent=d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});$('dt').textContent=d.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short',year:'numeric'})}
+tick();setInterval(tick,15e3);
 /* ---------- Start ---------- */
 applyMv(false);renderAlerts();load();
 setInterval(load,6e4);setInterval(()=>{renderStat();if(newsReady)renderNews()},6e4);
