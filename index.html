@@ -22,8 +22,8 @@
 :root{color-scheme:dark;--bg:#000;--ink:#f5f5f7;--mute:rgba(235,235,245,.62);--dusk:rgba(235,235,245,.38);--rose:#ff453a;--mint:#30d158;--blue:#0a84ff;--amber:#ffd60a;
  --glass:rgba(255,255,255,.065);--glass2:rgba(255,255,255,.11);--edge:rgba(255,255,255,.14);--line:rgba(255,255,255,.08);--r:24px}
 *{box-sizing:border-box;min-width:0}
-html{background:#000}
-body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;
+html{background:#000;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;max-width:100vw;
  background:radial-gradient(900px 600px at 12% -10%,rgba(10,132,255,.22),transparent 60%),radial-gradient(700px 500px at 95% 10%,rgba(191,90,242,.16),transparent 60%),radial-gradient(800px 600px at 60% 110%,rgba(48,209,88,.10),transparent 60%),#000;background-attachment:fixed}
 a{color:inherit}
 button,select,input{font:inherit;color:inherit}
@@ -110,36 +110,54 @@ aside h2,.panel h2{font:700 20px/1.2 -apple-system,"SF Pro Display",Inter,sans-s
 .ok{color:var(--mint)}.err{color:var(--rose)}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 
-.bbar,.more,.mh{display:none}
+.bbar,.more,.mh,.scr{display:none}
+.gear{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;display:none}
 @media(max-width:700px){
- body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
- .bbar{display:flex;position:fixed;z-index:8;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));padding:6px;border-radius:30px;justify-content:space-around}
- .bbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;padding:4px 0;border:0;background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--mute);font-size:11px;font-weight:500;border-radius:22px}
- .bbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
- .bbar button[data-m=mehr] svg{fill:currentColor;stroke:none}
+ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+ .top{margin:max(8px,env(safe-area-inset-top)) 12px 0;padding:6px 6px 6px 16px}
+ .top.mac{padding-left:16px}
+ #bRef{display:none}
+ #bSet{width:40px;min-height:40px;padding:0;display:flex;align-items:center;justify-content:center;margin-left:auto}
+ .gear{display:block}.bl{display:none}
+ .wrap{padding:8px 12px 24px;gap:14px}
+ .scr{display:block;padding:6px 4px 0}
+ .scr h1{font:700 32px/1.1 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+ .scr div{color:var(--mute);font-size:13px;margin-top:2px}
+ .bbar{display:flex;position:fixed;z-index:8;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));padding:5px;border-radius:30px;justify-content:space-around}
+ .bbar button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:54px;padding:5px 0;border:0;background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--mute);font-size:10.5px;font-weight:500;border-radius:24px}
+ .bbar span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .bbar svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
  .bbar button.on{color:var(--blue);background:rgba(255,255,255,.1)}
  .news .tabs{display:none}
- .cols{align-items:stretch}
- .mh{display:block;font:700 26px/1.15 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.02em;margin:6px 0 4px}
+ .cols{display:flex;flex-direction:column;align-items:stretch;gap:14px;padding:0}
+ aside{display:contents}
+ .news{padding:4px 14px 2px}
  body:not([data-mv=boerse]) .hero,body:not([data-mv=boerse]) #tiles{display:none}
- body[data-mv=mehr]:not([data-sub=top]):not([data-sub=en]):not([data-sub=sq]) .news{display:none}
+ body[data-mv=alerts] .news,body[data-mv=voc] .news{display:none}
  #sVoc,#sWl,#sAl{display:none}
- body[data-mv=boerse] #sWl,body[data-mv=boerse] #sAl,body[data-mv=mehr][data-sub=wl] #sWl,body[data-mv=mehr][data-sub=wl] #sAl,body[data-mv=mehr][data-sub=voc] #sVoc{display:block}
- body[data-mv=mehr] .more{display:grid;grid-template-columns:1fr 1fr;gap:10px;order:-2}
- .more button{min-height:64px;border-radius:20px;font-size:15px;font-weight:600;text-align:left;padding:10px 16px}
- .more button small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
- .more button.on{background:var(--blue);border-color:transparent}.more button.on small{color:rgba(255,255,255,.8)}
+ body[data-mv=boerse] #sWl,body[data-mv=alerts] #sAl,body[data-mv=voc] #sVoc{display:block}
+ #sWl{order:-1}
+ .al:nth-child(n+5){display:block}
+ body[data-mv=news] .more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .more button{min-height:40px;padding:0 6px;font-size:14px;font-weight:600;border-radius:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .more button.on{background:var(--blue);border-color:transparent}
+ .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .chips button{width:100%}
+ #tiles .lbl{margin:14px 4px 6px}
  .tiles{grid-template-columns:minmax(0,1fr);gap:0;border-radius:22px;padding:2px 14px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid var(--edge)}
- .tile{display:grid;grid-template-columns:minmax(0,1fr) 64px 96px;grid-template-rows:auto auto;column-gap:12px;align-items:center;min-height:60px;padding:9px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+ .tile{display:grid;grid-template-columns:minmax(0,1fr) 56px 92px;grid-template-rows:auto auto;column-gap:10px;align-items:center;min-height:58px;padding:8px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
  .tile:last-child{border-bottom:0}
  .tile.on{background:transparent;border-color:var(--line)}.tile.on .t1 span:first-child{color:var(--blue)}
  .tile .t1{display:contents}
  .tile .t1 span:first-child{grid-column:1;grid-row:1/3;font-size:16px;font-weight:600;color:var(--ink)}
- .tile .t2{grid-column:3;grid-row:1;text-align:right;font-size:15.5px;margin:0}
+ .tile .t2{grid-column:3;grid-row:1;text-align:right;font-size:15px;margin:0}
  .tile .t1 span:last-child{grid-column:3;grid-row:2;justify-self:end;font-size:12.5px;padding:1px 7px;border-radius:7px;color:#fff;background:rgba(255,255,255,.12)}
- .tile .t1 span.up:last-child{background:rgba(48,209,88,.85);color:#fff}.tile .t1 span.dn:last-child{background:rgba(255,69,58,.85);color:#fff}
- .tile svg{grid-column:2;grid-row:1/3;height:28px;margin:0}
- .fig{min-height:210px}
+ .tile .t1 span.up:last-child{background:rgba(48,209,88,.85)}.tile .t1 span.dn:last-child{background:rgba(255,69,58,.85)}
+ .tile svg{grid-column:2;grid-row:1/3;height:26px;margin:0}
+ .hero{padding:14px 16px 10px}.fig{min-height:200px}
+ .float .px{font-size:40px}
+ .it a.h{font-size:16px}
+ .ov{padding:0}.panel{border-radius:0;width:100%;padding-top:max(22px,env(safe-area-inset-top))}
 }
 [hidden]{display:none!important}
 .voc .prog{display:flex;gap:4px;margin:2px 0 12px}.voc .prog i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.12)}.voc .prog i.d{background:var(--mint)}.voc .prog i.c{background:var(--blue)}
@@ -160,10 +178,11 @@ aside h2,.panel h2{font:700 20px/1.2 -apple-system,"SF Pro Display",Inter,sans-s
   <div class="brand">up<b>2</b>date</div>
   <div class="stat" id="stat">Startet …</div>
   <button id="bRef" title="Jetzt neu laden">Neu laden</button>
-  <button id="bSet">Einstellungen</button>
+  <button id="bSet" aria-label="Einstellungen"><svg class="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="bl">Einstellungen</span></button>
 </header>
 
 <main id="app" class="wrap">
+  <div class="scr"><h1 id="scr"></h1><div id="scrSub"></div></div>
   <section class="hero glass">
     <div class="fig" id="fig"><svg id="chart" aria-label="Intraday-Chart"></svg>
       <div class="float"><div class="nm" id="hName">DAX</div><div class="px" id="hPx">–</div><div class="ch" id="hCh"></div></div>
@@ -186,7 +205,7 @@ aside h2,.panel h2{font:700 20px/1.2 -apple-system,"SF Pro Display",Inter,sans-s
   </div>
 </main>
 
-<nav class="bbar glass" id="bbar"><button data-m="boerse"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Börse</span></button><button data-m="welt"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><span>Welt</span></button><button data-m="de"><svg viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg><span>Deutschland</span></button><button data-m="region"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Region</span></button><button data-m="mehr"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>Mehr</span></button></nav>
+<nav class="bbar glass" id="bbar"><button data-m="top"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>Top</span></button><button data-m="news"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9h10M7 13h10M7 17h6"/></svg><span>Nachrichten</span></button><button data-m="boerse"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Börse</span></button><button data-m="alerts"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Hinweise</span></button><button data-m="voc"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6M9 12h4"/></svg><span>Vokabeln</span></button></nav>
 <div class="ov" id="ov" hidden>
   <div class="panel glass" role="dialog" aria-label="Einstellungen">
     <h2>Einstellungen</h2>
@@ -520,7 +539,7 @@ function view(){
   let a=[...items.values()];
   if(tab==='top'){score();a=a.filter(i=>i.sc>=3&&Date.now()-i.t<36e6).sort((x,y)=>y.sc-x.sc||y.t-x.t);
     const seen=[];a=a.filter(i=>{if(seen.some(t=>{let c=0;for(const w of i.tk)if(t.has(w))c++;return c>=3}))return false;seen.push(i.tk);return true}).slice(0,40)}
-  else{a=a.filter(i=>i.cat===tab);
+  else{a=tab==='alle'?a:a.filter(i=>i.cat===tab);
     if(tab==='region'&&chip!=='alle')a=a.filter(i=>chip==='verkehr'?i.vk:new RegExp(chip,'i').test(i.title+' '+i.desc+' '+i.src));
     a.sort((x,y)=>y.t-x.t);a=a.slice(0,120)}
   return a;
@@ -540,6 +559,7 @@ function renderAlerts(){
   $('alerts').innerHTML=alerts.length?alerts.slice(0,12).map(a=>`<div class="al"><time>${esc(new Date(a.t).toDateString()===new Date().toDateString()?hm(a.t):new Date(a.t).toLocaleDateString('de-DE',{day:'numeric',month:'short'}))}</time>${esc(a.body)}</div>`).join(''):'<div class="empty">Noch keine Meldungen.</div>';
 }
 function renderStat(){
+  setTimeout(()=>{$('scrSub').textContent=$('stat').textContent},0);
   if(!dataT){$('stat').textContent=loadErr||'Lädt …';return}
   const bad=feedsInfo.filter(f=>f.ok===false).length, age=Math.round((Date.now()-dataT)/6e4);
   $('stat').textContent='Stand '+hm(dataT)+' Uhr'+(age>40?' · Daten sind '+age+' Min. alt':'')+(bad?' · '+bad+' Quelle'+(bad>1?'n':'')+' gestört':'');
@@ -566,20 +586,22 @@ $('bSave').onclick=()=>{
 
 
 
-/* ---------- Handy: Tab-Leiste unten ---------- */
+/* ---------- Handy: App-Bildschirme ---------- */
 const MQ=matchMedia('(max-width:700px)');
-let mv=ld('u2d.mv','boerse'), sub=ld('u2d.sub','top');
-const SUBS=[['top','Top-Meldungen','das Wichtigste'],['en','English','news in English'],['sq','Shqip','lajme nga Kosova'],['voc','Vokabeln','English und Shqip'],['wl','Watchlist','und Hinweise']];
+const SCR={top:'Top-Meldungen',news:'Nachrichten',boerse:'Börse',alerts:'Hinweise',voc:'Vokabeln'};
+const NSUB=[['alle','Alle'],['welt','Welt'],['de','Deutschland'],['region','Region'],['en','English'],['sq','Shqip']];
+let mv=ld('u2d.mv2','top'), nsub=ld('u2d.nsub','alle');
+if(!SCR[mv])mv='top';
 function applyMv(scroll){
-  document.body.dataset.mv=mv;document.body.dataset.sub=sub;
-  if(MQ.matches){const t=mv==='mehr'?sub:mv;if(CATS.some(c=>c[0]===t)&&tab!==t){lastSeen[tab]=Date.now();sv('u2d.seen',lastSeen);tab=t}}
+  document.body.dataset.mv=mv;
+  if(MQ.matches){const t=mv==='news'?nsub:mv==='boerse'?'boerse':'top';if(tab!==t){lastSeen[tab]=Date.now();sv('u2d.seen',lastSeen);tab=t}}
   for(const b of $('bbar').children)b.classList.toggle('on',b.dataset.m===mv);
-  $('more').innerHTML=SUBS.map(([k,l,d])=>`<button data-sub="${k}" class="glass${sub===k?' on':''}">${l}<small>${d}</small></button>`).join('');
-  $('mh').textContent=(CATS.find(c=>c[0]===tab)||[])[1]||'';
+  $('more').innerHTML=NSUB.map(([k,l])=>`<button data-sub="${k}" class="glass${nsub===k?' on':''}">${l}</button>`).join('');
+  $('scr').textContent=SCR[mv];
   renderNews();if(scroll)window.scrollTo({top:0});
 }
-$('bbar').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;mv=b.dataset.m;sv('u2d.mv',mv);applyMv(true)};
-$('more').onclick=e=>{const b=e.target.closest('[data-sub]');if(!b)return;sub=b.dataset.sub;sv('u2d.sub',sub);applyMv(false)};
+$('bbar').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;mv=b.dataset.m;sv('u2d.mv2',mv);applyMv(true)};
+$('more').onclick=e=>{const b=e.target.closest('[data-sub]');if(!b)return;nsub=b.dataset.sub;sv('u2d.nsub',nsub);applyMv(false)};
 MQ.addEventListener?.('change',()=>applyMv(false));
 /* ---------- Start ---------- */
 applyMv(false);renderAlerts();load();
