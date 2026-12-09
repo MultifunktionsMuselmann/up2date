@@ -82,8 +82,8 @@
   {
    "id": "f13",
    "cat": "region",
-   "name": "BR24 Oberbayern",
-   "url": "https://nachrichtenfeeds.br.de/rdf/boards/UZlJdU"
+   "name": "BR24 Oberbayern (Google News)",
+   "url": "https://news.google.com/rss/search?hl=de&gl=DE&ceid=DE:de&q=site%3Abr.de%20Oberbayern%20when%3A2d"
   },
   {
    "id": "f14",
@@ -166,8 +166,8 @@
   {
    "id": "f27",
    "cat": "en",
-   "name": "The Guardian Business",
-   "url": "https://www.theguardian.com/uk/business/rss"
+   "name": "The Guardian Business (Google News)",
+   "url": "https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q=site%3Atheguardian.com%20business%20when%3A1d"
   },
   {
    "id": "f28",
@@ -190,14 +190,14 @@
   {
    "id": "f31",
    "cat": "sq",
-   "name": "Gazeta Express (Kosova)",
-   "url": "https://www.gazetaexpress.com/feed/"
+   "name": "Gazeta Express (Google News)",
+   "url": "https://news.google.com/rss/search?hl=sq&gl=AL&ceid=AL:sq&q=site%3Agazetaexpress.com%20when%3A1d"
   },
   {
    "id": "f32",
    "cat": "sq",
-   "name": "Koha (Kosova)",
-   "url": "https://www.koha.net/feed"
+   "name": "Koha (Google News)",
+   "url": "https://news.google.com/rss/search?hl=sq&gl=AL&ceid=AL:sq&q=site%3Akoha.net%20when%3A1d"
   },
   {
    "id": "f33",
@@ -208,8 +208,8 @@
   {
    "id": "f34",
    "cat": "sq",
-   "name": "Top Channel (Shqipëri)",
-   "url": "https://top-channel.tv/feed/"
+   "name": "Top Channel (Google News)",
+   "url": "https://news.google.com/rss/search?hl=sq&gl=AL&ceid=AL:sq&q=site%3Atop-channel.tv%20when%3A1d"
   },
   {
    "id": "f35",
