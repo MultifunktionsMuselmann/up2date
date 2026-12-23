@@ -1,9 +1,6 @@
-name: Nachrichten und Kurse aktualisieren
+name: Seite deaktivieren
 
 on:
-  schedule:
-    - cron: '43 */6 * * *'
-  workflow_dispatch:
   push:
     branches: [main]
 
@@ -12,39 +9,18 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: pages
-  cancel-in-progress: true
-
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: npm install --no-audit --no-fund
-      - name: Seite zusammenstellen
-        run: |
-          mkdir -p site
-          cp index.html manifest.webmanifest config.json site/
-          cp -r icons site/
-      - name: Feeds und Kurse abrufen
-        run: node scripts/fetch.mjs
-      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
-
+          path: offline
   deploy:
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 5
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - id: deploy
-        uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v4
