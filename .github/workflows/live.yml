@@ -1,0 +1,615 @@
+name: Dauerbetrieb (alle 10 Minuten)
+
+# GitHub startet zeitgesteuerte Läufe oft nur alle paar Stunden.
+# Deshalb läuft dieser Job knapp 6 Stunden am Stück, holt alle 10 Minuten
+# neue Nachrichten und Kurse, veröffentlicht sie und startet sich am Ende selbst neu.
+
+on:
+  schedule:
+    - cron: '17 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: write
+
+concurrency:
+  group: live
+  cancel-in-progress: false
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - uses: actions/configure-pages@v5
+      - name: Abrufen (1)
+        continue-on-error: true
+        run: |
+          rm -rf site && mkdir -p site && cp index.html manifest.webmanifest config.json site/ && cp -r icons site/
+          node scripts/fetch.mjs
+      - uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
+        with:
+          path: site
+          name: pages-1
+          retention-days: 1
+      - uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: pages-1
+      - name: Warten (2)
+        run: sleep 520
+      - name: Abrufen (2)
+        continue-on-error: true
+        run: |
+          rm -rf site && mkdir -p site && cp index.html manifest.webmanifest config.json site/ && cp -r icons site/
+          node scripts/fetch.mjs
+      - uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
+        with:
+          path: site
+          name: pages-2
+          retention-days: 1
+      - uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: pages-2
+      - name: Warten (3)
+        run: sleep 520
+      - name: Abrufen (3)
+        continue-on-error: true
+        run: |
+          rm -rf site && mkdir -p site && cp index.html manifest.webmanifest config.json site/ && cp -r icons site/
+          node scripts/fetch.mjs
+      - uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
+        with:
+          path: site
+          name: pages-3
+          retention-days: 1
+      - uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: pages-3
+      - name: Warten (4)
+        run: sleep 520
+      - name: Abrufen (4)
+        continue-on-error: true
+        run: |
+          rm -rf site && mkdir -p site && cp index.html manifest.webmanifest config.json site/ && cp -r icons site/
+          node scripts/fetch.mjs
+      - uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
+        with:
+          path: site
+          name: pages-4
+          retention-days: 1
+      - uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: pages-4
+      - name: Warten (5)
+        run: sleep 520
+      - name: Abrufen (5)
+        continue-on-error: true
+        run: |
+          rm -rf site && mkdir -p site && cp index.html manifest.webmanifest config.json site/ && cp -r icons site/
+          node scripts/fetch.mjs
+      - uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
+        with:
+          path: site
+          name: pages-5
+          retention-days: 1
+      - uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: pages-5
+      - name: Warten (6)
+        run: sleep 520
+      - name: Abrufen (6)
+        continue-on-error: true
+        run: |
+          rm -rf site && mkdir -p site && cp index.html manifest.webmanifest config.json site/ && cp -r icons site/
+          node scripts/fetch.mjs
+      - uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
+        with:
+          path: site
+          name: pages-6
+          retention-days: 1
+      - uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: pages-6
+      - name: Warten (7)
+        run: sleep 520
+      - name: Abrufen (7)
+        continue-on-error: true
+        run: |
+          rm -rf site && mkdir -p site && cp index.html manifest.webmanifest config.json site/ && cp -r icons site/
+          node scripts/fetch.mjs
+      - uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
+        with:
+          path: site
+          name: pages-7
+          retention-days: 1
+      - uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: pages-7
+      - name: Warten (8)
+        run: sleep 520
+      - name: Abrufen (8)
+        continue-on-error: true
+        run: |
+          rm -rf site && mkdir -p site && cp index.html manifest.webmanifest config.json site/ && cp -r icons site/
+          node scripts/fetch.mjs
+      - uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
+        with:
+          path: site
+          name: pages-8
+          retention-days: 1
+      - uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: pages-8
+      - name: Warten (9)
+        run: sleep 520
+      - name: Abrufen (9)
+        continue-on-error: true
+        run: |
+          rm -rf site && mkdir -p site && cp index.html manifest.webmanifest config.json site/ && cp -r icons site/
+          node scripts/fetch.mjs
+      - uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
+        with:
+          path: site
+          name: pages-9
+          retention-days: 1
+      - uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: pages-9
+      - name: Warten (10)
+        run: sleep 520
+      - name: Abrufen (10)
+        continue-on-error: true
+        run: |
+          rm -rf site && mkdir -p site && cp index.html manifest.webmanifest config.json site/ && cp -r icons site/
+          node scripts/fetch.mjs
+      - uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
+        with:
+          path: site
+          name: pages-10
+          retention-days: 1
+      - uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: pages-10
+      - name: Warten (11)
+        run: sleep 520
+      - name: Abrufen (11)
+        continue-on-error: true
+        run: |
+          rm -rf site && mkdir -p site && cp index.html manifest.webmanifest config.json site/ && cp -r icons site/
+          node scripts/fetch.mjs
+      - uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
+        with:
+          path: site
+          name: pages-11
+          retention-days: 1
+      - uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: pages-11
+      - name: Warten (12)
+        run: sleep 520
+      - name: Abrufen (12)
+        continue-on-error: true
+        run: |
+          rm -rf site && mkdir -p site && cp index.html manifest.webmanifest config.json site/ && cp -r icons site/
+          node scripts/fetch.mjs
+      - uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
+        with:
+          path: site
+          name: pages-12
+          retention-days: 1
+      - uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: pages-12
+      - name: Warten (13)
+        run: sleep 520
+      - name: Abrufen (13)
+        continue-on-error: true
+        run: |
+          rm -rf site && mkdir -p site && cp index.html manifest.webmanifest config.json site/ && cp -r icons site/
+          node scripts/fetch.mjs
+      - uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
+        with:
+          path: site
+          name: pages-13
+          retention-days: 1
+      - uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: pages-13
+      - name: Warten (14)
+        run: sleep 520
+      - name: Abrufen (14)
+        continue-on-error: true
+        run: |
+          rm -rf site && mkdir -p site && cp index.html manifest.webmanifest config.json site/ && cp -r icons site/
+          node scripts/fetch.mjs
+      - uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
+        with:
+          path: site
+          name: pages-14
+          retention-days: 1
+      - uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: pages-14
+      - name: Warten (15)
+        run: sleep 520
+      - name: Abrufen (15)
+        continue-on-error: true
+        run: |
+          rm -rf site && mkdir -p site && cp index.html manifest.webmanifest config.json site/ && cp -r icons site/
+          node scripts/fetch.mjs
+      - uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
+        with:
+          path: site
+          name: pages-15
+          retention-days: 1
+      - uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: pages-15
+      - name: Warten (16)
+        run: sleep 520
+      - name: Abrufen (16)
+        continue-on-error: true
+        run: |
+          rm -rf site && mkdir -p site && cp index.html manifest.webmanifest config.json site/ && cp -r icons site/
+          node scripts/fetch.mjs
+      - uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
+        with:
+          path: site
+          name: pages-16
+          retention-days: 1
+      - uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: pages-16
+      - name: Warten (17)
+        run: sleep 520
+      - name: Abrufen (17)
+        continue-on-error: true
+        run: |
+          rm -rf site && mkdir -p site && cp index.html manifest.webmanifest config.json site/ && cp -r icons site/
+          node scripts/fetch.mjs
+      - uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
+        with:
+          path: site
+          name: pages-17
+          retention-days: 1
+      - uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: pages-17
+      - name: Warten (18)
+        run: sleep 520
+      - name: Abrufen (18)
+        continue-on-error: true
+        run: |
+          rm -rf site && mkdir -p site && cp index.html manifest.webmanifest config.json site/ && cp -r icons site/
+          node scripts/fetch.mjs
+      - uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
+        with:
+          path: site
+          name: pages-18
+          retention-days: 1
+      - uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: pages-18
+      - name: Warten (19)
+        run: sleep 520
+      - name: Abrufen (19)
+        continue-on-error: true
+        run: |
+          rm -rf site && mkdir -p site && cp index.html manifest.webmanifest config.json site/ && cp -r icons site/
+          node scripts/fetch.mjs
+      - uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
+        with:
+          path: site
+          name: pages-19
+          retention-days: 1
+      - uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: pages-19
+      - name: Warten (20)
+        run: sleep 520
+      - name: Abrufen (20)
+        continue-on-error: true
+        run: |
+          rm -rf site && mkdir -p site && cp index.html manifest.webmanifest config.json site/ && cp -r icons site/
+          node scripts/fetch.mjs
+      - uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
+        with:
+          path: site
+          name: pages-20
+          retention-days: 1
+      - uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: pages-20
+      - name: Warten (21)
+        run: sleep 520
+      - name: Abrufen (21)
+        continue-on-error: true
+        run: |
+          rm -rf site && mkdir -p site && cp index.html manifest.webmanifest config.json site/ && cp -r icons site/
+          node scripts/fetch.mjs
+      - uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
+        with:
+          path: site
+          name: pages-21
+          retention-days: 1
+      - uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: pages-21
+      - name: Warten (22)
+        run: sleep 520
+      - name: Abrufen (22)
+        continue-on-error: true
+        run: |
+          rm -rf site && mkdir -p site && cp index.html manifest.webmanifest config.json site/ && cp -r icons site/
+          node scripts/fetch.mjs
+      - uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
+        with:
+          path: site
+          name: pages-22
+          retention-days: 1
+      - uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: pages-22
+      - name: Warten (23)
+        run: sleep 520
+      - name: Abrufen (23)
+        continue-on-error: true
+        run: |
+          rm -rf site && mkdir -p site && cp index.html manifest.webmanifest config.json site/ && cp -r icons site/
+          node scripts/fetch.mjs
+      - uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
+        with:
+          path: site
+          name: pages-23
+          retention-days: 1
+      - uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: pages-23
+      - name: Warten (24)
+        run: sleep 520
+      - name: Abrufen (24)
+        continue-on-error: true
+        run: |
+          rm -rf site && mkdir -p site && cp index.html manifest.webmanifest config.json site/ && cp -r icons site/
+          node scripts/fetch.mjs
+      - uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
+        with:
+          path: site
+          name: pages-24
+          retention-days: 1
+      - uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: pages-24
+      - name: Warten (25)
+        run: sleep 520
+      - name: Abrufen (25)
+        continue-on-error: true
+        run: |
+          rm -rf site && mkdir -p site && cp index.html manifest.webmanifest config.json site/ && cp -r icons site/
+          node scripts/fetch.mjs
+      - uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
+        with:
+          path: site
+          name: pages-25
+          retention-days: 1
+      - uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: pages-25
+      - name: Warten (26)
+        run: sleep 520
+      - name: Abrufen (26)
+        continue-on-error: true
+        run: |
+          rm -rf site && mkdir -p site && cp index.html manifest.webmanifest config.json site/ && cp -r icons site/
+          node scripts/fetch.mjs
+      - uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
+        with:
+          path: site
+          name: pages-26
+          retention-days: 1
+      - uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: pages-26
+      - name: Warten (27)
+        run: sleep 520
+      - name: Abrufen (27)
+        continue-on-error: true
+        run: |
+          rm -rf site && mkdir -p site && cp index.html manifest.webmanifest config.json site/ && cp -r icons site/
+          node scripts/fetch.mjs
+      - uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
+        with:
+          path: site
+          name: pages-27
+          retention-days: 1
+      - uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: pages-27
+      - name: Warten (28)
+        run: sleep 520
+      - name: Abrufen (28)
+        continue-on-error: true
+        run: |
+          rm -rf site && mkdir -p site && cp index.html manifest.webmanifest config.json site/ && cp -r icons site/
+          node scripts/fetch.mjs
+      - uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
+        with:
+          path: site
+          name: pages-28
+          retention-days: 1
+      - uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: pages-28
+      - name: Warten (29)
+        run: sleep 520
+      - name: Abrufen (29)
+        continue-on-error: true
+        run: |
+          rm -rf site && mkdir -p site && cp index.html manifest.webmanifest config.json site/ && cp -r icons site/
+          node scripts/fetch.mjs
+      - uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
+        with:
+          path: site
+          name: pages-29
+          retention-days: 1
+      - uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: pages-29
+      - name: Warten (30)
+        run: sleep 520
+      - name: Abrufen (30)
+        continue-on-error: true
+        run: |
+          rm -rf site && mkdir -p site && cp index.html manifest.webmanifest config.json site/ && cp -r icons site/
+          node scripts/fetch.mjs
+      - uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
+        with:
+          path: site
+          name: pages-30
+          retention-days: 1
+      - uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: pages-30
+      - name: Warten (31)
+        run: sleep 520
+      - name: Abrufen (31)
+        continue-on-error: true
+        run: |
+          rm -rf site && mkdir -p site && cp index.html manifest.webmanifest config.json site/ && cp -r icons site/
+          node scripts/fetch.mjs
+      - uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
+        with:
+          path: site
+          name: pages-31
+          retention-days: 1
+      - uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: pages-31
+      - name: Warten (32)
+        run: sleep 520
+      - name: Abrufen (32)
+        continue-on-error: true
+        run: |
+          rm -rf site && mkdir -p site && cp index.html manifest.webmanifest config.json site/ && cp -r icons site/
+          node scripts/fetch.mjs
+      - uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
+        with:
+          path: site
+          name: pages-32
+          retention-days: 1
+      - uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: pages-32
+      - name: Warten (33)
+        run: sleep 520
+      - name: Abrufen (33)
+        continue-on-error: true
+        run: |
+          rm -rf site && mkdir -p site && cp index.html manifest.webmanifest config.json site/ && cp -r icons site/
+          node scripts/fetch.mjs
+      - uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
+        with:
+          path: site
+          name: pages-33
+          retention-days: 1
+      - uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: pages-33
+      - name: Nächsten Lauf anstoßen
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run live.yml --ref main -R ${{ github.repository }}
+      - name: Warten (34)
+        run: sleep 520
+      - name: Abrufen (34)
+        continue-on-error: true
+        run: |
+          rm -rf site && mkdir -p site && cp index.html manifest.webmanifest config.json site/ && cp -r icons site/
+          node scripts/fetch.mjs
+      - uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
+        with:
+          path: site
+          name: pages-34
+          retention-days: 1
+      - uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: pages-34

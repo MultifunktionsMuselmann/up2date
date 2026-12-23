@@ -2,7 +2,7 @@ name: Nachrichten und Kurse aktualisieren
 
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '43 */6 * * *'
   workflow_dispatch:
   push:
     branches: [main]
