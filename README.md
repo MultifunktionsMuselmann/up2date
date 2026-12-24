@@ -9,7 +9,7 @@ Aufs iPhone: Link in Safari öffnen, auf Teilen tippen, dann „Zum Home-Bildsch
 ## So kommen neue Daten hinein
 
 - **Aktualisieren-Knopf:** holt tagesschau (auch Bayern), Deutsche Welle und Wetter sofort direkt.
-- **GitHub im Hintergrund** (`.github/workflows/update.yml`): holt alle übrigen Quellen und die Kurse. Geplant ist alle 15 Minuten, GitHub startet oft später. Die App zeigt den Stand beim Öffnen und beim Druck auf den Knopf.
+- **GitHub im Hintergrund** (`.github/workflows/update.yml`): holt alle übrigen Quellen und die Kurse. Eingestellt ist alle 15 Minuten, tatsächlich startet GitHub meist nur alle 3 bis 7 Stunden. Die App zeigt den Stand beim Öffnen und beim Druck auf den Knopf.
 - **Mit GitHub-Schlüssel** (App, Einstellungen): der Knopf startet auch diesen Abruf sofort, Dauer etwa eine Minute.
 
 Automatik abschalten: in `update.yml` die zwei Zeilen unter `schedule` samt `schedule:` löschen.
