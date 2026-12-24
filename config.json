@@ -260,6 +260,86 @@
    "name": "Euronews Albania",
    "url": "https://euronews.al/feed/",
    "r": "al"
+  },
+  {
+   "id": "v0",
+   "cat": "boerse",
+   "name": "Handelsblatt Finanzen",
+   "url": "https://www.handelsblatt.com/contentexport/feed/finanzen"
+  },
+  {
+   "id": "v1",
+   "cat": "boerse",
+   "name": "Handelsblatt Unternehmen",
+   "url": "https://www.handelsblatt.com/contentexport/feed/unternehmen"
+  },
+  {
+   "id": "v2",
+   "cat": "boerse",
+   "name": "Süddeutsche Wirtschaft",
+   "url": "https://rss.sueddeutsche.de/rss/Wirtschaft"
+  },
+  {
+   "id": "v3",
+   "cat": "welt",
+   "name": "Spiegel Ausland",
+   "url": "https://www.spiegel.de/ausland/index.rss"
+  },
+  {
+   "id": "v4",
+   "cat": "welt",
+   "name": "Süddeutsche Politik",
+   "url": "https://rss.sueddeutsche.de/rss/Politik"
+  },
+  {
+   "id": "v5",
+   "cat": "de",
+   "name": "Spiegel",
+   "url": "https://www.spiegel.de/schlagzeilen/index.rss"
+  },
+  {
+   "id": "v6",
+   "cat": "de",
+   "name": "Süddeutsche",
+   "url": "https://rss.sueddeutsche.de/rss/Topthemen"
+  },
+  {
+   "id": "v7",
+   "cat": "region",
+   "name": "Süddeutsche München",
+   "url": "https://rss.sueddeutsche.de/rss/Muenchen",
+   "r": "mu"
+  },
+  {
+   "id": "v8",
+   "cat": "region",
+   "name": "OVB Rosenheim",
+   "url": "https://www.ovb-online.de/rosenheim/rssfeed.rdf",
+   "r": "ro"
+  },
+  {
+   "id": "v9",
+   "cat": "en",
+   "name": "New York Times",
+   "url": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml"
+  },
+  {
+   "id": "v10",
+   "cat": "en",
+   "name": "New York Times Business",
+   "url": "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml"
+  },
+  {
+   "id": "v11",
+   "cat": "en",
+   "name": "Financial Times",
+   "url": "https://www.ft.com/markets?format=rss"
+  },
+  {
+   "id": "v12",
+   "cat": "en",
+   "name": "MarketWatch",
+   "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories"
   }
  ],
  "markets": [

@@ -409,7 +409,7 @@ body.lock{position:fixed;left:0;right:0;overflow:hidden}
     <label for="sNews">Als „sehr wichtig“ markieren</label>
     <select id="sNews"><option value="4">Viele</option><option value="6">Normal</option><option value="8">Nur Weltgeschehen</option><option value="99">Nie</option></select>
     <h2 style="margin-top:24px">Knopf lädt wirklich alles</h2>
-    <p class="hint" style="font-size:14px">Ohne Schlüssel holt „Aktualisieren“ tagesschau, Deutsche Welle und Wetter sofort. Rosenheim, Kosovo, Albanien und die Kurse kommen vom letzten Abruf bei GitHub. Mit Schlüssel startet der Knopf auch diesen Abruf neu, das dauert etwa eine Minute.</p>
+    <p class="hint" style="font-size:14px">Ohne Schlüssel holt „Aktualisieren“ tagesschau, Deutsche Welle, New York Times und Wetter sofort. Rosenheim, Kosovo, Albanien und die Kurse kommen vom letzten Abruf bei GitHub. Mit Schlüssel startet der Knopf auch diesen Abruf neu, das dauert etwa eine Minute.</p>
     <label for="sTok">GitHub-Schlüssel (freiwillig)</label>
     <input type="password" id="sTok" autocomplete="off" placeholder="github_pat_…">
     <p class="hint">Anlegen: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com, neuer Schlüssel</a>. Nur das Repository up2date auswählen, bei „Actions“ Lesen und Schreiben erlauben, sonst nichts. Der Schlüssel bleibt in diesem Browser. Gib ihn niemandem weiter.</p>
@@ -475,7 +475,7 @@ async function load(){
   renderStat();
 }
 /* Quellen, die der Browser direkt abrufen darf: sofort live */
-const DIRECT=[['welt','tagesschau Ausland','https://www.tagesschau.de/ausland/index~rss2.xml'],['de','tagesschau Inland','https://www.tagesschau.de/inland/index~rss2.xml'],['region','tagesschau Bayern','https://www.tagesschau.de/inland/regional/bayern/index~rss2.xml','by'],['boerse','tagesschau Wirtschaft','https://www.tagesschau.de/wirtschaft/index~rss2.xml'],['welt','Deutsche Welle','https://rss.dw.com/rdf/rss-de-all'],['en','DW English','https://rss.dw.com/xml/rss-en-world']];
+const DIRECT=[['welt','tagesschau Ausland','https://www.tagesschau.de/ausland/index~rss2.xml'],['de','tagesschau Inland','https://www.tagesschau.de/inland/index~rss2.xml'],['region','tagesschau Bayern','https://www.tagesschau.de/inland/regional/bayern/index~rss2.xml','by'],['boerse','tagesschau Wirtschaft','https://www.tagesschau.de/wirtschaft/index~rss2.xml'],['welt','Deutsche Welle','https://rss.dw.com/rdf/rss-de-all'],['en','DW English','https://rss.dw.com/xml/rss-en-world'],['en','New York Times','https://rss.nytimes.com/services/xml/rss/nyt/World.xml']];
 const grab=async(u,ms=12000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal,cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return await r.text()}finally{clearTimeout(t)}};
 const plain=h=>(new DOMParser().parseFromString(String(h||''),'text/html').body.textContent||'').replace(/\s+/g,' ').trim();
 function parseRss(x,cat,src){

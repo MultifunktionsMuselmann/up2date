@@ -95,27 +95,32 @@ let keep = items.filter(i => (perCat[i.cat + (i.r || '')] = (perCat[i.cat + (i.r
 // ---------- Abo-Artikel aussortieren ----------
 // Verlage müssen Bezahlartikel für Suchmaschinen mit isAccessibleForFree=false kennzeichnen.
 const FREE = /(^|\.)(tagesschau\.de|br\.de|dw\.com|zdfheute\.de|deutschlandfunk\.de|bbc\.(com|co\.uk)|theguardian\.com|aljazeera\.com|npr\.org|google\.com)$/;
-const PAYHOST = /(^|\.)(ovb-online\.de|sueddeutsche\.de|spiegel\.de|zeit\.de|faz\.net|handelsblatt\.com|ft\.com|nytimes\.com|wsj\.com|marketwatch\.com|bild\.de|welt\.de)$/;
+// NYT: Freikontingent statt fester Schranke, deshalb ohne Einzelprüfung behalten.
+const METER = /(^|\.)nytimes\.com$/;
+// Bei diesen Verlagen gilt: lässt sich ein Artikel nicht prüfen, wird er nicht gezeigt.
+const MIXED = /(^|\.)(ovb-online\.de|sueddeutsche\.de|spiegel\.de|handelsblatt\.com|ft\.com|marketwatch\.com)$/;
+const stat = {}, note = (h, k) => { (stat[h] ??= { frei: 0, abo: 0, blind: 0 })[k]++; };
 const MARK = /\bOVB\+|\bMerkur\+|\btz\+|\(S\+\)|CNBC Pro|nur für Abonnenten/i;
 // rosenheim24, chiemgau24, tz, Merkur und Schwesterportale nutzen stattdessen isPaywallContent / paywall:"hard".
 const PAYSIGN = /isAccessibleForFree["']?\s*:\s*["']?false|isPaywallContent["']?\s*:\s*["']?true|["']paywall["']\s*:\s*["']hard/i;
 const old = (await prev('checked2.json')) || {}, chk = {}, today = Date.now(); let nPaid = 0, nBlind = 0;
 await pool(keep, 16, async i => {
   const u = new URL(i.link);
-  if (PAYHOST.test(u.hostname) || MARK.test(i.title + ' ' + i.desc) || /cnbc\.com\/(pro|investingclub)\//.test(i.link)) { i.paid = 1; return; }
-  if (FREE.test(u.hostname)) return;
+  if (MARK.test(i.title + ' ' + i.desc) || /cnbc\.com\/(pro|investingclub)\//.test(i.link)) { i.paid = 1; note(u.hostname, 'abo'); return; }
+  if (FREE.test(u.hostname) || METER.test(u.hostname)) return;
   let v = old[i.link];
   if (v == null) {
     try { v = PAYSIGN.test((await get(i.link, 9000)).toString('utf8').replace(/\\"/g, '"')) ? 1 : 0; }
-    catch { nBlind++; return; }
+    catch { nBlind++; note(u.hostname, 'blind'); if (MIXED.test(u.hostname)) i.paid = 1; return; }
   }
   chk[i.link] = v; if (v) i.paid = 1;
+  note(u.hostname, v ? 'abo' : 'frei');
 });
 nPaid = keep.filter(i => i.paid).length;
 keep = keep.filter(i => !i.paid);
 await fs.writeFile(OUT + '/checked2.json', JSON.stringify(chk));
 console.log('Abo-Artikel entfernt:', nPaid, 'nicht prüfbar:', nBlind);
-await fs.writeFile(OUT + '/news.json', JSON.stringify({ t: Date.now(), paid: nPaid, blind: nBlind, items: keep, feeds: cfg.feeds.map(f => ({ id: f.id, cat: f.cat, name: f.name, ...status[f.id] })) }));
+await fs.writeFile(OUT + '/news.json', JSON.stringify({ t: Date.now(), paid: nPaid, blind: nBlind, stat, items: keep, feeds: cfg.feeds.map(f => ({ id: f.id, cat: f.cat, name: f.name, ...status[f.id] })) }));
 console.log('Nachrichten:', keep.length, 'aus', Object.values(status).filter(s => s.ok).length, '/', cfg.feeds.length, 'Feeds');
 
 // ---------- Kurse ----------
