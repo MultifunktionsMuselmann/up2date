@@ -83,7 +83,12 @@ await pool(cfg.feeds, 8, async f => {
 const now = Date.now();
 // Fällt eine Quelle kurz aus, bleiben ihre Meldungen vom letzten Abruf stehen.
 if (Object.values(status).some(x => !x.ok)) for (const it of (await prev('news.json'))?.items || []) if (!seen.has(it.link) && cfg.feeds.some(f => f.name === it.src && !status[f.id]?.ok)) seen.set(it.link, it);
-const items = [...seen.values()].filter(i => now - i.t < 2 * 864e5).sort((a, b) => b.t - a.t);
+let items = [...seen.values()].filter(i => now - i.t < 2 * 864e5).sort((a, b) => b.t - a.t);
+// Gleiche Überschrift bei Schwesterportalen nur einmal zeigen (Reihenfolge aus config.json entscheidet).
+const rank = i => { const n = cfg.feeds.findIndex(f => f.name === i.src); return n < 0 ? 999 : n; }, best = new Map();
+const key = i => i.cat + '|' + i.title.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+for (const i of items) { const o = best.get(key(i)); if (!o || rank(i) < rank(o)) best.set(key(i), i); }
+items = items.filter(i => best.get(key(i)) === i);
 const perCat = {};
 let keep = items.filter(i => (perCat[i.cat + (i.r || '')] = (perCat[i.cat + (i.r || '')] || 0) + 1) <= (i.r ? 80 : 150));
 

@@ -107,13 +107,6 @@
    "r": "ro"
   },
   {
-   "id": "f17",
-   "cat": "region",
-   "name": "mangfall24",
-   "url": "https://www.mangfall24.de/mangfalltal/rssfeed.rdf",
-   "r": "ro"
-  },
-  {
    "id": "f18",
    "cat": "region",
    "name": "chiemgau24",
@@ -202,18 +195,6 @@
    "url": "https://rss.dw.com/xml/rss-en-world"
   },
   {
-   "id": "f31",
-   "cat": "en",
-   "name": "The Guardian World",
-   "url": "https://www.theguardian.com/world/rss"
-  },
-  {
-   "id": "f32",
-   "cat": "en",
-   "name": "The Guardian Business",
-   "url": "https://www.theguardian.com/business/rss"
-  },
-  {
    "id": "f33",
    "cat": "en",
    "name": "Al Jazeera",
@@ -236,20 +217,6 @@
    "cat": "sq",
    "name": "Telegrafi",
    "url": "https://telegrafi.com/feed/",
-   "r": "ks"
-  },
-  {
-   "id": "f37",
-   "cat": "sq",
-   "name": "Klan Kosova",
-   "url": "https://klankosova.tv/feed/",
-   "r": "ks"
-  },
-  {
-   "id": "f38",
-   "cat": "sq",
-   "name": "Indeksonline",
-   "url": "https://indeksonline.net/feed/",
    "r": "ks"
   },
   {
@@ -285,13 +252,6 @@
    "cat": "sq",
    "name": "ABC News Albania",
    "url": "https://abcnews.al/feed/",
-   "r": "al"
-  },
-  {
-   "id": "f44",
-   "cat": "sq",
-   "name": "Report TV",
-   "url": "https://report-tv.al/feed",
    "r": "al"
   },
   {
