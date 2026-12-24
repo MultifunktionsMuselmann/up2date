@@ -99,7 +99,7 @@ const FREE = /(^|\.)(tagesschau\.de|br\.de|dw\.com|zdfheute\.de|deutschlandfunk\
 const METER = /(^|\.)nytimes\.com$/;
 // Bei diesen Verlagen gilt: lässt sich ein Artikel nicht prüfen, wird er nicht gezeigt.
 const MIXED = /(^|\.)(ovb-online\.de|sueddeutsche\.de|spiegel\.de|handelsblatt\.com|ft\.com|marketwatch\.com)$/;
-const stat = {}, note = (h, k) => { (stat[h] ??= { frei: 0, abo: 0, blind: 0 })[k]++; };
+const dbg = {}, stat = {}, note = (h, k) => { (stat[h] ??= { frei: 0, abo: 0, blind: 0 })[k]++; };
 const MARK = /\bOVB\+|\bMerkur\+|\btz\+|\(S\+\)|CNBC Pro|nur für Abonnenten/i;
 // rosenheim24, chiemgau24, tz, Merkur und Schwesterportale nutzen stattdessen isPaywallContent / paywall:"hard".
 const PAYSIGN = /isAccessibleForFree["']?\s*:\s*["']?false|isPaywallContent["']?\s*:\s*["']?true|["']paywall["']\s*:\s*["']hard/i;
@@ -111,8 +111,9 @@ await pool(keep, 16, async i => {
   let v = old[i.link];
   if (v == null) {
     try { v = PAYSIGN.test((await get(i.link, 9000)).toString('utf8').replace(/\\"/g, '"')) ? 1 : 0; }
-    catch { nBlind++; note(u.hostname, 'blind'); if (MIXED.test(u.hostname)) i.paid = 1; return; }
+    catch (e) { nBlind++; note(u.hostname, 'blind'); (dbg[u.hostname + ' ' + e.message] ??= [0])[0]++; if (MIXED.test(u.hostname)) i.paid = 1; return; }
   }
+  if (/spiegel/.test(u.hostname) && Object.keys(dbg).filter(k => k.startsWith('S ')).length < 5) { try { const x = (await get(i.link, 9000)).toString('utf8'); dbg['S ' + i.link.slice(-50)] = [...x.matchAll(/isAccessibleForFree|paywall/gi)].slice(0, 6).map(m => x.slice(Math.max(0, m.index - 50), m.index + 70)); } catch {} }
   chk[i.link] = v; if (v) i.paid = 1;
   note(u.hostname, v ? 'abo' : 'frei');
 });
@@ -120,7 +121,7 @@ nPaid = keep.filter(i => i.paid).length;
 keep = keep.filter(i => !i.paid);
 await fs.writeFile(OUT + '/checked2.json', JSON.stringify(chk));
 console.log('Abo-Artikel entfernt:', nPaid, 'nicht prüfbar:', nBlind);
-await fs.writeFile(OUT + '/news.json', JSON.stringify({ t: Date.now(), paid: nPaid, blind: nBlind, stat, items: keep, feeds: cfg.feeds.map(f => ({ id: f.id, cat: f.cat, name: f.name, ...status[f.id] })) }));
+await fs.writeFile(OUT + '/news.json', JSON.stringify({ t: Date.now(), paid: nPaid, blind: nBlind, stat, dbg, items: keep, feeds: cfg.feeds.map(f => ({ id: f.id, cat: f.cat, name: f.name, ...status[f.id] })) }));
 console.log('Nachrichten:', keep.length, 'aus', Object.values(status).filter(s => s.ok).length, '/', cfg.feeds.length, 'Feeds');
 
 // ---------- Kurse ----------
