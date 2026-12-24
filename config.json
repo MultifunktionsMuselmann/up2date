@@ -89,7 +89,7 @@
    "id": "f14",
    "cat": "region",
    "name": "rosenheim24",
-   "url": "https://www.rosenheim24.de/rssfeed.rdf"
+   "url": "https://www.rosenheim24.de/rosenheim/rssfeed.rdf"
   },
   {
    "id": "f15",
@@ -205,15 +205,15 @@
   {
    "id": "f33",
    "cat": "sq",
-   "name": "Kallxo (Kosova)",
-   "url": "https://kallxo.com/feed/",
+   "name": "Kallxo (Google News)",
+   "url": "https://news.google.com/rss/search?hl=sq&gl=AL&ceid=AL:sq&q=site%3Akallxo.com%20when%3A2d",
    "r": "ks"
   },
   {
    "id": "f34",
    "cat": "sq",
-   "name": "Top Channel (Google News)",
-   "url": "https://news.google.com/rss/search?hl=sq&gl=AL&ceid=AL:sq&q=site%3Atop-channel.tv%20when%3A1d",
+   "name": "Google News: Tirana",
+   "url": "https://news.google.com/rss/search?hl=sq&gl=AL&ceid=AL:sq&q=Tiran%C3%AB%20when%3A1d",
    "r": "al"
   },
   {
@@ -755,7 +755,7 @@
   "NOVO-B.CO",
   "MC.PA",
   "NESN.SW",
-  "ROG.SW",
+  "RO.SW",
   "SHEL.L",
   "TSM"
  ]

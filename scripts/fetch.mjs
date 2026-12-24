@@ -85,7 +85,7 @@ const now = Date.now();
 if (Object.values(status).some(x => !x.ok)) for (const it of (await prev('news.json'))?.items || []) if (!seen.has(it.link)) seen.set(it.link, it);
 const items = [...seen.values()].filter(i => now - i.t < 2 * 864e5).sort((a, b) => b.t - a.t);
 const perCat = {};
-const keep = items.filter(i => (perCat[i.cat] = (perCat[i.cat] || 0) + 1) <= 150);
+const keep = items.filter(i => (perCat[i.cat + (i.r || '')] = (perCat[i.cat + (i.r || '')] || 0) + 1) <= (i.r ? 80 : 150));
 await fs.writeFile(OUT + '/news.json', JSON.stringify({ t: now, items: keep, feeds: cfg.feeds.map(f => ({ id: f.id, cat: f.cat, name: f.name, ...status[f.id] })) }));
 console.log('Nachrichten:', keep.length, 'aus', Object.values(status).filter(s => s.ok).length, '/', cfg.feeds.length, 'Feeds');
 
