@@ -342,11 +342,9 @@ body.lock{position:fixed;left:0;right:0;overflow:hidden}
 .panel input[type=password]{width:100%;min-height:44px;font-size:16px;background:rgba(118,118,128,.24);border:1px solid var(--line);border-radius:12px;padding:6px 12px}
 .panel .hint a{color:#64a9ff}
 .reg{padding:14px 18px}.reg h2{font-size:17px;margin:0 0 8px}
-.wx{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.wx{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .wx div{padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.06)}
 .wx b{display:block;font-size:24px;line-height:1.2}.wx small{color:var(--mute);font-size:13px}
-.reg details{border-top:1px solid var(--line);padding:9px 0;font-size:14.5px}.reg summary{cursor:pointer;font-weight:600}
-.reg details p{margin:6px 0 0;color:var(--mute);white-space:pre-line}
 .mf{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.mf button{min-height:36px;font-size:14px;padding:0 14px}.mf button.on{background:var(--blue);border-color:transparent}
 </style>
 </head>
@@ -411,7 +409,7 @@ body.lock{position:fixed;left:0;right:0;overflow:hidden}
     <label for="sNews">Als „sehr wichtig“ markieren</label>
     <select id="sNews"><option value="4">Viele</option><option value="6">Normal</option><option value="8">Nur Weltgeschehen</option><option value="99">Nie</option></select>
     <h2 style="margin-top:24px">Knopf lädt wirklich alles</h2>
-    <p class="hint" style="font-size:14px">Ohne Schlüssel holt „Aktualisieren“ überregionale Nachrichten, Verkehr und Wetter sofort. Rosenheim, Kosovo, Albanien und die Kurse kommen vom letzten Abruf bei GitHub. Mit Schlüssel startet der Knopf auch diesen Abruf neu, das dauert etwa eine Minute.</p>
+    <p class="hint" style="font-size:14px">Ohne Schlüssel holt „Aktualisieren“ tagesschau, Deutsche Welle und Wetter sofort. Rosenheim, Kosovo, Albanien und die Kurse kommen vom letzten Abruf bei GitHub. Mit Schlüssel startet der Knopf auch diesen Abruf neu, das dauert etwa eine Minute.</p>
     <label for="sTok">GitHub-Schlüssel (freiwillig)</label>
     <input type="password" id="sTok" autocomplete="off" placeholder="github_pat_…">
     <p class="hint">Anlegen: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com, neuer Schlüssel</a>. Nur das Repository up2date auswählen, bei „Actions“ Lesen und Schreiben erlauben, sonst nichts. Der Schlüssel bleibt in diesem Browser. Gib ihn niemandem weiter.</p>
@@ -435,7 +433,6 @@ let S=Object.assign({},DEF,ld('u2d.s',{}));
 let sent=ld('u2d.sent',{}), alerts=ld('u2d.alerts',[]), lastSeen=ld('u2d.seen',{});
 const items=new Map(), Q={};
 let MKT=[], feedsInfo=[], tab='top', chip='alle', chipSq='alle', newsReady=false, dataT=0, loadErr='', lastNewsT=0;
-const VK=/\b(stau|sperrung|gesperrt|unfall|verkehr|baustelle|s-bahn|mvg|u-bahn|tram|bahn|zug|meridian|brb|streik|a8|a93|a99|b15|umleitung|glätte|blitzer|ampel)\w*/i;
 const KW3=/(eilmeldung|\+\+\+|kriegserklärung|krieg\b|invasion|einmarsch|atomwaffe|nuklear|anschlag|terror|putsch|staatsstreich|erdbeben|tsunami|pandemie|leitzins|zinsentscheid|zinssenkung|zinserhöhung|crash|kurssturz|börsenbeben|rücktritt|regierungskrise|misstrauensvotum|neuwahl|notstand|waffenstillstand|zölle|staatspleite|bankenkrise|ausnahmezustand)/i;
 const KW1=/(ezb|fed\b|notenbank|lagarde|powell|inflation|rezession|nato|bundeskanzler|kanzler|sanktion|taiwan|russland|ukraine|iran|israel|china|opec|ölpreis|gaspreis|insolvenz|gewinnwarnung|übernahme|rekordhoch|allzeithoch|bundesregierung|dax)/i;
 const STOP=new Set('nicht diese dieser dieses einen einer eines nach über unter wieder heute gegen seine ihren ihrer werden wurde wurden sollen könnte zwischen mehr noch schon sowie damit dass deutschland'.split(' '));
@@ -458,13 +455,12 @@ function score(){
     a.n=srcs.size;
     const s=a.title+' '+a.desc;
     a.sc=(KW3.test(a.title)?4:KW3.test(s)?2:0)+(KW1.test(s)?1:0)+Math.min(a.n-1,6)*1.2+(a.cat==='region'?-2:0);
-    a.vk=a.cat==='region'&&VK.test(s);
   }
 }
 
 /* ---------- Daten laden (von GitHub Actions erzeugt) ---------- */
 async function getJSON(p){const r=await fetch(p+'?v='+Math.floor(Date.now()/5e3),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
-const LIVE=new Map();let mktT=0,liveT=0,busy=false,RG={wx:[],warn:null};
+const LIVE=new Map();let mktT=0,liveT=0,busy=false,RG={wx:[]};
 const mergeLive=()=>{for(const [k,i] of LIVE)if(Date.now()-i.t<1728e5){const o=items.get(k);if(!o)items.set(k,i);else if(!o.img&&i.img)o.img=i.img}};
 async function load(){
   try{
@@ -479,7 +475,7 @@ async function load(){
   renderStat();
 }
 /* Quellen, die der Browser direkt abrufen darf: sofort live */
-const DIRECT=[['welt','tagesschau Ausland','https://www.tagesschau.de/ausland/index~rss2.xml'],['de','tagesschau Inland','https://www.tagesschau.de/inland/index~rss2.xml'],['boerse','tagesschau Wirtschaft','https://www.tagesschau.de/wirtschaft/index~rss2.xml'],['welt','Deutsche Welle','https://rss.dw.com/rdf/rss-de-all'],['en','New York Times World','https://rss.nytimes.com/services/xml/rss/nyt/World.xml'],['en','MarketWatch','https://feeds.content.dowjones.io/public/rss/mw_topstories']];
+const DIRECT=[['welt','tagesschau Ausland','https://www.tagesschau.de/ausland/index~rss2.xml'],['de','tagesschau Inland','https://www.tagesschau.de/inland/index~rss2.xml'],['region','tagesschau Bayern','https://www.tagesschau.de/inland/regional/bayern/index~rss2.xml','by'],['boerse','tagesschau Wirtschaft','https://www.tagesschau.de/wirtschaft/index~rss2.xml'],['welt','Deutsche Welle','https://rss.dw.com/rdf/rss-de-all'],['en','DW English','https://rss.dw.com/xml/rss-en-world']];
 const grab=async(u,ms=12000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal,cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return await r.text()}finally{clearTimeout(t)}};
 const plain=h=>(new DOMParser().parseFromString(String(h||''),'text/html').body.textContent||'').replace(/\s+/g,' ').trim();
 function parseRss(x,cat,src){
@@ -496,24 +492,22 @@ function parseRss(x,cat,src){
 }
 async function live(){
   let ok=0;
-  await Promise.all(DIRECT.map(async([c,n,u])=>{try{const l=parseRss(await grab(u),c,n);if(l.length)ok++;for(const i of l)if(!items.has(i.link)&&!LIVE.has(i.link))LIVE.set(i.link,Object.assign(i,{fresh:newsReady}))}catch(e){}}));
+  await Promise.all(DIRECT.map(async([c,n,u,rg])=>{try{const l=parseRss(await grab(u),c,n);if(l.length)ok++;for(const i of l)if(!items.has(i.link)&&!LIVE.has(i.link))LIVE.set(i.link,Object.assign(i,{r:rg,fresh:newsReady}))}catch(e){}}));
   if(ok){liveT=Date.now();mergeLive();score();newsReady=true;renderNews()}
   renderStat();return ok;
 }
-/* Wetter und Autobahn rund um Rosenheim und München */
+/* Wetter in Rosenheim und München */
 const WC=c=>c===0?'klar':c<3?'heiter':c===3?'bedeckt':c<50?'Nebel':c<60?'Nieselregen':c<70?(c>65?'gefrierender Regen':'Regen'):c<80?'Schnee':c<83?'Schauer':c<87?'Schneeschauer':'Gewitter';
 async function regio(){
   await Promise.all([
-    grab('https://api.open-meteo.com/v1/forecast?latitude=47.856,48.137&longitude=12.129,11.575&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=Europe%2FBerlin').then(t=>{RG.wx=JSON.parse(t).map((w,i)=>({n:['Rosenheim','München'][i],t:w.current.temperature_2m,c:w.current.weather_code,hi:w.daily.temperature_2m_max[0],lo:w.daily.temperature_2m_min[0]}))}).catch(()=>{}),
-    Promise.all(['A8','A93','A94','A99'].map(a=>grab('https://verkehr.autobahn.de/o/autobahn/'+a+'/services/warning').then(t=>(JSON.parse(t).warning||[]).map(w=>({a,t:w.title,s:w.subtitle,d:(w.description||[]).join('\n').trim(),la:+w.coordinate?.lat,lo:+w.coordinate?.long}))).catch(()=>null)))
-      .then(l=>{const g=l.filter(Boolean);RG.warn=g.length?g.flat().filter(w=>w.la>47.5&&w.la<48.45&&w.lo>11.2&&w.lo<13.1):null})]);
+    grab('https://api.open-meteo.com/v1/forecast?latitude=47.856,48.137&longitude=12.129,11.575&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=Europe%2FBerlin').then(t=>{RG.wx=JSON.parse(t).map((w,i)=>({n:['Rosenheim','München'][i],t:w.current.temperature_2m,c:w.current.weather_code,hi:w.daily.temperature_2m_max[0],lo:w.daily.temperature_2m_min[0]}))}).catch(()=>{})]);
   renderReg();
 }
 function renderReg(){
   const on=tab==='region'&&mv==='news';$('boxReg').hidden=!on;if(!on)return;
   const r=n=>Math.round(n);
-  $('boxReg').innerHTML=(RG.wx.length?`<h2>Wetter</h2><div class="wx">${RG.wx.map(w=>`<div>${w.n}<b>${r(w.t)}°</b><small>${WC(w.c)}, ${r(w.lo)}° bis ${r(w.hi)}°</small></div>`).join('')}</div>`:'')+
-   `<h2>Autobahn A8, A93, A94, A99</h2>`+(RG.warn===null?'<p class="empty">Verkehrsmeldungen sind gerade nicht abrufbar.</p>':RG.warn.length?RG.warn.slice(0,12).map(w=>`<details><summary>${esc(w.t)}</summary><p>${esc([w.s,w.d].filter(Boolean).join('\n'))}</p></details>`).join(''):'<p class="empty">Keine Meldungen zwischen München, Rosenheim und der Grenze.</p>');
+  $('boxReg').hidden=!RG.wx.length;
+  $('boxReg').innerHTML=`<div class="wx">${RG.wx.map(w=>`<div>${w.n}<b>${r(w.t)}°</b><small>${WC(w.c)}, ${r(w.lo)}° bis ${r(w.hi)}°</small></div>`).join('')}</div>`;
 }
 /* Aktualisieren-Knopf */
 let toastT;function toast(m,keep){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);if(!keep)toastT=setTimeout(()=>{t.hidden=true},5000)}
@@ -958,7 +952,7 @@ function view(){
   if(tab==='top'){score();a=a.filter(i=>i.sc>=3&&Date.now()-i.t<36e6).sort((x,y)=>y.sc-x.sc||y.t-x.t);
     const seen=[];a=a.filter(i=>{if(seen.some(t=>{let c=0;for(const w of i.tk)if(t.has(w))c++;return c>=3}))return false;seen.push(i.tk);return true}).slice(0,40)}
   else{a=tab==='alle'?a:a.filter(i=>i.cat===tab);
-    if(tab==='region'&&chip!=='alle')a=a.filter(i=>chip==='verkehr'?i.vk:new RegExp(chip,'i').test(i.title+' '+i.desc+' '+i.src));
+    if(tab==='region'&&chip!=='alle')a=a.filter(i=>i.r===chip);
     if(tab==='sq'&&chipSq!=='alle')a=a.filter(i=>i.r===chipSq);
     a.sort((x,y)=>y.t-x.t);a=a.slice(0,120)}
   return a;
@@ -967,9 +961,9 @@ function renderNews(){
   const cnt=c=>c==='top'?'':[...items.values()].filter(i=>i.cat===c&&i.t>(lastSeen[c]||0)).length||'';
   $('tabs').innerHTML=CATS.map(([k,l])=>`<button data-t="${k}" class="${tab===k?'on':''}">${l}<span class="n">${cnt(k)}</span></button>`).join('');
   $('chips').hidden=tab!=='region'&&tab!=='sq';
-  const sq=tab==='sq',cc=sq?chipSq:chip;$('chips').innerHTML=(sq?[['alle','Alle'],['ks','Kosovo'],['al','Albanien']]:[['alle','Alle'],['verkehr','Verkehr'],['rosenheim','Rosenheim'],['münchen','München']]).map(([k,l])=>`<button data-c="${k}" class="${cc===k?'on':''}">${l}</button>`).join('');renderReg();
+  const sq=tab==='sq',cc=sq?chipSq:chip;$('chips').innerHTML=(sq?[['alle','Alle'],['ks','Kosovo'],['al','Albanien']]:[['alle','Alle'],['ro','Rosenheim'],['ch','Chiemgau'],['mu','München'],['by','Bayern']]).map(([k,l])=>`<button data-c="${k}" class="${cc===k?'on':''}">${l}</button>`).join('');renderReg();
   const a=view(), ls=lastSeen[tab]||0;
-  $('list').innerHTML=a.length?a.map(i=>`<li class="it${i.fresh?' fresh':''}${i.img&&safeUrl(i.img)?' pic':''}" data-c="${esc(i.cat)}"><div class="meta"><span class="src">${esc(i.src)}</span><span>${esc(ago(i.t))}</span>${i.sc>=+S.news&&i.sc<99?'<span class="tag hot">sehr wichtig</span>':i.n>2?`<span class="tag">${i.n} Quellen</span>`:''}${i.vk?'<span class="tag vk">Verkehr</span>':''}</div><a class="h" href="${esc(i.link)}" target="_blank" rel="noopener">${i.t>ls&&ls?'<span class="new"></span>':''}${esc(i.title)}</a>${i.desc&&i.desc!==i.title?`<p class="teaser">${esc(i.desc)}</p>`:''}${i.img&&safeUrl(i.img)?`<img src="${esc(i.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}</li>`).join('')
+  $('list').innerHTML=a.length?a.map(i=>`<li class="it${i.fresh?' fresh':''}${i.img&&safeUrl(i.img)?' pic':''}" data-c="${esc(i.cat)}"><div class="meta"><span class="src">${esc(i.src)}</span><span>${esc(ago(i.t))}</span>${i.sc>=+S.news&&i.sc<99?'<span class="tag hot">sehr wichtig</span>':i.n>2?`<span class="tag">${i.n} Quellen</span>`:''}</div><a class="h" href="${esc(i.link)}" target="_blank" rel="noopener">${i.t>ls&&ls?'<span class="new"></span>':''}${esc(i.title)}</a>${i.desc&&i.desc!==i.title?`<p class="teaser">${esc(i.desc)}</p>`:''}${i.img&&safeUrl(i.img)?`<img src="${esc(i.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}</li>`).join('')
     :`<li class="empty">${newsReady?'Hier gibt es gerade nichts. Prüfe die Quellen in den Einstellungen.':'Nachrichten werden geladen …'}</li>`;
   for(const i of items.values())i.fresh=false;
   updateBadge();
@@ -1024,10 +1018,10 @@ function renderTopK(){if(!MKT.length)return;const ms=TOPK.map(s=>MKT.find(m=>m.s
   const h=ms[0],q=Q[h.s]||{};
   $('mhero').innerHTML=`<button class="mhero" data-s="${esc(h.s)}"><div class="k">Markt heute${q.t?' · '+hm(q.t)+' Uhr':''}</div><div class="n">${esc(h.n)}</div><div class="px">${esc(fmt(q.px,h.d||2))}</div><span class="pill">${q.p!=null?(q.p>0?'▲ ':q.p<0?'▼ ':'')+esc(pctS(q.p)):'–'}</span><div class="sp">${spark(q.pts,q.pc)}</div></button>`;
   $('topk').innerHTML=ms.slice(1).map(m=>{const q=Q[m.s]||{};const c=q.p>0?'up':q.p<0?'dn':'';return `<button class="kc ${c}" data-s="${esc(m.s)}"><div class="n">${esc(m.n)}</div><div class="v">${esc(fmt(q.px,m.d||2))}</div><span class="p">${q.err?'!':esc(pctS(q.p))}</span>${spark(q.pts,q.pc)}</button>`}).join('')}
-const QA=[['welt','Welt','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>'],['de','Deutschland','<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'],['region','Region','<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'],['vk','Verkehr','<rect x="5" y="4" width="14" height="13" rx="3"/><path d="M5 11h14M8 20l1-3M16 20l-1-3"/><circle cx="8.5" cy="14" r=".6"/><circle cx="15.5" cy="14" r=".6"/>'],['en','English','<path d="M4 6h10M9 4v2M6 6c0 4 3 7 7 8M12 6c0 4-3 7-7 8"/><path d="M14 20l3.5-8 3.5 8M15 17.5h5"/>'],['sq','Kosovo','<path d="M12 3l2 4 4-1-2 4 3 2-4 1 1 4-4-2-4 2 1-4-4-1 3-2-2-4 4 1z"/>'],['boerse','Börse','<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'],['voc','Vokabeln','<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6M9 12h4"/>']];
+const QA=[['welt','Welt','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>'],['de','Deutschland','<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'],['region','Region','<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'],['en','English','<path d="M4 6h10M9 4v2M6 6c0 4 3 7 7 8M12 6c0 4-3 7-7 8"/><path d="M14 20l3.5-8 3.5 8M15 17.5h5"/>'],['sq','Kosovo','<path d="M12 3l2 4 4-1-2 4 3 2-4 1 1 4-4-2-4 2 1-4-4-1 3-2-2-4 4 1z"/>'],['boerse','Börse','<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'],['voc','Vokabeln','<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6M9 12h4"/>']];
 $('qa').innerHTML=QA.map(([k,l,ic])=>`<button data-q="${k}"><i class="c-${k==='boerse'?'region':k==='voc'?'en':k}"><svg viewBox="0 0 24 24">${ic}</svg></i>${l}</button>`).join('');
 $('qa').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const k=b.dataset.q;
-  if(k==='boerse'||k==='voc'){mv=k}else{mv='news';nsub=k==='vk'?'region':k;if(k==='vk')chip='verkehr';else if(k==='region')chip='alle';sv('u2d.nsub',nsub)}
+  if(k==='boerse'||k==='voc'){mv=k}else{mv='news';nsub=k;if(k==='region')chip='alle';sv('u2d.nsub',nsub)}
   sv('u2d.mv2',mv);applyMv(true)};
 $('mhero').onclick=e=>{const b=e.target.closest('[data-s]');if(b)openDetail(b.dataset.s)};
 const navClick=e=>{const b=e.target.closest('[data-m]');if(!b)return;mv=b.dataset.m;sv('u2d.mv2',mv);applyMv(true)};

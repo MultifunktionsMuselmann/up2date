@@ -82,11 +82,33 @@ await pool(cfg.feeds, 8, async f => {
 });
 const now = Date.now();
 // Fällt eine Quelle kurz aus, bleiben ihre Meldungen vom letzten Abruf stehen.
-if (Object.values(status).some(x => !x.ok)) for (const it of (await prev('news.json'))?.items || []) if (!seen.has(it.link)) seen.set(it.link, it);
+if (Object.values(status).some(x => !x.ok)) for (const it of (await prev('news.json'))?.items || []) if (!seen.has(it.link) && cfg.feeds.some(f => f.name === it.src && !status[f.id]?.ok)) seen.set(it.link, it);
 const items = [...seen.values()].filter(i => now - i.t < 2 * 864e5).sort((a, b) => b.t - a.t);
 const perCat = {};
-const keep = items.filter(i => (perCat[i.cat + (i.r || '')] = (perCat[i.cat + (i.r || '')] || 0) + 1) <= (i.r ? 80 : 150));
-await fs.writeFile(OUT + '/news.json', JSON.stringify({ t: now, items: keep, feeds: cfg.feeds.map(f => ({ id: f.id, cat: f.cat, name: f.name, ...status[f.id] })) }));
+let keep = items.filter(i => (perCat[i.cat + (i.r || '')] = (perCat[i.cat + (i.r || '')] || 0) + 1) <= (i.r ? 80 : 150));
+
+// ---------- Abo-Artikel aussortieren ----------
+// Verlage müssen Bezahlartikel für Suchmaschinen mit isAccessibleForFree=false kennzeichnen.
+const FREE = /(^|\.)(tagesschau\.de|br\.de|dw\.com|zdfheute\.de|deutschlandfunk\.de|bbc\.(com|co\.uk)|theguardian\.com|aljazeera\.com|npr\.org|google\.com)$/;
+const PAYHOST = /(^|\.)(ovb-online\.de|sueddeutsche\.de|spiegel\.de|zeit\.de|faz\.net|handelsblatt\.com|ft\.com|nytimes\.com|wsj\.com|marketwatch\.com|bild\.de|welt\.de)$/;
+const MARK = /\bOVB\+|\bMerkur\+|\btz\+|\(S\+\)|CNBC Pro|nur für Abonnenten/i;
+const old = (await prev('checked.json')) || {}, chk = {}, today = Date.now(); let nPaid = 0, nBlind = 0;
+await pool(keep, 16, async i => {
+  const u = new URL(i.link);
+  if (PAYHOST.test(u.hostname) || MARK.test(i.title + ' ' + i.desc) || /cnbc\.com\/(pro|investingclub)\//.test(i.link)) { i.paid = 1; return; }
+  if (FREE.test(u.hostname)) return;
+  let v = old[i.link];
+  if (v == null) {
+    try { v = /isAccessibleForFree["']?\s*:\s*["']?false/i.test((await get(i.link, 9000)).toString('utf8').replace(/\\"/g, '"')) ? 1 : 0; }
+    catch { nBlind++; return; }
+  }
+  chk[i.link] = v; if (v) i.paid = 1;
+});
+nPaid = keep.filter(i => i.paid).length;
+keep = keep.filter(i => !i.paid);
+await fs.writeFile(OUT + '/checked.json', JSON.stringify(chk));
+console.log('Abo-Artikel entfernt:', nPaid, 'nicht prüfbar:', nBlind);
+await fs.writeFile(OUT + '/news.json', JSON.stringify({ t: Date.now(), paid: nPaid, blind: nBlind, items: keep, feeds: cfg.feeds.map(f => ({ id: f.id, cat: f.cat, name: f.name, ...status[f.id] })) }));
 console.log('Nachrichten:', keep.length, 'aus', Object.values(status).filter(s => s.ok).length, '/', cfg.feeds.length, 'Feeds');
 
 // ---------- Kurse ----------
