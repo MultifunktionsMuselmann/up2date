@@ -267,13 +267,6 @@
    "name": "ABC News Albania",
    "url": "https://abcnews.al/feed/",
    "r": "al"
-  },
-  {
-   "id": "x1",
-   "cat": "sq",
-   "name": "Shqiptarja",
-   "url": "https://shqiptarja.com/feed",
-   "r": "al"
   }
  ],
  "markets": [
