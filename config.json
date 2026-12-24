@@ -212,8 +212,8 @@
   {
    "id": "f34",
    "cat": "sq",
-   "name": "Google News: Tirana",
-   "url": "https://news.google.com/rss/search?hl=sq&gl=AL&ceid=AL:sq&q=Tiran%C3%AB%20when%3A1d",
+   "name": "Vizion Plus (Shqipëri)",
+   "url": "https://www.vizionplus.tv/feed/",
    "r": "al"
   },
   {
@@ -260,6 +260,20 @@
    "cat": "region",
    "name": "Samerberger Nachrichten",
    "url": "https://www.samerbergernachrichten.de/feed/"
+  },
+  {
+   "id": "x0",
+   "cat": "sq",
+   "name": "ABC News Albania",
+   "url": "https://abcnews.al/feed/",
+   "r": "al"
+  },
+  {
+   "id": "x1",
+   "cat": "sq",
+   "name": "Shqiptarja",
+   "url": "https://shqiptarja.com/feed",
+   "r": "al"
   }
  ],
  "markets": [
