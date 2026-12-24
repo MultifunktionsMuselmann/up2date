@@ -1,22 +1,21 @@
 # up2date
 
-Nachrichten- und Börsen-App: Weltmärkte, Börse, Welt, Deutschland, Region Rosenheim/München (mit Verkehr), English und Shqip (Kosovo/Albanien), dazu tägliche Vokabeln mit Wiederholung.
+Nachrichten- und Börsen-App: Deutschland, Welt, Rosenheim und München, Kosovo und Albanien, englische Nachrichten, Weltbörsen von DAX und Dow Jones bis Nikkei und Hang Seng.
 
 **App öffnen:** https://multifunktionsmuselmann.github.io/up2date/
 
-Aufs iPhone: Link in Safari öffnen → Teilen → „Zum Home-Bildschirm“.
+Aufs iPhone: Link in Safari öffnen, auf Teilen tippen, dann „Zum Home-Bildschirm“.
 
-## So funktioniert es
+## So kommen neue Daten hinein
 
-- `.github/workflows/update.yml` läuft alle 10 Minuten bei GitHub (kostenlos), holt mit `scripts/fetch.mjs` alle Feeds und Kurse und veröffentlicht die Seite neu über GitHub Pages.
-- `index.html` ist die App. Sie lädt jede Minute die neuesten Daten nach.
-- Einstellungen (Watchlist, Vokabel-Fortschritt) bleiben im jeweiligen Browser gespeichert.
+- **Aktualisieren-Knopf:** holt tagesschau, Deutsche Welle, New York Times, MarketWatch, Autobahn-Meldungen und Wetter sofort direkt.
+- **GitHub im Hintergrund** (`.github/workflows/update.yml`): holt alle übrigen Quellen und die Kurse. Geplant ist alle 15 Minuten, GitHub startet oft später. Die App zeigt den Stand beim Öffnen und beim Druck auf den Knopf.
+- **Mit GitHub-Schlüssel** (App, Einstellungen): der Knopf startet auch diesen Abruf sofort, Dauer etwa eine Minute.
+
+Automatik abschalten: in `update.yml` die zwei Zeilen unter `schedule` samt `schedule:` löschen.
 
 ## Quellen oder Kurse ändern
 
-In `config.json`:
-- `feeds`: Nachrichtenquellen (`cat` ist der Tab: boerse, welt, de, region, en, sq).
-- `markets`: die Kurskacheln.
-- `extraSymbols`: Aktien, die du in die Watchlist aufnehmen kannst (Yahoo-Kürzel).
+In `config.json`: `feeds` (Nachrichten), `markets` (Kurse), `extraSymbols` (Aktien für die Watchlist, Yahoo-Kürzel).
 
-Hinweis: GitHub pausiert zeitgesteuerte Abläufe, wenn im Repository 60 Tage lang nichts passiert. Dann unter „Actions“ einmal auf „Enable workflow“ klicken.
+GitHub pausiert die Automatik nach 60 Tagen ohne Änderung im Repository. Dann unter „Actions“ auf „Enable workflow“ klicken.

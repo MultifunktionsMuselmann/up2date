@@ -1,5 +1,5 @@
 // Holt alle Nachrichten-Feeds und Kurse und schreibt sie als JSON nach site/data.
-// Läuft per GitHub Actions alle 10 Minuten (siehe .github/workflows/update.yml).
+// Läuft per GitHub Actions (siehe .github/workflows/update.yml).
 import { XMLParser } from 'fast-xml-parser';
 import fs from 'node:fs/promises';
 
@@ -34,6 +34,17 @@ const val = v => v == null ? '' : typeof v === 'object' ? (Array.isArray(v) ? va
 const arr = v => v == null ? [] : Array.isArray(v) ? v : [v];
 const safeUrl = u => /^https:\/\/[^\s'"`<>]+$/.test(u);
 
+function pic(el) {
+  const c = [];
+  for (const k of ['media:content', 'media:thumbnail', 'enclosure']) for (const m of [...arr(el[k]), ...arr(el['media:group']?.[k])])
+    if (m && typeof m === 'object' && !/^(video|audio)/.test(m['@_type'] || '')) c.push(m['@_url']);
+  const h = [val(el['content:encoded']), val(el.description), val(el.content)].map(unent).join(' ').match(/<img[^>]+src=["']([^"']+)/i);
+  if (h) c.push(h[1]);
+  const u = c.filter(Boolean).map(x => unent(String(x)).replace(/^http:/, 'https:')).find(x => safeUrl(x) && x.length < 500);
+  return u || undefined;
+}
+async function prev(name) { try { return JSON.parse((await get(cfg.site + '/data/' + name + '?t=' + Date.now(), 8000)).toString('utf8')); } catch { return null; } }
+
 const parser = new XMLParser({ ignoreAttributes: false, textNodeName: '#t', processEntities: false, htmlEntities: false, cdataPropName: false });
 
 function parseFeed(xml, feed) {
@@ -55,7 +66,7 @@ function parseFeed(xml, feed) {
     const t = Date.parse(val(el.pubDate) || val(el['dc:date']) || val(el.published) || val(el.updated)) || Date.now();
     let desc = feed.url.includes('news.google.com') ? '' : strip(val(el.description) || val(el.summary) || val(el['content:encoded']) || val(el.content));
     if (desc.length > 400) desc = desc.slice(0, 400).replace(/\s+\S*$/, '') + ' …';
-    out.push({ title, link, src, t: Math.min(t, Date.now()), desc, cat: feed.cat });
+    out.push({ title, link, src, t: Math.min(t, Date.now()), desc, cat: feed.cat, r: feed.r, img: pic(el) });
   }
   return out;
 }
@@ -70,6 +81,8 @@ await pool(cfg.feeds, 8, async f => {
   } catch (e) { status[f.id] = { ok: false, msg: String(e.message || e).slice(0, 80) }; }
 });
 const now = Date.now();
+// Fällt eine Quelle kurz aus, bleiben ihre Meldungen vom letzten Abruf stehen.
+if (Object.values(status).some(x => !x.ok)) for (const it of (await prev('news.json'))?.items || []) if (!seen.has(it.link)) seen.set(it.link, it);
 const items = [...seen.values()].filter(i => now - i.t < 2 * 864e5).sort((a, b) => b.t - a.t);
 const perCat = {};
 const keep = items.filter(i => (perCat[i.cat] = (perCat[i.cat] || 0) + 1) <= 150);
@@ -96,11 +109,15 @@ await pool(syms, 6, async s => {
     } catch (e) { q[s] = { s, err: String(e.message || e).slice(0, 60) }; }
   }
 });
+if (Object.values(q).some(x => x.err)) { const o = (await prev('markets.json'))?.q || {}; for (const s in q) if (q[s].err && o[s] && !o[s].err) q[s] = o[s]; }
 await fs.writeFile(OUT + '/markets.json', JSON.stringify({ t: Date.now(), q }));
 
 // ---------- Verlauf (1 Monat / 1 Jahr / 5 Jahre) für die Detailansicht ----------
-const hist = {};
-await pool(syms.filter(s => !q[s]?.err), 6, async s => {
+// Nur alle 6 Stunden neu, damit der Aktualisieren-Knopf schnell bleibt.
+const oldH = await prev('history.json');
+const reuse = oldH && Date.now() - oldH.t < 6 * 36e5 && Object.keys(oldH.h || {}).length >= syms.length * .8;
+const hist = reuse ? oldH.h : {};
+if (!reuse) await pool(syms.filter(s => !q[s]?.err), 6, async s => {
   const h = {};
   for (const [k, qs, max] of [['y', 'interval=1d&range=1y', 130], ['f', 'interval=1wk&range=5y', 130]]) {
     for (const host of ['query1', 'query2']) {
@@ -118,6 +135,6 @@ await pool(syms.filter(s => !q[s]?.err), 6, async s => {
   }
   if (h.y || h.f) hist[s] = h;
 });
-await fs.writeFile(OUT + '/history.json', JSON.stringify({ t: Date.now(), h: hist }));
+await fs.writeFile(OUT + '/history.json', JSON.stringify({ t: reuse ? oldH.t : Date.now(), h: hist }));
 console.log('Verlauf:', Object.keys(hist).length);
 console.log('Kurse:', Object.values(q).filter(x => !x.err).length, '/', syms.length);

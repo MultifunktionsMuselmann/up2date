@@ -185,49 +185,81 @@
    "id": "f30",
    "cat": "sq",
    "name": "Telegrafi (Kosova)",
-   "url": "https://telegrafi.com/feed/"
+   "url": "https://telegrafi.com/feed/",
+   "r": "ks"
   },
   {
    "id": "f31",
    "cat": "sq",
    "name": "Gazeta Express (Google News)",
-   "url": "https://news.google.com/rss/search?hl=sq&gl=AL&ceid=AL:sq&q=site%3Agazetaexpress.com%20when%3A1d"
+   "url": "https://news.google.com/rss/search?hl=sq&gl=AL&ceid=AL:sq&q=site%3Agazetaexpress.com%20when%3A1d",
+   "r": "ks"
   },
   {
    "id": "f32",
    "cat": "sq",
    "name": "Koha (Google News)",
-   "url": "https://news.google.com/rss/search?hl=sq&gl=AL&ceid=AL:sq&q=site%3Akoha.net%20when%3A1d"
+   "url": "https://news.google.com/rss/search?hl=sq&gl=AL&ceid=AL:sq&q=site%3Akoha.net%20when%3A1d",
+   "r": "ks"
   },
   {
    "id": "f33",
    "cat": "sq",
    "name": "Kallxo (Kosova)",
-   "url": "https://kallxo.com/feed/"
+   "url": "https://kallxo.com/feed/",
+   "r": "ks"
   },
   {
    "id": "f34",
    "cat": "sq",
    "name": "Top Channel (Google News)",
-   "url": "https://news.google.com/rss/search?hl=sq&gl=AL&ceid=AL:sq&q=site%3Atop-channel.tv%20when%3A1d"
+   "url": "https://news.google.com/rss/search?hl=sq&gl=AL&ceid=AL:sq&q=site%3Atop-channel.tv%20when%3A1d",
+   "r": "al"
   },
   {
    "id": "f35",
    "cat": "sq",
    "name": "BalkanWeb (Shqipëri)",
-   "url": "https://www.balkanweb.com/feed/"
+   "url": "https://www.balkanweb.com/feed/",
+   "r": "al"
   },
   {
    "id": "f36",
    "cat": "sq",
    "name": "Google News: Kosova",
-   "url": "https://news.google.com/rss/search?hl=sq&gl=AL&ceid=AL:sq&q=Kosova%20when%3A1d"
+   "url": "https://news.google.com/rss/search?hl=sq&gl=AL&ceid=AL:sq&q=Kosova%20when%3A1d",
+   "r": "ks"
   },
   {
    "id": "f37",
    "cat": "sq",
    "name": "Google News: Shqipëri",
-   "url": "https://news.google.com/rss/search?hl=sq&gl=AL&ceid=AL:sq&q=Shqip%C3%ABri%20when%3A1d"
+   "url": "https://news.google.com/rss/search?hl=sq&gl=AL&ceid=AL:sq&q=Shqip%C3%ABri%20when%3A1d",
+   "r": "al"
+  },
+  {
+   "id": "f38",
+   "cat": "en",
+   "name": "New York Times World",
+   "url": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml"
+  },
+  {
+   "id": "f39",
+   "cat": "welt",
+   "name": "Deutsche Welle",
+   "url": "https://rss.dw.com/rdf/rss-de-all"
+  },
+  {
+   "id": "f40",
+   "cat": "region",
+   "name": "Süddeutsche München",
+   "url": "https://rss.sueddeutsche.de/rss/Muenchen"
+  },
+  {
+   "id": "f41",
+   "cat": "region",
+   "name": "Samerberger Nachrichten",
+   "url": "https://www.samerbergernachrichten.de/feed/"
   }
  ],
  "markets": [
@@ -314,6 +346,51 @@
    ]
   },
   {
+   "g": "Europa",
+   "s": "^TECDAX",
+   "n": "TecDAX",
+   "lv": [
+    3,
+    5
+   ]
+  },
+  {
+   "g": "Europa",
+   "s": "^SDAXI",
+   "n": "SDAX",
+   "lv": [
+    3,
+    5
+   ]
+  },
+  {
+   "g": "Europa",
+   "s": "^ATX",
+   "n": "ATX Wien",
+   "lv": [
+    3,
+    5
+   ]
+  },
+  {
+   "g": "Europa",
+   "s": "^AEX",
+   "n": "AEX Amsterdam",
+   "lv": [
+    3,
+    5
+   ]
+  },
+  {
+   "g": "Europa",
+   "s": "XU100.IS",
+   "n": "BIST 100 Istanbul",
+   "lv": [
+    3,
+    5
+   ]
+  },
+  {
    "g": "Amerika",
    "s": "^DJI",
    "n": "Dow Jones",
@@ -385,6 +462,24 @@
    ]
   },
   {
+   "g": "Amerika",
+   "s": "^NDX",
+   "n": "Nasdaq 100",
+   "lv": [
+    3,
+    5
+   ]
+  },
+  {
+   "g": "Amerika",
+   "s": "^MXX",
+   "n": "IPC Mexiko",
+   "lv": [
+    3,
+    5
+   ]
+  },
+  {
    "g": "Asien und Pazifik",
    "s": "^N225",
    "n": "Nikkei 225",
@@ -444,6 +539,42 @@
    "n": "Taiex",
    "lv": [
     2.5,
+    5
+   ]
+  },
+  {
+   "g": "Asien und Pazifik",
+   "s": "399001.SZ",
+   "n": "Shenzhen",
+   "lv": [
+    3,
+    5
+   ]
+  },
+  {
+   "g": "Asien und Pazifik",
+   "s": "^BSESN",
+   "n": "Sensex Indien",
+   "lv": [
+    3,
+    5
+   ]
+  },
+  {
+   "g": "Asien und Pazifik",
+   "s": "^STI",
+   "n": "Straits Times Singapur",
+   "lv": [
+    3,
+    5
+   ]
+  },
+  {
+   "g": "Asien und Pazifik",
+   "s": "^JKSE",
+   "n": "Jakarta Composite",
+   "lv": [
+    3,
     5
    ]
   },
@@ -520,6 +651,52 @@
    "lv": [
     5,
     10
+   ]
+  },
+  {
+   "g": "Devisen, Zinsen, Rohstoffe, Krypto",
+   "s": "EURGBP=X",
+   "n": "EUR/GBP",
+   "lv": [
+    3,
+    5
+   ],
+   "d": 4
+  },
+  {
+   "g": "Devisen, Zinsen, Rohstoffe, Krypto",
+   "s": "EURJPY=X",
+   "n": "EUR/JPY",
+   "lv": [
+    3,
+    5
+   ]
+  },
+  {
+   "g": "Devisen, Zinsen, Rohstoffe, Krypto",
+   "s": "CL=F",
+   "n": "Öl WTI",
+   "lv": [
+    3,
+    5
+   ]
+  },
+  {
+   "g": "Devisen, Zinsen, Rohstoffe, Krypto",
+   "s": "HG=F",
+   "n": "Kupfer",
+   "lv": [
+    3,
+    5
+   ]
+  },
+  {
+   "g": "Devisen, Zinsen, Rohstoffe, Krypto",
+   "s": "ETH-EUR",
+   "n": "Ethereum",
+   "lv": [
+    3,
+    5
    ]
   }
  ],
