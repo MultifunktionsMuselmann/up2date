@@ -328,18 +328,6 @@
    "cat": "en",
    "name": "New York Times Business",
    "url": "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml"
-  },
-  {
-   "id": "v11",
-   "cat": "en",
-   "name": "Financial Times",
-   "url": "https://www.ft.com/markets?format=rss"
-  },
-  {
-   "id": "v12",
-   "cat": "en",
-   "name": "MarketWatch",
-   "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories"
   }
  ],
  "markets": [
