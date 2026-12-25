@@ -1,0 +1,12 @@
+name: Testdaten
+on: { push: { branches: [test-daten] } }
+permissions: { contents: write }
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for f in news markets; do curl -sf "https://multifunktionsmuselmann.github.io/up2date/data/$f.json?t=$(date +%s)" -o $f.test.json; done
+          git config user.name test; git config user.email test@users.noreply.github.com
+          git add *.test.json; git commit -qm "Testdaten [skip ci]"; git push -q
