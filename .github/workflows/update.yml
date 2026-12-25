@@ -25,7 +25,7 @@ jobs:
         with: { node-version: 22 }
       - run: npm ci --no-audit --no-fund
       - run: node scripts/fetch.mjs
-      - run: cp -r index.html manifest.webmanifest sw.js config.json icons site/
+      - run: cp -r index.html manifest.webmanifest sw.js config.json icons kurse-test.html site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
