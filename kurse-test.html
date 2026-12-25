@@ -1,18 +1,16 @@
 <!DOCTYPE html><html lang="de"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kurstest</title>
-<style>body{background:#000;color:#fff;font:15px system-ui;color-scheme:dark;margin:8px}.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.c{height:150px;border:1px solid #333;border-radius:20px;overflow:hidden;--tv-widget-positive-color:#30d158;--tv-widget-negative-color:#ff453a}</style>
-<div class="g"><div class="c"><tv-mini-chart symbol="CAPITALCOM:DE40" theme="dark" transparent></tv-mini-chart></div><div class="c"><tv-mini-chart symbol="OANDA:XAUUSD" theme="dark" transparent></tv-mini-chart></div></div>
-<div id="tt" style="height:260px"><tv-ticker-tape symbols="CAPITALCOM:DE40,OANDA:US30USD,OANDA:XAUUSD" direction="vertical" item-size="compact" theme="dark" transparent></tv-ticker-tape></div>
-<div id="q" style="height:3600px"></div>
-<script type="module" src="https://www.tradingview-widget.com/w/de/tv-mini-chart.js"></script>
-<script type="module" src="https://www.tradingview-widget.com/w/de/tv-ticker-tape.js"></script>
+<style>body{background:#000;color:#fff;font:15px system-ui;color-scheme:dark;margin:8px}iframe{color-scheme:light}.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.c{height:150px;border:1px solid #333;border-radius:20px;overflow:hidden;--tv-widget-positive-color:#30d158;--tv-widget-negative-color:#ff453a;--tv-widget-text-color:#fff}
+.h{height:170px;border-radius:26px;background:linear-gradient(200deg,#5e5ce6,#0a3cff 45%,#0b1c6b);--tv-widget-text-color:#fff;--tv-widget-price-text-color:#fff;--tv-widget-positive-color:#b8ffd0;--tv-widget-negative-color:#ffd0cc}</style>
+<pre id="log"></pre>
+<div class="h"><tv-mini-chart symbol="OANDA:DE30EUR" theme="dark" transparent></tv-mini-chart></div>
+<div class="g"><div class="c"><tv-mini-chart symbol="OANDA:US30USD" theme="dark" transparent></tv-mini-chart></div><div class="c"><tv-mini-chart symbol="OANDA:XAUUSD" theme="dark" transparent></tv-mini-chart></div></div>
+<div id="m" style="height:640px"></div><div id="s" style="height:200px"></div><div id="a" style="height:420px"></div>
 <script>
-const G={DE:['CAPITALCOM:DE40','OANDA:DE30EUR','PEPPERSTONE:GER40','FOREXCOM:GER40','ACTIVTRADES:GERMID50','SPREADEX:MDAX','IG:MDAX','CAPITALCOM:MDAX50','ACTIVTRADES:GERTEC30','SPREADEX:TDXP','IG:TECDAX','XETR:DAX','XETR:MDAX','XETR:TDXP'],
-EU:['OANDA:EU50EUR','CAPITALCOM:EU50','OANDA:UK100GBP','OANDA:FR40EUR','OANDA:CH20CHF','CAPITALCOM:SW20','CAPITALCOM:IT40','PEPPERSTONE:IT40','OANDA:ESPIXEUR','CAPITALCOM:SP35','OANDA:NL25EUR','CAPITALCOM:NL25','WBAG:ATX','BIST:XU100'],
-US:['OANDA:US30USD','OANDA:SPX500USD','OANDA:NAS100USD','NASDAQ:IXIC','OANDA:US2000USD','CAPITALCOM:VIX','PEPPERSTONE:CA60','BMFBOVESPA:IBOV','BMV:ME'],
-AS:['OANDA:JP225USD','CAPITALCOM:J225','OANDA:HK33HKD','CAPITALCOM:HK50','OANDA:CN50USD','SSE:000001','KRX:KOSPI','OANDA:IN50USD','NSE:NIFTY','OANDA:AU200AUD','OANDA:TWIXUSD','SZSE:399001','OANDA:SG30SGD','IDX:COMPOSITE'],
-FX:['OANDA:EURUSD','OANDA:EURCHF','OANDA:EURGBP','OANDA:EURJPY','TVC:US10Y','OANDA:XAUUSD','OANDA:XAGUSD','OANDA:BCOUSD','OANDA:WTICOUSD','OANDA:NATGASUSD','OANDA:XCUUSD','BITSTAMP:BTCEUR','BITSTAMP:ETHEUR'],
-AK:['GETTEX:SAP','GETTEX:RHM','GETTEX:ALV','GETTEX:P911','GETTEX:1COV','GETTEX:MOH','NASDAQ:AAPL','NASDAQ:NVDA','NYSE:JPM','NYSE:BRK.B','NASDAQ:ASML','NYSE:NVO','NYSE:SHEL','NYSE:TSM']};
-const s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js';s.async=true;
-s.textContent=JSON.stringify({width:'100%',height:3600,locale:'de_DE',colorTheme:'dark',isTransparent:true,showSymbolLogo:false,symbolsGroups:Object.entries(G).map(([n,l])=>({name:n,symbols:l.map(x=>({name:x,displayName:x}))}))});
-const c=document.createElement('div');c.className='tradingview-widget-container';c.style.height='100%';c.innerHTML='<div class="tradingview-widget-container__widget"></div>';c.append(s);document.getElementById('q').append(c);
+const L=document.getElementById('log');
+(async()=>{for(const l of ['de_DE','de-DE','en']){try{await import('https://www.tradingview-widget.com/w/'+l+'/tv-mini-chart.js');L.textContent+=l+' ok\n';break}catch(e){L.textContent+=l+' nein\n'}}})();
+document.addEventListener('tv-link-open',e=>{e.preventDefault();L.textContent+='Klick '+e.detail.context.symbol+'\n'});
+function W(id,name,cfg){const s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/embed-widget-'+name+'.js';s.async=true;s.textContent=JSON.stringify(cfg);const c=document.createElement('div');c.className='tradingview-widget-container';c.style.height='100%';c.innerHTML='<div class="tradingview-widget-container__widget"></div>';c.append(s);document.getElementById(id).append(c)}
+W('m','market-overview',{colorTheme:'dark',dateRange:'1D',showChart:true,locale:'de_DE',isTransparent:true,showSymbolLogo:false,showFloatingTooltip:false,width:'100%',height:'100%',plotLineColorGrowing:'#30d158',plotLineColorFalling:'#ff453a',belowLineFillColorGrowing:'rgba(48,209,88,.18)',belowLineFillColorFalling:'rgba(255,69,58,.18)',belowLineFillColorGrowingBottom:'rgba(48,209,88,0)',belowLineFillColorFallingBottom:'rgba(255,69,58,0)',gridLineColor:'rgba(255,255,255,.06)',scaleFontColor:'#98989f',symbolActiveColor:'rgba(10,132,255,.18)',tabs:[{title:'Europa',symbols:[{s:'OANDA:DE30EUR',d:'DAX'},{s:'ACTIVTRADES:GERMID50',d:'MDAX'},{s:'OANDA:EU50EUR',d:'Euro Stoxx 50'},{s:'OANDA:UK100GBP',d:'FTSE 100'}]},{title:'Asien',symbols:[{s:'OANDA:JP225USD',d:'Nikkei 225'},{s:'SZSE:399001',d:'Shenzhen'}]}]});
+W('s','mini-symbol-overview',{symbol:'OANDA:EU50EUR',width:'100%',height:'100%',locale:'de_DE',dateRange:'1D',colorTheme:'dark',isTransparent:true,autosize:true,largeChartUrl:''});
+W('a','symbol-overview',{symbols:[['DAX','OANDA:DE30EUR|1D']],chartOnly:false,width:'100%',height:'100%',locale:'de_DE',colorTheme:'dark',autosize:true,showVolume:false,hideDateRanges:false,scalePosition:'right',scaleMode:'Normal',fontSize:'11',valuesTracking:'1',changeMode:'price-and-percent',chartType:'area',isTransparent:true,backgroundColor:'rgba(0,0,0,0)',dateRanges:['1d|5','1m|60','12m|1D','60m|1W','all|1M']});
 </script></html>
