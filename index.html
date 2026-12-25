@@ -1048,7 +1048,19 @@ function renderTopK(){if(!MKT.length)return;const ms=TOPK.map(s=>MKT.find(m=>m.s
 const BR_AREAS=[['region','Region',3],['de','Deutschland',3],['en','World',3],['boerse','Börse',2],['sq','Kosovo & Albanien',3]];
 const BR_MK={mo:['^GDAXI','^DJI','^N225','^HSI'],ab:['^GDAXI','^STOXX50E','^DJI','GC=F']};
 const BR_UP=/\b(war|ceasefire|truce|killed|earthquake|election|sanctions|tariffs?|attack|president|prime minister|kurti|kuvendi\w*|qeveri\w*|zgjedhje\w*|polici\w*|aksident\w*|tërmet\w*|osmani|rama|berisha|feuerwehr|brand|polizei|landkreis|stadtrat|wall street|dax|ezb|fed)\b/i;
-const BR_DOWN=/(horoskop|yjet|lotto|quiz|gewinnspiel|podcast|anzeige\b|netflix|big brother|kreuzworträtsel|eqs-|ad-hoc|original-research|aktie im fokus|kursziel|belässt|rezept|promi|royals?\b|tv-programm|transferim)/i;
+const BR_DOWN=/(horoskop|yjet|das sind die|video\/newsfeed|lotto|quiz|gewinnspiel|podcast|anzeige\b|netflix|big brother|kreuzworträtsel|eqs-|ad-hoc|original-research|aktie im fokus|kursziel|belässt|rezept|promi|royals?\b|tv-programm|transferim)/i;
+const BR_FOREIGN=/(ukrain|russ|china|gaza|israel|iran|syrien|trump|\bus-|\busa\b|papst|nahost|taiwan|venezuela)/i;
+const BR_SQ=/(kosov|shqip|prishtin|tiran|gjakov|prizren|pej[ëa]|ferizaj|gjilan|mitrovic|durrës|vlor|shkod|elbasan|kurti|osmani|rama\b|berisha|kuvend|qeveri|vetëvendosje|ldk|pdk|\bspak\b)/i;
+// Feinabstimmung je Bereich, damit die Meldung wirklich dorthin gehört
+function briefFit(i){
+  const x=i.title+' '+(i.desc||'');
+  if(i.cat==='region')return i.r==='ro'?3:i.r==='ch'||i.r==='mu'?1.5:-2;
+  if(i.cat==='de')return (BR_FOREIGN.test(i.title)?-4:0)+(/tagesschau Inland/.test(i.src)?2:/ZDF|Deutschlandfunk/.test(i.src)?1:0);
+  if(i.cat==='en')return /BBC World|York/.test(i.src)?1.5:0;
+  if(i.cat==='boerse')return /tagesschau/.test(i.src)?2.5:/n-tv|Süddeutsche|Handelsblatt/.test(i.src)?1.5:/wallstreet|finanznachrichten/i.test(i.src)?-1.5:0;
+  if(i.cat==='sq')return BR_SQ.test(x)?3:-2;
+  return 0;
+}
 function edition(now=new Date()){
   const c=new Date(now),h=now.getHours();c.setMinutes(0,0,0);let e='ab';
   if(h>=20)c.setHours(20);else if(h>=8){c.setHours(8);e='mo'}else{c.setDate(c.getDate()-1);c.setHours(20)}
@@ -1060,7 +1072,7 @@ function briefPick(ed){
   const all=[...items.values()].filter(i=>i.t<=ed.cut&&i.t>ed.cut-864e5&&safeUrl(i.link)).map(i=>({i,k:toks(i.title)}));
   for(const a of all){const s=new Set([a.i.src]);for(const b of all){if(s.has(b.i.src))continue;let c=0;for(const w of a.k)if(b.k.has(w))c++;if(c>=3||(c>=2&&a.k.size<=5))s.add(b.i.src)}
     const x=a.i.title+' '+(a.i.desc||'');
-    a.v=(KW3.test(a.i.title)?3:0)+(KW1.test(x)?1:0)+(BR_UP.test(a.i.title)?1.5:0)-(BR_DOWN.test(x)?5:0)+Math.min(s.size-1,6)*1.2+(a.i.t>ed.cut-432e5?2:-1)+(a.i.r==='ro'?2.5:a.i.r==='ch'||a.i.r==='mu'?1:0)+(a.i.desc?.5:0)}
+    a.v=briefFit(a.i)+(a.i.cat==='sq'?0:(KW3.test(a.i.title)?3:0)+(KW1.test(x)?1:0))+(BR_UP.test(a.i.title)?1.5:0)-(BR_DOWN.test(x+' '+a.i.link)?5:0)+Math.min(s.size-1,6)*1.2+(a.i.t>ed.cut-432e5?2:-1)+(a.i.desc?.5:0)}
   all.sort((a,b)=>b.v-a.v||b.i.t-a.i.t);
   const used=[],out={};
   for(const [cat,,n] of BR_AREAS){const per={},res=[];
@@ -1072,15 +1084,15 @@ function briefPick(ed){
     out[cat]=res}
   return out;
 }
-let BR=ld('u2d.brief',null),brOpen=false,brKey=edition().key;
+let BR=ld('u2d.brief2',null),brOpen=false,brKey=edition().key;
 function buildBrief(){
   const ed=edition();
-  if(BR&&BR.key===ed.key&&BR.done){if(!BR.wx.length&&RG.wx.length){BR.wx=briefWx(ed);sv('u2d.brief',BR)}return}
+  if(BR&&BR.key===ed.key&&BR.done){if(!BR.wx.length&&RG.wx.length){BR.wx=briefWx(ed);sv('u2d.brief2',BR)}return}
   if(!newsReady)return;
   const p=briefPick(ed);if(!Object.values(p).some(l=>l.length))return;
   const mk=BR_MK[ed.e].map(s=>{const m=MKT.find(x=>x.s===s),q=Q[s];return m&&q&&q.px!=null?{s,n:m.n,px:q.px,p:q.p,t:q.t}:null}).filter(Boolean);
   // Fertig, sobald ein Abruf nach 08:00 bzw. 20:00 Uhr da ist. Danach bleibt das Briefing unverändert.
-  BR={key:ed.key,e:ed.e,cut:ed.cut,done:lastNewsT>=ed.cut&&liveT>0,dt:lastNewsT,p,mk,wx:briefWx(ed)};sv('u2d.brief',BR);
+  BR={key:ed.key,e:ed.e,cut:ed.cut,done:lastNewsT>=ed.cut&&liveT>0,dt:lastNewsT,p,mk,wx:briefWx(ed)};sv('u2d.brief2',BR);
 }
 function briefWx(ed){const d=new Date(ed.cut);if(ed.e==='ab')d.setDate(d.getDate()+1);const k=ymd(d);
   return RG.wx.map(w=>{const x=(w.days||[]).find(y=>y.d===k);return x&&{n:w.n,hi:x.hi,lo:x.lo,c:x.c}}).filter(Boolean)}
@@ -1098,7 +1110,7 @@ function renderBrief(){
     if(!brOpen)x+=`<ul class="bshort">${A.map(([c,l])=>`<li><span>${esc(l)}</span><a href="${esc(b.p[c][0].link)}" target="_blank" rel="noopener">${esc(b.p[c][0].title)}</a></li>`).join('')}</ul>`;
     else x+=A.map(([c,l])=>`<div class="bs"><h3>${esc(l)}</h3>${b.p[c].map(i=>`<a href="${esc(i.link)}" target="_blank" rel="noopener"><span>${esc(i.title)}</span>${i.desc&&i.desc!==i.title?`<small>${esc(i.desc)}</small>`:''}<em>${esc(i.src)}, ${hm(i.t)} Uhr</em></a>`).join('')}<button class="all" data-go="${c}">Mehr aus ${esc(l)}</button></div>`).join('');
     const dt=new Date(b.dt);
-    x+=`<div class="bf"><button class="pri" id="brTog" aria-expanded="${brOpen}">${brOpen?'Weniger anzeigen':'Ganzes Briefing lesen'}</button><p>${b.done?'':`Region, Börse und Kosovo sind von ${dayW(b.dt)}, ${hm(dt)} Uhr. `}Nächstes Briefing ${mo?'heute um 20:00':new Date().getHours()>=20?'morgen um 08:00':'heute um 08:00'} Uhr.</p></div>`;
+    x+=`<div class="bf"><button class="pri" id="brTog" aria-expanded="${brOpen}">${brOpen?'Weniger anzeigen':'Ganzes Briefing lesen'}</button><p>${b.dt>=b.cut?'':`Region, Börse und Kosovo sind von ${dayW(b.dt)}, ${hm(dt)} Uhr. `}Nächstes Briefing ${mo?'heute um 20:00':new Date().getHours()>=20?'morgen um 08:00':'heute um 08:00'} Uhr.</p></div>`;
   }
   if(box._h!==x){box.innerHTML=x;box._h=x}
 }
