@@ -142,13 +142,6 @@
    "r": "mu"
   },
   {
-   "id": "f23",
-   "cat": "region",
-   "name": "muenchen.de",
-   "url": "https://news.google.com/rss/search?hl=de&gl=DE&ceid=DE:de&q=site%3Amuenchen.de%20when%3A3d",
-   "r": "mu"
-  },
-  {
    "id": "f24",
    "cat": "region",
    "name": "münchen.tv",
@@ -167,13 +160,6 @@
    "cat": "region",
    "name": "tagesschau Bayern",
    "url": "https://www.tagesschau.de/inland/regional/bayern/index~rss2.xml",
-   "r": "by"
-  },
-  {
-   "id": "f27",
-   "cat": "region",
-   "name": "BR Oberbayern",
-   "url": "https://news.google.com/rss/search?hl=de&gl=DE&ceid=DE:de&q=site%3Abr.de%20Oberbayern%20when%3A2d",
    "r": "by"
   },
   {

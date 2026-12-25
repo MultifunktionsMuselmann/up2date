@@ -47,6 +47,16 @@ async function prev(name) { try { return JSON.parse((await get(cfg.site + '/data
 
 const parser = new XMLParser({ ignoreAttributes: false, textNodeName: '#t', processEntities: false, htmlEntities: false, cdataPropName: false });
 
+const EN = /\b(the|of|and|with|for|after|are|was|were|from|to|by|that|it|its|his|her|will|has|have|not|who|new|says|over|against|at|in|on|is|people|killed|up|can|during|wishes|let|us)\b/gi;
+const SQ = /[ëç]|(^|\s)(e|i|të|në|me|nga|për|dhe|do|një|se|u|ka|nuk|pas|si|janë|po|ja|kundër|de|drejt|ndaj|mbi)(\s|$)/i;
+function goodTitle(title, feed) {
+  // Google liefert auch Programm- und Übersichtsseiten: nur richtige Überschriften behalten.
+  if (feed.url.includes('news.google.com') && title.split(/\s+/).filter(w => /\p{L}{2,}/u.test(w)).length < 4) return false;
+  if (feed.name === 'münchen.tv' && /^(türchen|münchen heute|das wetter|heimatgschichtn|m94|medien)/i.test(title)) return false;
+  // Kosovo und Albanien nur auf Albanisch: englische Ausgaben derselben Seiten weglassen.
+  if (feed.cat === 'sq' && ((title.match(EN) || []).length > 1 || (!SQ.test(title) && title.split(/\s+/).length > 4))) return false;
+  return true;
+}
 function parseFeed(xml, feed) {
   const d = parser.parse(xml);
   const raw = [...arr(d?.rss?.channel?.item), ...arr(d?.['rdf:RDF']?.item), ...arr(d?.feed?.entry)];
@@ -66,11 +76,12 @@ function parseFeed(xml, feed) {
     const t = Date.parse(val(el.pubDate) || val(el['dc:date']) || val(el.published) || val(el.updated)) || Date.now();
     let desc = feed.url.includes('news.google.com') ? '' : strip(val(el.description) || val(el.summary) || val(el['content:encoded']) || val(el.content));
     if (desc.length > 400) desc = desc.slice(0, 400).replace(/\s+\S*$/, '') + ' …';
-    // Kosovo und Albanien nur auf Albanisch: englische Ausgaben derselben Seiten weglassen.
-    if (feed.cat === 'sq') { const en = (title.match(/\b(the|of|and|with|for|after|are|was|were|from|to|by|that|it|its|his|her|will|has|have|not|who|new|says|over|against)\b/gi) || []).length; if (en > 1 || (en === 1 && !/[ëç]/i.test(title))) continue; }
+    if (!goodTitle(title, feed)) continue;
     // BR24 mischt Bayern mit Welt und Sport: nur Bayern-Meldungen gehören zur Region.
     let cat = feed.cat, r = feed.r;
     if (feed.name === 'BR24' && !/br\.de\/nachrichten\/bayern\//.test(link)) { if (/\/(sport|netzwelt|kultur)\//.test(link)) continue; cat = 'de'; r = undefined; }
+    // Auslandsmeldungen aus gemischten Feeds gehören zu Welt.
+    if (cat === 'de' && /\/(ausland|ukraine)\//.test(link)) cat = 'welt';
     out.push({ title, link, src, t: Math.min(t, Date.now()), desc, cat, r, img: pic(el) });
   }
   return out;
@@ -86,8 +97,14 @@ await pool(cfg.feeds, 8, async f => {
   } catch (e) { status[f.id] = { ok: false, msg: String(e.message || e).slice(0, 80) }; }
 });
 const now = Date.now();
-// Fällt eine Quelle kurz aus, bleiben ihre Meldungen vom letzten Abruf stehen.
-if (Object.values(status).some(x => !x.ok)) for (const it of (await prev('news.json'))?.items || []) if (!seen.has(it.link) && cfg.feeds.some(f => f.name === it.src && !status[f.id]?.ok)) seen.set(it.link, it);
+// Meldungen sammeln: Manche Quellen führen nur die letzten ein bis zwei Stunden, GitHub ruft aber oft seltener ab.
+for (const it of (await prev('news.json'))?.items || []) {
+  const f = cfg.feeds.find(x => x.name === it.src) || (/news\.google/.test(it.link) && cfg.feeds.find(x => x.url.includes('news.google') && x.r === it.r && it.src.toLowerCase().includes(x.name.toLowerCase().split(' ')[0])));
+  if (!f || !goodTitle(it.title, f)) continue;
+  const o = seen.get(it.link);
+  if (!o) seen.set(it.link, it);
+  else if (it.src === 'Deutschlandfunk') o.t = Math.min(o.t, it.t); // Feed ohne echte Uhrzeit
+}
 let items = [...seen.values()].filter(i => now - i.t < 2 * 864e5).sort((a, b) => b.t - a.t);
 // Gleiche Überschrift bei Schwesterportalen nur einmal zeigen (Reihenfolge aus config.json entscheidet).
 const rank = i => { const n = cfg.feeds.findIndex(f => f.name === i.src); return n < 0 ? 999 : n; }, best = new Map();
@@ -95,7 +112,7 @@ const key = i => i.cat + '|' + i.title.toLowerCase().replace(/[^\p{L}\p{N}]/gu, 
 for (const i of items) { const o = best.get(key(i)); if (!o || rank(i) < rank(o)) best.set(key(i), i); }
 items = items.filter(i => best.get(key(i)) === i);
 const perCat = {};
-let keep = items.filter(i => (perCat[i.cat + (i.r || '')] = (perCat[i.cat + (i.r || '')] || 0) + 1) <= (i.r ? 80 : 150));
+let keep = items.filter(i => (perCat[i.cat + (i.r || '')] = (perCat[i.cat + (i.r || '')] || 0) + 1) <= (i.r ? 100 : 150));
 
 // ---------- Abo-Artikel aussortieren ----------
 // Verlage müssen Bezahlartikel für Suchmaschinen mit isAccessibleForFree=false kennzeichnen.

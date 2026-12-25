@@ -185,7 +185,7 @@ body[data-mv=news] .more{display:flex;flex-wrap:wrap;gap:8px}
  .bbar button.on{color:var(--blue);background:rgba(255,255,255,.1)}
  .cols{display:flex;flex-direction:column;align-items:stretch;gap:14px;padding:0}
  aside{display:contents}
- #boxTop{order:-3}#boxBrief{order:-2}#boxWl{order:-1}#boxAl{order:2}
+ #boxBrief{order:-3}#boxTop{order:-2}#boxWl{order:-1}#boxAl{order:2}
  .news{padding:4px 14px 2px}
  body[data-mv=news] .more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
  .more button{padding:0 6px;border-radius:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -341,34 +341,43 @@ body.lock{position:fixed;left:0;right:0;overflow:hidden}
 
 /* Briefing */
 .brief{padding:18px 18px 14px;overflow:hidden}
-.brief[data-e=mo]{background:radial-gradient(110% 90% at 100% 0%,rgba(255,159,10,.30),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.035))}
-.brief[data-e=ab]{background:radial-gradient(110% 90% at 100% 0%,rgba(94,92,230,.45),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.035))}
+.brief{border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* Morgen: Sonnenaufgang mit dunkler Schrift, Abend: Nachthimmel mit heller Schrift */
+.brief[data-e=mo]{--bi:#2e1400;--bm:rgba(46,20,0,.80);--bl:rgba(46,20,0,.20);--bc:rgba(255,255,255,.46);--bu:#075324;--bd:#9b0016;color:var(--bi);
+ background:radial-gradient(420px 300px at 88% 0,#fff3b8 0,rgba(255,226,120,.85) 22%,rgba(255,214,90,0) 70%),linear-gradient(200deg,#ffd257 0,#ffb13d 30%,#ff9440 62%,#ff7d4d 100%);
+ box-shadow:0 16px 44px rgba(255,140,50,.28),inset 0 1px 0 rgba(255,255,255,.55)}
+.brief[data-e=ab]{--bi:#f4f2ff;--bm:rgba(226,222,255,.78);--bl:rgba(200,190,255,.20);--bc:rgba(10,8,40,.42);--bu:#4be37a;--bd:#ff8a83;color:var(--bi);
+ background:radial-gradient(1.5px 1.5px at 72% 16px,#fff,transparent),radial-gradient(2px 2px at 79% 34px,#fff,transparent),radial-gradient(1.5px 1.5px at 84% 18px,#fff,transparent),radial-gradient(1.5px 1.5px at 88% 60px,#fff,transparent),radial-gradient(2px 2px at 91% 38px,#fff,transparent),radial-gradient(1.5px 1.5px at 95% 22px,#fff,transparent),radial-gradient(1.5px 1.5px at 96% 68px,#fff,transparent),
+ radial-gradient(520px 360px at 100% 0,rgba(140,80,235,.60),transparent 72%),linear-gradient(200deg,#3a1f86 0,#221a6b 38%,#121a52 72%,#0c1440 100%);
+ box-shadow:0 16px 44px rgba(70,40,190,.38),inset 0 1px 0 rgba(255,255,255,.22)}
 .bh{display:flex;align-items:center;gap:12px}
-.bh i{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--g-amber)}
-.brief[data-e=ab] .bh i{background:var(--g-violet)}
-.bh svg{width:23px;height:23px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.brief[data-e=mo] .bh svg{stroke:#3a2400}
+.bh i{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--bc)}
+.bh svg{width:23px;height:23px;fill:none;stroke:var(--bi);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .bh h2{font:700 22px/1.2 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.02em;margin:0}
-.bh span{display:block;font-size:13px;color:var(--mute)}
+.bh span{display:block;font-size:13px;color:var(--bm)}
 .bwx{margin:14px 0 0;font-size:15.5px;line-height:1.5}
 .bmk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 4px}
-.bmk button{display:block;text-align:left;border-radius:14px;min-height:0;padding:9px 11px;background:rgba(0,0,0,.24);border-color:var(--line);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-.bmk span{display:block;font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bmk button{display:block;text-align:left;border-radius:14px;min-height:0;padding:9px 11px;background:var(--bc);border-color:var(--bl);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.bmk span{display:block;font-size:12.5px;color:var(--bm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bmk b{font-size:15.5px;font-weight:700;font-variant-numeric:tabular-nums}
-.bs{border-top:1px solid var(--line);padding:12px 0 2px;margin-top:10px}
-.bs h3{margin:0 0 4px;font:600 13.5px/1.3 -apple-system,Inter,sans-serif;color:#8fc1ff}
+.bs{border-top:1px solid var(--bl);padding:12px 0 2px;margin-top:10px}
+.bs h3{margin:0 0 4px;font:600 13.5px/1.3 -apple-system,Inter,sans-serif;color:var(--bm)}
 .bs a{display:block;padding:7px 0;text-decoration:none;font:600 16px/1.35 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.01em}
-.bs a:hover>span{text-decoration:underline;text-decoration-color:var(--blue)}
-.bs a small{display:block;font:400 14px/1.45 -apple-system,Inter,sans-serif;letter-spacing:0;color:var(--mute);margin-top:2px}
-.bs a em{font:400 12.5px/1.4 -apple-system,Inter,sans-serif;font-style:normal;color:var(--mute);letter-spacing:0;white-space:nowrap}
+.bs a:hover>span{text-decoration:underline;text-decoration-color:currentColor}
+.bs a small{display:block;font:400 14px/1.45 -apple-system,Inter,sans-serif;letter-spacing:0;color:var(--bm);margin-top:2px}
+.bs a em{font:400 12.5px/1.4 -apple-system,Inter,sans-serif;font-style:normal;color:var(--bm);letter-spacing:0;white-space:nowrap}
 .bs .all{min-height:34px;font-size:13.5px;padding:0 14px;margin:4px 0 8px}
-.bshort{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--line)}
-.bshort li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.bshort span{font-size:13px;color:#8fc1ff;font-weight:600}
+.bshort{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--bl)}
+.bshort li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--bl);align-items:baseline}
+.bshort span{font-size:13px;color:var(--bm);font-weight:600}
 .bshort a{text-decoration:none;font:600 15.5px/1.35 -apple-system,"SF Pro Display",Inter,sans-serif}
-.bshort a:hover{text-decoration:underline;text-decoration-color:var(--blue)}
+.bshort a:hover{text-decoration:underline;text-decoration-color:currentColor}
 .bf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px}
-.bf p{margin:0;font-size:12.5px;color:var(--mute);flex:1 1 200px}
+.bf p{margin:0;font-size:12.5px;color:var(--bm);flex:1 1 200px}
+.brief a{color:var(--bi)}.bmk button{color:var(--bi)}.bmk .up{color:var(--bu)}.bmk .dn{color:var(--bd)}
+.brief .bf .pri,.brief .all{background:var(--bi);border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.brief .bf .pri{color:#fff}.brief .all{background:var(--bc);color:var(--bi);font-weight:600}
+.brief[data-e=ab] .bf .pri{color:#1c1660}.brief :focus-visible{outline-color:var(--bi)}
 .lh{font:700 20px/1.2 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.01em;margin:8px 0 0}
 @media(max-width:700px){.bmk{grid-template-columns:repeat(2,minmax(0,1fr))}.bshort li{grid-template-columns:minmax(0,1fr);gap:2px}}
 </style>
@@ -391,8 +400,8 @@ body.lock{position:fixed;left:0;right:0;overflow:hidden}
   </section>
   <section id="tiles"></section>
   <div class="cols">
-    <section class="topk" id="boxTop"><div id="mhero"></div><div class="kgrid" id="topk"></div></section>
     <section class="glass brief" id="boxBrief" aria-live="off"></section>
+    <section class="topk" id="boxTop"><div id="mhero"></div><div class="kgrid" id="topk"></div></section>
     <section class="more" id="more"></section>
     <section class="glass reg" id="boxReg" hidden></section>
     <div class="news glass">
@@ -1049,18 +1058,20 @@ const BR_AREAS=[['region','Region',3],['de','Deutschland',3],['en','World',3],['
 const BR_MK={mo:['^GDAXI','^DJI','^N225','^HSI'],ab:['^GDAXI','^STOXX50E','^DJI','GC=F']};
 const BR_UP=/\b(war|ceasefire|truce|killed|earthquake|election|sanctions|tariffs?|attack|president|prime minister|kurti|kuvendi\w*|qeveri\w*|zgjedhje\w*|polici\w*|aksident\w*|tërmet\w*|osmani|rama|berisha|feuerwehr|brand|polizei|landkreis|stadtrat|wall street|dax|ezb|fed)\b/i;
 const BR_DOWN=/(horoskop|yjet|das sind die|video\/newsfeed|lotto|quiz|gewinnspiel|podcast|anzeige\b|netflix|big brother|kreuzworträtsel|eqs-|ad-hoc|original-research|aktie im fokus|kursziel|belässt|rezept|promi|royals?\b|tv-programm|transferim)/i;
-const BR_FOREIGN=/(ukrain|russ|china|gaza|israel|iran|syrien|trump|\bus-|\busa\b|papst|nahost|taiwan|venezuela)/i;
-const BR_SQ=/(kosov|shqip|prishtin|tiran|gjakov|prizren|pej[ëa]|ferizaj|gjilan|mitrovic|durrës|vlor|shkod|elbasan|kurti|osmani|rama\b|berisha|kuvend|qeveri|vetëvendosje|ldk|pdk|\bspak\b)/i;
-const BR_LOC=/(unfall|brand|feuer|polizei|gericht|prozess|festnahme|festgenommen|vermisst|klinik|krankenhaus|bürgermeister|stadtrat|schule|insolvenz|unwetter|schnee|hochwasser|verletzt|tote|bahnhof|wohnung|baustelle|starbulls|christkindlmarkt)/i;
-const BR_CLUB=/(lädt ein|einladung|laden ein|veranstaltung|termine|dank an|ehrung|jahreshauptversammlung|spende|konzert|ausstellung|tipps?\b|rückblick)/i;
+const BR_FOREIGN=/(ukrain|russ|china|gaza|israel|iran|syrien|trump|hegseth|\bus-|\busa\b|papst|petersdom|nahost|taiwan|venezuela|bolivien|portugal|kuba)/i;
+const BR_SQ=/(kosov|shqip|prishtin|tiran|gjakov|prizren|pej[ëa]|ferizaj|gjilan|mitrovic|rahovec|podujev|durrës|vlor|shkod|elbasan|kurti|osmani|haradinaj|rama\b|berisha|kuvend|qeveri|vetëvendosje|ldk|pdk|\bspak\b|kfor|mërgimtar)/i;
+const BR_SQUP=/(polici|aksident|ligj|gjykat|prokuror|buxhet|zgjedh|president|ministr|kufi|tatim|çmim|pension|hetim|arrest|vrasj|zjarr)/i;
+const BR_SQDOWN=/(kardashian|këngëtar|rrobave|truk|barcelon|salah|madrid|champions|premier league|bbvk|georgina|recet|film|aktor|model|messi|ronaldo|futboll|dashuri|telefon|si aktivizohet|surpriz)/i;
+const BR_LOC=/(unfall|brand|feuer|polizei|gericht|prozess|festnahme|festgenommen|vermisst|klinik|krankenhaus|bürgermeister|stadtrat|schule|insolvenz|unwetter|hochwasser|verletzt|förderung|sperrung|streik|starbulls|bahn\b|warnung)/i;
+const BR_CLUB=/(lädt ein|einladung|laden ein|veranstaltung|termine|dank an|ehrung|jahreshauptversammlung|konzert|ausstellung|tipps?\b|rückblick|nur wenige|interview|podcast)/i;
 // Feinabstimmung je Bereich, damit die Meldung wirklich dorthin gehört
 function briefFit(i){
-  const x=i.title+' '+(i.desc||'');
-  if(i.cat==='region')return (i.r==='ro'?2.5:i.r==='ch'||i.r==='mu'?1.5:-2)+(BR_LOC.test(i.title)?2.5:0)-(BR_CLUB.test(i.title)?3:0)-(/Samerberger/.test(i.src)?1:0);
-  if(i.cat==='de')return (BR_FOREIGN.test(x)?-7:0)+(/tagesschau Inland/.test(i.src)?2:/ZDF|Deutschlandfunk/.test(i.src)?1:0);
+  const x=i.title+' '+(i.desc||''),p=i.link.replace('deutschland-welt','');
+  if(i.cat==='region')return (i.r==='ro'?2.5:i.r==='ch'||i.r==='mu'?1.5:.5)+(BR_LOC.test(i.title)?2.5:0)-(BR_CLUB.test(i.title)?3:0)-(/Samerberger/.test(i.src)?1:0);
+  if(i.cat==='de')return (BR_FOREIGN.test(x)?-7:0)-(/\/(sport|gesundheit|leute|ratgeber|unterhaltung|digital|mobilitaet|reise|leben|heim-garten|kolumne|video)[\/-]/.test(p)?8:0)+(/(inland|innenpolitik|deutschland)[\/-]/.test(p)?3:0)+(/tagesschau|ZDF|Deutschlandfunk/.test(i.src)?1:0);
   if(i.cat==='en')return /BBC World|York/.test(i.src)?1.5:0;
   if(i.cat==='boerse')return /tagesschau/.test(i.src)?2.5:/n-tv|Süddeutsche|Handelsblatt/.test(i.src)?1.5:/wallstreet|finanznachrichten/i.test(i.src)?-1.5:0;
-  if(i.cat==='sq')return BR_SQ.test(x)?3:-2;
+  if(i.cat==='sq')return (BR_SQ.test(x)?3:-2)+(BR_SQUP.test(i.title)?2:0)-(BR_SQDOWN.test(x)?6:0);
   return 0;
 }
 function edition(now=new Date()){
@@ -1074,11 +1085,11 @@ function briefPick(ed){
   const all=[...items.values()].filter(i=>i.t<=ed.cut&&i.t>ed.cut-864e5&&safeUrl(i.link)).map(i=>({i,k:toks(i.title)}));
   for(const a of all){const s=new Set([a.i.src]);for(const b of all){if(s.has(b.i.src))continue;let c=0;for(const w of a.k)if(b.k.has(w))c++;if(c>=3||(c>=2&&a.k.size<=5))s.add(b.i.src)}
     const x=a.i.title+' '+(a.i.desc||'');
-    a.v=briefFit(a.i)+(a.i.cat==='sq'?0:(KW3.test(a.i.title)?3:0)+(KW1.test(x)?1:0))+(BR_UP.test(a.i.title)?1.5:0)-(BR_DOWN.test(x+' '+a.i.link)?5:0)+Math.min(s.size-1,6)*1.2+(a.i.t>ed.cut-432e5?2:-1)+(a.i.desc?.5:0)}
+    a.v=briefFit(a.i)+(a.i.cat==='sq'||a.i.cat==='region'?0:(KW3.test(a.i.title)?3:0)+(KW1.test(x)?1:0))+(BR_UP.test(a.i.title)?1.5:0)-(BR_DOWN.test(x+' '+a.i.link)?5:0)+Math.min(s.size-1,6)*1.2+(a.i.t>ed.cut-432e5?(a.i.cat==='region'?1:2):(a.i.cat==='region'?0:-1))+(a.i.desc?.5:0)}
   all.sort((a,b)=>b.v-a.v||b.i.t-a.i.t);
   const used=[],out={};
   for(const [cat,,n] of BR_AREAS){const per={},res=[];
-    for(const a of all){if(res.length>=n)break;
+    for(const a of all){if(res.length>=n||(a.v<0&&res.length))break;
       if(a.i.cat!==cat||(per[a.i.src]||0)>=(cat==='de'||cat==='en'?1:2)||(cat==='en'&&/CNBC|Business/.test(a.i.src)))continue;
       if(cat==='sq'&&res.length===2&&res.every(r=>r.r===a.i.r))continue; // Kosovo und Albanien beide zeigen
       if(used.some(t=>{let c=0;for(const w of a.k)if(t.has(w))c++;return c>=3||(c>=2&&a.k.size<=5)}))continue;
@@ -1086,15 +1097,15 @@ function briefPick(ed){
     out[cat]=res}
   return out;
 }
-let BR=ld('u2d.brief3',null),brOpen=false,brKey=edition().key;
+let BR=ld('u2d.brief4',null),brOpen=false,brKey=edition().key;
 function buildBrief(){
   const ed=edition();
-  if(BR&&BR.key===ed.key&&BR.done){if(!BR.wx.length&&RG.wx.length){BR.wx=briefWx(ed);sv('u2d.brief3',BR)}return}
+  if(BR&&BR.key===ed.key&&BR.done){if(!BR.wx.length&&RG.wx.length){BR.wx=briefWx(ed);sv('u2d.brief4',BR)}return}
   if(!newsReady)return;
   const p=briefPick(ed);if(!Object.values(p).some(l=>l.length))return;
   const mk=BR_MK[ed.e].map(s=>{const m=MKT.find(x=>x.s===s),q=Q[s];return m&&q&&q.px!=null?{s,n:m.n,px:q.px,p:q.p,t:q.t}:null}).filter(Boolean);
   // Fertig, sobald ein Abruf nach 08:00 bzw. 20:00 Uhr da ist. Danach bleibt das Briefing unverändert.
-  BR={key:ed.key,e:ed.e,cut:ed.cut,done:lastNewsT>=ed.cut&&liveT>0,dt:lastNewsT,p,mk,wx:briefWx(ed)};sv('u2d.brief3',BR);
+  BR={key:ed.key,e:ed.e,cut:ed.cut,done:lastNewsT>=ed.cut&&liveT>0,dt:lastNewsT,p,mk,wx:briefWx(ed)};sv('u2d.brief4',BR);
 }
 function briefWx(ed){const d=new Date(ed.cut);if(ed.e==='ab')d.setDate(d.getDate()+1);const k=ymd(d);
   return RG.wx.map(w=>{const x=(w.days||[]).find(y=>y.d===k);return x&&{n:w.n,hi:x.hi,lo:x.lo,c:x.c}}).filter(Boolean)}
@@ -1125,7 +1136,7 @@ async function briefFresh(){
   const ed=edition();brKey=ed.key;
   if(ld(TOK,'')&&lastNewsT<ed.cut&&ld('u2d.brReq','')!==ed.key){sv('u2d.brReq',ed.key);await refresh(true)}
 }
-setInterval(()=>{if(edition().key!==brKey){brKey=edition().key;brOpen=false;renderBrief();load().then(()=>Promise.all([live(),regio()])).then(briefFresh)}},15e3);
+setInterval(()=>{if(edition().key!==brKey){brKey=edition().key;brOpen=false;if(mv==='top')applyMv(false);load().then(()=>Promise.all([live(),regio()])).then(briefFresh)}},15e3);
 $('mhero').onclick=e=>{const b=e.target.closest('[data-s]');if(b)openDetail(b.dataset.s)};
 const navClick=e=>{const b=e.target.closest('[data-m]');if(!b)return;mv=b.dataset.m;sv('u2d.mv2',mv);applyMv(true)};
 $('bbar').onclick=navClick;$('side').onclick=navClick;
