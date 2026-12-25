@@ -9,12 +9,16 @@ Aufs iPhone: Link in Safari öffnen, auf Teilen tippen, dann „Zum Home-Bildsch
 ## So kommen neue Daten hinein
 
 - **Aktualisieren-Knopf:** holt tagesschau (auch Bayern), Deutsche Welle und Wetter sofort direkt.
-- **GitHub im Hintergrund** (`.github/workflows/update.yml`): holt alle übrigen Quellen und die Kurse. Eingestellt ist alle 15 Minuten, tatsächlich startet GitHub meist nur alle 3 bis 7 Stunden. Die App zeigt den Stand beim Öffnen und beim Druck auf den Knopf.
+- **GitHub im Hintergrund** (`.github/workflows/update.yml`): holt alle übrigen Quellen und die Kurse, die es nicht live gibt. Eingestellt ist alle 15 Minuten, tatsächlich startet GitHub meist nur alle 3 bis 7 Stunden. Die App zeigt den Stand beim Öffnen und beim Druck auf den Knopf.
 - **Mit GitHub-Schlüssel** (App, Einstellungen): der Knopf startet auch diesen Abruf sofort, Dauer etwa eine Minute.
 
 Automatik abschalten: in `update.yml` die zwei Zeilen unter `schedule` samt `schedule:` löschen.
 
 Artikel, die der Verlag als Bezahlartikel kennzeichnet, sortiert `scripts/fetch.mjs` aus.
+
+## Kurse
+
+Die Kurse kommen live über die Bausteine von TradingView (Zuordnung in `index.html`, `TVM`). Indizes sind Echtzeitkurse von Brokern wie OANDA und weichen leicht vom offiziellen Stand ab, US-Aktien sind 15 Minuten verzögert. Was es dort nicht gibt (z. B. TecDAX, KOSPI), kommt vom letzten Abruf bei GitHub und steht mit Uhrzeit unter „Weitere Börsen, nicht live“.
 
 ## Briefings
 

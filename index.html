@@ -397,10 +397,10 @@ body.lock{position:fixed;left:0;right:0;overflow:hidden}
 .tvt.big{border-radius:28px;background:radial-gradient(120% 140% at 100% 0%,rgba(94,92,230,.45),transparent 55%),linear-gradient(140deg,#050b2a 0%,#0a1c6b 60%,#0f2f9e 100%)}
 .tvt.big>button{font-size:20px;padding:16px 18px 2px}.tvt.big .tvx{height:210px}.tvt.big{color:#fff}
 .btv{margin:12px 0 4px;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.62)}.brief[data-e=ab] .btv{background:rgba(10,8,40,.42)}
-#brTv{height:76px;min-height:76px}.brief .tvx::before{color:var(--bm)}
+#brTv,#brTv2{height:72px;min-height:72px}#brTv2{border-top:1px solid var(--bl)}.brief .tvx::before{color:var(--bm)}
 #dTv{display:none;height:min(56vh,460px)}.dv.live #dTv{display:block}
 .dv.live .dpx,.dv.live #dWhen,.dv.live #dRange,.dv.live #dFig,.dv.live #dStats{display:none}
-@media(max-width:700px){.kgrid .tvt:last-child:nth-child(odd){grid-column:1/-1}#tvHero{height:380px}.tvq{padding:2px 4px}}
+@media(max-width:700px){.kgrid .tvt:last-child:nth-child(odd){grid-column:1/-1}#tvHero{height:380px}.tvt:not(.big) .tvx{height:112px}.kgrid .tvt:last-child .tvx{height:128px}.tvq{padding:2px 4px}}
 </style>
 </head>
 <body>
@@ -980,14 +980,15 @@ function tvOf(s){const m=MKT.find(x=>x.s===s);if(TVM[s])return {v:TVM[s][0],n:TV
 const standK=()=>mktT?'Stand '+dayW(mktT)+', '+hm(mktT)+' Uhr':'';
 const tvIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.target._go){const g=e.target._go;e.target._go=null;g()}},{rootMargin:'300px'});
 // Baustein erst laden, wenn er sichtbar wird, und nur neu, wenn sich etwas ändert
-function tv(el,name,cfg){
+function tv(el,name,cfg,minW){
   const k=name+JSON.stringify(cfg);if(el._k===k)return;el._k=k;el.className='tvx';el.innerHTML='';
   el._go=()=>{const s=document.createElement('script'),c=document.createElement('div');c.className='tradingview-widget-container';c.innerHTML='<div class="tradingview-widget-container__widget"></div>';
     s.async=true;s.src='https://s3.tradingview.com/external-embedding/embed-widget-'+name+'.js';s.textContent=JSON.stringify(Object.assign({locale:'de_DE',colorTheme:'dark',isTransparent:true,width:'100%',height:'100%'},cfg));
+    if(minW&&el.clientWidth<minW){const z=el.clientWidth/minW;c.style.cssText=`width:${minW}px;height:${cfg.height}px;transform:scale(${z});transform-origin:0 0`;el.style.height=cfg.height*z+'px'}
     s.onerror=()=>{el.classList.add('off');el._k=''};el.addEventListener('load',()=>el.classList.add('ok'),{capture:true,once:true});c.append(s);el.append(c)};
   tvIO.unobserve(el);tvIO.observe(el);
 }
-function tvTable(el,groups){const n=groups.reduce((a,g)=>a+g.symbols.length,0),H=54+groups.length*36+n*36+40;el.style.height=H+'px';tv(el,'market-quotes',{height:H,showSymbolLogo:false,symbolsGroups:groups})}
+function tvTable(el,groups){const n=groups.reduce((a,g)=>a+g.symbols.length,0),H=54+groups.length*36+n*36+40;if(el._h!==H){el._h=H;el.style.height=H+'px'}tv(el,'market-quotes',{height:H,showSymbolLogo:false,symbolsGroups:groups},436)}
 const tvArea=(symbols,o)=>Object.assign({symbols,chartOnly:false,autosize:true,showVolume:false,showMA:false,hideDateRanges:false,hideMarketStatus:false,hideSymbolLogo:true,scalePosition:'right',scaleMode:'Normal',fontSize:'11',valuesTracking:'1',changeMode:'price-and-percent',chartType:'area',lineWidth:2,lineType:0,backgroundColor:'rgba(0,0,0,0)',gridLineColor:'rgba(255,255,255,.06)',upColor:'#30d158',downColor:'#ff453a',lineColor:'#30d158',topColor:'rgba(48,209,88,.28)',bottomColor:'rgba(48,209,88,0)',dateRanges:['1d|5','1m|60','12m|1D','60m|1W','all|1M']},o);
 let mg='Alle';
 function tileHTML(m){const q=Q[m.s]||{};const c=q.p>0?'up':q.p<0?'dn':'';
@@ -1083,7 +1084,7 @@ function renderTopK(){if(!MKT.length||$('topk')._b)return;$('topk')._b=1;
 }
 /* ---------- Morgen- und Abendbriefing ---------- */
 const BR_AREAS=[['region','Region',3],['de','Deutschland',3],['en','World',3],['boerse','Börse',2],['sq','Kosovo & Albanien',3]];
-const BR_MK={mo:['^GDAXI','^DJI','^N225','^HSI'],ab:['^GDAXI','^STOXX50E','^DJI','GC=F']};
+const BR_MK={mo:['^GDAXI','^DJI','^N225','^HSI'],ab:['^GDAXI','^DJI','^STOXX50E','GC=F']};
 const BR_UP=/\b(war|ceasefire|truce|killed|earthquake|election|sanctions|tariffs?|attack|president|prime minister|kurti|kuvendi\w*|qeveri\w*|zgjedhje\w*|polici\w*|aksident\w*|tërmet\w*|osmani|rama|berisha|feuerwehr|brand|polizei|landkreis|stadtrat|wall street|dax|ezb|fed)\b/i;
 const BR_DOWN=/(horoskop|yjet|das sind die|video\/newsfeed|lotto|quiz|gewinnspiel|podcast|anzeige\b|netflix|big brother|kreuzworträtsel|eqs-|ad-hoc|original-research|aktie im fokus|kursziel|belässt|rezept|promi|royals?\b|tv-programm|transferim)/i;
 const BR_FOREIGN=/(ukrain|russ|china|gaza|israel|iran|syrien|trump|hegseth|\bus-|\busa\b|papst|petersdom|nahost|taiwan|venezuela|bolivien|portugal|kuba)/i;
@@ -1152,10 +1153,12 @@ function renderBrief(){
     const dt=new Date(b.dt);
     x+=`<div class="bf"><button class="pri" id="brTog" aria-expanded="${brOpen}">${brOpen?'Weniger anzeigen':'Ganzes Briefing lesen'}</button><p>${b.dt>=b.cut?'':`Region und Kosovo sind von ${dayW(b.dt)}, ${hm(dt)} Uhr. `}Nächstes Briefing ${mo?'heute um 20:00':new Date().getHours()>=20?'morgen um 08:00':'heute um 08:00'} Uhr.</p></div>`;
   }
-  if(!box.children.length)box.innerHTML='<div></div><div class="btv"><div class="tvx" id="brTv"></div></div><div></div>';
+  if(!box.children.length)box.innerHTML='<div></div><div class="btv"><div class="tvx" id="brTv"></div><div class="tvx" id="brTv2"></div></div><div></div>';
   const [x1,x2='']=x.split('<!--tv-->'),[p1,ptv,p2]=box.children;ptv.hidden=!b;
   if(p1._h!==x1){p1.innerHTML=x1;p1._h=x1}if(p2._h!==x2){p2.innerHTML=x2;p2._h=x2}
-  if(b&&MKT.length)tv($('brTv'),'tickers',{colorTheme:mo?'light':'dark',showSymbolLogo:false,symbols:BR_MK[ed.e].map(s=>({proName:tvOf(s).v,title:tvOf(s).n}))});
+  if(b&&MKT.length){const eng=innerWidth<=700,L=BR_MK[ed.e].map(s=>({proName:tvOf(s).v,title:tvOf(s).n})),o=symbols=>({colorTheme:mo?'light':'dark',showSymbolLogo:false,symbols});
+    // Schmaler Bildschirm: der Baustein zeigt nur einen Wert, deshalb zwei untereinander
+    tv($('brTv'),'tickers',o(eng?[L[0]]:L));$('brTv2').hidden=!eng;if(eng)tv($('brTv2'),'tickers',o([L[1]]))}
 }
 $('boxBrief').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='brTog'){brOpen=!brOpen;renderBrief();if(!brOpen)$('boxBrief').scrollIntoView({block:'nearest'});$('brTog')?.focus({preventScroll:true})}
