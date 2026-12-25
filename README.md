@@ -16,6 +16,10 @@ Automatik abschalten: in `update.yml` die zwei Zeilen unter `schedule` samt `sch
 
 Artikel, die der Verlag als Bezahlartikel kennzeichnet, sortiert `scripts/fetch.mjs` aus.
 
+## Briefings
+
+Auf der Startseite steht ab 08:00 Uhr das Morgenbriefing und ab 20:00 Uhr das Abendbriefing: Wetter, Kurse und die wichtigsten Meldungen der letzten Stunden je Bereich. Ausgewählt wird nach festen Regeln (Zahl der Quellen, Stichwörter, Alter), die Texte stammen aus den Kurzfassungen der Quellen. `.github/workflows/briefing.yml` stößt rund um beide Uhrzeiten einen frischen Abruf an.
+
 ## Quellen oder Kurse ändern
 
 In `config.json`: `feeds` (Nachrichten), `markets` (Kurse), `extraSymbols` (Aktien für die Watchlist, Yahoo-Kürzel).

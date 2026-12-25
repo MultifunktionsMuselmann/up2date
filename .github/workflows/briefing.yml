@@ -1,0 +1,32 @@
+# Stößt den Abruf rund um 08:00 und 20:00 Uhr (deutsche Zeit) an, damit die Briefings frische Daten haben.
+name: Briefing vorbereiten
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/briefing.yml']
+  schedule:   # UTC, je zwei Stunden wegen Sommer- und Winterzeit
+    - cron: '48 5,6,17,18 * * *'
+    - cron: '3 6,7,18,19 * * *'
+    - cron: '24 6,7,18,19 * * *'
+permissions:
+  actions: write
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TZ: Europe/Berlin
+        run: |
+          now=$(date +%s); h=$(date +%-H)
+          if [ "$h" -ge 20 ]; then cut=$(date -d 'today 20:00' +%s); next=$(date -d 'tomorrow 08:00' +%s)
+          elif [ "$h" -ge 8 ]; then cut=$(date -d 'today 08:00' +%s); next=$(date -d 'today 20:00' +%s)
+          else cut=$(date -d 'yesterday 20:00' +%s); next=$(date -d 'today 08:00' +%s); fi
+          t=$(curl -sf "https://multifunktionsmuselmann.github.io/up2date/data/news.json?b=$now" | head -c 60 | grep -oE '"t":[0-9]+' | head -1 | cut -d: -f2 || true)
+          t=$(( ${t:-0} / 1000 ))
+          echo "Daten: $(date -d @$t), letztes Briefing: $(date -d @$cut), nächstes: $(date -d @$next)"
+          if [ "$t" -lt "$cut" ] || { [ $((next - now)) -le 1800 ] && [ $((now - t)) -gt 1800 ]; }; then
+            gh workflow run update.yml -R "$GITHUB_REPOSITORY" && echo "Abruf gestartet"
+          else echo "Daten sind frisch genug"; fi
