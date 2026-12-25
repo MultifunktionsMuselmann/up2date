@@ -380,6 +380,27 @@ body.lock{position:fixed;left:0;right:0;overflow:hidden}
 .brief[data-e=ab] .bf .pri{color:#1c1660}.brief :focus-visible{outline-color:var(--bi)}
 .lh{font:700 20px/1.2 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.01em;margin:8px 0 0}
 @media(max-width:700px){.bmk{grid-template-columns:repeat(2,minmax(0,1fr))}.bshort li{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+/* Live-Kurse */
+.tvx{position:relative;min-height:60px}.tvx iframe{color-scheme:light;display:block}
+.tvx::before{content:"Kurse werden geladen …";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--mute)}
+.tvx.ok::before{content:none}.tvx.off::before{content:"Live-Kurse sind gerade nicht erreichbar."}
+.tradingview-widget-container{height:100%;width:100%}
+#fig{cursor:auto;min-height:0}#tvHero{height:440px}
+.tvq{padding:4px 10px;border-radius:24px;overflow:hidden}
+.tvn{margin:10px 6px 0;font-size:12.5px;line-height:1.45;color:var(--mute)}.tvn a{color:#64a9ff}
+#rest .lbl{margin-top:20px}
+.tvt{border-radius:22px;border:1px solid var(--edge);background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03));overflow:hidden;min-width:0}
+.tvt>button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;padding:10px 14px 2px;background:none;border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;font:700 16px/1.2 -apple-system,"SF Pro Display",Inter,sans-serif;text-align:left}
+.tvt>button svg{width:16px;height:16px;flex:none;fill:none;stroke:var(--mute);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tvt .tvx{height:128px}
+.tvt.big{border-radius:28px;background:radial-gradient(120% 140% at 100% 0%,rgba(94,92,230,.45),transparent 55%),linear-gradient(140deg,#050b2a 0%,#0a1c6b 60%,#0f2f9e 100%)}
+.tvt.big>button{font-size:20px;padding:16px 18px 2px}.tvt.big .tvx{height:210px}.tvt.big{color:#fff}
+.btv{margin:12px 0 4px;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.62)}.brief[data-e=ab] .btv{background:rgba(10,8,40,.42)}
+#brTv{height:76px;min-height:76px}.brief .tvx::before{color:var(--bm)}
+#dTv{display:none;height:min(56vh,460px)}.dv.live #dTv{display:block}
+.dv.live .dpx,.dv.live #dWhen,.dv.live #dRange,.dv.live #dFig,.dv.live #dStats{display:none}
+@media(max-width:700px){.kgrid .tvt:last-child:nth-child(odd){grid-column:1/-1}#tvHero{height:380px}.tvq{padding:2px 4px}}
 </style>
 </head>
 <body>
@@ -394,9 +415,7 @@ body.lock{position:fixed;left:0;right:0;overflow:hidden}
 <main id="app" class="wrap">
   <div class="scr"><h1 id="scr"></h1><div id="scrSub"></div></div>
   <section class="hero glass">
-    <div class="fig" id="fig"><svg id="chart" aria-label="Intraday-Chart"></svg>
-      <div class="float"><div class="nm" id="hName">DAX</div><div class="px" id="hPx">–</div><div class="ch" id="hCh"></div></div>
-    </div>
+    <div class="fig" id="fig"><div class="tvx" id="tvHero"></div></div>
   </section>
   <section id="tiles"></section>
   <div class="cols">
@@ -427,6 +446,7 @@ body.lock{position:fixed;left:0;right:0;overflow:hidden}
   <div class="dpx"><b id="dPx"></b><span id="dCh"></span></div><div id="dWhen"></div>
   <div class="seg" id="dRange"></div>
   <div class="dfig" id="dFig"><svg id="dChart" aria-label="Kursverlauf"></svg></div>
+  <div class="tvx" id="dTv"></div>
   <div class="dstats" id="dStats"></div>
   <h3 class="dlh">Mehr ansehen</h3><div class="dlinks" id="dLinks"></div>
 </div></div>
@@ -443,7 +463,7 @@ body.lock{position:fixed;left:0;right:0;overflow:hidden}
     <label for="sNews">Als „sehr wichtig“ markieren</label>
     <select id="sNews"><option value="4">Viele</option><option value="6">Normal</option><option value="8">Nur Weltgeschehen</option><option value="99">Nie</option></select>
     <h2 style="margin-top:24px">Knopf lädt wirklich alles</h2>
-    <p class="hint" style="font-size:14px">Ohne Schlüssel holt „Aktualisieren“ tagesschau, Deutsche Welle, New York Times und Wetter sofort. Rosenheim, Kosovo, Albanien und die Kurse kommen vom letzten Abruf bei GitHub, der oft mehrere Stunden alt ist. Mit Schlüssel startet der Knopf auch diesen Abruf neu, das dauert etwa eine Minute.</p>
+    <p class="hint" style="font-size:14px">Ohne Schlüssel holt „Aktualisieren“ tagesschau, Deutsche Welle, New York Times und Wetter sofort. Die Kurse laufen immer live. Rosenheim, Kosovo und Albanien kommen vom letzten Abruf bei GitHub, der oft mehrere Stunden alt ist. Mit Schlüssel startet der Knopf auch diesen Abruf neu, das dauert etwa eine Minute.</p>
     <label for="sTok">GitHub-Schlüssel (freiwillig)</label>
     <input type="password" id="sTok" autocomplete="off" placeholder="github_pat_…">
     <p class="hint">Anlegen: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com, neuer Schlüssel</a>. Nur das Repository up2date auswählen, bei „Actions“ Lesen und Schreiben erlauben, sonst nichts. Der Schlüssel bleibt in diesem Browser. Gib ihn niemandem weiter.</p>
@@ -555,9 +575,9 @@ async function refresh(auto){
     await load();const [ok]=await Promise.all([live(),regio()]);
     if(!ok&&loadErr){toast(loadErr+'. Prüfe deine Verbindung und versuche es noch einmal.');return}
     const tok=ld(TOK,'');
-    if(!tok){toast(say(cnt())+(mktT?'. Kurse von '+hm(mktT)+' Uhr':''));return}
+    if(!tok){toast(say(cnt())+'. Die Kurse laufen live.');return}
     const t0=Math.max(lastNewsT,0);
-    toast(say(cnt())+'. Region, Kosovo und Kurse folgen in etwa einer Minute …',true);
+    toast(say(cnt())+'. Region und Kosovo folgen in etwa einer Minute …',true);
     let r;try{r=await fetch(WF,{method:'POST',headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'},body:'{"ref":"main"}'})}catch(e){toast('GitHub ist gerade nicht erreichbar. Die Live-Meldungen sind da.');return}
     if(!r.ok){toast(r.status===401?'Der GitHub-Schlüssel ist ungültig oder abgelaufen. Trage in den Einstellungen einen neuen ein.':r.status===403||r.status===404?'Dem GitHub-Schlüssel fehlt das Recht „Actions: Lesen und Schreiben“ für up2date.':'GitHub meldet Fehler '+r.status+'.');return}
     for(let i=0;i<36;i++){await new Promise(f=>setTimeout(f,5000));try{const n=await getJSON('data/news.json');if(n.t>t0){await load();toast('Alles aktuell. '+say(cnt()));return}}catch(e){}}
@@ -946,41 +966,48 @@ function spark(pts,pc){
   const up=pts[pts.length-1][1]>=(pc||pts[0][1]);
   return `<svg viewBox="0 0 100 22" preserveAspectRatio="none"><polyline points="${d}" fill="none" stroke="${up?'#30d158':'#ff453a'}" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>`;
 }
+/* ---------- Live-Kurse (TradingView) ---------- */
+// Yahoo-Kürzel -> [Echtzeit-Kürzel, abweichender Name]
+const TVM={'^GDAXI':['OANDA:DE30EUR'],'^MDAXI':['ACTIVTRADES:GERMID50'],'^STOXX50E':['OANDA:EU50EUR'],'^FTSE':['OANDA:UK100GBP'],'^FCHI':['OANDA:FR40EUR'],'^SSMI':['OANDA:CH20CHF'],'FTSEMIB.MI':['CAPITALCOM:IT40'],'^IBEX':['OANDA:ESPIXEUR'],'^AEX':['OANDA:NL25EUR'],
+'^DJI':['OANDA:US30USD'],'^GSPC':['OANDA:SPX500USD'],'^NDX':['OANDA:NAS100USD'],'^RUT':['OANDA:US2000USD'],'^VIX':['CAPITALCOM:VIX'],'^GSPTSE':['PEPPERSTONE:CA60','TSX 60 Kanada'],'^BVSP':['BMFBOVESPA:IBOV'],
+'^N225':['OANDA:JP225USD'],'^HSI':['OANDA:HK33HKD'],'^AXJO':['OANDA:AU200AUD'],'399001.SZ':['SZSE:399001'],
+'EURUSD=X':['OANDA:EURUSD'],'EURCHF=X':['OANDA:EURCHF'],'EURGBP=X':['OANDA:EURGBP'],'EURJPY=X':['OANDA:EURJPY'],'GC=F':['OANDA:XAUUSD'],'SI=F':['OANDA:XAGUSD'],'BZ=F':['OANDA:BCOUSD'],'CL=F':['OANDA:WTICOUSD'],'NG=F':['OANDA:NATGASUSD'],'HG=F':['OANDA:XCUUSD'],'BTC-EUR':['BITSTAMP:BTCEUR'],'ETH-EUR':['BITSTAMP:ETHEUR']};
+const TVS={'BRK-B':'NYSE:BRK.B','JPM':'NYSE:JPM','TSM':'NYSE:TSM','MC.PA':'GETTEX:MOH'};
+const TVHERO=['^GDAXI','^DJI','^GSPC','^NDX','^N225','^HSI','GC=F','BTC-EUR'];
+const TVNOTE='<p class="tvn">Live-Kurse von <a href="https://de.tradingview.com/" target="_blank" rel="noopener">TradingView</a>. Indizes sind Echtzeitkurse von Brokern und können leicht vom offiziellen Stand abweichen.</p>';
+function tvOf(s){const m=MKT.find(x=>x.s===s);if(TVM[s])return {v:TVM[s][0],n:TVM[s][1]||m?.n||s};if(TVS[s])return {v:TVS[s],n:s};
+  if(/^[A-Z0-9]+\.DE$/.test(s)&&s!=='1COV.DE')return {v:'GETTEX:'+s.slice(0,-3),n:s};if(/^[A-Z]{1,5}$/.test(s))return {v:'NASDAQ:'+s,n:s};return null}
+const standK=()=>mktT?'Stand '+dayW(mktT)+', '+hm(mktT)+' Uhr':'';
+const tvIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.target._go){const g=e.target._go;e.target._go=null;g()}},{rootMargin:'300px'});
+// Baustein erst laden, wenn er sichtbar wird, und nur neu, wenn sich etwas ändert
+function tv(el,name,cfg){
+  const k=name+JSON.stringify(cfg);if(el._k===k)return;el._k=k;el.className='tvx';el.innerHTML='';
+  el._go=()=>{const s=document.createElement('script'),c=document.createElement('div');c.className='tradingview-widget-container';c.innerHTML='<div class="tradingview-widget-container__widget"></div>';
+    s.async=true;s.src='https://s3.tradingview.com/external-embedding/embed-widget-'+name+'.js';s.textContent=JSON.stringify(Object.assign({locale:'de_DE',colorTheme:'dark',isTransparent:true,width:'100%',height:'100%'},cfg));
+    s.onerror=()=>{el.classList.add('off');el._k=''};el.addEventListener('load',()=>el.classList.add('ok'),{capture:true,once:true});c.append(s);el.append(c)};
+  tvIO.unobserve(el);tvIO.observe(el);
+}
+function tvTable(el,groups){const n=groups.reduce((a,g)=>a+g.symbols.length,0),H=54+groups.length*36+n*36+40;el.style.height=H+'px';tv(el,'market-quotes',{height:H,showSymbolLogo:false,symbolsGroups:groups})}
+const tvArea=(symbols,o)=>Object.assign({symbols,chartOnly:false,autosize:true,showVolume:false,showMA:false,hideDateRanges:false,hideMarketStatus:false,hideSymbolLogo:true,scalePosition:'right',scaleMode:'Normal',fontSize:'11',valuesTracking:'1',changeMode:'price-and-percent',chartType:'area',lineWidth:2,lineType:0,backgroundColor:'rgba(0,0,0,0)',gridLineColor:'rgba(255,255,255,.06)',upColor:'#30d158',downColor:'#ff453a',lineColor:'#30d158',topColor:'rgba(48,209,88,.28)',bottomColor:'rgba(48,209,88,0)',dateRanges:['1d|5','1m|60','12m|1D','60m|1W','all|1M']},o);
 let mg='Alle';
 function tileHTML(m){const q=Q[m.s]||{};const c=q.p>0?'up':q.p<0?'dn':'';
     return `<button class="tile glass${S.hero===m.s?' on':''}" data-s="${esc(m.s)}"><div class="t1"><span>${esc(m.n)}</span><span class="${c}">${q.err?'!':esc(pctS(q.p))}</span></div><div class="t2">${esc(fmt(q.px,m.d||2))}</div>${spark(q.pts,q.pc)}</button>`}
 function renderMarkets(){
-  const tile=tileHTML;
-    const GR=[...new Set(MKT.map(m=>m.g))];$('tiles').innerHTML='<div class="mf">'+['Alle',...GR].map(g=>`<button data-g="${esc(g)}" class="${mg===g?'on':''}">${esc(g.startsWith('Devisen')?'Devisen & Rohstoffe':g.startsWith('Asien')?'Asien':g)}</button>`).join('')+'</div>'+GR.filter(g=>mg==='Alle'||g===mg).map(g=>`<div class="lbl">${esc(g)}</div><div class="tiles">${MKT.filter(m=>m.g===g).map(tile).join('')}</div>`).join('');renderTopK();
-  const w=wlSyms();
-  $('wl').innerHTML=w.length?w.map(s=>{const q=Q[s]||{};const c=q.p>0?'up':q.p<0?'dn':'';
-    return `<div class="row" data-s="${esc(s)}"><span class="nm" title="${esc(s)}">${esc(q.name&&q.name!==s?q.name:s)}</span><span class="v">${esc(fmt(q.px))}</span><span class="v ${c}">${q.err?'<span class="err">Fehler</span>':esc(pctS(q.p))}</span></div>`}).join(''):'<div class="empty">Keine Werte. In den Einstellungen hinzufügen.</div>';
-  drawHero();
+  if(!MKT.length)return;
+  if(!$('tvq'))$('tiles').innerHTML='<div class="mf" id="mf"></div><div class="glass tvq"><div class="tvx" id="tvq"></div></div>'+TVNOTE+'<div id="rest"></div>';
+  const GR=[...new Set(MKT.map(m=>m.g))],on=g=>mg==='Alle'||g===mg,kurz=g=>g.startsWith('Devisen')?'Devisen & Rohstoffe':g.startsWith('Asien')?'Asien':g;
+  $('mf').innerHTML=['Alle',...GR].map(g=>`<button data-g="${esc(g)}" class="${mg===g?'on':''}">${esc(kurz(g))}</button>`).join('');
+  tvTable($('tvq'),GR.filter(on).map(g=>({name:kurz(g),symbols:[...MKT.filter(m=>m.g===g&&TVM[m.s]).map(m=>({name:TVM[m.s][0],displayName:TVM[m.s][1]||m.n})),...(g.startsWith('Asien')?[{name:'OANDA:CN50USD',displayName:'China A50'}]:[])]})));
+  const re=MKT.filter(m=>on(m.g)&&!TVM[m.s]);
+  $('rest').innerHTML=re.length?`<div class="lbl">Weitere Börsen, nicht live. ${standK()}</div><div class="tiles">${re.map(tileHTML).join('')}</div>`:'';
+  const w=wlSyms(),lv=w.filter(tvOf),ot=w.filter(s=>!tvOf(s));
+  if(!$('wlTv'))$('wl').innerHTML='<div class="tvx" id="wlTv"></div><div id="wlRest"></div>';
+  $('wlTv').hidden=!lv.length;if(lv.length)tvTable($('wlTv'),[{name:'Meine Werte',symbols:lv.map(s=>({name:tvOf(s).v,displayName:(Q[s]?.name&&Q[s].name!==s?Q[s].name:tvOf(s).n).slice(0,26)}))}]);
+  $('wlRest').innerHTML=ot.length?`<div class="lbl" style="margin-top:12px">${standK()}</div>`+ot.map(s=>{const q=Q[s]||{};const c=q.p>0?'up':q.p<0?'dn':'';
+    return `<div class="row" data-s="${esc(s)}"><span class="nm" title="${esc(s)}">${esc(q.name&&q.name!==s?q.name:s)}</span><span class="v">${esc(fmt(q.px))}</span><span class="v ${c}">${q.err?'<span class="err">Fehler</span>':esc(pctS(q.p))}</span></div>`}).join(''):w.length?'':'<div class="empty">Keine Werte. In den Einstellungen hinzufügen.</div>';
+  drawHero();renderTopK();
 }
-function drawHero(){
-  const s=$('chart'),q=Q[S.hero]||{},m=MKT.find(x=>x.s===S.hero)||{n:S.hero};
-  $('hName').textContent=m.n+(q.t?' · '+hm(q.t)+' Uhr':'');
-  $('hPx').textContent=fmt(q.px,m.d||2);
-  $('hCh').textContent=q.p!=null?pctS(q.p)+' ('+(q.px-q.pc>0?'+':'')+fmt(q.px-q.pc,m.d||2)+')':'';
-  $('hCh').className='ch '+(q.p>0?'up':q.p<0?'dn':'');
-  const W=s.clientWidth,H=s.clientHeight,pts=q.pts||[];if(pts.length&&q.pc==null)q.pc=pts[0][1];
-  if(pts.length<2||!W){s.innerHTML='';return}
-  const pad=W<520?8:84, top=H*.38, bot=H-24;
-  const ys=pts.map(p=>p[1]).concat([q.pc]),mn=Math.min(...ys),mx=Math.max(...ys),r=mx-mn||1;
-  const t0=pts[0][0],t1=Math.max(pts[pts.length-1][0],t0+1);
-  const X=t=>(t-t0)/(t1-t0)*(W-pad-8)+8, Y=v=>bot-(v-mn)/r*(bot-top);
-  const line=pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ');
-  const up=q.px>=q.pc, col=up?'#30d158':'#ff453a';
-  let lab='';
-  if(W>=520){lab=`<text x="${W-4}" y="${Y(mx)+4}" text-anchor="end" fill="rgba(235,235,245,.45)" font-size="12">${esc(fmt(mx,m.d||2))}</text><text x="${W-4}" y="${Y(mn)+4}" text-anchor="end" fill="rgba(235,235,245,.45)" font-size="12">${esc(fmt(mn,m.d||2))}</text>`}
-  lab+=`<text x="8" y="${H-4}" fill="rgba(235,235,245,.45)" font-size="12">${hm(t0)}</text><text x="${X(t1)}" y="${H-4}" text-anchor="end" fill="rgba(235,235,245,.45)" font-size="12">${hm(t1)}</text>`;
-  s.innerHTML=`<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".28"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
-  <line x1="8" x2="${W-pad}" y1="${Y(q.pc)}" y2="${Y(q.pc)}" stroke="rgba(235,235,245,.35)" stroke-dasharray="3 5"/>
-  <text x="${W-pad-4}" y="${Y(q.pc)-6}" text-anchor="end" fill="rgba(235,235,245,.45)" font-size="12">Vortag</text>
-  <polygon points="${X(t0)},${bot} ${line} ${X(pts[pts.length-1][0])},${bot}" fill="url(#g)"/>
-  <polyline points="${line}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"/>${lab}`;
-}
-const heroRO=new ResizeObserver(drawHero);heroRO.observe($('fig'));
+function drawHero(){tv($('tvHero'),'symbol-overview',tvArea(TVHERO.map(s=>[(tvOf(s)||{}).n,tvOf(s).v+'|1D'])))}
 function view(){
   let a=[...items.values()];
   if(tab==='top'){score();a=a.filter(i=>i.sc>=3&&Date.now()-i.t<36e6).sort((x,y)=>y.sc-x.sc||y.t-x.t);
@@ -1009,8 +1036,7 @@ function renderAlerts(){
 function renderStat(){
   setTimeout(()=>{$('scrSub').textContent=$('stat').textContent},0);
   if(!dataT){$('stat').textContent=loadErr||'Lädt …';return}
-  const age=Math.round((Date.now()-mktT)/6e4);
-  $('stat').textContent='Nachrichten '+hm(Math.max(dataT,liveT))+' Uhr, Kurse '+(age>1200?new Date(mktT).toLocaleDateString('de-DE',{day:'numeric',month:'short'})+' ':'')+hm(mktT)+' Uhr'+(loadErr?' ('+loadErr+')':'');
+  $('stat').textContent='Nachrichten '+hm(Math.max(dataT,liveT))+' Uhr, Kurse live'+(loadErr?' ('+loadErr+')':'');
 }
 function updateBadge(){}
 
@@ -1037,7 +1063,7 @@ $('bSave').onclick=()=>{
 /* ---------- App-Bildschirme ---------- */
 const SCR={top:'Top',news:'Nachrichten',boerse:'Börse',voc:'Vokabeln'};
 const NSUB=[['alle','Alle'],['welt','Welt'],['de','Deutschland'],['region','Region'],['en','English'],['sq','Kosovo & Albanien']];
-const TOPK=['^GDAXI','^DJI','^IXIC','^STOXX50E','^N225','GC=F'];
+const TOPK=['^GDAXI','^DJI','^NDX','^STOXX50E','^N225','GC=F'];
 let mv=ld('u2d.mv2','top'), nsub=ld('u2d.nsub','alle');
 if(!SCR[mv])mv='top';
 function applyMv(scroll){
@@ -1049,10 +1075,12 @@ function applyMv(scroll){
   if(mv==='top'){const h=new Date().getHours();$('scr').innerHTML='<span class="hi">'+(h<11?'Guten Morgen':h<18?'Guten Tag':'Guten Abend')+'</span>Dein Überblick'}else $('scr').textContent=SCR[mv];
   renderNews();renderTopK();renderBrief();if(scroll)window.scrollTo({top:0});
 }
-function renderTopK(){if(!MKT.length)return;const ms=TOPK.map(s=>MKT.find(m=>m.s===s)).filter(Boolean);if(!ms.length)return;
-  const h=ms[0],q=Q[h.s]||{};
-  $('mhero').innerHTML=`<button class="mhero" data-s="${esc(h.s)}"><div class="k">Markt heute${q.t?' · '+hm(q.t)+' Uhr':''}</div><div class="n">${esc(h.n)}</div><div class="px">${esc(fmt(q.px,h.d||2))}</div><span class="pill">${q.p!=null?(q.p>0?'▲ ':q.p<0?'▼ ':'')+esc(pctS(q.p)):'–'}</span><div class="sp">${spark(q.pts,q.pc)}</div></button>`;
-  $('topk').innerHTML=ms.slice(1).map(m=>{const q=Q[m.s]||{};const c=q.p>0?'up':q.p<0?'dn':'';return `<button class="kc ${c}" data-s="${esc(m.s)}"><div class="n">${esc(m.n)}</div><div class="v">${esc(fmt(q.px,m.d||2))}</div><span class="p">${q.err?'!':esc(pctS(q.p))}</span>${spark(q.pts,q.pc)}</button>`}).join('')}
+function renderTopK(){if(!MKT.length||$('topk')._b)return;$('topk')._b=1;
+  const T=(s,c)=>`<div class="tvt ${c}"><button data-s="${esc(s)}"><span>${esc(tvOf(s).n)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="tvx" data-tv="${esc(tvOf(s).v)}"></div></div>`;
+  $('mhero').innerHTML=T(TOPK[0],'big');$('topk').innerHTML=TOPK.slice(1).map(s=>T(s,'')).join('');
+  $('boxTop').insertAdjacentHTML('beforeend',TVNOTE);
+  for(const el of document.querySelectorAll('#boxTop [data-tv]'))tv(el,'mini-symbol-overview',{symbol:el.dataset.tv,dateRange:'1D',autosize:true,largeChartUrl:'',noTimeScale:!el.closest('.big'),trendLineColor:'',underLineColor:''});
+}
 /* ---------- Morgen- und Abendbriefing ---------- */
 const BR_AREAS=[['region','Region',3],['de','Deutschland',3],['en','World',3],['boerse','Börse',2],['sq','Kosovo & Albanien',3]];
 const BR_MK={mo:['^GDAXI','^DJI','^N225','^HSI'],ab:['^GDAXI','^STOXX50E','^DJI','GC=F']};
@@ -1097,15 +1125,14 @@ function briefPick(ed){
     out[cat]=res}
   return out;
 }
-let BR=ld('u2d.brief4',null),brOpen=false,brKey=edition().key;
+let BR=ld('u2d.brief5',null),brOpen=false,brKey=edition().key;
 function buildBrief(){
   const ed=edition();
-  if(BR&&BR.key===ed.key&&BR.done){if(!BR.wx.length&&RG.wx.length){BR.wx=briefWx(ed);sv('u2d.brief4',BR)}return}
+  if(BR&&BR.key===ed.key&&BR.done){if(!BR.wx.length&&RG.wx.length){BR.wx=briefWx(ed);sv('u2d.brief5',BR)}return}
   if(!newsReady)return;
   const p=briefPick(ed);if(!Object.values(p).some(l=>l.length))return;
-  const mk=BR_MK[ed.e].map(s=>{const m=MKT.find(x=>x.s===s),q=Q[s];return m&&q&&q.px!=null?{s,n:m.n,px:q.px,p:q.p,t:q.t}:null}).filter(Boolean);
   // Fertig, sobald ein Abruf nach 08:00 bzw. 20:00 Uhr da ist. Danach bleibt das Briefing unverändert.
-  BR={key:ed.key,e:ed.e,cut:ed.cut,done:lastNewsT>=ed.cut&&liveT>0,dt:lastNewsT,p,mk,wx:briefWx(ed)};sv('u2d.brief4',BR);
+  BR={key:ed.key,e:ed.e,cut:ed.cut,done:lastNewsT>=ed.cut&&liveT>0,dt:lastNewsT,p,wx:briefWx(ed)};sv('u2d.brief5',BR);
 }
 function briefWx(ed){const d=new Date(ed.cut);if(ed.e==='ab')d.setDate(d.getDate()+1);const k=ymd(d);
   return RG.wx.map(w=>{const x=(w.days||[]).find(y=>y.d===k);return x&&{n:w.n,hi:x.hi,lo:x.lo,c:x.c}}).filter(Boolean)}
@@ -1118,14 +1145,17 @@ function renderBrief(){
   if(!b)x+=`<p class="bwx">${loadErr?'Das Briefing braucht Internet. Drücke oben auf „Aktualisieren“, sobald du verbunden bist.':'Dein Briefing wird zusammengestellt …'}</p>`;
   else{
     if(b.wx.length)x+=`<p class="bwx">${mo?'Wetter heute':'Wetter morgen'}: ${b.wx.map(w=>`${w.n} ${r(w.lo)}° bis ${r(w.hi)}°, ${WC(w.c)}`).join('. ')}.</p>`;
-    if(b.mk.length)x+=`<div class="bmk">${b.mk.map(m=>`<button data-s="${esc(m.s)}"><span>${esc(m.n)}, ${dayW(m.t)}</span><b class="${m.p>0?'up':m.p<0?'dn':''}">${esc(pctS(m.p))||'–'}</b></button>`).join('')}</div>`;
+    x+='<!--tv-->';
     const A=BR_AREAS.filter(([c])=>b.p[c]?.length);
     if(!brOpen)x+=`<ul class="bshort">${A.map(([c,l])=>`<li><span>${esc(l)}</span><a href="${esc(b.p[c][0].link)}" target="_blank" rel="noopener">${esc(b.p[c][0].title)}</a></li>`).join('')}</ul>`;
     else x+=A.map(([c,l])=>`<div class="bs"><h3>${esc(l)}</h3>${b.p[c].map(i=>`<a href="${esc(i.link)}" target="_blank" rel="noopener"><span>${esc(i.title)}</span>${i.desc&&i.desc!==i.title?`<small>${esc(i.desc)}</small>`:''}<em>${esc(i.src)}, ${hm(i.t)} Uhr</em></a>`).join('')}<button class="all" data-go="${c}">Mehr aus ${esc(l)}</button></div>`).join('');
     const dt=new Date(b.dt);
-    x+=`<div class="bf"><button class="pri" id="brTog" aria-expanded="${brOpen}">${brOpen?'Weniger anzeigen':'Ganzes Briefing lesen'}</button><p>${b.dt>=b.cut?'':`Region, Börse und Kosovo sind von ${dayW(b.dt)}, ${hm(dt)} Uhr. `}Nächstes Briefing ${mo?'heute um 20:00':new Date().getHours()>=20?'morgen um 08:00':'heute um 08:00'} Uhr.</p></div>`;
+    x+=`<div class="bf"><button class="pri" id="brTog" aria-expanded="${brOpen}">${brOpen?'Weniger anzeigen':'Ganzes Briefing lesen'}</button><p>${b.dt>=b.cut?'':`Region und Kosovo sind von ${dayW(b.dt)}, ${hm(dt)} Uhr. `}Nächstes Briefing ${mo?'heute um 20:00':new Date().getHours()>=20?'morgen um 08:00':'heute um 08:00'} Uhr.</p></div>`;
   }
-  if(box._h!==x){box.innerHTML=x;box._h=x}
+  if(!box.children.length)box.innerHTML='<div></div><div class="btv"><div class="tvx" id="brTv"></div></div><div></div>';
+  const [x1,x2='']=x.split('<!--tv-->'),[p1,ptv,p2]=box.children;ptv.hidden=!b;
+  if(p1._h!==x1){p1.innerHTML=x1;p1._h=x1}if(p2._h!==x2){p2.innerHTML=x2;p2._h=x2}
+  if(b&&MKT.length)tv($('brTv'),'tickers',{colorTheme:mo?'light':'dark',showSymbolLogo:false,symbols:BR_MK[ed.e].map(s=>({proName:tvOf(s).v,title:tvOf(s).n}))});
 }
 $('boxBrief').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='brTog'){brOpen=!brOpen;renderBrief();if(!brOpen)$('boxBrief').scrollIntoView({block:'nearest'});$('brTog')?.focus({preventScroll:true})}
@@ -1151,7 +1181,7 @@ async function loadHist(){if(HIST&&Date.now()-histT<3e5)return;try{const j=await
 const RNG=[['d','1 Tag'],['m','1 Monat'],['y','1 Jahr'],['f','5 Jahre']];
 function dSeries(){const q=Q[dSym]||{},h=(HIST||{})[dSym]||{};return dRng==='d'?(q.pts||[]):(h[dRng]||[])}
 function openDetail(sym){dSym=sym;dRng='d';$('dv').hidden=false;lockBg(true);renderDetail();loadHist().then(renderDetail)}
-function closeDetail(){$('dv').hidden=true;lockBg(false)}
+function closeDetail(){$('dv').hidden=true;$('dTv')._k='';$('dTv').innerHTML='';lockBg(false)}
 function renderDetail(){
   if(!dSym||$('dv').hidden)return;
   const q=Q[dSym]||{},m=MKT.find(x=>x.s===dSym)||{},d=m.d||2,name=m.n||(q.name&&q.name!==dSym?q.name:dSym);
@@ -1164,6 +1194,8 @@ function renderDetail(){
   $('dCh').className=ch>0?'up':ch<0?'dn':'';
   $('dWhen').textContent=(dRng==='d'?'Heute':RNG.find(r=>r[0]===dRng)[1])+(q.t?' · Stand '+hm(q.t)+' Uhr':'');
   $('dRange').innerHTML=RNG.map(([k,l])=>`<button data-r="${k}" class="${k===dRng?'on':''}">${l}</button>`).join('');
+  const lv=tvOf(dSym);$('dv').classList.toggle('live',!!lv);
+  if(lv){$('dSub').textContent=[m.g,lv.v.startsWith('NASDAQ')||lv.v.startsWith('NYSE')||lv.v.startsWith('BMF')?'15 Min. verzögert':'Echtzeit'].filter(Boolean).join(', ');tv($('dTv'),'symbol-overview',tvArea([[name,lv.v+'|1D']]))}
   drawDetail(pts,base,d);
   const st=[['Vortag',fmt(q.pc,d)],['Tageshoch',fmt(q.dh,d)],['Tagestief',fmt(q.dl,d)],['52 W. Hoch',fmt(q.yh,d)],['52 W. Tief',fmt(q.yl,d)],['Währung',q.cur||'–']];
   $('dStats').innerHTML=st.map(([a,b])=>`<div><small>${a}</small><b>${esc(b)}</b></div>`).join('');
@@ -1202,7 +1234,6 @@ $('dv').onclick=e=>{if(e.target===$('dv'))closeDetail()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dv').hidden)closeDetail()});
 new ResizeObserver(()=>renderDetail()).observe($('dFig'));
 $('wl').onclick=e=>{const b=e.target.closest('[data-s]');if(b)openDetail(b.dataset.s)};
-$('fig').onclick=()=>openDetail(S.hero);
 
 /* Hintergrund sperren, solange ein Blatt offen ist (iOS) */
 let lockY=0;
