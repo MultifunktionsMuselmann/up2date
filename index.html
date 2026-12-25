@@ -1051,11 +1051,13 @@ const BR_UP=/\b(war|ceasefire|truce|killed|earthquake|election|sanctions|tariffs
 const BR_DOWN=/(horoskop|yjet|das sind die|video\/newsfeed|lotto|quiz|gewinnspiel|podcast|anzeige\b|netflix|big brother|kreuzworträtsel|eqs-|ad-hoc|original-research|aktie im fokus|kursziel|belässt|rezept|promi|royals?\b|tv-programm|transferim)/i;
 const BR_FOREIGN=/(ukrain|russ|china|gaza|israel|iran|syrien|trump|\bus-|\busa\b|papst|nahost|taiwan|venezuela)/i;
 const BR_SQ=/(kosov|shqip|prishtin|tiran|gjakov|prizren|pej[ëa]|ferizaj|gjilan|mitrovic|durrës|vlor|shkod|elbasan|kurti|osmani|rama\b|berisha|kuvend|qeveri|vetëvendosje|ldk|pdk|\bspak\b)/i;
+const BR_LOC=/(unfall|brand|feuer|polizei|gericht|prozess|festnahme|festgenommen|vermisst|klinik|krankenhaus|bürgermeister|stadtrat|schule|insolvenz|unwetter|schnee|hochwasser|verletzt|tote|bahnhof|wohnung|baustelle|starbulls|christkindlmarkt)/i;
+const BR_CLUB=/(lädt ein|einladung|laden ein|veranstaltung|termine|dank an|ehrung|jahreshauptversammlung|spende|konzert|ausstellung|tipps?\b|rückblick)/i;
 // Feinabstimmung je Bereich, damit die Meldung wirklich dorthin gehört
 function briefFit(i){
   const x=i.title+' '+(i.desc||'');
-  if(i.cat==='region')return i.r==='ro'?3:i.r==='ch'||i.r==='mu'?1.5:-2;
-  if(i.cat==='de')return (BR_FOREIGN.test(i.title)?-4:0)+(/tagesschau Inland/.test(i.src)?2:/ZDF|Deutschlandfunk/.test(i.src)?1:0);
+  if(i.cat==='region')return (i.r==='ro'?2.5:i.r==='ch'||i.r==='mu'?1.5:-2)+(BR_LOC.test(i.title)?2.5:0)-(BR_CLUB.test(i.title)?3:0)-(/Samerberger/.test(i.src)?1:0);
+  if(i.cat==='de')return (BR_FOREIGN.test(x)?-7:0)+(/tagesschau Inland/.test(i.src)?2:/ZDF|Deutschlandfunk/.test(i.src)?1:0);
   if(i.cat==='en')return /BBC World|York/.test(i.src)?1.5:0;
   if(i.cat==='boerse')return /tagesschau/.test(i.src)?2.5:/n-tv|Süddeutsche|Handelsblatt/.test(i.src)?1.5:/wallstreet|finanznachrichten/i.test(i.src)?-1.5:0;
   if(i.cat==='sq')return BR_SQ.test(x)?3:-2;
@@ -1084,15 +1086,15 @@ function briefPick(ed){
     out[cat]=res}
   return out;
 }
-let BR=ld('u2d.brief2',null),brOpen=false,brKey=edition().key;
+let BR=ld('u2d.brief3',null),brOpen=false,brKey=edition().key;
 function buildBrief(){
   const ed=edition();
-  if(BR&&BR.key===ed.key&&BR.done){if(!BR.wx.length&&RG.wx.length){BR.wx=briefWx(ed);sv('u2d.brief2',BR)}return}
+  if(BR&&BR.key===ed.key&&BR.done){if(!BR.wx.length&&RG.wx.length){BR.wx=briefWx(ed);sv('u2d.brief3',BR)}return}
   if(!newsReady)return;
   const p=briefPick(ed);if(!Object.values(p).some(l=>l.length))return;
   const mk=BR_MK[ed.e].map(s=>{const m=MKT.find(x=>x.s===s),q=Q[s];return m&&q&&q.px!=null?{s,n:m.n,px:q.px,p:q.p,t:q.t}:null}).filter(Boolean);
   // Fertig, sobald ein Abruf nach 08:00 bzw. 20:00 Uhr da ist. Danach bleibt das Briefing unverändert.
-  BR={key:ed.key,e:ed.e,cut:ed.cut,done:lastNewsT>=ed.cut&&liveT>0,dt:lastNewsT,p,mk,wx:briefWx(ed)};sv('u2d.brief2',BR);
+  BR={key:ed.key,e:ed.e,cut:ed.cut,done:lastNewsT>=ed.cut&&liveT>0,dt:lastNewsT,p,mk,wx:briefWx(ed)};sv('u2d.brief3',BR);
 }
 function briefWx(ed){const d=new Date(ed.cut);if(ed.e==='ab')d.setDate(d.getDate()+1);const k=ymd(d);
   return RG.wx.map(w=>{const x=(w.days||[]).find(y=>y.d===k);return x&&{n:w.n,hi:x.hi,lo:x.lo,c:x.c}}).filter(Boolean)}

@@ -67,7 +67,7 @@ function parseFeed(xml, feed) {
     let desc = feed.url.includes('news.google.com') ? '' : strip(val(el.description) || val(el.summary) || val(el['content:encoded']) || val(el.content));
     if (desc.length > 400) desc = desc.slice(0, 400).replace(/\s+\S*$/, '') + ' …';
     // Kosovo und Albanien nur auf Albanisch: englische Ausgaben derselben Seiten weglassen.
-    if (feed.cat === 'sq' && !/[ëç]/i.test(title) && /\b(the|of|and|with|for|after|at|is|are|was|from|to|by|on)\b/i.test(title)) continue;
+    if (feed.cat === 'sq') { const en = (title.match(/\b(the|of|and|with|for|after|are|was|were|from|to|by|that|it|its|his|her|will|has|have|not|who|new|says|over|against)\b/gi) || []).length; if (en > 1 || (en === 1 && !/[ëç]/i.test(title))) continue; }
     // BR24 mischt Bayern mit Welt und Sport: nur Bayern-Meldungen gehören zur Region.
     let cat = feed.cat, r = feed.r;
     if (feed.name === 'BR24' && !/br\.de\/nachrichten\/bayern\//.test(link)) { if (/\/(sport|netzwelt|kultur)\//.test(link)) continue; cat = 'de'; r = undefined; }
