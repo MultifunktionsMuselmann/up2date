@@ -28,10 +28,12 @@ Auf der Startseite steht ab 08:00 Uhr das Morgenbriefing und ab 20:00 Uhr das Ab
 
 Programm: `lernen.js`. Der Lernstoff liegt als Text im Ordner `lernen/` und lässt sich direkt ergänzen:
 
-- `en.txt`, `sq.txt`: ein Wort je Zeile, `Wort | Deutsch | Beispiel mit [Lücke] | Übersetzung | Formen`. Eine Zeile mit `#` beginnt ein neues Thema.
+- `en.txt`, `sq.txt`: ein Wort je Zeile, `Wort | Deutsch | Beispiel mit [Lücke] | Übersetzung | Formen | Erklärung`. Die Erklärung steht in der Sprache, die gelernt wird. Deutsch dient nur der Suche und der ausschaltbaren Hilfe. Eine Zeile mit `#` beginnt ein neues Thema.
 - `en-grammatik.txt`, `sq-grammatik.txt`: `>` ist eine Regel, sonst `Satz mit ___ | richtig | falsch | falsch | falsch | Erklärung`. `!` schaltet automatisch erzeugte Aufgaben ein.
 - `verben.txt`: albanische Verbtabellen und unregelmäßige englische Verben.
 - `en-gross.json`: großer englischer Wortschatz, automatisch erstellt aus [Wiktionary](https://en.wiktionary.org/) (CC BY-SA 3.0, Auszug von Matthias Buchmeier) und [WordNet 3.1](https://wordnet.princeton.edu/) (Princeton University). Diese Datei steht ebenfalls unter CC BY-SA 3.0.
+
+Beide Abteilungen sind einsprachig (Texte in `TX` in `lernen.js`). In einer Runde kommt jeder Fehler zurück, bis er zweimal richtig war, falsche Wörter müssen einmal abgeschrieben werden. Fällige Wiederholungen kommen vor neuen Wörtern.
 
 Der Lernstand wird nur im Browser des jeweiligen Geräts gespeichert (`u2d.lern.en`, `u2d.lern.sq`). Nach Änderungen am Lernstoff `VER` in `lernen.js` und `?v=` in `index.html` erhöhen.
 

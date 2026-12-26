@@ -1,142 +1,146 @@
-# laute | Aussprache
-> Fast alles spricht man so, wie man es schreibt. Diese Buchstaben sind anders als im Deutschen:
-> ç = tsch, c = z (Zeit), s = ß, z = weiches s (Sonne), sh = sch, zh = g in Garage, xh = dsch, x = ds
-> q = sehr weiches tsch, gj = sehr weiches dsch, th = englisch think, dh = englisch this, y = ü, v = w, ë = kurzes e wie in „bitte“, rr = stark gerollt
-Wie spricht man „xh“ wie in „xhami“ (Moschee)? | wie „dsch“ in Dschungel | wie „ks“ in Hexe | wie „ch“ in Dach | wie „sch“ in Schule | xhami: „dschami“.
-Wie spricht man „q“ wie in „qytet“ (Stadt)? | sehr weiches „tsch“ | wie „kw“ in Quelle | wie „k“ in Kind | wie „g“ in gut | Die Zunge liegt weiter vorn als bei „ç“.
-Wie spricht man „ç“ wie in „çaj“ (Tee)? | wie „tsch“ in tschüss | wie „ß“ in heiß | wie „z“ in Zeit | wie „k“ in Kind | çaj: „tschaj“.
-Wie spricht man „c“ wie in „cila“ (welche)? | wie „z“ in Zeit | wie „k“ in Kind | wie „tsch“ in tschüss | wie „s“ in Sonne | cila: „zila“.
-Wie spricht man „th“ wie in „them“ (ich sage)? | wie englisch „think“ | wie „t“ in Tag | wie „f“ in Fisch | wie englisch „this“ | Stimmloses th.
-Wie spricht man „dh“ wie in „dhomë“ (Zimmer)? | wie englisch „this“ | wie „d“ in Dach | wie englisch „think“ | wie „z“ in Zeit | Stimmhaftes th.
-Wie spricht man „x“ wie in „nxehtë“ (heiß)? | wie „ds“ | wie „ks“ in Hexe | wie „ch“ in ich | wie „sch“ in Schule | Stimmhaft: „ds“.
-Wie spricht man „zh“ wie in „zhurmë“ (Lärm)? | wie „g“ in Garage | wie „s“ in Sonne | wie „z“ in Zeit | wie „ch“ in Dach | Stimmhaftes „sch“.
-Wie spricht man „z“ wie in „zog“ (Vogel)? | weich wie „s“ in Sonne | wie „z“ in Zeit | wie „ß“ in heiß | wie „tsch“ in tschüss | Das deutsche z schreibt man im Albanischen „c“.
-Wie spricht man „s“ wie in „sot“ (heute)? | scharf wie „ß“ | weich wie „s“ in Sonne | wie „sch“ in Schule | wie „z“ in Zeit | Immer scharf.
-Wie spricht man „y“ wie in „yll“ (Stern)? | wie „ü“ in für | wie „i“ in Kino | wie „j“ in ja | wie „ei“ in mein | yll: „üll“.
-Wie spricht man „v“ wie in „verë“ (Wein)? | wie „w“ in Wasser | wie „f“ in Fisch | wie „b“ in Ball | wie „u“ in gut | Immer wie w.
-Wie spricht man „ë“ am Ende von „nënë“ (Mutter)? | ganz kurz oder fast gar nicht | lang wie „ee“ in See | wie „ä“ in spät | wie „i“ in Kino | Das ë am Wortende ist oft kaum zu hören.
-Wie spricht man „rr“ wie in „rrugë“ (Straße)? | stark gerollt | gar nicht | wie „ch“ in Dach | wie ein englisches „r“ | r und rr sind zwei verschiedene Buchstaben.
-# bestimmt | Bestimmte und unbestimmte Form
-> Der bestimmte Artikel hängt hinten am Wort: libër (Buch) → libri (das Buch).
-> Männlich meist -i: qytet → qyteti. Nach k, g, h kommt -u: shok → shoku.
-> Weiblich: -ë wird zu -a: bukë → buka. Nach -e kommt -ja: lule → lulja. Nach -i kommt -a: shtëpi → shtëpia.
+# laute | Shkronjat dhe tingujt
+> Alfabeti shqip ka 36 shkronja. Shtatë janë zanore: a, e, ë, i, o, u, y.
+> Dy shkronja bashkë, një tingull i vetëm: dh, gj, ll, nj, rr, sh, th, xh, zh.
+> «ë» në fund të fjalës dëgjohet shumë pak: nënë, bukë, punë.
+Cila shkronjë mungon? ___aj 🍵 | ç | c | q | sh | çaj
+Cila shkronjë mungon? ___yteti 🏙️ | q | ç | k | c | qyteti
+Cila shkronjë mungon? ___amia 🕌 | xh | gj | x | z | xhamia
+Cila shkronjë mungon? ___oma 🛏️ | dh | d | th | t | dhoma
+Cila shkronjë mungon? ___ika 🔪 | th | dh | t | f | thika
+Cila shkronjë mungon? n___ehtësia 🥵 | x | xh | z | s | nxehtësia
+Cila shkronjë mungon? ___urma 🔊 | zh | z | xh | sh | zhurma
+Cila shkronjë mungon? ___ogu 🐦 | z | x | s | c | zogu
+Cila shkronjë mungon? ___lli ⭐ | y | i | u | e | ylli
+Cila shkronjë mungon? ___uga 🛣️ | rr | r | gj | l | rruga
+Cila shkronjë mungon? mo___a 🍎 | ll | l | rr | j | molla
+Cila shkronjë mungon? ___arpri 🐍 | gj | xh | g | q | gjarpri
+Cila shkronjë mungon? ___iu 🌧️ | sh | s | ç | zh | shiu
+Cila shkronjë mungon? pe___ku 🐟 | sh | s | ç | zh | peshku
+Cila shkronjë mungon? ___eni 🐕 | q | ç | k | gj | qeni
+Cila shkronjë mungon? ___ila këngë të pëlqen? | C | Ç | Q | S | cila
+# bestimmt | Trajta e shquar dhe e pashquar
+> E pashquar: një libër. E shquar: libri, kur e dimë për cilin flasim.
+> Mashkullore: zakonisht -i, qytet → qyteti. Pas k, g dhe h vjen -u: shok → shoku.
+> Femërore: -ë bëhet -a, bukë → buka. Pas -e vjen -ja: lule → lulja. Pas -i vjen -a: shtëpi → shtëpia.
 ! bestimmt
-„das Buch“ heißt: | libri | libër | libra | libra i | bestimmt: libri.
-„ein Aktionär“ heißt: | një aksionar | një aksionari | aksionari | njëri aksionar | Nach „një“ steht die unbestimmte Form.
-„die Firma“ heißt: | kompania | kompani | një kompani | kompanitë | bestimmt: kompania.
-„der Freund“ heißt: | shoku | shok | shoki | një shok | Nach k kommt -u.
-„die Blume“ heißt: | lulja | lule | lulea | lulei | Nach -e kommt -ja.
-# artikel | i, e, të, së: der Verbindungsartikel
-> Er steht vor vielen Adjektiven und vor dem Genitiv und richtet sich nach dem Wort davor.
-> männlich: libri i mirë, çmimi i naftës. weiblich: shtëpia e madhe, vlera e aksionit.
-> Mehrzahl unbestimmt: të (libra të mirë), bestimmt: e (librat e mirë).
-> Akkusativ: unbestimmt të (një makinë të re), bestimmt e (makinën e re).
+Unë lexoj një libër. ___ është i trashë. | Libri | Libër | Libra | Librin | E dimë tashmë për cilin libër flasim: trajta e shquar.
+Në mbledhje foli vetëm ___ . | një aksionar | një aksionari | një aksionarë | aksionar një | Pas «një» vjen trajta e pashquar.
+Punoj në një kompani. ___ ka njëqind punonjës. | Kompania | Kompani | Kompaninë | Kompanisë | E dimë tashmë për cilën flasim: trajta e shquar.
+Kam një shok. ___ im quhet Arben. | Shoku | Shok | Shoki | Shokut | Pas k vjen -u.
+Bleva një lule. ___ është e kuqe. | Lulja | Lule | Lulen | Lules | Pas -e vjen -ja.
+# artikel | Nyjat i, e, të, së
+> Nyja qëndron para shumë mbiemrave dhe para rasës gjinore. Ajo varet nga emri që ka përpara.
+> Mashkullore: libri i mirë, çmimi i naftës. Femërore: shtëpia e madhe, vlera e aksionit.
+> Shumës i pashquar: të (libra të mirë). Shumës i shquar: e (librat e mirë).
+> Kallëzore e pashquar: të (bleva një makinë të re). Kallëzore e shquar: e (bleva makinën e re).
 ! artikel
-një libër ___ mirë (ein gutes Buch) | i | e | të | së | libër ist männlich.
-një shtëpi ___ madhe (ein großes Haus) | e | i | të | së | shtëpi ist weiblich.
-çmimi ___ naftës (der Ölpreis) | i | e | të | së | çmimi ist männlich.
-vlera ___ aksionit (der Wert der Aktie) | e | i | të | së | vlera ist weiblich.
-libra ___ mirë (gute Bücher) | të | i | e | së | Mehrzahl, unbestimmt: të.
-çmimet ___ naftës (die Ölpreise) | e | i | të | së | Mehrzahl, bestimmt: e.
-E pashë vajzën ___ vogël. (Ich sah das kleine Mädchen.) | e | i | të | së | Akkusativ, bestimmt: e.
-Bleva një makinë ___ re. (Ich kaufte ein neues Auto.) | të | e | i | së | Akkusativ, unbestimmt: të.
-Jetoj në qytetin ___ madh. (Ich wohne in der großen Stadt.) | e | i | të | së | Akkusativ, bestimmt: e.
-djali ___ vogël (der kleine Junge) | i | e | të | së | djali ist männlich.
-kryetari ___ komunës (der Bürgermeister) | i | e | të | së | kryetari ist männlich.
-Banka Qendrore ___ Kosovës | e | i | të | së | Banka ist weiblich.
-# gegenwart | Verben: Gegenwart
-> Muster punoj (arbeiten): punoj, punon, punon, punojmë, punoni, punojnë.
-> Das Personalwort (unë, ti, ai/ajo, ne, ju, ata/ato) lässt man meistens weg.
-> „po“ davor heißt „gerade“: Po punoj = Ich arbeite gerade.
+një libër ___ mirë | i | e | të | së | «libër» është mashkullor: i.
+një shtëpi ___ madhe | e | i | të | së | «shtëpi» është femëror: e.
+çmimi ___ naftës | i | e | të | së | «çmimi» është mashkullor: i.
+vlera ___ aksionit | e | i | të | së | «vlera» është femëror: e.
+disa libra ___ mirë | të | i | e | së | Shumës i pashquar: të.
+çmimet ___ naftës | e | i | të | së | Shumës i shquar: e.
+E pashë vajzën ___ vogël. | e | i | të | së | Kallëzore e shquar: e.
+Bleva një makinë ___ re. | të | e | i | së | Kallëzore e pashquar: të.
+Jetoj në qytetin ___ madh. | e | i | të | së | Kallëzore e shquar: e.
+djali ___ vogël | i | e | të | së | «djali» është mashkullor: i.
+kryetari ___ komunës | i | e | të | së | «kryetari» është mashkullor: i.
+Banka Qendrore ___ Kosovës | e | i | të | së | «Banka» është femëror: e.
+# gegenwart | Foljet: koha e tashme
+> Modeli punoj: unë punoj, ti punon, ai punon, ne punojmë, ju punoni, ata punojnë.
+> Zakonisht përemri nuk thuhet: Punoj në Prishtinë.
+> Me «po» tregojmë se ndodh pikërisht tani: Po punoj.
 ! praes
-# vergangen | Verben: Vergangenheit
-> Kurze Vergangenheit, Muster punoj: punova, punove, punoi, punuam, punuat, punuan.
-> Viele wichtige Verben ändern den Stamm: shoh → pashë, vij → erdha, jap → dhashë.
+# vergangen | Foljet: e kryera e thjeshtë
+> Modeli punoj: unë punova, ti punove, ai punoi, ne punuam, ju punuat, ata punuan.
+> Shumë folje të rëndësishme ndryshojnë krejt: shoh → pashë, vij → erdha, jap → dhashë.
 ! aor
-# perfekt | Verben: Perfekt und Zukunft
-> Perfekt: kam + Partizip: Kam punuar = Ich habe gearbeitet.
-> Rückbezügliche Verben nehmen jam: Jam kthyer = Ich bin zurückgekommen.
-> Zukunft: do të + Verb: Do të punoj = Ich werde arbeiten.
+# perfekt | Foljet: e kryera dhe e ardhmja
+> E kryera: kam + pjesore. Kam punuar, ke punuar, ka punuar …
+> Foljet si «kthehem» marrin «jam»: jam kthyer, je kthyer, është kthyer …
+> E ardhmja: do të + folje. Do të punoj nesër.
 ! perf
-# konjunktiv | Verben nach „të“
-> Nach dua, duhet, mund und do steht „të“ + Verb: Dua të shkoj = Ich will gehen.
-> Nur du und er/sie/es ändern sich: ti punon → të punosh, ai punon → të punojë.
-> Unregelmäßig: të jem, të jesh, të jetë, të jemi, të jeni, të jenë. Të kem, të kesh, të ketë …
-Dua të ___ në shtëpi. (Ich will nach Hause gehen.) | shkoj | shkon | shkova | shkuar | Die ich-Form bleibt gleich.
-Ai do të ___ nesër. (Er wird morgen kommen.) | vijë | vjen | erdhi | vij | vij, er-Form nach të: vijë.
-A mund të më ___ ? (Kannst du mir helfen?) | ndihmosh | ndihmon | ndihmoj | ndihmove | du-Form nach të: -sh.
-Duhet të ___ tani. (Wir müssen jetzt gehen.) | ikim | ikëm | ikën | ikni | Die wir-Form bleibt gleich.
-Nuk dua të ___ vonë. (Ich will nicht, dass du spät kommst.) | vish | vjen | vij | erdhe | vij, du-Form nach të: vish.
-Shpresoj të ___ mirë. (Ich hoffe, es geht euch gut.) | jeni | jemi | janë | ishit | ihr: të jeni.
-Investitorët duhet të ___ të kujdesshëm. (Die Anleger müssen vorsichtig sein.) | jenë | janë | jemi | ishin | sie: të jenë.
-Ti duhet të ___ më shumë. (Du musst mehr sparen.) | kursesh | kursen | kursej | kurseve | du-Form nach të: -sh.
-Ajo do të ___ shumë punë. (Sie wird viel Arbeit haben.) | ketë | ka | kam | kishte | kam, er/sie-Form nach të: ketë.
-Çfarë do të ___ sot? (Was wirst du heute machen?) | bësh | bën | bëj | bëre | du-Form nach të: bësh.
-Ai duhet të ___ faturën. (Er muss die Rechnung bezahlen.) | paguajë | paguan | paguaj | pagoi | er-Form nach të: paguajë.
-Mund të ___ gjermanisht. (Du kannst Deutsch sprechen.) | flasësh | flet | flas | fole | flas, du-Form nach të: flasësh.
-# faelle | Fälle
-> Wer? aksioni, bursa. Wen? aksionin, bursën. Wem oder wessen? aksionit, bursës.
-> Nach „nga“ und „te“ steht die Form mit Artikel (aksioni, bursa), nach „me“, „në“, „për“ der Akkusativ.
-> Nach „pas“, „sipas“, „para“ steht die Form auf -it oder -ës.
-Dje shita ___ . (Gestern verkaufte ich die Aktie.) | aksionin | aksioni | aksionit | aksione | Wen? -in.
-Çmimi i ___ u rrit. (Der Goldpreis stieg.) | arit | ari | arin | ar | Wessen? -it.
-Ku është çelësi i ___ ? (Wo ist der Autoschlüssel?) | makinës | makinën | makina | makinë | Wessen? weiblich -ës.
-E pashë ___ në televizor. (Ich sah den Premierminister im Fernsehen.) | kryeministrin | kryeministri | kryeministrit | kryeministër | Wen? -in.
-I thashë ___ të vërtetën. (Ich sagte dem Arzt die Wahrheit.) | mjekut | mjeku | mjekun | mjek | Wem? mjek hat -u, also -ut.
-Kryeqyteti i ___ është Prishtina. | Kosovës | Kosova | Kosovën | Kosovë | Wessen? -ës.
-___ fitoi një për qind. (Der Index gewann ein Prozent.) | Indeksi | Indeksin | Indeksit | Indekset | Wer? Grundform.
-Lexoj ___ çdo ditë. (Ich lese jeden Tag die Zeitung.) | gazetën | gazeta | gazetës | gazetat e | Wen? weiblich -ën.
-Pas ___ shkuam në shtëpi. (Nach dem Abendessen …) | darkës | darka | darkën | darkë e | Nach „pas“: -ës.
-Jam nga ___ . (Ich bin aus Deutschland.) | Gjermania | Gjermaninë | Gjermanisë | Gjermani e | Nach „nga“: Grundform mit Artikel.
-Shkoj në ___ . (Ich fahre nach Albanien.) | Shqipëri | Shqipëria | Shqipërisë | Shqipëria e | Nach „në“ stehen Ländernamen ohne Artikel.
-Po flas me ___ . (Ich spreche gerade mit dem Direktor.) | drejtorin | drejtori | drejtorit | drejtorët e | Nach „me“: Akkusativ.
-Nafta e ___ . (das Öl aus Albanien, wörtlich: Albaniens) | Shqipërisë | Shqipëria | Shqipërinë | Shqipëri | Wessen? shtëpi-Typ: -së.
-# praep | Kleine Wörter: në, me, nga, te …
-> në = in, nach, um (Uhrzeit). me = mit, um (Unterschied). nga = aus, von. te = bei, zu (Person). për = für, über. pa = ohne. mbi = auf, über. pas = nach, para = vor.
-Jetoj ___ Gjermani. (Ich lebe in Deutschland.) | në | me | nga | për | in: në.
-Vij ___ Kosova. (Ich komme aus dem Kosovo.) | nga | në | me | te | aus: nga.
-Shkoj ___ mjeku. (Ich gehe zum Arzt.) | te | në | nga | me | zu einer Person: te.
-Ky libër është ___ ty. (Dieses Buch ist für dich.) | për | në | pa | te | für: për.
-E pi kafenë ___ sheqer. (ohne Zucker) | pa | me | në | për | ohne: pa.
-Libri është ___ tryezë. (Das Buch liegt auf dem Tisch.) | mbi | pa | me | për | auf: mbi.
-___ burimeve tona, takimi u shty. (Laut unseren Quellen …) | Sipas | Me | Për | Në | laut: sipas.
-DAX u rrit ___ dy për qind. (um zwei Prozent) | me | në | nga | për | Unterschied: me.
-Banka hapet ___ orën tetë. (um acht Uhr) | në | me | te | për | Uhrzeit: në orën …
-Do të kthehem ___ një ore. (in einer Stunde) | pas | para | me | nga | Zukunft: pas.
-Ajo erdhi ___ autobus. (mit dem Bus) | me | në | te | për | Verkehrsmittel: me.
-Aksioni ra ___ njëzet në dhjetë euro. (von zwanzig auf zehn) | nga | me | te | për | von … auf: nga … në.
-# frage | Fragen und Verneinung
-> Ja/Nein-Frage: A am Anfang: A flet shqip? Verneinung: nuk (oder s'). Verbot: mos.
-> kush = wer, çfarë = was, ku = wo, kur = wann, pse = warum, sa = wie viel, si = wie, cili/cila = welcher/welche.
-___ flet shqip? (Sprichst du Albanisch?) | A | Që | Se | Të | Ja/Nein-Frage: A.
-___ e di. (Ich weiß es nicht.) | Nuk | Mos | Jo | Pa | Aussage verneinen: nuk.
-___ shit tani! (Verkaufe jetzt nicht!) | Mos | Nuk | Jo | Pa | Verbot: mos.
-___ kushton? (Wie viel kostet es?) | Sa | Kur | Ku | Kush | wie viel: sa.
-___ je? – Jam në punë. | Ku | Kur | Kush | Sa | wo: ku.
-___ vjen nesër? – Agimi. | Kush | Kur | Ku | Pse | wer: kush.
-___ nuk erdhe dje? – Isha i sëmurë. | Pse | Kush | Sa | Cili | warum: pse.
-___ fillon filmi? – Në orën tetë. | Kur | Ku | Kush | Cili | wann: kur.
-___ aksion bleve? (Welche Aktie hast du gekauft?) | Cilin | Cila | Kush | Ku | welchen (männlich, wen): cilin.
-„Nein, danke.“ heißt: | Jo, faleminderit. | Nuk, faleminderit. | Mos, faleminderit. | Pa, faleminderit. | nein: jo.
-# vergleich | Vergleiche
-> „më“ steigert: i lirë → më i lirë (billiger). „als“ heißt „se“: më i lirë se dje.
-> Der höchste Grad: më + bestimmtes Nomen: aksioni më i mirë = die beste Aktie.
-> so … wie: aq … sa.
-Ari është ___ i shtrenjtë se argjendi. (teurer als) | më | shumë | mjaft | aq | Steigerung: më.
-Sot është më ftohtë ___ dje. (kälter als gestern) | se | si | që | sa | als: se.
-Ky është aksioni ___ i mirë. (die beste Aktie) | më | shumë | aq | pak | Höchster Grad: më.
-Ajo është aq e gjatë ___ ti. (so groß wie du) | sa | se | si | që | so … wie: aq … sa.
-Ky libër është ___ i mirë. (sehr gut) | shumë | më | aq | pak | sehr: shumë.
-Rreziku është ___ i madh. (zu groß) | tepër | më | aq | pak | zu: tepër.
-Kursi është më ___ se dje. (höher) | i lartë | e lartë | të lartë | lartësi | kursi ist männlich: i lartë.
-Ai fiton më ___ se unë. (mehr) | shumë | i madh | mirë | pak | mehr: më shumë.
-Ajo fiton më ___ se unë. (weniger) | pak | shumë | e vogël | keq | weniger: më pak.
-# zahlen | Zahlen und Kurse
-> 1 një, 2 dy, 3 tre, 4 katër, 5 pesë, 6 gjashtë, 7 shtatë, 8 tetë, 9 nëntë, 10 dhjetë.
-> 11 njëmbëdhjetë, 12 dymbëdhjetë … 20 njëzet, 30 tridhjetë, 40 dyzet, 50 pesëdhjetë.
-> Dazwischen kommt „e“: 23 = njëzet e tre. 100 njëqind, 200 dyqind, 1000 një mijë.
+# konjunktiv | Lidhorja: foljet pas «të»
+> Pas dua, duhet, mund dhe do vjen «të» + folje: Dua të shkoj.
+> Ndryshojnë vetëm ti dhe ai/ajo: ti punon → të punosh, ai punon → të punojë.
+> Të parregullta: të jem, të jesh, të jetë, të jemi, të jeni, të jenë. Të kem, të kesh, të ketë.
+Dua të ___ në shtëpi. (unë, shkoj) | shkoj | shkon | shkova | shkuar | Te «unë» forma nuk ndryshon.
+Ai do të ___ nesër. (vij) | vijë | vjen | erdhi | vij | ai: të vijë.
+A mund të më ___ ? (ti, ndihmoj) | ndihmosh | ndihmon | ndihmoj | ndihmove | ti: -sh, të ndihmosh.
+Duhet të ___ tani. (ne, iki) | ikim | ikëm | ikën | ikni | Te «ne» forma nuk ndryshon.
+Nuk dua të ___ vonë. (ti, vij) | vish | vjen | vij | erdhe | ti: të vish.
+Shpresoj të ___ mirë. (ju, jam) | jeni | jemi | janë | ishit | ju: të jeni.
+Investitorët duhet të ___ të kujdesshëm. (jam) | jenë | janë | jemi | ishin | ata: të jenë.
+Ti duhet të ___ më shumë. (kursej) | kursesh | kursen | kursej | kurseve | ti: të kursesh.
+Ajo do të ___ shumë punë. (kam) | ketë | ka | kam | kishte | ajo: të ketë.
+Çfarë do të ___ sot? (ti, bëj) | bësh | bën | bëj | bëre | ti: të bësh.
+Ai duhet të ___ faturën. (paguaj) | paguajë | paguan | paguaj | pagoi | ai: të paguajë.
+Mund të ___ gjermanisht me mua. (ti, flas) | flasësh | flet | flas | fole | ti: të flasësh.
+# faelle | Rasat
+> Emërore (kush?): aksioni, bursa. Kallëzore (kë? çfarë?): aksionin, bursën.
+> Gjinore dhe dhanore (i kujt? kujt?): aksionit, bursës.
+> Pas «nga» dhe «te» vjen emërorja: nga shtëpia, te mjeku. Pas «me», «në» dhe «për» vjen kallëzorja: me shokun.
+> Pas «pas», «sipas» dhe «para» vjen rrjedhorja: pas mësimit, para shtëpisë.
+Dje shita ___ . | aksionin | aksioni | aksionit | aksionet i | Çfarë shita? Kallëzore: -in.
+Çmimi i ___ u rrit. 🥇 | arit | ari | arin | ar | Çmimi i kujt? Gjinore: -it.
+Ku është çelësi i ___ ? 🚗 | makinës | makinën | makina | makinë | Çelësi i kujt? Gjinore femërore: -ës.
+E pashë ___ në televizor. | kryeministrin | kryeministri | kryeministrit | kryeministër | Kë pashë? Kallëzore: -in.
+I thashë ___ të vërtetën. | mjekut | mjeku | mjekun | mjek | Kujt i thashë? Dhanore: -ut.
+Kryeqyteti i ___ është Prishtina. | Kosovës | Kosova | Kosovën | Kosovë | Kryeqyteti i kujt? Gjinore: -ës.
+___ fitoi një për qind. | Indeksi | Indeksin | Indeksit | Indekset | Kush fitoi? Emërore.
+Lexoj ___ çdo ditë. 📰 | gazetën | gazeta | gazetës | gazetave | Çfarë lexoj? Kallëzore femërore: -ën.
+Pas ___ shkuam në shtëpi. 🍽️ | darkës | darka | darkën | darkat | Pas «pas» vjen rrjedhorja: -ës.
+Jam nga ___ . 🇩🇪 | Gjermania | Gjermaninë | Gjermanisë | Gjermani | Pas «nga» vjen emërorja e shquar.
+Verës shkoj në ___ . 🇦🇱 | Shqipëri | Shqipëria | Shqipërisë | Shqipërive | Pas «në» emrat e shteteve janë të pashquar.
+Po flas me ___ . | drejtorin | drejtori | drejtorit | drejtorëve | Pas «me» vjen kallëzorja: -in.
+Kryeqyteti i ___ është Tirana. | Shqipërisë | Shqipëria | Shqipërinë | Shqipëri | Kryeqyteti i kujt? Gjinore: -së.
+# praep | Parafjalët: në, me, nga, te …
+> në: ku? në çfarë ore? · me: bashkë me dikë ose diçka · nga: prej ku?
+> te: tek një njeri · për: qëllimi · pa: e kundërta e «me» · mbi: lart · pas: më vonë · para: më herët
+Jetoj ___ Gjermani. | në | me | nga | për | Ku? në.
+Vij ___ Kosova. | nga | në | me | te | Prej ku? nga.
+Shkoj ___ mjeku. | te | në | për | me | Tek një njeri: te.
+Ky libër është ___ ty. Merre! | për | në | pa | te | Kujt i jepet? për.
+E pi kafenë ___ sheqer, sepse nuk dua sheqer. | pa | me | në | për | E kundërta e «me»: pa.
+Libri është ___ tryezë. | mbi | pa | me | për | Lart: mbi.
+___ burimeve tona, takimi u shty. | Sipas | Me | Për | Në | Siç thonë burimet: sipas.
+DAX u rrit ___ dy për qind. | me | në | nga | te | Sa u rrit? me.
+Banka hapet ___ orën tetë. | në | me | te | nga | Në çfarë ore? në.
+Tani është ora dy. Do të kthehem ___ një ore, në orën tre. | pas | para | me | nga | Më vonë: pas.
+Ajo erdhi ___ autobus. | me | në | te | për | Mjeti: me.
+Aksioni ra ___ njëzet në dhjetë euro. | nga | me | te | për | Prej njëzet deri në dhjetë: nga … në.
+# frage | Pyetja dhe mohimi
+> Pyetje me po ose jo: A flet shqip? Mohimi: nuk ose s'. Ndalimi: mos.
+> kush: njeriu · çfarë: gjëja · ku: vendi · kur: koha · pse: arsyeja · sa: numri · si: mënyra · cili/cila: zgjedhja
+___ flet shqip? – Po, pak. | A | Që | Se | Të | Pyetje me po ose jo: A.
+___ e di. Pyet dikë tjetër. | Nuk | Mos | Jo | Pa | Mohim: nuk.
+___ shit tani! Prit edhe pak. | Mos | Nuk | Jo | Pa | Ndalim: mos.
+___ kushton? – Dhjetë euro. | Sa | Kur | Ku | Kush | Numri: sa.
+___ je? – Jam në punë. | Ku | Kur | Kush | Sa | Vendi: ku.
+___ vjen nesër? – Agimi. | Kush | Kur | Ku | Pse | Njeriu: kush.
+___ nuk erdhe dje? – Isha i sëmurë. | Pse | Kush | Sa | Cili | Arsyeja: pse.
+___ fillon filmi? – Në orën tetë. | Kur | Ku | Kush | Cili | Koha: kur.
+___ aksion bleve? – Atë më të lirë. | Cilin | Cila | Kush | Ku | Zgjedhje, mashkullore, kallëzore: cilin.
+A do kafe? – ___ , faleminderit. Sapo piva një. | Jo | Nuk | Mos | Pa | Përgjigje negative: jo.
+# vergleich | Krahasimi
+> «më» e rrit mbiemrin: i lirë → më i lirë. Pastaj vjen «se»: më i lirë se dje.
+> Shkalla më e lartë: emri i shquar + më: aksioni më i mirë nga të gjithë.
+> Njësoj: aq … sa.
+Ari është ___ i shtrenjtë se argjendi. | më | shumë | mjaft | aq | Krahasim me «se»: më.
+Sot është më ftohtë ___ dje. | se | si | që | sa | Pas «më» vjen «se».
+Nga të gjithë, ky është aksioni ___ i mirë. | më | shumë | aq | pak | Shkalla më e lartë: më.
+Ajo është aq e gjatë ___ ti. | sa | se | si | që | Njësoj: aq … sa.
+Ky libër është ___ i mirë, lexoje patjetër! | shumë | pak | aq | se | Me theks: shumë.
+Rreziku është ___ i madh, nuk e bëj. | tepër | pak | aq | se | Më shumë se sa duhet: tepër.
+Dje kursi ishte 10, sot është 12. Kursi është më ___ . | i lartë | e lartë | të lartë | i ulët | «kursi» është mashkullor: i lartë.
+Unë fitoj 2000 euro, ai 3000. Ai fiton më ___ se unë. | shumë | pak | i madh | i shumë | 3000 > 2000: më shumë.
+Unë fitoj 2000 euro, ajo 1500. Ajo fiton më ___ se unë. | pak | shumë | e vogël | i pakët | 1500 < 2000: më pak.
+# zahlen | Numrat dhe kurset
+> 1 një, 2 dy, 3 tre, 4 katër, 5 pesë, 6 gjashtë, 7 shtatë, 8 tetë, 9 nëntë, 10 dhjetë
+> 11 njëmbëdhjetë, 12 dymbëdhjetë, 20 njëzet, 30 tridhjetë, 40 dyzet, 50 pesëdhjetë
+> Mes numrave vjen «e»: 23 = njëzet e tre. 100 = njëqind, 200 = dyqind, 1000 = një mijë.
 ! zahl
-# uhr | Uhrzeit
-> Ora është tre = 3 Uhr. tre e gjysmë = halb vier. tre e një çerek = Viertel nach drei. tre pa një çerek = Viertel vor drei.
-> Minuten: tre e dhjetë = 3:10, tre pa pesë = 2:55.
+# uhr | Ora
+> 3:00 = tre, 3:30 = tre e gjysmë, 3:15 = tre e një çerek, 2:45 = tre pa një çerek
+> 3:10 = tre e dhjetë, 2:55 = tre pa pesë
 ! uhr

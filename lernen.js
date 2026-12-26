@@ -1,8 +1,9 @@
 /* up2date: Lernbereich (Englisch und Albanisch)
+   Jede Abteilung ist einsprachig: Knöpfe, Erklärungen und Grammatik stehen nur in der Sprache, die gelernt wird.
    Wörter: lernen/en.txt, lernen/sq.txt, lernen/en-gross.json. Grammatik: lernen/*-grammatik.txt, lernen/verben.txt */
 (() => {
 'use strict';
-const VER = '1';
+const VER = '3';
 const box = document.getElementById('voc'); if (!box) return;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ld = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch (e) { return d } };
@@ -10,15 +11,41 @@ const sv = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch 
 const rnd = n => Math.floor(Math.random() * n), pick = a => a[rnd(a.length)];
 const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1);[a[i], a[j]] = [a[j], a[i]] } return a };
 const uniq = a => [...new Set(a)];
-const nf = n => n.toLocaleString('de-DE');
+const nf = n => n.toLocaleString(L === 'en' ? 'en-GB' : 'de-DE');
 const day = (d = new Date()) => Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / 864e5);
-const GAP = [0, 1, 2, 4, 7, 14, 30, 60];            // Tage bis zur nächsten Wiederholung je Stufe
-const LANG = { en: 'English', sq: 'Shqip' }, LDE = { en: 'Englisch', sq: 'Albanisch' };
+const GAP = [0, 1, 1, 2, 4, 7, 14, 30];             // Tage bis zur nächsten Wiederholung je Stufe
+const GOAL = 50;                                     // Antworten am Tag
+const LANG = { en: 'English', sq: 'Shqip' };
 const IC = { back: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>', go: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>', snd: '<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500zM15.500 9a4.200 4.200 0 010 6M18 6.500a8 8 0 010 11"/></svg>' };
 
 let L = ld('u2d.deck', 'en'); if (!LANG[L]) L = 'en';
 const D = {}, PP = {};
-let view = { n: 'home' }, S = null, recent = [], busy = null;
+let view = { n: 'home' }, S = null, recent = [], busy = null, HELP = ld('u2d.lern.de', false);   // HELP: deutsche Übersetzung nach der Antwort zeigen
+const TX = {
+  en: {
+    title: 'Vocabulary', go: 'Start learning', on: 'Keep learning', mix: 'A round mixes new words, repetition and grammar. It only ends when you have got everything right.', due: n => `${nf(n)} ${n === 1 ? 'word is' : 'words are'} due for repetition. ${n === 1 ? 'It comes' : 'They come'} first.`, start: 'Start a round', rep: 'Repeat now',
+    today: (a, p) => `Today: ${nf(a)} of ${GOAL} answers${a ? `, ${p}% right` : ''}.`, known: (a, b) => `You know ${nf(a)} of ${nf(b)} words well.`, wd: ['Th', 'Fr', 'Sa', 'Su', 'Mo', 'Tu', 'We'], week: 'Answers in the last 7 days',
+    ex: 'Exercises', lernen: 'Learning round', karten: 'Flashcards', karten2: 'turn over and check yourself', wahl: 'Multiple choice', wahl2: 'pick one of four answers', schreib: 'Writing', schreib2: 'type the word yourself', luecke: 'Gap sentences', luecke2: 'find the missing word', hoer: 'Listening', hoer2: 'hear a word and recognise it', news: 'From the news', news2: 'sentences from recent articles',
+    gram: 'Grammar', all: 'Everything mixed', weak: 'Weak topics come up more often', errs: n => `${nf(n)} earlier ${n === 1 ? 'mistake comes' : 'mistakes come'} first`, inf: 'endless new questions', nq: n => `${n} questions with explanations`, done: (n, p) => `${nf(n)} answered, ${p}% right`,
+    lists: 'Word lists', search: 'Search for a word', none: 'Nothing found. Try a shorter part of the word.', nw: n => `${nf(n)} words`, beg: (a, b, c) => `${nf(a)} of ${nf(b)} started, ${nf(c)} known well`, nw2: (a, b) => `${nf(a)} words, ${nf(b)} known well`, more: n => `Show ${nf(n)} more`, every: n => `Show all ${n} topics`, less: 'Show fewer', lv: n => 'Level ' + n, neu: 'new',
+    rule: 'The rule', prac: 'Practise now', showr: 'Show the rule', tNew: 'New word', tRep: n => `Repetition, level ${n}`, tMean: 'What does it mean?', tWord: 'Which word is it?', tGap: 'Which word is missing?', tHear: 'What do you hear?', tType: 'Type the word', tX: x => `What does “${x}” mean?`, tPrep: 'Which preposition is missing?', hint: 'Meaning:',
+    flip: 'Tap to turn over', no: 'Again', yes: 'I knew it', got: 'Got it, next', check: 'Check', dunno: 'I don’t know', next: 'Next', ok: 'Correct', bad: 'Not correct', is: 'Correct answer:', copy: 'Type the word once to continue', back2: 'It comes back until you get it right twice.', once: 'Right. It comes back one more time.', fix: 'Fixed phrase:', n1: w => 'Watch the spelling: ' + w, n2: w => 'Also possible. We were looking for: ' + w, n3: w => 'Small typo. Correct: ' + w, ans: 'Your answer',
+    res: (a, b) => `${a} of ${b} right the first time`, r1: 'All correct.', r2: 'Now you have got everything right. You will see the difficult words again tomorrow.', again: 'Next round', end: 'Done', hard: 'These were difficult', empty: 'There are no suitable sentences right now.', empty2: 'Tap the refresh button at the top and try again.', load: 'Loading …', err: 'The lessons could not be loaded. Check your internet connection.', retry: 'Try again', say: 'Read aloud', back: 'Back', bad2: 'Practise mistakes only',
+    help: 'Show German translations', note: 'The big vocabulary was built automatically from the free dictionaries <a href="https://en.wiktionary.org/" target="_blank" rel="noopener">Wiktionary</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>) and WordNet 3.1 (Princeton University). Some entries may be inaccurate.'
+  },
+  sq: {
+    title: 'Fjalori', go: 'Fillo të mësosh', on: 'Vazhdo të mësosh', mix: 'Një raund përzien fjalë të reja, përsëritje dhe gramatikë. Mbaron vetëm kur i ke të gjitha saktë.', due: n => n === 1 ? '1 fjalë duhet përsëritur. Ajo vjen e para.' : `${nf(n)} fjalë duhen përsëritur. Ato vijnë të parat.`, start: 'Fillo raundin', rep: 'Përsërit tani',
+    today: (a, p) => `Sot: ${nf(a)} nga ${GOAL} përgjigje${a ? `, ${p} % të sakta` : ''}.`, known: (a, b) => `I di mirë ${nf(a)} nga ${nf(b)} fjalë.`, wd: ['Enj', 'Pre', 'Sht', 'Die', 'Hën', 'Mar', 'Mër'], week: 'Përgjigjet në 7 ditët e fundit',
+    ex: 'Ushtrime', lernen: 'Raundi', karten: 'Karta', karten2: 'ktheje kartën dhe kontrollo veten', wahl: 'Zgjedhje', wahl2: 'zgjidh një nga katër përgjigjet', schreib: 'Shkrim', schreib2: 'shkruaje vetë fjalën', luecke: 'Fjali me boshllëk', luecke2: 'gjej fjalën që mungon', hoer: 'Dëgjim', hoer2: 'dëgjo fjalën dhe njihe', news: 'Nga lajmet', news2: 'fjali nga artikujt e fundit',
+    gram: 'Gramatikë', all: 'Gjithçka e përzier', weak: 'Temat e dobëta vijnë më shpesh', errs: n => n === 1 ? '1 gabim i mëparshëm vjen i pari' : `${nf(n)} gabime të mëparshme vijnë të parat`, inf: 'ushtrime të reja pa fund', nq: n => `${n} pyetje me shpjegim`, done: (n, p) => `${nf(n)} të bëra, ${p} % saktë`,
+    lists: 'Listat e fjalëve', search: 'Kërko një fjalë', none: 'Nuk u gjet asgjë. Provo një pjesë më të shkurtër të fjalës.', nw: n => `${nf(n)} fjalë`, beg: (a, b, c) => `${nf(a)} nga ${nf(b)} të nisura, ${nf(c)} i di mirë`, nw2: (a, b) => `${nf(a)} fjalë, ${nf(b)} i di mirë`, more: n => `Shfaq edhe ${nf(n)}`, every: n => `Shfaq të gjitha ${n} temat`, less: 'Shfaq më pak', lv: n => 'Niveli ' + n, neu: 'e re',
+    rule: 'Rregulli', prac: 'Ushtro tani', showr: 'Shih rregullin', tNew: 'Fjalë e re', tRep: n => `Përsëritje, niveli ${n}`, tMean: 'Çfarë do të thotë?', tWord: 'Cila fjalë është?', tGap: 'Cila fjalë mungon?', tHear: 'Çfarë dëgjon?', tType: 'Shkruaje fjalën', tX: x => `Çfarë do të thotë «${x}»?`, tPrep: '', hint: 'Kuptimi:',
+    flip: 'Preke për ta kthyer', no: 'Edhe një herë', yes: 'E dija', got: 'E mësova, vazhdo', check: 'Kontrollo', dunno: 'Nuk e di', next: 'Vazhdo', ok: 'Saktë', bad: 'Gabim', is: 'Përgjigjja e saktë:', copy: 'Shkruaje fjalën një herë për të vazhduar', back2: 'Kthehet derisa ta kesh saktë dy herë.', once: 'Saktë. Vjen edhe një herë.', fix: '', n1: w => 'Kujdes me drejtshkrimin: ' + w, n2: w => 'Edhe kjo shkon. Kërkohej: ' + w, n3: w => 'Gabim i vogël shkrimi. Saktë: ' + w, ans: 'Përgjigjja jote',
+    res: (a, b) => `${a} nga ${b} saktë herën e parë`, r1: 'Të gjitha saktë.', r2: 'Tani i ke të gjitha saktë. Fjalët e vështira i sheh përsëri nesër.', again: 'Raundi tjetër', end: 'Mbaro', hard: 'Këto ishin të vështira', empty: 'Tani nuk ka fjali të përshtatshme.', empty2: 'Preke butonin e rifreskimit lart dhe provo përsëri.', load: 'Po ngarkohet …', err: 'Mësimet nuk u ngarkuan. Kontrollo internetin.', retry: 'Provo përsëri', say: 'Dëgjo', back: 'Kthehu', bad2: 'Ushtro vetëm gabimet',
+    help: 'Trego përkthimin gjermanisht', note: 'Në Kosovë dhe në Shqipëri disa fjalë janë të ndryshme. Këtu gjendet kryesisht gjuha standarde.'
+  }
+};
+const x = (k, ...a) => { const v = TX[L][k]; return typeof v === 'function' ? v(...a) : v };
 
 /* ---------- Daten ---------- */
 const txt = f => fetch(`lernen/${f}?v=${VER}`).then(r => { if (!r.ok) throw Error(r.status); return r.text() });
@@ -28,7 +55,7 @@ function parseWords(t, d) {
   for (const l of t.split('\n')) {
     if (!l.trim()) continue;
     if (l[0] === '#') { const p = parts(l.slice(1)); T = { id: p[0], t: p[1], w: [] }; d.topics.push(T); continue }
-    const p = parts(l); addWord(d, T, { w: p[0], de: p[1], ex: p[2] || '', x2: p[3] || '', f: p[4] || '' });
+    const p = parts(l); addWord(d, T, { w: p[0], de: p[1], ex: p[2] || '', x2: p[3] || '', f: p[4] || '', df: p[5] || '' });
   }
 }
 function addWord(d, T, o) { if (d.map[o.w]) return; o.t = T.id; o.sn = senses(o.de); d.map[o.w] = o; d.words.push(o); T.w.push(o) }
@@ -60,12 +87,12 @@ async function load(l) {
   const d = { topics: [], words: [], map: {}, gram: [], verbs: null };
   const [w, g, v] = await Promise.all([txt(l + '.txt'), txt(l + '-grammatik.txt'), txt('verben.txt')]);
   parseWords(w, d); d.gram = parseGram(g); d.verbs = parseVerbs(v);
-  if (l === 'en') d.gram.push({ id: 'unreg', t: 'Unregelmäßige Verben', r: ['Drei Formen lernen: go, went, gone.', 'Simple Past: I went home. Partizip: I have gone home.', `${d.verbs.en.length} wichtige Verben, zufällig abgefragt.`], q: [], gen: 'irr' });
+  if (l === 'en') d.gram.push({ id: 'unreg', t: 'Irregular verbs', r: ['Learn the three forms together: go, went, gone.', 'Past simple: I went home. Participle: I have gone home.', `${d.verbs.en.length} important verbs in random order.`], q: [], gen: 'irr' });
   D[l] = d; prog(l);
   if (l === 'en') txt('en-gross.json').then(t => {     // großer Wortschatz kommt danach, damit die Seite sofort da ist
     const a = JSON.parse(t), N = 500;
     for (let i = 0; i < a.length; i += N) {
-      const T = { id: 'g' + (i / N + 1), t: `Großer Wortschatz ${i / N + 1}`, w: [], big: 1 }; d.topics.push(T);
+      const T = { id: 'g' + (i / N + 1), t: `Big vocabulary ${i / N + 1}`, w: [], big: 1 }; d.topics.push(T);
       for (const x of a.slice(i, i + N)) addWord(d, T, { w: x[0], de: x[1], ex: x[3], x2: '', f: '', df: x[2], amb: !x[4] });
     }
     if (L === 'en' && view.n === 'home') draw();
@@ -84,7 +111,15 @@ function prog(l) {
 }
 const save = () => sv('u2d.lern.' + L, PP[L]);
 const senses = de => de.toLowerCase().replace(/\([^)]*\)/g, '').split(/[,;/:]/).map(x => x.replace(/^\s*(der|die|das|sich|ein|eine|etwas|jemanden|jemandem)\s+/g, '').trim()).filter(Boolean);
-const overlap = (a, b) => a.sn.some(x => b.sn.includes(x));
+const SYN = [`bear market|correction|sell-off|rout|to slump|to plunge;to soar|rally|to rebound;ceasefire|truce;deadlock|stalemate;to hinder|to hamper;turmoil|unrest|upheaval;revenue|top line|turnover;recession|downturn|slowdown;guidance|forecast|outlook;to spur|to stoke|to foster;to curb|to dampen|to diminish|to trim;to turn up|to come across|to run into;to get by|to make ends meet;to give in|to give up|to throw in the towel;to end up|to wind up;nonetheless|notwithstanding|albeit;default|insolvency|to go bust;to call for|to urge;yield|dividend yield|bond yield|coupon;asset manager|wealth management;to enhance|to foster;sheer|massive;to outpace|to outperform;to level off|to bottom out|to hover around;to vow|to pledge;to look into|to scrutinise|probe|due diligence;futile|elusive;merger|joint venture;allegation|to allege|allegedly;to let the cat out of the bag|to spill the beans;to put off|to hold up;equities|stake;handy|feasible|viable;to call off|to overturn;shortage|scarce|bottleneck;to exacerbate|to stoke`,
+  `sigurisht|me siguri|patjetër;komuna|bashkia;biri|djali;bija|vajza;kompania|ndërmarrja|firma|biznesi;huaja|kredia|borxhi|obligacioni|bonot e thesarit;aprovoj|miratoj|pranoj|lejoj;kontrolloj|verifikoj|testoj|analizoj;refuzoj|kundërshtoj;lajmi|njoftimi|deklarata;valuta|monedha|paraja;opinioni|mendimi|pikëpamja;punonjësi|punëtorët;dyqani|shitorja;shumë|mjaft|tepër|më shumë;i njohur / e njohur|i famshëm / e famshme;situata|gjendja|rrethana;besoj|mendoj;shpejt|menjëherë|së shpejti;takimi|mbledhja;populli|popullsia|shoqëria|qytetarët|banori;greva|protesta;më në fund|në fund|së fundi;gjykimi|gjykata|seanca;tregtia|tregtimi;rënia|ulja|në rënie|bie|ulet;rritja|në rritje|rritet;fitimi|fitimi neto|të ardhurat|kthimi;kriza|recesioni;mbaroj|përfundoj;filloj|në fillim;kurrë|asnjë|asgjë|askush;dikush|diçka|diku;ende|akoma|deri tani;pasi|pastaj|pas;ndërsa|gjatë|ndërkohë;prandaj|sepse|për shkak të;por|megjithatë|edhe pse;gjithashtu|edhe;nëse|në rast se;rreth|afërsisht|pothuajse;punëdhënësi|shefi|drejtori ekzekutiv;policia|ushtria|ushtari;i sigurt / e sigurt|i qëndrueshëm / e qëndrueshme;i lirë / e lirë|i pavarur / e pavarur;deficiti|humbja|me humbje;parashikimi|pritshmëritë;tatimi|tarifat doganore|tarifa|gjoba;mbyllja|mbyllet|mbyll;hapja|hapet|hap;kursimet|kursej|depozita;shpenzimet|shpenzoj;shkaku|arsyeja;pasoja|efekti|rezultatet|ndikimi;farmacia|barnatorja|ilaçi;dera|dhoma|dritarja|dollapi;xhaxhai|daja;halla|tezja;pema|pylli;tregoj|informoj|raportoj|them;ndërtimi|ndërtoj;i vështirë / e vështirë|i rëndë / e rëndë;veçanërisht|sidomos;i veçantë / e veçantë|i jashtëzakonshëm / e jashtëzakonshme;nga ana tjetër|nga njëra anë;më vjen keq.|më fal!;gëzimi|i lumtur / e lumtur;zemërimi|i zemëruar / e zemëruar;frika|paniku;lindja|perëndimi|veriu|jugu;televizioni|ekrani;libri|fjalori;artikulli|gazeta|shtypi;mundësia|i mundshëm / e mundshme;rreziku|i rrezikshëm / e rrezikshme;përmbytjet|stuhia;aksidenti|përplasja;viktima|të lënduar|i plagosur / e plagosur;kabineti|qeveria;presidenti / presidentja|kryetari|kryetari i kuvendit;dëshira|dëshiroj|dua;shpresa|shpresoj;ndihma|ndihmoj|mbështes|mbështetja|subvencioni;vlera|çmimi|vlera e tregut;kushton|sa kushton?;ndjenja|gëzimi|frika|dashuria|trishtimi|zemërimi;rënia|tregu në rënie;rritja|tregu në rritje`]
+  .map(t => { const m = {}; t.split(';').forEach((g, i) => g.split('|').forEach(w => (m[w] = m[w] || []).push(i))); return m });
+const overlap = (a, b) => { const M = SYN[L === 'en' ? 0 : 1], x = M[a.w.toLowerCase()], y = M[b.w.toLowerCase()]; return a.sn.some(z => b.sn.includes(z)) || (x && y && x.some(z => y.includes(z))) || (a.df && a.df === b.df) };
+const mean = w => w.df || w.de;
+function hide(w) {                                      // Erklärung ohne das gesuchte Wort selbst
+  let t = mean(w); for (const g of w.w.replace(/\([^)]*\)/g, '').split(' / ')) for (const k of g.toLowerCase().replace(/^(to|i|e|të) /, '').split(/[^\p{L}]+/u)) if (k.length > 3 && !/^(with|that|from|your|their|have|into)$/.test(k)) t = t.replace(new RegExp('(?<!\\p{L})' + k.slice(0, Math.max(4, k.length - 1)) + '\\p{L}*', 'giu'), '…');
+  return t;
+}
 const plain = ex => ex.replace(/[[\]]/g, '');
 const markd = ex => esc(ex).replace(/\[/g, '<b>').replace(/\]/g, '</b>');
 
@@ -116,10 +151,10 @@ function others(w, get, n = 3) {
 }
 const gapOf = w => { const m = w.ex && w.ex.match(/\[([^\]]+)\]/g); return m && m.length === 1 ? m[0].slice(1, -1) : '' };
 const low = (w, g) => /^[A-ZÇË]/.test(w.w.replace(/^to /, '')) || /^[A-Z]{2}/.test(g) || /^I\b/.test(g) ? g : g[0].toLowerCase() + g.slice(1);
-const typable = w => kind(w) !== 's' && w.w.split(' / ')[0].replace(/^to /, '').split(' ').length <= 3 && w.w.length <= 40 && !/…|\.\.\./.test(w.w);
+const typable = w => kind(w) !== 's' && w.w.split(' / ')[0].replace(/\([^)]*\)/g, '').replace(/^to /, '').trim().split(' ').length <= 3 && w.w.length <= 44 && !/…|\.\.\./.test(w.w);
 
 /* ---------- Fragen ---------- */
-const qWahl = (w, dir) => { const get = dir === 'd' ? x => x.w : x => x.de; return { t: 'wahl', w, dir, a: get(w), o: shuf([get(w), ...others(w, get)]) } };
+const qWahl = (w, dir) => { const get = dir === 'd' ? x => x.w : mean; return { t: 'wahl', w, dir, a: get(w), o: shuf([get(w), ...others(w, get)]) } };
 const qLuecke = w => { const g = gapOf(w); const get = x => { const y = gapOf(x); return y ? low(x, y) : '' }; return { t: 'luecke', w, a: low(w, g), o: shuf([low(w, g), ...others(w, get)]) } };
 const qHoer = w => ({ ...qWahl(w, 'f'), t: 'hoer' });
 const qSchreib = w => ({ t: 'schreib', w, a: w.w });
@@ -150,33 +185,33 @@ const GEN = {
   irr(g) {
     const v = pick(D[L].verbs.en), past = v.v !== 'be' && Math.random() < .5, a = past ? v.a : v.b;
     const soft = 'show shrink spring sink'.includes(v.v) || v.v === 'hang', reg = /e$/.test(v.v) ? v.v + 'd' : v.v + 'ed', w = shuf(soft ? [v.v, v.v + 'en', v.v + 'eded'] : [v.a, v.b, reg, v.v]).concat([v.v.replace(/e$/, '') + 'en', v.v + 's']).filter(x => !x.includes('/'));
-    return mk(g, past ? `Simple Past von „${v.v}“ (${v.de}): Yesterday they ___ .` : `Partizip von „${v.v}“ (${v.de}): They have ___ .`, a, w, `${v.v}, ${v.a}, ${v.b}`);
+    return mk(g, past ? `Yesterday they ___ . (${v.v}, past simple)` : `They have ___ . (${v.v}, participle)`, a, w, `${v.v}, ${v.a}, ${v.b}`);
   },
-  praes(g) { const v = pick(D[L].verbs.sq), i = rnd(6); return mk(g, `${PERS[i]} ___ (${v.v}, ${v.de})`, v.pr[i], shuf(v.pr).concat(shuf(v.ao)), 'Gegenwart: ' + v.pr.join(', ')) },
-  aor(g) { const v = pick(D[L].verbs.sq), i = rnd(6); return mk(g, `Dje ${PERS[i]} ___ (${v.v}, ${v.de})`, v.ao[i], shuf(v.ao).concat(shuf(v.pr)), 'Vergangenheit: ' + v.ao.join(', ')) },
+  praes(g) { const v = pick(D[L].verbs.sq), i = rnd(6); return mk(g, `${PERS[i]} ___ (${v.v})`, v.pr[i], shuf(v.pr).concat(shuf(v.ao)), 'E tashmja: ' + v.pr.join(', ')) },
+  aor(g) { const v = pick(D[L].verbs.sq), i = rnd(6); return mk(g, `Dje ${PERS[i]} ___ (${v.v})`, v.ao[i], shuf(v.ao).concat(shuf(v.pr)), 'E kryera e thjeshtë: ' + v.ao.join(', ')) },
   perf(g) {
     const v = pick(D[L].verbs.sq.filter(x => !['jam', 'kam'].includes(x.v))), i = rnd(6), refl = v.ao[0].startsWith('u '), aux = refl ? JAM : KAM, r = Math.random();
-    if (r < .4) return mk(g, `${PERS[i]} ${aux[i]} ___ (${v.v}, ${v.de})`, v.pt, [v.ao[2].replace(/^u /, ''), v.pr[2], v.pr[0], v.ao[3].replace(/^u /, '')], `Perfekt: ${PERS[i]} ${aux[i]} ${v.pt}`);
-    if (r < .7) return mk(g, `${PERS[i]} ___ ${v.pt} (${v.v}, ${v.de}, Perfekt)`, aux[i], shuf(aux), `Perfekt mit „${refl ? 'jam' : 'kam'}“: ${aux.join(', ')}`);
-    const j = pick([0, 3, 5]); return mk(g, `Nesër ${PERS[j]} do të ___ (${v.v}, ${v.de})`, v.pr[j], shuf(v.pr.filter((_, k) => k !== j)).concat(v.pt, v.ao[2]), `Zukunft: do të ${v.pr[j]}`);
+    if (r < .4) return mk(g, `${PERS[i]} ${aux[i]} ___ (${v.v})`, v.pt, [v.ao[2].replace(/^u /, ''), v.pr[2], v.pr[0], v.ao[3].replace(/^u /, '')], `E kryera: ${PERS[i]} ${aux[i]} ${v.pt}`);
+    if (r < .7) return mk(g, `${PERS[i]} ___ ${v.pt} (${v.v}, e kryera)`, aux[i], shuf(aux), `E kryera me «${refl ? 'jam' : 'kam'}»: ${aux.join(', ')}`);
+    const j = pick([0, 3, 5]); return mk(g, `Nesër ${PERS[j]} do të ___ (${v.v})`, v.pr[j], shuf(v.pr.filter((_, k) => k !== j)).concat(v.pt, v.ao[2]), `E ardhmja: do të ${v.pr[j]}`);
   },
   zahl(g) {
     const n = pick([() => 11 + rnd(89), () => 101 + rnd(899), () => (1 + rnd(39)) * 1000 + rnd(10) * 100 + rnd(100)])(), s = String(n), alt = [];
     for (let k = 0; alt.length < 6 && k < 60; k++) { let x; const a = s.split(''), i = rnd(a.length), j = rnd(a.length); if (k % 3 === 0) { [a[i], a[j]] = [a[j], a[i]]; x = +a.join('') } else if (k % 3 === 1) { a[i] = String((+a[i] + 1 + rnd(8)) % 10); x = +a.join('') } else x = n + pick([-10, 10, -1, 1, 100, -100, 1000]); if (x > 0 && x !== n && String(x).length === s.length && !alt.includes(x)) alt.push(x) }
-    return Math.random() < .5 ? mk(g, `${n >= 1000 ? 'Indeksi u mbyll në' : 'Kushton'} ${sqNum(n)} ${n >= 1000 ? 'pikë' : 'euro'}. Welche Zahl ist das?`, nf(n), alt.map(nf), `${nf(n)} = ${sqNum(n)}`)
-      : mk(g, `Wie heißt ${nf(n)} auf Albanisch?`, sqNum(n), alt.map(sqNum), `${nf(n)} = ${sqNum(n)}`);
+    return Math.random() < .5 ? mk(g, `${n >= 1000 ? 'Indeksi u mbyll në' : 'Kushton'} ${sqNum(n)} ${n >= 1000 ? 'pikë' : 'euro'}. Cili numër është?`, nf(n), alt.map(nf), `${nf(n)} = ${sqNum(n)}`)
+      : mk(g, `Si shkruhet ${nf(n)} me fjalë?`, sqNum(n), alt.map(sqNum), `${nf(n)} = ${sqNum(n)}`);
   },
   uhr(g) {
     const say = (h, m) => { const H = x => SQN[(x - 1) % 12 + 1]; return m === 0 ? H(h) : m === 30 ? H(h) + ' e gjysmë' : m === 15 ? H(h) + ' e një çerek' : m === 45 ? H(h + 1) + ' pa një çerek' : m < 30 ? H(h) + ' e ' + sqNum(m) : H(h + 1) + ' pa ' + sqNum(60 - m) };
     const f = (h, m) => h + ':' + String(m).padStart(2, '0'), M = [0, 5, 10, 15, 20, 30, 40, 45, 50, 55], h = 1 + rnd(12), m = pick(M);
     const alt = [[h, 60 - m === 60 ? 30 : 60 - m], [h % 12 + 1, m], [(h + 10) % 12 + 1, m], [h, pick(M)]].filter(x => x[1] < 60 && (x[0] !== h || x[1] !== m));
-    return Math.random() < .5 ? mk(g, `Ora është ${say(h, m)}. Wie spät ist es?`, f(h, m), alt.map(x => f(...x)), `${f(h, m)} = ${say(h, m)}`) : mk(g, `Sa është ora? (${f(h, m)})`, say(h, m), alt.map(x => say(...x)), `${f(h, m)} = ${say(h, m)}`);
+    return Math.random() < .5 ? mk(g, `Ora është ${say(h, m)}. Cila orë është?`, f(h, m), alt.map(x => f(...x)), `${f(h, m)} = ${say(h, m)}`) : mk(g, `Sa është ora? (${f(h, m)})`, say(h, m), alt.map(x => say(...x)), `${f(h, m)} = ${say(h, m)}`);
   },
   bestimmt(g) {
-    const w = pick(D[L].words.filter(x => x.f.startsWith('ohne Artikel: ') && !x.w.includes(' '))), i = w.f.slice(14), s = i.replace(/[ëe]$/, '');
-    return mk(g, `Mit Artikel: ${i} → ___ (${w.de})`, w.w, shuf([i + 'i', i + 'u', s + 'a', i + 'ja', s + 'i', s + 'u', i + 'a']).filter(x => !/ëi|ëu|ëa|ëja|aa|ii$/.test(x) || Math.random() < .2), `${i} → ${w.w}`);
+    const w = pick(D[L].words.filter(x => x.f.startsWith('e pashquar: ') && !x.w.includes(' '))), i = w.f.slice(12), s = i.replace(/[ëe]$/, '');
+    return mk(g, `një ${i} → ___ (trajta e shquar)`, w.w, shuf([i + 'i', i + 'u', s + 'a', i + 'ja', s + 'i', s + 'u', i + 'a']).filter(x => !/ëi|ëu|ëa|ëja|aa|ii$/.test(x) || Math.random() < .2), `${i} → ${w.w}`);
   },
-  artikel(g) { const n = pick(NOM), a = pick(ADJ), x = a[n[2]]; return mk(g, `një ${n[0]} ___ (${n[1]}, ${a[2]})`, x, [a[1 - n[2]], 'të' + x.slice(1), 'së' + x.slice(1)], `${n[0]} ist ${n[2] ? 'weiblich: e' : 'männlich: i'}. një ${n[0]} ${x}`) }
+  artikel(g) { const n = pick(NOM), a = pick(ADJ), x = a[n[2]]; return mk(g, `një ${n[0]} ___ · ${a[0].slice(2) === a[1].slice(2) ? a[0].slice(2) : a[0].slice(2) + ' / ' + a[1].slice(2)}`, x, [a[1 - n[2]], 'të' + x.slice(1), 'së' + x.slice(1)], `«${n[0]}» është ${n[2] ? 'femëror: e' : 'mashkullor: i'}. një ${n[0]} ${x}`) }
 };
 function qGram(id) {
   const G = D[L].gram, p = PP[L]; let g = G.find(x => x.id === id);
@@ -201,7 +236,7 @@ function sqForms(w) {
   const f = new Set(), a = w.w.toLowerCase(), P = [];
   if (/ \/ /.test(a)) { for (const x of a.split(' / ')) { const y = x.replace(/^(i|e) /, ''); if (y.length > 5 && !y.includes(' ')) f.add(y) } return f }
   if (a.includes(' ')) { if (a.split(' ').length <= 3) f.add(a); return f }
-  f.add(a); const m = w.f.match(/^(?:një (.+?), disa (.+)|ohne Artikel: (.+))$/), ind = m ? (m[1] || m[3]) : '';
+  f.add(a); const m = w.f.match(/^(?:një (.+?), disa (.+)|e pashquar: (.+))$/), ind = m ? (m[1] || m[3]) : '';
   if (m) { f.add(ind); if (m[2]) { P.push(m[2]) } }
   if (/[iu]$/.test(a) && ind) { f.add(a + 'n'); f.add(a + 't') }
   if (/a$/.test(a) && ind) { if (/ë$/.test(ind)) { f.add(ind + 'n'); f.add(ind + 's') } else if (/e$/.test(ind)) { f.add(ind + 'n'); f.add(ind + 's') } else if (/i$/.test(ind)) { f.add(ind + 'në'); f.add(ind + 'së') } }
@@ -236,14 +271,13 @@ function newsIndex() {
 function qNews(n) {
   const all = shuf(newsIndex()), out = [], used = new Set();
   const w = all.filter(x => x.t === 'nwort').sort((a, b) => (PP[L].w[a.w.w] ? 1 : 0) - (PP[L].w[b.w.w] ? 1 : 0)), p = all.filter(x => x.t === 'npraep');
-  const add = x => { const k = x.w ? x.w.w : x.c.a + x.i.link; if (used.has(k) || recent.includes('n' + k)) return; used.add(k); recent = recent.concat('n' + k).slice(-60); if (x.w) out.push({ ...x, a: x.w.de, o: shuf([x.w.de, ...others(x.w, y => y.de)]) }); else { const o = shuf(['to', 'of', 'on', 'in', 'for', 'with', 'at', 'from', 'by']).filter(y => y !== x.c.p && !x.c.no.includes(y)).slice(0, 3); out.push({ ...x, a: x.c.p, o: shuf([x.c.p, ...o]) }) } };
+  const add = x => { const k = x.w ? x.w.w : x.c.a + x.i.link; if (used.has(k) || recent.includes('n' + k)) return; used.add(k); recent = recent.concat('n' + k).slice(-60); if (x.w) out.push({ ...x, a: mean(x.w), o: shuf([mean(x.w), ...others(x.w, mean)]) }); else { const o = shuf(['to', 'of', 'on', 'in', 'for', 'with', 'at', 'from', 'by']).filter(y => y !== x.c.p && !x.c.no.includes(y)).slice(0, 3); out.push({ ...x, a: x.c.p, o: shuf([x.c.p, ...o]) }) } };
   const np = Math.min(p.length, Math.round(n * .3)); for (const x of p) { if (out.length >= np) break; add(x) } for (const x of w) { if (out.length >= n) break; add(x) } for (const x of p) { if (out.length >= n) break; add(x) }
   if (out.length < Math.min(n, 5)) recent = recent.filter(x => x[0] !== 'n');
   return shuf(out);
 }
 
 /* ---------- Runden ---------- */
-const MODE = { lernen: 'Lernen', karten: 'Karteikarten', wahl: 'Auswahl', schreib: 'Schreiben', luecke: 'Lückensätze', hoer: 'Hören', gram: 'Grammatik', news: 'Aus den Nachrichten' };
 function build(m, o) {
   const N = 10, T = { topic: o.topic };
   if (m === 'karten') return pickWords(N, T).map(qKarte);
@@ -253,9 +287,14 @@ function build(m, o) {
   if (m === 'hoer') return pickWords(N, { ...T, f: w => w.w.length < 40 }).map(qHoer);
   if (m === 'gram') return Array.from({ length: N }, () => qGram(o.g));
   if (m === 'news') return qNews(N);
-  const p = PP[L], ws = pickWords(8, { due: 5, neu: 8 }), nw = ws.filter(w => !p.w[w.w]).slice(0, 5), old = ws.filter(w => p.w[w.w]);
-  let q = shuf([...old.map(qFor), qGram(), qGram(), qGram()]);
-  nw.forEach((w, i) => { const at = Math.min(q.length, i * 3); q.splice(at, 0, { t: 'neu', w }); q.splice(Math.min(q.length, at + 3), 0, qWahl(w, 'f')) });
+  // Lernrunde: erst fällige Wörter. Neue kommen dazu, wenn wenig fällig ist, und jedes neue Wort wird dreimal abgefragt.
+  const p = PP[L], t = day(), due = D[L].words.filter(w => p.w[w.w] && p.w[w.w][1] <= t).length, nn = due >= 10 ? 0 : due >= 5 ? 2 : 4;
+  const ws = pickWords(due >= 10 ? 10 : Math.min(due, 9) + nn || 4, { due: 10, neu: nn }), nw = ws.filter(w => !p.w[w.w]).slice(0, Math.max(nn, 0)), old = ws.filter(w => p.w[w.w]);
+  const q = shuf([...old.map(qFor), qGram(), qGram(), qGram()]);
+  nw.forEach((w, i) => {
+    let at = Math.min(q.length, i * 4); q.splice(at, 0, { t: 'neu', w });
+    for (const y of [qWahl(w, 'f'), gapOf(w) ? qLuecke(w) : qWahl(w, 'd'), typable(w) ? qSchreib(w) : qWahl(w, 'd')]) { at = Math.min(q.length, at + 3); q.splice(at, 0, y) }
+  });
   return q;
 }
 function start(m, o = {}) {
@@ -277,96 +316,108 @@ function grade(q, ok) {
 const fold = s => s.toLowerCase().replace(/ë/g, 'e').replace(/ç/g, 'c');
 const norm = s => s.toLowerCase().replace(/\([^)]*\)/g, '').replace(/[’`´]/g, "'").replace(/[.,!?…]/g, '').replace(/^\s*(to|the|an?|një)\s+/, '').replace(/\s+/g, ' ').trim();
 function lev(a, b) { const d = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const c = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c } } return d[b.length] }
-function goals(w) { const a = w.w.split(' / ').flatMap(x => [x, x.replace(/\([^)]*\)/g, ' ')]); const m = w.f.match(/^(?:një (.+?), disa (.+)|ohne Artikel: (.+))$/); if (m) a.push(m[1] || m[3]); const k = w.w.match(/\(([A-Z]{2,})\)/); if (k) a.push(k[1]); return uniq(a.map(norm)).filter(Boolean) }
+function goals(w) { const a = w.w.split(' / ').flatMap(y => [y, y.replace(/\([^)]*\)/g, ' ')]); const m = w.f.match(/^(?:një (.+?), disa (.+)|e pashquar: (.+))$/); if (m) a.push(m[1] || m[3]); const k = w.w.match(/\(([A-Z]{2,})\)/); if (k) a.push(k[1]); return uniq(a.map(norm)).filter(Boolean) }
 function check(w, v) {
-  const x = norm(v), g = goals(w); if (!x) return { ok: false };
-  if (g.includes(x)) return { ok: true };
-  if (g.some(y => fold(y) === fold(x))) return { ok: true, note: 'Achte auf ë und ç: ' + w.w };
-  const alt = D[L].words.find(c => c !== w && overlap(c, w) && goals(c).includes(x)); if (alt) return { ok: true, note: 'Passt auch. Gesucht war: ' + w.w };
-  if (g.some(y => y.length > 5 && lev(fold(y), fold(x)) === 1)) return { ok: true, note: 'Kleiner Tippfehler. Richtig: ' + w.w };
+  const y = norm(v), g = goals(w); if (!y) return { ok: false };
+  if (g.includes(y)) return { ok: true };
+  if (g.some(z => fold(z) === fold(y))) return { ok: true, note: x('n1', w.w) };
+  const alt = D[L].words.find(c => c !== w && overlap(c, w) && goals(c).includes(y)); if (alt) return { ok: true, note: x('n2', w.w) };
+  if (g.some(z => z.length > 5 && lev(fold(z), fold(y)) === 1)) return { ok: true, note: x('n3', w.w) };
   return { ok: false };
 }
+/* Was falsch war, kommt in derselben Runde so oft zurück, bis es zweimal richtig war. */
+function again(q, need, dist) {
+  let n = { ...q, ...(q.o ? { o: shuf(q.o) } : {}) };
+  if (q.w && /^(wahl|luecke|schreib)$/.test(q.t)) n = S.m === 'schreib' || (need === 1 && typable(q.w)) ? qSchreib(q.w) : need === 1 ? qWahl(q.w, 'd') : qWahl(q.w, 'f');
+  S.q.splice(Math.min(S.q.length, S.i + 1 + dist), 0, { ...n, rep: 1, need });
+}
+function judge(q, ok) {
+  if (!q.rep) { S.n++; if (ok) S.ok++; else if (!S.bad.some(b => q.w ? b.w === q.w : b.q && b.q === q.q && b.a === q.a)) S.bad.push(q) }
+  if (!ok) again(q, 2, 2); else if (q.need > 1) again(q, q.need - 1, 4);
+  grade(q, ok);
+}
+const mustCopy = (q, d) => d && !d.ok && !d.copied && q.w && q.t !== 'karte' && typable(q.w);
 function answer(ok, given, note) {
   const q = S.q[S.i]; if (S.done) return;
-  S.done = { ok, given, note }; S.n++; if (ok) S.ok++; else { S.bad.push(q); if (!q.again) S.q.push({ ...q, again: 1, ...(q.o ? { o: shuf(q.o) } : {}) }) }
-  if (q.again) { S.n--; if (ok) S.ok--; else S.bad.pop() }
-  grade(q, ok); draw();
-  const b = box.querySelector('#lNext'); if (b) { b.focus({ preventScroll: true }); const r = b.getBoundingClientRect(), bar = document.getElementById('bbar'), h = innerHeight - (bar && getComputedStyle(bar).display !== 'none' ? 100 : 16); if (r.bottom > h) window.scrollBy({ top: r.bottom - h, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }) }
+  S.done = { ok, given, note }; judge(q, ok); draw();
+  const c = box.querySelector('#lCopy'), b = box.querySelector('#lNext'); if (c) c.focus({ preventScroll: true }); else if (b) b.focus({ preventScroll: true });
+  if (b) { const r = b.getBoundingClientRect(), nb = document.getElementById('bbar'), h = innerHeight - (nb && getComputedStyle(nb).display !== 'none' ? 100 : 16); if (r.bottom > h) window.scrollBy({ top: r.bottom - h, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }) }
 }
-function next() { S.i++; S.done = null; S.flip = false; draw(); top(); const i = box.querySelector('#lIn'); if (i) i.focus({ preventScroll: true }) }
+function next() { S.i++; S.done = null; S.flip = false; S.rule = false; draw(); top(); const i = box.querySelector('#lIn'); if (i) i.focus({ preventScroll: true }) }
 
 /* ---------- Vorlesen ---------- */
 let voices = []; const vs = () => { try { voices = speechSynthesis.getVoices() } catch (e) {} };
 if ('speechSynthesis' in window) { vs(); speechSynthesis.addEventListener?.('voiceschanged', () => { const h = !!voice(); vs(); if (h !== !!voice() && view.n === 'home' && D[L]) draw() }) }
-const voice = () => { const v = voices.filter(x => x.lang.toLowerCase().replace('_', '-').startsWith(L)); return L === 'en' ? v.find(x => /Samantha|Daniel|Google UK English Female|Google US/.test(x.name)) || v.find(x => /en-(gb|us)/i.test(x.lang.replace('_', '-'))) || v[0] : v[0] };
+const voice = () => { const v = voices.filter(y => y.lang.toLowerCase().replace('_', '-').startsWith(L)); return L === 'en' ? v.find(y => /Samantha|Daniel|Google UK English Female|Google US/.test(y.name)) || v.find(y => /en-(gb|us)/i.test(y.lang.replace('_', '-'))) || v[0] : v[0] };
 function say(t) { const v = voice(); if (!v) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t.replace(/\([^)]*\)/g, '').replace(/ \/ /g, ', ')); u.voice = v; u.lang = v.lang; u.rate = .92; speechSynthesis.speak(u) } catch (e) {} }
-const snd = t => voice() ? `<button class="lsnd" data-say="${esc(t)}" aria-label="Vorlesen">${IC.snd}</button>` : '';
+const snd = t => voice() ? `<button class="lsnd" data-say="${esc(t)}" aria-label="${x('say')}">${IC.snd}</button>` : '';
 
 /* ---------- Anzeige ---------- */
-const head = (t, s) => `<div class="lhead"><button class="ib" id="lBack" aria-label="Zurück">${IC.back}</button><div><h2>${esc(t)}</h2>${s ? `<span>${s}</span>` : ''}</div></div>`;
+const head = (t, s) => `<div class="lhead"><button class="ib" id="lBack" aria-label="${x('back')}">${IC.back}</button><div><h2>${esc(t)}</h2>${s ? `<span>${esc(s)}</span>` : ''}</div></div>`;
 const sure = w => (PP[L].w[w.w]?.[0] || 0) >= 4;
-const bar = (a, b) => `<i class="lbar"><i style="width:${b ? Math.max(a ? 2 : 0, a / b * 100) : 0}%"></i></i>`;
-function wInfo(w, noex) { return `${w.df ? `<p class="ldf">${esc(w.df)}</p>` : ''}${w.f ? `<p class="lf">${esc(w.f)}</p>` : ''}${w.ex && !noex ? `<p class="lex">${markd(w.ex)}${w.x2 ? `<span>${esc(w.x2)}</span>` : ''}</p>` : ''}` }
+const pct = s => Math.round(s[0] / (s[0] + s[1]) * 100);
+const bar = (a, b) => `<i class="lbar"><i style="width:${b ? Math.max(a ? 2 : 0, Math.min(100, a / b * 100)) : 0}%"></i></i>`;
+const german = w => HELP ? `<p class="lger" lang="de">${esc(w.de)}${w.x2 ? `<br>${esc(w.x2)}` : ''}</p>` : '';
+const wInfo = (w, noex) => `${w.f ? `<p class="lf">${esc(w.f)}</p>` : ''}${w.ex && !noex ? `<p class="lex">${markd(w.ex)}</p>` : ''}${german(w)}`;
 const open2 = {};                                       // lange Listen: erst sechs Zeilen, Rest auf Wunsch
-const fold2 = (a, k, n, f) => (open2[k] ? a : a.slice(0, 6)).map(f).join('') + (a.length > 6 ? `<button class="lmore" data-op="${k}">${open2[k] ? 'Weniger anzeigen' : `Alle ${a.length} ${n} anzeigen`}</button>` : '');
+const fold2 = (a, k, f) => (open2[k] ? a : a.slice(0, 6)).map(f).join('') + (a.length > 6 ? `<button class="lmore" data-op="${k}">${open2[k] ? x('less') : x('every', a.length)}</button>` : '');
 function vHome() {
   const d = D[L], p = PP[L], t = day(), due = d.words.filter(w => p.w[w.w] && p.w[w.w][1] <= t).length, known = d.words.filter(sure).length, seen = d.words.filter(w => p.w[w.w]).length, td = p.d[t] || [0, 0];
-  const wk = Array.from({ length: 7 }, (_, i) => { const k = t - 6 + i, v = p.d[k]?.[0] || 0; return { v, l: ['Do', 'Fr', 'Sa', 'So', 'Mo', 'Di', 'Mi'][k % 7] } }), mx = Math.max(20, ...wk.map(x => x.v));
-  const nn = (window.U2D?.news?.() || []).some(i => i.cat === L), M = [['karten', 'Karteikarten', 'umdrehen und selbst bewerten'], ['wahl', 'Auswahl', 'aus vier Antworten wählen'], ['schreib', 'Schreiben', `${LDE[L]} selbst eintippen`], ['luecke', 'Lückensätze', 'das fehlende Wort finden']];
-  if (voice()) M.push(['hoer', 'Hören', 'Wort hören und erkennen']);
-  if (nn) M.push(['news', 'Aus den Nachrichten', 'Sätze aus aktuellen Artikeln']);
-  const TP = x => { const s = x.w.filter(sure).length, g = x.w.filter(w => p.w[w.w]).length; return `<button class="lrow" data-topic="${x.id}"><span><b>${esc(x.t)}</b><small>${g ? `${nf(g)} von ${nf(x.w.length)} begonnen, ${nf(s)} sicher` : `${nf(x.w.length)} Wörter`}</small></span>${bar(g, x.w.length)}${IC.go}</button>` };
-  return `<section class="glass lstart"><div><h2>${seen ? 'Weiterlernen' : 'Loslernen'}</h2><p>${due ? `${nf(due)} ${due === 1 ? 'Wort ist' : 'Wörter sind'} zur Wiederholung fällig. ` : ''}Eine Runde mischt neue Wörter, Wiederholungen und Grammatik.</p><button class="pri" data-ue="lernen">Runde starten</button></div>
-   ${wk.some(x => x.v) ? `<div class="lweek" role="img" aria-label="Antworten der letzten 7 Tage: ${wk.map(x => x.l + ' ' + x.v).join(', ')}">${wk.map((x, i) => `<span class="${i === 6 ? 'on' : ''}"><i style="height:${Math.max(4, x.v / mx * 100)}%"></i><small>${x.l}</small></span>`).join('')}</div>` : ''}
-   <p class="lsum">${td[0] ? `Heute ${nf(td[0])} Antworten, ${Math.round(td[1] / td[0] * 100)} % richtig. ` : 'Heute noch nichts geübt. '}${nf(known)} von ${nf(d.words.length)} Wörtern sitzen sicher.</p></section>
-  <h3 class="lh">Übungen</h3><div class="lgrid">${M.map(([k, a, b]) => `<button class="glass" data-ue="${k}"><b>${a}</b><small>${b}</small></button>`).join('')}</div>
-  <h3 class="lh">Grammatik ${LDE[L]}</h3><section class="glass lbox"><button class="lrow" data-gram=""><span><b>Alles gemischt</b><small>${Object.keys(p.f).length ? `${nf(Object.keys(p.f).length)} Fehler aus früheren Runden kommen zuerst` : 'Schwache Themen kommen öfter dran'}</small></span>${IC.go}</button>${fold2(d.gram, 'og', 'Grammatikthemen', g => { const s = p.g[g.id]; return `<button class="lrow" data-gt="${g.id}"><span><b>${esc(g.t)}</b><small>${s ? `${nf(s[0] + s[1])} geübt, ${Math.round(s[0] / (s[0] + s[1]) * 100)} % richtig` : g.gen ? 'endlos neue Aufgaben' : `${g.q.length} Fragen mit Erklärung`}</small></span>${IC.go}</button>` })}</section>
-  <h3 class="lh">Wortschatz</h3><input class="lsearch" id="lSearch" type="search" placeholder="Wort suchen, ${LDE[L]} oder Deutsch" autocomplete="off" autocapitalize="off" aria-label="Wort suchen"><div id="lHits"></div>
-  <section class="glass lbox">${fold2(d.topics, 'ow', 'Wortthemen', TP)}</section>
-  <p class="lnote">${L === 'en' ? 'Der große Wortschatz ist automatisch aus den freien Wörterbüchern <a href="https://en.wiktionary.org/" target="_blank" rel="noopener">Wiktionary</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.de" target="_blank" rel="noopener">CC BY-SA 3.0</a>) und WordNet 3.1 (Princeton University) zusammengestellt. Einzelne Übersetzungen können ungenau sein.' : 'Bei Aussprache und Feinheiten gibt es in Kosovo und Albanien Unterschiede. Hier steht vor allem die Standardsprache, einige Kosovo-Wörter sind gekennzeichnet.'}</p>`;
+  const wk = Array.from({ length: 7 }, (_, i) => { const k = t - 6 + i; return { v: p.d[k]?.[0] || 0, l: x('wd')[k % 7] } }), mx = Math.max(20, ...wk.map(y => y.v));
+  const M = ['karten', 'wahl', 'schreib', 'luecke']; if (voice()) M.push('hoer'); if ((window.U2D?.news?.() || []).some(i => i.cat === L)) M.push('news');
+  const TP = T => { const s = T.w.filter(sure).length, g = T.w.filter(w => p.w[w.w]).length; return `<button class="lrow" data-topic="${T.id}"><span><b>${esc(T.t)}</b><small>${g ? x('beg', g, T.w.length, s) : x('nw', T.w.length)}</small></span>${bar(g, T.w.length)}${IC.go}</button>` };
+  const er = Object.keys(p.f).length;
+  return `<section class="glass lstart"><div><h2>${seen ? x('on') : x('go')}</h2><p>${due ? x('due', due) + ' ' : ''}${x('mix')}</p><button class="pri" data-ue="lernen">${due >= 10 ? x('rep') : x('start')}</button></div>
+   ${wk.some(y => y.v) ? `<div class="lweek" role="img" aria-label="${x('week')}: ${wk.map(y => y.l + ' ' + y.v).join(', ')}">${wk.map((y, i) => `<span class="${i === 6 ? 'on' : ''}"><i style="height:${Math.max(4, y.v / mx * 100)}%"></i><small>${y.l}</small></span>`).join('')}</div>` : ''}
+   <div class="lsum">${bar(td[0], GOAL)}<p>${x('today', td[0], td[0] ? Math.round(td[1] / td[0] * 100) : 0)} ${x('known', known, d.words.length)}</p></div></section>
+  <h3 class="lh">${x('ex')}</h3><div class="lgrid">${M.map(k => `<button class="glass" data-ue="${k}"><b>${x(k)}</b><small>${x(k + '2')}</small></button>`).join('')}</div>
+  <h3 class="lh">${x('gram')}</h3><section class="glass lbox"><button class="lrow" data-gram=""><span><b>${x('all')}</b><small>${er ? x('errs', er) : x('weak')}</small></span>${IC.go}</button>${fold2(d.gram, 'og', g => { const s = p.g[g.id]; return `<button class="lrow" data-gt="${g.id}"><span><b>${esc(g.t)}</b><small>${s ? x('done', s[0] + s[1], pct(s)) : g.gen ? x('inf') : x('nq', g.q.length)}</small></span>${IC.go}</button>` })}</section>
+  <h3 class="lh">${x('lists')}</h3><input class="lsearch" id="lSearch" type="search" placeholder="${x('search')}" autocomplete="off" autocapitalize="off" aria-label="${x('search')}"><div id="lHits"></div>
+  <section class="glass lbox">${fold2(d.topics, 'ow', TP)}</section>
+  <label class="lhelp"><input type="checkbox" id="lHelp" ${HELP ? 'checked' : ''}> ${x('help')}</label><p class="lnote">${x('note')}</p>`;
 }
-const wRow = w => { const s = PP[L].w[w.w]; return `<div class="vrow"><span class="lv">${s ? 'Stufe ' + s[0] : 'neu'}</span><b lang="${L}">${esc(w.w)}</b>${snd(w.w)}<div class="m">${esc(w.de)}</div>${w.f ? `<div class="x2">${esc(w.f)}</div>` : ''}${w.ex ? `<div class="x">${esc(plain(w.ex))}</div>` : w.df ? `<div class="x">${esc(w.df)}</div>` : ''}</div>` };
+const wRow = w => { const s = PP[L].w[w.w]; return `<div class="vrow"><span class="lv">${s ? x('lv', s[0]) : x('neu')}</span><b>${esc(w.w)}</b>${snd(w.w)}<div class="m">${esc(mean(w))}</div>${w.f ? `<div class="x2">${esc(w.f)}</div>` : ''}${w.ex ? `<div class="x">${esc(plain(w.ex))}</div>` : ''}${HELP ? `<div class="x2" lang="de">${esc(w.de)}</div>` : ''}</div>` };
 function vTopic() {
-  const T = D[L].topics.find(x => x.id === view.id), n = view.n2 || 60, o = `data-tid="${T.id}"`;
-  return head(T.t, `${nf(T.w.length)} Wörter, ${nf(T.w.filter(sure).length)} sicher`) + `<div class="lgrid s"><button class="glass" data-ue="karten" ${o}><b>Karteikarten</b></button><button class="glass" data-ue="wahl" ${o}><b>Auswahl</b></button><button class="glass" data-ue="schreib" ${o} ${T.w.filter(typable).length < 5 ? 'hidden' : ''}><b>Schreiben</b></button><button class="glass" data-ue="luecke" ${o} ${T.w.filter(gapOf).length < 8 ? 'hidden' : ''}><b>Lückensätze</b></button></div>
-  <section class="glass lbox lw">${T.w.slice(0, n).map(wRow).join('')}${T.w.length > n ? `<button id="lMore">Weitere ${nf(Math.min(200, T.w.length - n))} anzeigen</button>` : ''}</section>`;
+  const T = D[L].topics.find(y => y.id === view.id), n = view.n2 || 60, o = `data-tid="${T.id}"`;
+  return head(T.t, x('nw2', T.w.length, T.w.filter(sure).length)) + `<div class="lgrid s"><button class="glass" data-ue="karten" ${o}><b>${x('karten')}</b></button><button class="glass" data-ue="wahl" ${o}><b>${x('wahl')}</b></button><button class="glass" data-ue="schreib" ${o} ${T.w.filter(typable).length < 5 ? 'hidden' : ''}><b>${x('schreib')}</b></button><button class="glass" data-ue="luecke" ${o} ${T.w.filter(gapOf).length < 8 ? 'hidden' : ''}><b>${x('luecke')}</b></button></div>
+  <section class="glass lbox lw">${T.w.slice(0, n).map(wRow).join('')}${T.w.length > n ? `<button id="lMore">${x('more', Math.min(200, T.w.length - n))}</button>` : ''}</section>`;
 }
 function vRegel() {
-  const g = D[L].gram.find(x => x.id === view.id), s = PP[L].g[g.id];
-  return head(g.t, s ? `${nf(s[0] + s[1])} geübt, ${Math.round(s[0] / (s[0] + s[1]) * 100)} % richtig` : '') + `<section class="glass lrule"><h3>So geht es</h3><ul>${g.r.map(r => `<li>${esc(r)}</li>`).join('')}</ul><button class="pri" data-gram="${g.id}">Jetzt üben</button></section>`;
+  const g = D[L].gram.find(y => y.id === view.id), s = PP[L].g[g.id];
+  return head(g.t, s ? x('done', s[0] + s[1], pct(s)) : '') + `<section class="glass lrule"><h3>${x('rule')}</h3><ul>${g.r.map(r => `<li>${esc(r)}</li>`).join('')}</ul><button class="pri" data-gram="${g.id}">${x('prac')}</button></section>`;
 }
+const keys = () => L === 'sq' ? '<button type="button" class="lch" data-ch="ë">ë</button><button type="button" class="lch" data-ch="ç">ç</button>' : '';
 function vUeb() {
-  const q = S.q[S.i], g = S.m === 'gram' && S.o.g ? D[L].gram.find(x => x.id === S.o.g).t : S.o.topic ? D[L].topics.find(x => x.id === S.o.topic).t : '';
-  const H = g ? head(g, MODE[S.m]) : head(MODE[S.m]);
-  if (!S.q.length) return H + `<section class="glass lq"><p class="lbig">Gerade gibt es keine passenden Sätze.</p><p class="ldf">Tippe oben auf Aktualisieren und versuche es noch einmal.</p></section>`;
-  if (!q) {
-    const pc = S.n ? S.ok / S.n : 0;
-    return H + `<section class="glass lq lend"><p class="lbig">${S.n ? `${S.ok} von ${S.n} richtig` : 'Runde geschafft'}</p><p class="ldf">${pc === 1 ? 'Alles richtig. ' : pc >= .7 ? 'Gute Runde. ' : S.n ? 'Falsche Aufgaben kommen bald wieder. ' : ''}Es geht immer weiter, jede Runde ist neu.</p><div class="lact"><button class="pri" id="lAgain">Nächste Runde</button>${S.bad.length ? '<button id="lBad">Nur Fehler üben</button>' : ''}<button id="lEnd">Fertig</button></div></section>${S.bad.length ? `<h3 class="lh">Das war falsch</h3><section class="glass lbox lw">${S.bad.map(b => b.w ? wRow(b.w) : `<div class="vrow"><b>${esc(b.t === 'npraep' ? b.s.join('') : b.q.replace(/___/, '[' + b.a + ']').replace('Welcher Satz ist richtig?', b.a))}</b><div class="m">${esc(b.e || b.c.a + ' ' + b.c.p)}</div></div>`).join('')}</section>` : ''}`;
-  }
+  const q = S.q[S.i], g = S.m === 'gram' && S.o.g ? D[L].gram.find(y => y.id === S.o.g).t : S.o.topic ? D[L].topics.find(y => y.id === S.o.topic).t : '';
+  const H = g ? head(g, x(S.m)) : head(x(S.m));
+  if (!S.q.length) return H + `<section class="glass lq"><p class="lbig">${x('empty')}</p><p class="ldf">${x('empty2')}</p></section>`;
+  if (!q) return H + `<section class="glass lq lend"><p class="lbig">${x('res', S.ok, S.n)}</p><p class="ldf">${S.bad.length ? x('r2') : x('r1')}</p><div class="lact"><button class="pri" id="lAgain">${x('again')}</button>${S.bad.length ? `<button id="lBad">${x('bad2')}</button>` : ''}<button id="lEnd">${x('end')}</button></div></section>${S.bad.length ? `<h3 class="lh">${x('hard')}</h3><section class="glass lbox lw">${S.bad.map(b => b.w ? wRow(b.w) : `<div class="vrow"><b>${esc(b.t === 'npraep' ? b.s.join('') : b.q.includes('___') ? b.q.replace(/___/, b.a) : b.a)}</b><div class="m">${esc(b.e || b.c.a + ' ' + b.c.p)}</div></div>`).join('')}</section>` : ''}`;
   const pr = `<div class="lprog"><i style="width:${S.i / S.q.length * 100}%"></i></div>`, d = S.done; let b = '', task = '';
-  const opts = () => `<div class="lopts">${q.o.map((o, i) => `<button data-o="${i}" class="${d ? o === q.a ? 'r' : o === d.given ? 'f' : 'z' : ''}" ${d ? 'disabled' : ''} ${q.dir === 'd' || q.t === 'luecke' ? `lang="${L}"` : ''}>${esc(o)}</button>`).join('')}</div>`;
+  const opts = () => `<div class="lopts">${q.o.map((o, i) => `<button data-o="${i}" class="${d ? o === q.a ? 'r' : o === d.given ? 'f' : 'z' : ''}" ${d ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>`;
   const gap = (s, a) => esc(s).replace(/___ (?=[.,?!])/, '___').replace('___', d ? `<b class="lgap">${esc(a)}</b>` : '<span class="lgap">&nbsp;</span>');
-  if (q.t === 'neu') { task = 'Neues Wort'; b = `<p class="lbig" lang="${L}">${esc(q.w.w)} ${snd(q.w.w)}</p><p class="lde">${esc(q.w.de)}</p>${wInfo(q.w)}<div class="lact"><button class="pri" id="lNext">Gemerkt, weiter</button></div>` }
-  else if (q.t === 'karte') { task = PP[L].w[q.w.w] ? 'Wiederholung, Stufe ' + PP[L].w[q.w.w][0] : 'Neues Wort'; b = `<button class="lcard" id="lFlip"><span class="lbig" lang="${L}">${esc(q.w.w)}</span>${S.flip ? `<span class="lde">${esc(q.w.de)}</span>${wInfo(q.w).replace(/<(\/?)p/g, '<$1span')}` : '<span class="ltap">Antippen zum Umdrehen</span>'}</button>${snd(q.w.w)}${S.flip ? '<div class="lact two"><button class="no" id="lNo">Nochmal</button><button class="yes" id="lYes">Wusste ich</button></div>' : ''}` }
-  else if (q.t === 'wahl') { task = q.dir === 'd' ? `Wie heißt das auf ${LDE[L]}?` : 'Was bedeutet das?'; b = `<p class="lbig" ${q.dir === 'd' ? '' : `lang="${L}"`}>${esc(q.dir === 'd' ? q.w.de : q.w.w)} ${q.dir === 'd' ? '' : snd(q.w.w)}</p>${opts()}` }
-  else if (q.t === 'hoer') { task = 'Was hörst du?'; b = `<p class="lbig">${d ? esc(q.w.w) + ' ' : ''}${snd(q.w.w)}</p>${opts()}` }
-  else if (q.t === 'luecke') { task = 'Welches Wort fehlt?'; b = `<p class="lsent" lang="${L}">${gap(q.w.ex.replace(/\[[^\]]+\]/, '___'), gapOf(q.w))}</p><p class="ldf">Gesucht: ${esc(q.w.de)}</p>${opts()}` }
-  else if (q.t === 'schreib') { const m = q.a.split(' / ')[0].replace(/\([^)]*\)/g, '').replace(/^to /, '').trim(), hint = m.split(' ').map((x, i) => (i ? '' : x[0]) + '_'.repeat(x.length - (i ? 0 : 1))).join('  '); task = `Schreibe es auf ${LDE[L]}`; b = `<p class="lbig">${esc(q.w.de)}</p>${d ? '' : `<p class="lhint" aria-label="Beginnt mit ${esc(m[0])}, ${m.length} Zeichen">${esc(hint)}</p>`}<form id="lForm"><input id="lIn" lang="${L}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Antwort" value="${d ? esc(d.given) : ''}" ${d ? 'disabled' : ''} class="${d ? d.ok ? 'r' : 'f' : ''}">${d ? '' : `<div class="lact">${L === 'sq' ? '<button type="button" class="lch" data-ch="ë">ë</button><button type="button" class="lch" data-ch="ç">ç</button>' : ''}<button class="pri">Prüfen</button><button type="button" id="lSkip">Weiß ich nicht</button></div>`}</form>` }
-  else if (q.t === 'gram') { const x = D[L].gram.find(y => y.id === q.g); task = x ? x.t : 'Grammatik'; b = `<p class="lsent">${gap(q.q, q.a)}</p>${opts()}` }
-  else if (q.t === 'nwort') { task = `Was bedeutet „${q.s[1]}“?`; b = `<p class="lsent" lang="${L}">${esc(q.s[0])}<b>${esc(q.s[1])}</b>${esc(q.s[2])}</p>${opts()}` }
-  else if (q.t === 'npraep') { task = 'Welche Präposition fehlt?'; b = `<p class="lsent" lang="en">${gap(q.s[0] + '___' + q.s[2], q.s[1])}</p>${opts()}` }
+  if (q.t === 'neu') { task = x('tNew'); b = `<p class="lbig">${esc(q.w.w)} ${snd(q.w.w)}</p><p class="lde">${esc(mean(q.w))}</p>${wInfo(q.w)}<div class="lact"><button class="pri" id="lNext">${x('got')}</button></div>` }
+  else if (q.t === 'karte') { task = PP[L].w[q.w.w] ? x('tRep', PP[L].w[q.w.w][0]) : x('tNew'); b = `<button class="lcard" id="lFlip"><span class="lbig">${esc(q.w.w)}</span>${S.flip ? `<span class="lde">${esc(mean(q.w))}</span>${wInfo(q.w).replace(/<(\/?)p/g, '<$1span')}` : `<span class="ltap">${x('flip')}</span>`}</button>${snd(q.w.w)}${S.flip ? `<div class="lact two"><button class="no" id="lNo">${x('no')}</button><button class="yes" id="lYes">${x('yes')}</button></div>` : ''}` }
+  else if (q.t === 'wahl') { task = q.dir === 'd' ? x('tWord') : x('tMean'); b = `<p class="${q.dir === 'd' ? 'lsent' : 'lbig'}">${esc(q.dir === 'd' ? hide(q.w) : q.w.w)} ${q.dir === 'd' ? '' : snd(q.w.w)}</p>${opts()}` }
+  else if (q.t === 'hoer') { task = x('tHear'); b = `<p class="lbig">${d ? esc(q.w.w) + ' ' : ''}${snd(q.w.w)}</p>${opts()}` }
+  else if (q.t === 'luecke') { task = x('tGap'); b = `<p class="lsent">${gap(q.w.ex.replace(/\[[^\]]+\]/, '___'), gapOf(q.w))}</p><p class="ldf">${x('hint')} ${esc(hide(q.w))}</p>${opts()}` }
+  else if (q.t === 'schreib') { const m = q.a.split(' / ')[0].replace(/\([^)]*\)/g, '').replace(/^to /, '').trim(), hint = m.split(' ').map((y, i) => (i ? '' : y[0]) + '_'.repeat(y.length - (i ? 0 : 1))).join('  '); task = x('tType'); b = `<p class="lsent">${esc(hide(q.w))}</p>${d ? '' : `<p class="lhint">${esc(hint)}</p>`}<form class="lForm"><input id="lIn" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="${x('ans')}" value="${d ? esc(d.given) : ''}" ${d ? 'disabled' : ''} class="${d ? d.ok ? 'r' : 'f' : ''}">${d ? '' : `<div class="lact">${keys()}<button class="pri">${x('check')}</button><button type="button" id="lSkip">${x('dunno')}</button></div>`}</form>` }
+  else if (q.t === 'gram') { const y = D[L].gram.find(z => z.id === q.g); task = y ? y.t : x('gram'); b = `<p class="lsent">${gap(q.q, q.a)}</p>${opts()}` }
+  else if (q.t === 'nwort') { task = x('tX', q.s[1]); b = `<p class="lsent">${esc(q.s[0])}<b>${esc(q.s[1])}</b>${esc(q.s[2])}</p>${opts()}` }
+  else if (q.t === 'npraep') { task = x('tPrep'); b = `<p class="lsent">${gap(q.s[0] + '___' + q.s[2], q.s[1])}</p>${opts()}` }
   let fb = '';
   if (d && q.t !== 'karte') {
-    const inf = q.t === 'gram' ? `<p class="lexp">${esc(q.e)}</p>` : q.t === 'npraep' ? `<p class="lexp">Feste Verbindung: ${esc(q.c.a + ' ' + q.c.p)}</p>` : `<p class="lde2"><b lang="${L}">${esc(q.w.w)}</b> ${esc(q.w.de)}</p>${wInfo(q.w, q.t === 'luecke' && !q.w.x2)}`;
-    const src = q.i ? `<p class="lsrc">${esc(q.i.src)}: <a href="${esc(q.i.link)}" target="_blank" rel="noopener">${esc(q.i.title)}</a></p>` : '';
-    fb = `<div class="lfb ${d.ok ? 'r' : 'f'}" role="status"><b>${d.ok ? 'Richtig' : 'Leider falsch'}</b>${d.note ? `<p>${esc(d.note)}</p>` : ''}${!d.ok && q.a !== undefined && q.t !== 'schreib' ? `<p>Richtig ist: ${esc(q.a)}</p>` : ''}${inf}${src}</div><div class="lact"><button class="pri" id="lNext">Weiter</button>${q.t === 'gram' && !d.ok ? '<button id="lRule">Regel ansehen</button>' : ''}</div>${S.rule && q.t === 'gram' ? `<ul class="lrul">${D[L].gram.find(y => y.id === q.g).r.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}`;
+    const inf = q.t === 'gram' ? `<p class="lexp">${esc(q.e)}</p>` : q.t === 'npraep' ? `<p class="lexp">${x('fix')} ${esc(q.c.a + ' ' + q.c.p)}</p>` : `<p class="lde2"><b>${esc(q.w.w)}</b> ${snd(q.w.w)}</p>${q.t === 'wahl' && q.dir === 'f' && d.ok ? '' : `<p class="ldf">${esc(mean(q.w))}</p>`}${wInfo(q.w, q.t === 'luecke')}`;
+    const src = q.i ? `<p class="lsrc">${esc(q.i.src)}: <a href="${esc(q.i.link)}" target="_blank" rel="noopener">${esc(q.i.title)}</a></p>` : '', mc = mustCopy(q, d);
+    fb = `<div class="lfb ${d.ok ? 'r' : 'f'}" role="status"><b>${d.ok ? x('ok') : x('bad')}</b>${d.note ? `<p>${esc(d.note)}</p>` : ''}${!d.ok && !q.w ? `<p>${x('is')} ${esc(q.a)}</p>` : ''}${inf}${src}<p class="lsrc">${!d.ok ? x('back2') : q.need > 1 ? x('once') : ''}</p></div>
+    ${mc ? `<form class="lForm" id="lCform"><label for="lCopy">${x('copy')}</label><input id="lCopy" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="${esc(q.w.w.split(' / ')[0].replace(/ \([^)]*\)/, ''))}"></form>` : ''}<div class="lact">${mc ? keys() : ''}<button class="pri" id="lNext" ${mc ? 'disabled' : ''}>${x('next')}</button>${q.t === 'gram' && !d.ok ? `<button id="lRule">${x('showr')}</button>` : ''}</div>${S.rule && q.t === 'gram' ? `<ul class="lrul">${D[L].gram.find(y => y.id === q.g).r.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}`;
   }
   return H + pr + `<section class="glass lq"><p class="ltask">${esc(task)}</p>${b}${fb}</section>`;
 }
 function draw() {
-  document.body.dataset.lv = view.n;
+  document.body.dataset.lv = view.n; box.lang = L;
+  if (document.body.dataset.mv === 'voc') { const h = document.getElementById('scr'), u = document.getElementById('scrSub'); if (h) { h.textContent = x('title'); h.lang = L } if (u) u.textContent = '' }
   const sw = view.n === 'home' ? `<div class="tabs lsw">${Object.keys(LANG).map(k => `<button data-lang="${k}" class="${L === k ? 'on' : ''}">${LANG[k]}</button>`).join('')}</div>` : '';
-  if (!D[L]) { box.innerHTML = sw + `<p class="ldf">${busy === 'err' ? 'Der Lernstoff konnte nicht geladen werden. Prüfe deine Internetverbindung.' : 'Lernstoff wird geladen …'}</p>${busy === 'err' ? '<button id="lRetry">Noch einmal versuchen</button>' : ''}`; return }
+  if (!D[L]) { box.innerHTML = sw + `<p class="ldf">${busy === 'err' ? x('err') : x('load')}</p>${busy === 'err' ? `<button id="lRetry">${x('retry')}</button>` : ''}`; return }
   box.innerHTML = sw + (view.n === 'topic' ? vTopic() : view.n === 'regel' ? vRegel() : view.n === 'ueb' ? vUeb() : vHome());
   const q = S && view.n === 'ueb' && S.q[S.i]; if (q && q.t === 'hoer' && !S.done && S.said !== S.i) { S.said = S.i; say(q.w.w) }
 }
@@ -376,36 +427,41 @@ box.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const s = b.dataset, i = b.id;
   if (s.lang) { L = s.lang; sv('u2d.deck', L); recent = []; view = { n: 'home' }; S = null; show(); return }
   if (s.say !== undefined) { say(s.say); return }
-  if (s.ch) { const f = box.querySelector('#lIn'), p = f.selectionStart ?? f.value.length; f.value = f.value.slice(0, p) + s.ch + f.value.slice(f.selectionEnd ?? p); f.focus(); f.setSelectionRange(p + 1, p + 1); return }
+  if (s.ch) { const f = box.querySelector('#lCopy') || box.querySelector('#lIn'), p = f.selectionStart ?? f.value.length; f.value = f.value.slice(0, p) + s.ch + f.value.slice(f.selectionEnd ?? p); f.focus(); f.setSelectionRange(p + 1, p + 1); f.dispatchEvent(new Event('input', { bubbles: true })); return }
   if (s.op) { open2[s.op] = !open2[s.op]; draw(); return }
   if (s.ue) { start(s.ue, s.tid ? { topic: s.tid } : {}); return }
   if (s.gram !== undefined) { start('gram', { g: s.gram }); return }
   if (s.gt) { view = { n: 'regel', id: s.gt, y: scrollY }; draw(); top(); return }
   if (s.topic) { view = { n: 'topic', id: s.topic, y: scrollY }; draw(); top(); return }
   if (s.o !== undefined) { const q = S.q[S.i], g = q.o[+s.o]; answer(g === q.a, g); return }
-  if (i === 'lBack' || i === 'lEnd') { const o = view; view = view.n === 'ueb' ? view.back || { n: 'home' } : { n: 'home' }; S = null; try { speechSynthesis.cancel() } catch (x) {} draw(); window.scrollTo({ top: o.n !== 'ueb' && o.y || 0 }) }
-  else if (i === 'lNext') { S.rule = false; const q = S.q[S.i]; if (q.t === 'neu' && !PP[L].w[q.w.w]) { PP[L].w[q.w.w] = [0, 0, 0, 0]; save() } next() }
+  if (i === 'lBack' || i === 'lEnd') { const o = view; view = view.n === 'ueb' ? view.back || { n: 'home' } : { n: 'home' }; S = null; try { speechSynthesis.cancel() } catch (y) {} draw(); window.scrollTo({ top: o.n !== 'ueb' && o.y || 0 }) }
+  else if (i === 'lNext') { const q = S.q[S.i]; if (q.t === 'neu' && !PP[L].w[q.w.w]) { PP[L].w[q.w.w] = [0, 0, 0, 0]; save() } next() }
   else if (i === 'lRule') { S.rule = !S.rule; draw() }
   else if (i === 'lFlip') { S.flip = !S.flip; draw() }
-  else if (i === 'lYes' || i === 'lNo') { const q = S.q[S.i], ok = i === 'lYes'; if (!q.again) { S.n++; if (ok) S.ok++; else S.bad.push(q) } if (!ok) S.q.push({ ...q, again: 1 }); grade(q, ok); next() }
-  else if (i === 'lSkip') answer(false, '')
-  else if (i === 'lAgain') start(S.m, S.o)
-  else if (i === 'lBad') { const q = shuf(S.bad).map(x => ({ ...x, again: 0, ...(x.o ? { o: shuf(x.o) } : {}) })); S = { ...S, q, i: 0, ok: 0, n: 0, bad: [], done: null, flip: false, said: -1 }; draw(); top() }
+  else if (i === 'lYes' || i === 'lNo') { judge(S.q[S.i], i === 'lYes'); next() }
+  else if (i === 'lSkip') answer(false, '');
+  else if (i === 'lAgain') start(S.m, S.o);
+  else if (i === 'lBad') { const q = shuf(S.bad).map(y => ({ ...y, ...(y.o ? { o: shuf(y.o) } : {}) })); S = { ...S, q, i: 0, ok: 0, n: 0, bad: [], done: null, flip: false, said: -1 }; draw(); top() }
   else if (i === 'lMore') { view.n2 = (view.n2 || 60) + 200; draw() }
   else if (i === 'lRetry') show();
 });
-box.addEventListener('submit', e => { e.preventDefault(); const q = S.q[S.i], v = box.querySelector('#lIn').value; if (!v.trim()) return; const r = check(q.w, v); answer(r.ok, v, r.note) });
+box.addEventListener('submit', e => {
+  e.preventDefault(); if (e.target.id === 'lCform') { const b = box.querySelector('#lNext'); if (!b.disabled) b.click(); return }
+  const q = S.q[S.i], v = box.querySelector('#lIn').value; if (!v.trim()) return; const r = check(q.w, v); answer(r.ok, v, r.note);
+});
+box.addEventListener('change', e => { if (e.target.id === 'lHelp') { HELP = e.target.checked; sv('u2d.lern.de', HELP) } });
 box.addEventListener('input', e => {
-  if (e.target.id !== 'lSearch') return; const fs = x => fold(x).replace(/ä/g, 'a').replace(/ö|oe/g, 'o').replace(/ü|ue/g, 'u').replace(/ß/g, 'ss'), v = fs(e.target.value.trim()), h = box.querySelector('#lHits'); if (v.length < 2) { h.innerHTML = ''; return }
-  const sc = w => { const a = fs(w.w).replace(/^(to|i|e) /, ''), b = w.sn.map(fs); return a === v || b.includes(v) ? 0 : a.startsWith(v) || b.some(x => x.startsWith(v)) ? 1 : a.includes(v) || b.some(x => x.includes(v)) ? 2 : 9 };
-  const r = D[L].words.map(w => [sc(w), w]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0]).slice(0, 30);
-  h.innerHTML = r.length ? `<section class="glass lbox lw">${r.map(x => wRow(x[1])).join('')}</section>` : `<p class="ldf">Nichts gefunden. Versuche einen kürzeren Teil des Wortes.</p>`;
+  if (e.target.id === 'lCopy') { const q = S.q[S.i], v = fold(norm(e.target.value)), ok = goals(q.w).some(g => fold(g) === v); e.target.className = ok ? 'r' : ''; box.querySelector('#lNext').disabled = !ok; return }
+  if (e.target.id !== 'lSearch') return; const fs = y => fold(y).replace(/ä/g, 'a').replace(/ö|oe/g, 'o').replace(/ü|ue/g, 'u').replace(/ß/g, 'ss'), v = fs(e.target.value.trim()), h = box.querySelector('#lHits'); if (v.length < 2) { h.innerHTML = ''; return }
+  const sc = w => { const a = fs(w.w).replace(/^(to|i|e) /, ''), b = w.sn.map(fs); return a === v || b.includes(v) ? 0 : a.startsWith(v) || b.some(y => y.startsWith(v)) ? 1 : a.includes(v) ? 2 : v.length > 3 && fs(mean(w)).includes(v) ? 3 : 9 };
+  const r = D[L].words.map(w => [sc(w), w]).filter(y => y[0] < 9).sort((a, b) => a[0] - b[0]).slice(0, 30);
+  h.innerHTML = r.length ? `<section class="glass lbox lw">${r.map(y => wRow(y[1])).join('')}</section>` : `<p class="ldf">${x('none')}</p>`;
 });
 document.addEventListener('keydown', e => {
   if (document.body.dataset.mv !== 'voc' || view.n !== 'ueb' || !S || e.metaKey || e.ctrlKey || e.altKey || document.querySelector('#ov:not([hidden])')) return; const q = S.q[S.i]; if (!q || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
   if (/^[1-4]$/.test(e.key) && q.o && !S.done) box.querySelector(`[data-o="${e.key - 1}"]`)?.click();
   else if (e.key === ' ' && q.t === 'karte' && e.target.tagName !== 'BUTTON') { e.preventDefault(); box.querySelector('#lFlip').click() }
 });
-window.LERN = { show, news: () => { if (view.n === 'home' && D[L] && document.body.dataset.mv === 'voc' && !box.querySelector('[data-ue=news]') && !box.querySelector('#lSearch')?.value) draw() }, _: () => ({ D, PP, S, view, GEN, build, newsIndex, check, sqNum, L }) };
+window.LERN = { show, news: () => { if (view.n === 'home' && D[L] && document.body.dataset.mv === 'voc' && !box.querySelector('[data-ue=news]') && !box.querySelector('#lSearch')?.value) draw() }, _: () => ({ D, PP, S, view, GEN, TX, build, newsIndex, check, hide, mean, sqNum, L }) };
 if (document.body.dataset.mv === 'voc') show();
 })();

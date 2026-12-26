@@ -152,7 +152,7 @@ body[data-mv=voc][data-lv]:not([data-lv=home]) .scr{display:none}
 .lweek span{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;width:18px}
 .lweek i{display:block;width:10px;border-radius:5px;background:rgba(255,255,255,.2);flex:none;max-height:72px}
 .lweek .on i{background:var(--blue)}.lweek small{font-size:11px;color:var(--mute);line-height:1}.lweek .on small{color:var(--ink)}
-#voc .lstart .lsum{grid-column:1/-1;max-width:none;font-size:13.5px;border-top:1px solid var(--line);padding-top:12px}
+.lstart .lsum{grid-column:1/-1}.lstart .lsum .lbar{width:100%;margin-bottom:9px}#voc .lstart .lsum p{max-width:none;font-size:13.5px}
 .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px}
 .lgrid button{display:block;text-align:left;border-radius:18px;padding:13px 15px;min-height:64px}
 .lgrid b,.lrow b{display:block;font-weight:600;font-size:16px;line-height:1.3}
@@ -192,7 +192,10 @@ body[data-mv=voc][data-lv]:not([data-lv=home]) .scr{display:none}
 .lcard{display:block;width:100%;min-height:210px;height:auto;padding:22px;border-radius:20px;text-align:left;background:rgba(10,132,255,.13);border-color:rgba(10,132,255,.4)}.lcard:hover{background:rgba(10,132,255,.18)}
 .ltap{display:block;color:#64b1ff;font-size:14.5px;margin-top:16px}.lcard+.lsnd{margin-top:12px}
 .lsnd{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;min-height:38px;padding:0;vertical-align:4px}.lsnd svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#lIn{width:100%;min-height:54px;font-size:19px;background:rgba(118,118,128,.24);border:1px solid var(--edge);border-radius:16px;padding:6px 16px;margin-top:16px}#lIn.r{border-color:var(--mint);opacity:1}#lIn.f{border-color:var(--rose);opacity:1}
+#lIn,#lCopy{width:100%;min-height:54px;font-size:19px;background:rgba(118,118,128,.24);border:1px solid var(--edge);border-radius:16px;padding:6px 16px;margin-top:16px}#lIn.r,#lCopy.r{border-color:var(--mint);opacity:1}#lIn.f{border-color:var(--rose);opacity:1}
+.lForm label{display:block;margin-top:18px;font-weight:600}#lCopy{margin-top:9px}#lCopy::placeholder{color:rgba(235,235,245,.3)}#lNext:disabled{opacity:.4;cursor:default}
+#voc .lger{color:var(--mute);font-size:14px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.lhelp{display:flex;align-items:center;gap:10px;min-height:44px;margin:16px 4px 0;color:var(--mute);font-size:14.5px;cursor:pointer}.lhelp input{width:20px;height:20px;accent-color:var(--blue);margin:0}
 #voc .lhint{color:var(--mute);font:500 19px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.14em;margin-top:12px}
 .lrule h3{font:600 17px/1.3 -apple-system,Inter,sans-serif;margin:0 0 8px}.lrule ul,.lrul{margin:0 0 18px;padding-left:20px;line-height:1.55;font-size:16px}.lrule li,.lrul li{margin-bottom:7px}.lrul{margin:16px 0 0;font-size:15px;color:rgba(245,245,247,.88)}.lrule .pri{min-height:48px;padding:0 24px}
 .lw .vrow{padding:11px 0;border-bottom:1px solid var(--line)}.lw .vrow:last-child{border:0}
@@ -740,7 +743,7 @@ function renderAlerts(){
   $('alerts').innerHTML=alerts.length?alerts.slice(0,12).map(a=>`<div class="al"><time>${esc(new Date(a.t).toDateString()===new Date().toDateString()?hm(a.t):new Date(a.t).toLocaleDateString('de-DE',{day:'numeric',month:'short'}))}</time>${esc(a.body)}</div>`).join(''):'<div class="empty">Noch keine Meldungen.</div>';
 }
 function renderStat(){
-  setTimeout(()=>{$('scrSub').textContent=$('stat').textContent},0);
+  setTimeout(()=>{if(document.body.dataset.mv!=='voc')$('scrSub').textContent=$('stat').textContent},0);
   if(!dataT){$('stat').textContent=loadErr||'Lädt …';return}
   $('stat').textContent='Nachrichten '+hm(Math.max(dataT,liveT))+' Uhr, Kurse live'+(loadErr?' ('+loadErr+')':'');
 }
@@ -779,6 +782,7 @@ function applyMv(scroll){
   for(const b of [...$('bbar').children,...$('side').children])b.classList.toggle('on',b.dataset.m===mv);
   $('more').innerHTML=NSUB.map(([k,l])=>`<button data-sub="${k}" class="glass${nsub===k?' on':''}">${l}</button>`).join('');
   if(mv==='top'){const h=new Date().getHours();$('scr').innerHTML='<span class="hi">'+(h<11?'Guten Morgen':h<18?'Guten Tag':'Guten Abend')+'</span>Dein Überblick'}else $('scr').textContent=SCR[mv];
+  $('scr').lang='de';$('scrSub').textContent=$('stat').textContent;
   renderNews();renderTopK();renderBrief();if(mv==='voc')window.LERN?.show();if(scroll)window.scrollTo({top:0});
 }
 function renderTopK(){if(!MKT.length||$('topk')._b)return;$('topk')._b=1;
@@ -962,6 +966,6 @@ const mark=()=>{lastSeen[tab]=Date.now();sv('u2d.seen',lastSeen)};
 setTimeout(mark,8000);
 }
 </script>
-<script src="lernen.js?v=2" defer></script>
+<script src="lernen.js?v=3" defer></script>
 </body>
 </html>
