@@ -1,0 +1,271 @@
+# zeiten1 | Simple Past oder Present Perfect
+> Simple Past: abgeschlossen, mit Zeitpunkt in der Vergangenheit (yesterday, in 2020, last week, ago).
+> Present Perfect: Bezug zur Gegenwart, kein genauer Zeitpunkt (already, yet, ever, never, so far, since, for).
+> Achtung: Deutsch „Ich habe ihn gestern gesehen“ heißt „I saw him yesterday“.
+I ___ him yesterday at the station. | saw | have seen | have saw | had saw | „yesterday“ ist ein fester Zeitpunkt, also Simple Past.
+The DAX ___ by three per cent so far this week. | has risen | rose | has rose | is risen | „so far this week“ läuft noch, also Present Perfect.
+We ___ in Rosenheim since 2015. | have lived | live | lived | are living | „since“ und die Handlung dauert an: Present Perfect.
+When ___ the company go public? | did | has | have | was | „When“ fragt nach dem Zeitpunkt, also Simple Past.
+___ you ever invested in gold? | Have | Did | Are | Were | „ever“ fragt nach Erfahrung bis heute: Present Perfect.
+She ___ her job two years ago. | left | has left | has leaved | leaves | „ago“ verlangt immer das Simple Past.
+The ECB ___ rates yet. | hasn't cut | didn't cut | doesn't cut | hasn't cutted | „yet“ in der Verneinung steht mit dem Present Perfect.
+In 2008 many banks ___ . | collapsed | have collapsed | had collapsing | were collapse | „In 2008“ ist vorbei, also Simple Past.
+I ___ my keys. I can't open the door. | have lost | lost have | am losing | was losing | Die Folge zählt jetzt: Present Perfect.
+How long ___ each other? | have you known | do you know | did you knew | are you knowing | „How long“ bis heute: Present Perfect. „know“ steht nicht in der ing-Form.
+This is the best film I ___ . | have ever seen | ever saw | have ever saw | had ever see | Nach Superlativ mit Erfahrung bis heute: Present Perfect.
+He ___ three goals in the first half yesterday. | scored | has scored | has been scoring | scores | „yesterday“ verlangt Simple Past.
+Oil prices ___ sharply in recent weeks. | have fallen | fell since | have fell | are fallen | „in recent weeks“ reicht bis heute. Partizip von fall: fallen.
+# zeiten2 | Verlaufsform und Plusquamperfekt
+> Past Continuous: Hintergrund, etwas war gerade im Gang (was/were + -ing).
+> Past Perfect: Vorvergangenheit, war vorher passiert (had + Partizip).
+> Present Perfect Continuous: Dauer bis jetzt, die Handlung steht im Vordergrund (have been + -ing).
+> Zustandsverben (know, believe, own, want, need, like) stehen normalerweise nicht in der ing-Form.
+I ___ dinner when the phone rang. | was cooking | cooked | have cooked | am cooking | Die längere Handlung lief gerade: Past Continuous.
+By the time we arrived, the film ___ . | had started | has started | was start | starts | Es passierte vor der Ankunft: Past Perfect.
+She ___ for the same bank for ten years, and she still likes it. | has been working | is working | works | was working | Dauer bis jetzt: Present Perfect Continuous.
+I ___ what you mean. | understand | am understanding | was understand | understanding | „understand“ ist ein Zustandsverb.
+He was tired because he ___ all night. | had been driving | has been driving | is driving | drives | Dauer vor einem Zeitpunkt in der Vergangenheit: had been + -ing.
+Prices ___ at the moment. | are rising | rise | have rise | rose | „at the moment“ steht mit der Verlaufsform.
+While they ___ , the market opened. | were talking | talked have | have talked | are talking | Hintergrundhandlung: Past Continuous.
+After he ___ the contract, he regretted it. | had signed | has signed | was signing | signs | Zuerst die Unterschrift, dann das Bedauern: Past Perfect.
+It ___ all day, so the streets are wet. | has been raining | is raining | rains | was rained | Dauer mit sichtbarem Ergebnis: Present Perfect Continuous.
+This company ___ to a Swiss family. | belongs | is belonging | belong | has been belonging | „belong“ ist ein Zustandsverb.
+I ___ to call you for an hour! | have been trying | am trying | try | was try | „for an hour“ bis jetzt: Present Perfect Continuous.
+They realised they ___ the wrong train. | had taken | have taken | take | were take | Der Fehler lag vorher: Past Perfect.
+# zukunft | Zukunft: will, going to, Present
+> will: spontane Entscheidung, Vorhersage, Versprechen.
+> going to: Plan oder klares Anzeichen. Present Continuous: feste Verabredung.
+> Simple Present: Fahrplan, Programm. Future Perfect: bis dahin abgeschlossen (will have + Partizip).
+> Nach when, if, until, as soon as steht kein will.
+The phone is ringing. – I ___ get it. | will | am going to | am | would | Spontane Entscheidung: will.
+Look at those clouds! It ___ rain. | is going to | will be | would | is | Klares Anzeichen: going to.
+The train ___ at 6.42 tomorrow. | leaves | will leaving | is leave | would leave | Fahrplan: Simple Present.
+I'll call you as soon as I ___ home. | get | will get | am getting | would get | Nach „as soon as“ steht kein will.
+By 2030 they ___ the new line. | will have finished | will finished | have finished | will be finish | Bis dahin abgeschlossen: Future Perfect.
+We ___ my parents on Sunday. It's all arranged. | are visiting | visit | will visiting | would visit | Feste Verabredung: Present Continuous.
+Don't worry, I ___ tell anyone. | won't | am not | don't | wouldn't have | Versprechen: won't.
+If it ___ tomorrow, we'll stay at home. | rains | will rain | would rain | is rain | Im if-Satz steht kein will.
+This time next week I ___ on the beach. | will be lying | lie | will lying | am lie | Handlung im Gang in der Zukunft: will be + -ing.
+She ___ a baby in June. | is going to have | will having | has going to | would have | Geplant oder absehbar: going to.
+Wait here until I ___ back. | come | will come | would come | am come | Nach „until“ steht kein will.
+# if | If-Sätze
+> Typ 0: if + Present, Present (immer so). Typ 1: if + Present, will (möglich).
+> Typ 2: if + Past, would (unwirklich, jetzt). Typ 3: if + Past Perfect, would have + Partizip (vorbei).
+> Im if-Satz steht kein would.
+If I ___ rich, I would travel more. | were | would be | am | had been being | Typ 2: if + Past. Nach „if I“ ist „were“ die gepflegte Form.
+If you heat ice, it ___ . | melts | would melt | melted | will melted | Typ 0: gilt immer.
+If the Fed cuts rates, stocks ___ rise. | will probably | would probably have | probably | had probably | Typ 1: mögliche Folge mit will.
+If I had bought Bitcoin in 2012, I ___ rich today. | would be | will be | were | would have | Gemischt: Bedingung vorbei, Folge heute.
+If she ___ harder, she would have passed. | had studied | would have studied | studied | has studied | Typ 3: if + Past Perfect.
+What would you do if you ___ your job? | lost | would lose | lose | had lose | Typ 2: if + Past.
+I would have called you if I ___ your number. | had had | would have had | have had | had have | Typ 3: Past Perfect von „have“ ist „had had“.
+Unless you ___ now, you will miss the bus. | leave | don't leave | will leave | left | „unless“ heißt „wenn nicht“ und steht ohne weitere Verneinung.
+If I were you, I ___ wait for a better price. | would | will | had | am | Rat mit Typ 2: would.
+We ___ in time if there hadn't been so much traffic. | would have arrived | would arrive have | had arrived | will have arrived | Typ 3 im Hauptsatz: would have + Partizip.
+Provided that profits ___ , the dividend will go up. | rise | will rise | would rise | rose | Nach „provided that“ steht wie bei if das Present.
+Had I known, I ___ sold the shares. | would have | will have | had | would | Umkehrung statt „If I had known“: Typ 3.
+# passiv | Passiv
+> be + Partizip: The law was passed. (Wer es tat, ist unwichtig oder folgt mit „by“.)
+> Alle Zeiten: is done, was done, has been done, will be done, is being done.
+> Typisch für Nachrichten: He is said to be … / It is believed that …
+The new law ___ last week. | was passed | passed | has passed | is passed | Passiv im Simple Past: was + Partizip.
+The bridge ___ at the moment. | is being repaired | is repairing | is repaired being | has repaired | Gerade im Gange: is being + Partizip.
+Three people ___ in the accident. | were injured | injured | have injuring | was injured | Plural: were + Partizip.
+The results ___ tomorrow. | will be published | will publish | will published | are publishing | Zukunft: will be + Partizip.
+He ___ to be the richest man in Europe. | is said | says | is saying | said | „Man sagt, dass er …“: He is said to …
+Two suspects ___ so far. | have been arrested | have arrested | were being arrest | has been arrested | Bis jetzt: have been + Partizip.
+English ___ all over the world. | is spoken | speaks | is spoke | is speaking | Partizip von speak: spoken.
+I had my car ___ yesterday. | repaired | repair | to repair | repairing | „etwas machen lassen“: have + Objekt + Partizip.
+The company was founded ___ two students. | by | from | of | through | Der Handelnde steht mit „by“.
+The documents must ___ by Friday. | be signed | signed | be sign | been signed | Nach Modalverb: be + Partizip.
+It ___ that rates will fall. | is expected | expects | is expecting | expected | „Es wird erwartet, dass …“: It is expected that …
+She was made ___ the contract. | to sign | sign | signing | signed | Im Passiv steht nach „make“ to + Infinitiv.
+# gerund | Infinitiv oder ing-Form
+> Mit -ing: enjoy, avoid, finish, suggest, consider, mind, risk, deny, keep, give up.
+> Mit to: decide, hope, promise, refuse, manage, afford, agree, plan, offer.
+> Nach Präpositionen steht immer -ing: interested in buying, look forward to seeing.
+I enjoy ___ to music. | listening | to listen | listen | listened | Nach „enjoy“ steht -ing.
+They decided ___ the shares. | to sell | selling | sell | sold | Nach „decide“ steht to + Infinitiv.
+I'm looking forward to ___ you. | seeing | see | saw | be seeing | „to“ ist hier Präposition, also -ing.
+She avoided ___ the question. | answering | to answer | answer | answered | Nach „avoid“ steht -ing.
+We can't afford ___ a house in Munich. | to buy | buying | buy | bought | Nach „afford“ steht to + Infinitiv.
+He suggested ___ a taxi. | taking | to take | take | took | Nach „suggest“ steht -ing.
+Would you mind ___ the window? | opening | to open | open | opened | Nach „mind“ steht -ing.
+He stopped ___ ten years ago. He's much healthier now. | smoking | to smoke | smoke | smoked | „stop + -ing“ heißt mit etwas aufhören.
+We stopped ___ some coffee on the way. | to buy | buying | buy | bought | „stop to do“ heißt anhalten, um etwas zu tun.
+Remember ___ the door when you leave. | to lock | locking | lock | locked | „remember to do“: daran denken, etwas zu tun.
+I remember ___ him in London years ago. | meeting | to meet | meet | met | „remember doing“: sich an etwas Vergangenes erinnern.
+It's no use ___ about it. | complaining | to complain | complain | complained | „It's no use“ steht mit -ing.
+He is used to ___ early. | getting up | get up | got up | gets up | „be used to“ (gewohnt sein) steht mit -ing.
+I used to ___ in Berlin. | live | living | lived | be living | „used to + Infinitiv“: früher war es so.
+She managed ___ the last train. | to catch | catching | catch | caught | Nach „manage“ steht to + Infinitiv.
+# praep | Präpositionen
+> Viele Verben und Adjektive haben eine feste Präposition. Am besten als Paar lernen.
+> Zeit: at 8 o'clock, on Monday, in May. by Friday = spätestens bis; until Friday = die ganze Zeit bis.
+It depends ___ the interest rate. | on | from | of | at | „abhängen von“ heißt „depend on“.
+Shares rose ___ two per cent. | by | about of | with | for | Der Unterschied steht mit „by“.
+The index closed ___ 26,000 points. | at | by | with | to | Ein genauer Stand steht mit „at“.
+There was a sharp increase ___ prices. | in | of | at | by | „increase in“ + Sache, die steigt.
+Inflation rose to an average ___ three per cent. | of | in | by | at | „an average of“.
+Please send me the report ___ Friday at the latest. | by | until | till | since | „spätestens bis“ heißt „by“.
+We'll stay here ___ Sunday. | until | by | since | to | „die ganze Zeit bis“ heißt „until“.
+She is responsible ___ the budget. | for | of | from | to | „verantwortlich für“: responsible for.
+He was accused ___ fraud. | of | for | with | about | „accuse someone of“.
+I'm not good ___ maths. | at | in | on | with | „gut in“ heißt „good at“.
+They invested heavily ___ solar energy. | in | into of | on | at | „invest in“.
+The company is famous ___ its cars. | for | about | of | with | „berühmt für“: famous for.
+I agree ___ you. | with | to | at | on | Mit Personen: agree with.
+Unemployment is ___ the rise. | on | in | at | by | Feste Wendung: „on the rise“.
+He has lived here ___ ten years. | for | since | from | during | Zeitspanne: for. Startpunkt: since.
+She has worked here ___ 2019. | since | for | from | during | Startpunkt: since.
+The meeting is ___ Monday morning. | on | in | at | by | Tage und Teile bestimmter Tage: on.
+Two people died ___ a result of the storm. | as | in | by | for | „as a result of“.
+The minister apologised ___ the mistake. | for | about | of | because | „apologise for“ + Sache.
+Investors are worried ___ inflation. | about | for | of | over to | „worried about“.
+# artikel | Artikel: a, an, the oder nichts
+> Allgemeines steht ohne Artikel: Inflation is rising. Life is short.
+> Bestimmtes steht mit the: the inflation of the 1970s. Berufe stehen mit a/an: She is a doctor.
+> a vor Konsonantenlaut (a university), an vor Vokallaut (an hour).
+She works as ___ engineer. | an | a | the | (kein Artikel) | Berufe stehen mit a/an.
+___ life is full of surprises. | (kein Artikel) | The | A | An | Allgemeine Begriffe stehen ohne Artikel.
+He studied at ___ university in Italy. | a | an | the one | (kein Artikel) | „university“ beginnt mit dem Laut „ju“, also „a“.
+It took ___ hour. | an | a | the | (kein Artikel) | Das h in „hour“ ist stumm.
+___ inflation hurts poor families most. | (kein Artikel) | The | An | A | Inflation allgemein: ohne Artikel.
+___ inflation of the 1970s was extreme. | The | An | A | (kein Artikel) | Eine bestimmte Inflation: the.
+He is ___ best analyst in the team. | the | a | an | (kein Artikel) | Superlative stehen mit the.
+We have lunch at ___ noon. | (kein Artikel) | the | a | an | „at noon“, „at night“ stehen ohne Artikel.
+She plays ___ guitar in a band. | the | an | any of | at the | Instrumente stehen üblicherweise mit the.
+I earn 20 euros ___ hour. | an | the | per an | in | „pro Stunde“: an hour.
+They went to ___ bed early. | (kein Artikel) | the | a | an | „go to bed“ steht ohne Artikel.
+___ United States imposed new tariffs. | The | (kein Artikel) | A | An | Ländernamen im Plural stehen mit the.
+What ___ surprise! | a | (kein Artikel) | an | the | Ausruf mit zählbarem Nomen: What a …!
+# modal | Modalverben
+> must = muss; mustn't = darf nicht; don't have to = muss nicht.
+> should = sollte; may/might/could = könnte sein; can't = kann nicht sein (Schlussfolgerung).
+> Vergangenheit: should have + Partizip = hätte sollen.
+You ___ smoke here. It's forbidden. | mustn't | don't have to | needn't | couldn't have | „nicht dürfen“ heißt „mustn't“.
+You ___ come if you don't want to. | don't have to | mustn't | can't | must | „nicht müssen“ heißt „don't have to“.
+I ___ have sold earlier. Now it's too late. | should | must | can | would to | „hätte sollen“: should have + Partizip.
+He ___ be at home. The lights are on. | must | can't | mustn't | should to | Logischer Schluss: must.
+That ___ be true! It's impossible. | can't | mustn't | don't have to | may not to | „kann nicht sein“: can't.
+It ___ rain later, I'm not sure. | might | must | has to | can to | Unsicherheit: might.
+We ___ to hurry. The bank closes at four. | have | must | should | can | Vor „to“ passt nur „have“.
+She ___ speak three languages when she was six. | could | can | might | may | Fähigkeit in der Vergangenheit: could.
+You ___ better see a doctor. | had | have | would | should | Feste Wendung: „had better“ + Infinitiv.
+They ___ have forgotten the meeting. Nobody is here. | must | should | can | need | Schluss über Vergangenes: must have + Partizip.
+___ I open the window? | Shall | Will | Would | Do have | Angebot in der ich-Form: Shall I …?
+You ___ have told me! I was worried. | could | must | can | shall | Vorwurf: could have / should have.
+# rede | Indirekte Rede
+> Nach said, told, asked rückt die Zeit meist eine Stufe zurück: is → was, has → had, will → would.
+> Fragen: normale Wortstellung, kein do: He asked where I lived.
+> say ohne Person (say to me), tell mit Person (tell me).
+„I am tired.“ She said she ___ tired. | was | is been | has been | were | Present wird zu Past.
+„We will win.“ They said they ___ win. | would | will to | had | would have | will wird zu would.
+„I have sold the shares.“ He said he ___ the shares. | had sold | has selling | would sell | was sold | Present Perfect wird zu Past Perfect.
+He asked me where I ___ . | lived | did live | do live | does live | Indirekte Frage ohne do/did.
+She ___ me that the shop was closed. | told | said | spoke | talked | „tell“ steht mit Person.
+He ___ that he was busy. | said | told | spoke me | told to me | Ohne Person: say.
+The teacher told us ___ quiet. | to be | be | being | that be | Aufforderung: tell + Person + to.
+She asked ___ I liked the film. | if | that | do | what if | Ja/Nein-Frage: if oder whether.
+He told me ___ late. | not to be | to not being | don't be | not be | Verneinte Aufforderung: not to + Infinitiv.
+„Did you sell?“ She asked whether I ___ . | had sold | did sold | have sell | would sold | Simple Past wird zu Past Perfect.
+The spokesman denied ___ the letter. | having received | to receive | have received | receive | „deny“ steht mit -ing, hier Vorzeitigkeit.
+„See you tomorrow.“ He said he would see me ___ . | the next day | yesterday | the day before | last day | „tomorrow“ wird zu „the next day“.
+# relativ | Relativsätze
+> who für Personen, which für Dinge, that für beides, whose = dessen/deren, where für Orte.
+> Notwendiger Satz: kein Komma. Zusatzinfo: Komma und nie „that“.
+> Ist das Relativwort Objekt, darf es wegfallen: the car (that) I bought.
+The man ___ lives next door is a lawyer. | who | which | whose | whom he | Person als Subjekt: who.
+The company ___ shares fell yesterday is Swiss. | whose | who | which | that its | „deren Aktien“: whose.
+Munich, ___ is in Bavaria, is expensive. | which | that | what | where | Zusatzinfo mit Komma: which, nie that.
+That's the café ___ we met. | where | which | who | what | Ort: where.
+Everything ___ he said was true. | that | what | who | which it | Nach everything, all, nothing: that.
+He failed the test, ___ surprised everyone. | which | what | that | who | Bezug auf den ganzen Satz: which.
+The phone I bought ___ week is broken. | last | the last | a last | in last | „that“ fällt hier weg; „last week“ ohne Artikel.
+___ I need is a break. | What | That | Which | Who | „Das, was“: what.
+The people with ___ I work are friendly. | whom | who | which | that | Nach einer Präposition: whom.
+The reason ___ I called is simple. | why | because | what | which for | „der Grund, warum“: the reason why.
+She has two brothers, both of ___ are doctors. | whom | them | who | which | „beide von denen“: both of whom.
+# stellung | Wortstellung und Inversion
+> Grundregel: Subjekt, Verb, Objekt, Ort, Zeit. Nie das Verb vom Objekt trennen.
+> Häufigkeit (always, often) steht vor dem Vollverb, aber nach be.
+> Nach never, rarely, not only, hardly am Satzanfang folgt Inversion: Never have I seen …
+Welcher Satz ist richtig? | I often read the news in the morning. | I read often the news in the morning. | Often read I the news in the morning. | I read the news often in morning. | Häufigkeit steht vor dem Vollverb.
+Welcher Satz ist richtig? | She speaks English very well. | She speaks very well English. | Very well speaks she English. | She very well speaks English. | Verb und Objekt bleiben zusammen.
+Never ___ such chaos. | have I seen | I have seen | I saw | have seen I | Nach „Never“ am Anfang folgt Inversion.
+Not only ___ late, but he also forgot the papers. | was he | he was | he is | did he was | Nach „Not only“ am Anfang folgt Inversion.
+Hardly had the market opened ___ prices collapsed. | when | than | as | that | „Hardly … when“. („No sooner … than“)
+He is ___ late. | always | everytime | always being | all time | „always“ steht nach be.
+Welcher Satz ist richtig? | Yesterday I went to Munich. | Yesterday went I to Munich. | Yesterday I to Munich went. | I yesterday went to Munich. | Auch nach einer Zeitangabe bleibt Subjekt vor Verb.
+Only then ___ the risk. | did they realise | they realised | they did realise | realised they | „Only then“ am Anfang: Inversion mit did.
+Can you tell me where ___ ? | the station is | is the station | does the station is | the station does | Indirekte Frage: normale Wortstellung.
+Rarely ___ such a strong quarter. | do we see | we see | we do see | see we | „Rarely“ am Anfang: Inversion mit do.
+We went ___ . | to the beach on Sunday | on Sunday to the beach always | at Sunday to beach | the beach to on Sunday | Ort vor Zeit.
+# mengen | some, any, much, many, few
+> many/few mit zählbaren Wörtern, much/little mit nicht zählbaren.
+> a few / a little = ein paar, etwas (positiv); few / little = wenige, wenig (zu wenig).
+> Immer Einzahl im Englischen: information, advice, news, furniture, money.
+How ___ money do you need? | much | many | few | a lot | „money“ ist nicht zählbar.
+There are too ___ risks. | many | much | little | lot of | „risks“ ist zählbar.
+The news ___ good today. | is | are | were | have been | „news“ ist Einzahl.
+Can you give me some ___ ? | advice | advices | an advice | advises | „advice“ hat keinen Plural.
+I have ___ friends in Berlin, so I'm never lonely. | a few | few | little | a little | Positiv gemeint: a few.
+We have ___ time left. Hurry up! | little | few | a few | many | „time“ nicht zählbar, zu wenig: little.
+Is there ___ milk in the fridge? | any | many | a | few | Fragen meist mit any.
+I don't have ___ questions. | any | some | no | none | Verneinung: any.
+There were ___ people than last year. | fewer | less | lesser | few | Zählbar: fewer. Nicht zählbar: less.
+A large ___ of investors sold their shares. | number | amount | sum | much | Zählbar: number. Nicht zählbar: amount.
+___ of the two banks survived. | Neither | None | No | Any | Von zweien keine: neither.
+Every student ___ a laptop. | has | have | are having | having | „every“ steht mit Einzahl.
+The police ___ looking for a witness. | are | is | was | has | „police“ steht im Plural.
+# vergleich | Vergleiche und Adverbien
+> Kurze Adjektive: cheaper, the cheapest. Lange: more expensive, the most expensive.
+> than nach Steigerung, as … as bei Gleichheit. je … desto: the …, the …
+> Adverb (-ly) beschreibt das Verb: He drives carefully. Nach be, feel, look, taste steht das Adjektiv.
+Gold is ___ than silver. | more expensive | expensiver | most expensive | more expensiver | Lange Adjektive mit more.
+This quarter was ___ than expected. | worse | badder | more bad | worst | bad, worse, worst.
+He speaks English ___ . | fluently | fluent | fluenty | more fluent | Verb wird beschrieben: Adverb.
+The soup tastes ___ . | good | well | goodly | better than | Nach „taste“ steht das Adjektiv.
+The higher the risk, ___ the return. | the higher | higher | the highest | more high | „je … desto“: the … the …
+Tesla is not as profitable ___ Toyota. | as | than | like | how | Gleichheit: as … as.
+She worked very ___ . | hard | hardly | hardy | harder than | „hard“ ist auch Adverb. „hardly“ heißt „kaum“.
+I ___ know him. | hardly | hard | hardily | very hard | „kaum“: hardly.
+Prices rose ___ . | sharply | sharp | sharpen | more sharp | Verb wird beschrieben: Adverb.
+You look ___ today. | tired | tiredly | tiring yourself | tire | Nach „look“ (aussehen) steht das Adjektiv.
+It's by ___ the best offer. | far | long | much | wide | „bei weitem“: by far.
+He is twice ___ his brother. | as old as | older than | so old as | old like | „doppelt so alt wie“: twice as old as.
+# fehler | Typische Fehler von Deutschen
+> since/for, become/get, make/do, borrow/lend, if/when und this/these werden oft verwechselt.
+Can I ___ your pen? | borrow | lend | loan me | rent from | borrow = sich leihen, lend = verleihen.
+Could you ___ me ten euros? | lend | borrow | loan to | rent | lend = jemandem leihen.
+I ___ a letter yesterday. | got | became | become | have become | „bekommen“ heißt „get“.
+We need to ___ a decision. | make | do | meet | hit | „make a decision“.
+Could you ___ me a favour? | do | make | give | get | „do someone a favour“.
+He ___ his homework every evening. | does | makes | is making | do | „do homework“.
+I'll call you ___ I arrive. | when | if | as if | then | Sicher: when. Unsicher: if.
+How ___ in English? | do you say this | says one this | is said you this | does you say this | Normale Frage mit do.
+I have been here ___ three weeks. | for | since | from | by | Zeitspanne: for.
+The meeting is ___ half past two. | at | on | in | by to | Uhrzeit: at.
+What ___ this word mean? | does | is | do | has | Frage mit does, danach Infinitiv.
+He explained ___ . | the problem to me | me the problem | to me problem | the problem me | „explain“ + Sache + to + Person.
+I'm ___ 25 years old. | (kein weiteres Wort) | have | with | got | „I'm 25 years old.“ – Alter mit be.
+There ___ many reasons for the crash. | were | was | gave | have | „es gab“: there was / there were.
+I look forward ___ from you. | to hearing | to hear | hearing | for hearing | „look forward to“ + -ing.
+She is married ___ a pilot. | to | with | by | at | „verheiratet mit“: married to.
+# verbinder | Verbindungswörter für gute Texte
+> although + Satz; despite / in spite of + Nomen oder -ing.
+> however steht mit Komma im neuen Satz: However, …
+> due to / because of + Nomen; because + Satz.
+___ the bad weather, the flight took off. | Despite | Although | Because | However | Vor einem Nomen: despite.
+___ it was raining, we went out. | Although | Despite | In spite | However | Vor einem ganzen Satz: although.
+Sales fell. ___ , profits rose. | However | Although | Despite | Whereas | Neuer Satz mit Komma: However.
+The flight was cancelled ___ fog. | due to | because | since that | as | Vor einem Nomen: due to.
+I stayed at home ___ I was ill. | because | because of | due to | despite | Vor einem Satz: because.
+He saved money ___ buy a car. | in order to | for | so that | for to | „um zu“: (in order) to.
+She spoke slowly ___ everyone could understand. | so that | in order to | for that | such that to | „damit“ + Satz: so that.
+Costs went up; ___ , we had to raise prices. | therefore | although | despite | whereas | „deshalb“: therefore.
+Germany exports cars, ___ Norway exports oil. | whereas | despite | therefore | however that | Gegensatz: whereas.
+It was ___ a good offer that he accepted at once. | such | so | very | too | such + a + Adjektiv + Nomen.
+The offer was ___ good that he accepted at once. | so | such | very | too | so + Adjektiv.
+___ from being cheap, the hotel is also central. | Apart | Beside | Except | Next | „abgesehen davon, dass“: apart from.
+Rates are high. ___ , banks are lending less. | As a result | Nevertheless | Although | In contrast to | Folge: as a result.

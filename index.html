@@ -136,17 +136,70 @@ body[data-mv=news] .more{display:flex;flex-wrap:wrap;gap:8px}
 .more button.on{background:var(--blue);border-color:transparent}
 .topk{padding:14px 18px}
 .topk .tiles{margin-top:4px}
-/* Vokabeln groß + Liste */
-.card{min-height:170px;padding:22px}
-.card .w{font-size:30px}.card .de{font-size:18px;margin-top:14px}.card .ex{font-size:15px}
-.vlist{margin-top:18px}
-.vlist h3{font:600 15px/1.3 -apple-system,Inter,sans-serif;color:var(--mute);margin:0 0 6px}
-.vrow{padding:10px 0;border-bottom:1px solid var(--line)}
-.vrow:last-child{border:0}
-.vrow b{font-size:16px}.vrow .m{color:var(--ink);opacity:.85;font-size:14.5px}
-.vrow .x{color:var(--mute);font-size:13px;font-style:italic}
-.vrow .lv{float:right;font-size:11.5px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:0 8px}
-.vrow.today b::after{content:" · heute";color:var(--blue);font-size:12px;font-weight:500}
+/* ---- Lernbereich ---- */
+#boxVoc{padding:0;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0}
+#boxVoc>h2{display:none}
+body[data-mv=voc][data-lv]:not([data-lv=home]) .scr{display:none}
+#boxVoc section{padding:18px}
+#voc p{margin:0}
+#voc .lsw{position:static;margin-bottom:14px}
+#voc .lh{font:600 15px/1.3 -apple-system,Inter,sans-serif;color:var(--mute);margin:24px 4px 8px}
+#voc h2{font:700 24px/1.2 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.015em;margin:0}
+.lstart{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;align-items:end}
+.lstart p{color:var(--mute);max-width:46ch}.lstart .pri{margin-top:14px;min-height:48px;padding:0 24px;font-size:16px}
+#voc .lstart>div>p{margin-top:6px}
+.lweek{display:flex;gap:7px;align-items:flex-end;height:92px}
+.lweek span{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;width:18px}
+.lweek i{display:block;width:10px;border-radius:5px;background:rgba(255,255,255,.2);flex:none;max-height:72px}
+.lweek .on i{background:var(--blue)}.lweek small{font-size:11px;color:var(--mute);line-height:1}.lweek .on small{color:var(--ink)}
+#voc .lstart .lsum{grid-column:1/-1;max-width:none;font-size:13.5px;border-top:1px solid var(--line);padding-top:12px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px}
+.lgrid button{display:block;text-align:left;border-radius:18px;padding:13px 15px;min-height:64px}
+.lgrid b,.lrow b{display:block;font-weight:600;font-size:16px;line-height:1.3}
+.lgrid small,.lrow small{display:block;color:var(--mute);font-size:13px;line-height:1.35;margin-top:2px}
+.lgrid.s{margin-bottom:14px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.lgrid.s button{min-height:48px;text-align:center;padding:0 10px}
+#boxVoc .lbox{padding:4px 16px}
+.lrow{display:grid;grid-template-columns:minmax(0,1fr) auto 18px;gap:14px;align-items:center;width:100%;min-height:60px;padding:9px 0;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.lrow:last-child{border:0}.lrow:hover{background:none}.lrow:hover b{color:#64b1ff}
+.lrow>span{grid-column:1}.lrow>svg{grid-column:3;width:18px;height:18px;fill:none;stroke:var(--dusk);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lbar{grid-column:2;display:block;width:74px;height:5px;border-radius:3px;background:rgba(255,255,255,.13);overflow:hidden}.lbar i{display:block;height:100%;border-radius:3px;background:var(--mint)}
+.lsearch{width:100%;min-height:46px;font-size:16px;background:rgba(118,118,128,.24);border:1px solid var(--line);border-radius:14px;padding:6px 14px;margin-bottom:10px;-webkit-appearance:none;appearance:none}
+.lsearch::placeholder{color:var(--mute)}
+#lHits section{margin-bottom:12px}
+#voc .lnote{color:var(--mute);font-size:12.5px;margin:14px 4px 0;max-width:70ch}
+.lhead{display:flex;align-items:center;gap:12px;margin:0 0 14px}.lhead span{color:var(--mute);font-size:13.5px}#voc .lhead h2{font-size:21px}
+.lprog{height:5px;border-radius:3px;background:rgba(255,255,255,.13);overflow:hidden;margin:0 2px 14px}.lprog i{display:block;height:100%;background:var(--blue);border-radius:3px;transition:width .25s}
+#boxVoc .lq{padding:22px}
+#voc .ltask{color:var(--mute);font-size:14px;margin-bottom:10px}
+.lbig{display:block;font:700 30px/1.2 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.02em;overflow-wrap:break-word;hyphens:manual}
+.lde{display:block;font-size:19px;line-height:1.35;margin-top:10px!important}
+.lde2{font-size:16px}
+.ldf,.lf{display:block;color:var(--mute);font-size:14.5px;margin-top:8px!important}
+.lex{display:block;font-size:16px;line-height:1.45;margin-top:12px!important}.lex b{color:#64b1ff;font-weight:600}.lex span{display:block;color:var(--mute);font-size:14.5px;margin-top:2px}
+.lsent{font:500 21px/1.45 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.005em}.lsent b{color:#64b1ff;font-weight:600}
+.lgap{display:inline-block;min-width:58px;text-align:center;border-bottom:2px solid var(--blue)}b.lgap{min-width:0}
+.lopts{display:grid;gap:9px;margin-top:20px}
+.lopts button{width:100%;min-height:52px;height:auto;padding:11px 16px;border-radius:16px;text-align:left;font-size:16.5px;line-height:1.35;overflow-wrap:anywhere}
+.lopts button:disabled{cursor:default;color:var(--ink)}
+.lopts .r{background:rgba(48,209,88,.26);border-color:rgba(48,209,88,.8)}.lopts .f{background:rgba(255,69,58,.24);border-color:rgba(255,69,58,.8)}.lopts .z{opacity:.5}
+.lfb{margin-top:18px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.055);border:1px solid var(--line)}
+.lfb>b{font-size:17px}.lfb.r>b{color:var(--mint)}.lfb.f>b{color:#ff6961}
+#voc .lfb p{margin-top:5px}.lsrc{font-size:13.5px;color:var(--mute)}
+.lact{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.lact button{min-height:48px;padding:0 20px;font-size:16px}.lact .pri{flex:1 1 150px}
+.lact.two button{flex:1 1 0}.lend .lact .pri{flex-basis:100%}
+.lmore{display:block;width:100%;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:#64b1ff;min-height:50px;font-size:15px}.lmore:hover{background:none;text-decoration:underline}.lact .no{background:rgba(255,69,58,.22)}.lact .yes{background:rgba(48,209,88,.26)}
+.lact .lch{min-width:50px;padding:0;font-size:19px}
+.lcard{display:block;width:100%;min-height:210px;height:auto;padding:22px;border-radius:20px;text-align:left;background:rgba(10,132,255,.13);border-color:rgba(10,132,255,.4)}.lcard:hover{background:rgba(10,132,255,.18)}
+.ltap{display:block;color:#64b1ff;font-size:14.5px;margin-top:16px}.lcard+.lsnd{margin-top:12px}
+.lsnd{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;min-height:38px;padding:0;vertical-align:4px}.lsnd svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#lIn{width:100%;min-height:54px;font-size:19px;background:rgba(118,118,128,.24);border:1px solid var(--edge);border-radius:16px;padding:6px 16px;margin-top:16px}#lIn.r{border-color:var(--mint);opacity:1}#lIn.f{border-color:var(--rose);opacity:1}
+#voc .lhint{color:var(--mute);font:500 19px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.14em;margin-top:12px}
+.lrule h3{font:600 17px/1.3 -apple-system,Inter,sans-serif;margin:0 0 8px}.lrule ul,.lrul{margin:0 0 18px;padding-left:20px;line-height:1.55;font-size:16px}.lrule li,.lrul li{margin-bottom:7px}.lrul{margin:16px 0 0;font-size:15px;color:rgba(245,245,247,.88)}.lrule .pri{min-height:48px;padding:0 24px}
+.lw .vrow{padding:11px 0;border-bottom:1px solid var(--line)}.lw .vrow:last-child{border:0}
+.vrow b{font-size:16.5px;margin-right:8px}.vrow .m{color:var(--ink);opacity:.88;font-size:15px}.vrow .x2{color:var(--mute);font-size:13px}.vrow .x{color:var(--mute);font-size:13.5px;font-style:italic}
+.vrow .lv{float:right;font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:0 9px;margin-left:8px}
+.vrow .lsnd{width:32px;height:32px;min-height:32px;vertical-align:middle}#lMore{margin:12px 0}
+@media(max-width:700px){.lstart{grid-template-columns:minmax(0,1fr)}.lweek{height:74px;justify-content:space-between;order:3}.lweek i{max-height:54px}.lstart .pri{width:100%}.lgrid{grid-template-columns:1fr 1fr}.lgrid.s{grid-template-columns:1fr 1fr}.lbig{font-size:27px}#boxVoc .lq{padding:18px}.lsent{font-size:20px}}
 /* Mac/PC: Seitenleiste */
 @media(min-width:701px){
  .side{display:flex;flex-direction:column;gap:4px;position:fixed;left:max(2.4vw,12px);top:84px;width:200px;padding:8px;border-radius:24px;z-index:6}
@@ -159,7 +212,7 @@ body[data-mv=news] .more{display:flex;flex-wrap:wrap;gap:8px}
  body[data-mv=boerse] .cols{grid-template-columns:minmax(0,1fr) 340px}
  body:not([data-mv=boerse]) .cols{max-width:980px}
  body:not([data-mv=boerse]) aside{position:static}
- body[data-mv=voc] #boxVoc{max-width:760px}
+ body[data-mv=voc] #boxVoc{max-width:800px}
  .cols>section,.cols>.news{grid-column:1}
  body[data-mv=boerse] aside{grid-column:2;grid-row:1/span 3}
 }
@@ -206,20 +259,10 @@ body[data-mv=news] .more{display:flex;flex-wrap:wrap;gap:8px}
  .hero{padding:14px 16px 10px}.fig{min-height:200px}
  .float .px{font-size:40px}
  .it a.h{font-size:16px}
- .card .w{font-size:28px}
  .ov{padding:0}.panel{border-radius:0;width:100%;padding:max(22px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) calc(30px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
 }
 @media(max-width:360px){.clock span{display:none}}
 [hidden]{display:none!important}
-.voc .prog{display:flex;gap:4px;margin:2px 0 12px}.voc .prog i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.12)}.voc .prog i.d{background:var(--mint)}.voc .prog i.c{background:var(--blue)}
-.card{display:block;width:100%;text-align:left;border-radius:18px;padding:16px;min-height:120px;background:rgba(10,132,255,.10);border-color:rgba(10,132,255,.35)}
-.card .w{font:700 22px/1.2 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.01em}
-.card .k{font-size:12px;color:var(--mute);margin-top:2px}
-.card .de{margin-top:10px;font-size:14.5px}.card .ex{margin-top:8px;font-size:13.5px;color:var(--mute);font-style:italic}
-.card .tap{margin-top:12px;font-size:12.5px;color:var(--blue)}
-.voc .act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.voc .act .no{background:rgba(255,69,58,.18)}.voc .act .yes{background:rgba(48,209,88,.2)}
-.voc .done{color:var(--mute);font-size:14px}
 @media(max-width:600px){.fig{min-height:230px}.stat{display:none}.hero{padding:16px}.top{padding-left:14px}}
 @media(prefers-reduced-motion:no-preference){.it.fresh{animation:in .8s ease}@keyframes in{from{background:rgba(10,132,255,.14)}to{background:transparent}}}
 
@@ -249,7 +292,6 @@ body[data-mv=news] .more{display:flex;flex-wrap:wrap;gap:8px}
 .it[data-c=welt]{--dc:#0a84ff}.it[data-c=de]{--dc:#ffd60a}.it[data-c=region]{--dc:#30d158}.it[data-c=en]{--dc:#bf5af2}.it[data-c=sq]{--dc:#ff453a}.it[data-c=boerse]{--dc:#64d2ff}
 .more button.on{background:var(--g-blue);border-color:transparent;color:#fff;box-shadow:0 6px 18px rgba(10,132,255,.35)}
 .hero.glass{background:radial-gradient(90% 120% at 100% 0%,rgba(94,92,230,.28),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02))}
-.card{background:radial-gradient(120% 120% at 100% 0%,rgba(191,90,242,.35),transparent 60%),linear-gradient(140deg,rgba(10,61,255,.35),rgba(10,132,255,.12));border-color:rgba(120,140,255,.4)}
 .side button.on{background:var(--g-blue);color:#fff;box-shadow:0 6px 18px rgba(10,132,255,.35)}
 @media(min-width:701px){.kgrid{grid-template-columns:repeat(5,minmax(0,1fr))}.mhero{padding:26px 28px 22px}.mhero .px{font-size:56px}.mhero .sp{height:96px;width:46%}}
 @media(max-width:700px){
@@ -522,7 +564,7 @@ async function load(){
     const [n,m]=await Promise.all([getJSON('data/news.json'),getJSON('data/markets.json')]);
     if(n.t!==lastNewsT){const old=new Set(items.keys());lastNewsT=n.t;items.clear();
       for(const i of n.items||[])if(safeUrl(i.link))items.set(i.link,Object.assign({},i,{fresh:newsReady&&!old.has(i.link)}));
-      mergeLive();feedsInfo=n.feeds||[];score();newsAlerts();newsReady=true}
+      mergeLive();feedsInfo=n.feeds||[];score();newsAlerts();newsReady=true;window.LERN?.news()}
     for(const k in m.q){const q=m.q[k];Q[k]=q.err?{s:k,err:q.err}:Object.assign({},q,{pts:(q.pts||[]).map(p=>[p[0],p[1]])})}
     dataT=n.t;mktT=m.t;loadErr='';marketAlerts();renderNews();renderMarkets();renderDetail();
   }catch(e){loadErr=navigator.onLine===false?'Kein Internet':'Daten nicht erreichbar ('+e.message+')'}
@@ -618,345 +660,8 @@ function marketAlerts(){
 
 function notify(body,kind){alerts.unshift({t:Date.now(),body,kind});alerts=alerts.slice(0,40);sv('u2d.alerts',alerts);renderAlerts()}
 
-/* ---------- English: Vokabeln mit Wiederholung (Leitner) ---------- */
-const VOC_EN=[
-['bull market','Bullenmarkt: Phase steigender Kurse','Analysts say the bull market still has room to run.'],
-['bear market','Bärenmarkt: Kurse fallen 20 % oder mehr vom Hoch','The index slipped into a bear market on Friday.'],
-['earnings call','Telefonkonferenz zu Quartalszahlen mit Analysten','Shares jumped after the earnings call.'],
-['guidance','Prognose des Unternehmens für die Zukunft','The company raised its full-year guidance.'],
-['profit warning','Gewinnwarnung','The retailer issued a profit warning.'],
-['dividend yield','Dividendenrendite','The stock offers a dividend yield of 4 %.'],
-['yield curve','Zinsstrukturkurve','An inverted yield curve often signals a recession.'],
-['rate hike','Zinserhöhung','Markets are pricing in another rate hike.'],
-['rate cut','Zinssenkung','The ECB delivered a surprise rate cut.'],
-['sell-off','Ausverkauf, starke Verkaufswelle','Tech stocks led the sell-off.'],
-['rally','kräftiger Kursanstieg','European stocks rallied on the news.'],
-['short selling','Leerverkauf: auf fallende Kurse wetten','Short selling was banned during the crisis.'],
-['margin call','Nachschussforderung des Brokers','The hedge fund faced a margin call.'],
-['IPO (initial public offering)','Börsengang','The IPO was oversubscribed.'],
-['blue chip','Standardwert, großes solides Unternehmen','Investors fled to blue chips.'],
-['market cap','Börsenwert','Its market cap topped $1 trillion.'],
-['P/E ratio','Kurs-Gewinn-Verhältnis (KGV)','The stock trades at a P/E ratio of 25.'],
-['volatility','Schwankungsbreite','Volatility spiked ahead of the vote.'],
-['to hedge','absichern','Airlines hedge against rising fuel prices.'],
-['liquidity','Liquidität, Handelbarkeit','Liquidity dried up in the bond market.'],
-['bond yield','Anleiherendite','The 10-year bond yield rose to 2.6 %.'],
-['spread','Abstand, z. B. Renditeabstand','The spread between Italian and German bonds widened.'],
-['to beat / to miss estimates','Erwartungen übertreffen / verfehlen','Revenue beat estimates, but earnings missed.'],
-['headwinds','Gegenwind, belastende Faktoren','The automaker cited headwinds from tariffs.'],
-['tailwinds','Rückenwind','Lower energy prices provide tailwinds.'],
-['consensus estimate','durchschnittliche Analystenschätzung','Profit came in above the consensus estimate.'],
-['upgrade / downgrade','Hochstufung / Herabstufung','Goldman downgraded the stock to sell.'],
-['price target','Kursziel','The bank lifted its price target to €250.'],
-['share buyback','Aktienrückkauf','The board approved a €5 billion share buyback.'],
-['stock split','Aktiensplit','The stock split takes effect next week.'],
-['core inflation','Kerninflation ohne Energie und Lebensmittel','Core inflation remained sticky.'],
-['soft landing','sanfte Landung der Konjunktur','Investors are betting on a soft landing.'],
-['recession','Rezession','Germany narrowly avoided a recession.'],
-['quantitative easing','Anleihekäufe der Notenbank','The Fed ended quantitative easing.'],
-['safe haven','sicherer Hafen','Gold rose as investors sought safe havens.'],
-['risk-off','Anleger meiden Risiko','A risk-off mood gripped markets.'],
-['all-time high','Rekordhoch','The DAX hit an all-time high.'],
-['correction','Korrektur: Rückgang um etwa 10 %','The Nasdaq is in correction territory.'],
-['circuit breaker','automatische Handelsunterbrechung','A circuit breaker halted trading.'],
-['pre-market / after-hours','vorbörslich / nachbörslich','The stock fell 5 % in after-hours trading.'],
-['futures','Terminkontrakte','Dow futures point to a lower open.'],
-['options','Optionen','Options traders are betting on a rebound.'],
-['ETF (exchange-traded fund)','börsengehandelter Indexfonds','Inflows into ETFs hit a record.'],
-['asset allocation','Aufteilung des Vermögens auf Anlageklassen','Review your asset allocation once a year.'],
-['net worth','Nettovermögen','Her net worth is estimated at $2 billion.'],
-['wealth management','Vermögensverwaltung','The bank is expanding its wealth management arm.'],
-['capital gains','Kursgewinne, Veräußerungsgewinne','Capital gains are taxed at 25 %.'],
-['due diligence','sorgfältige Prüfung vor einem Deal','The buyer is still conducting due diligence.'],
-['fiscal year','Geschäftsjahr','Sales grew 8 % in the fiscal year.'],
-['revenue','Umsatz','Quarterly revenue rose to $12 billion.'],
-['profit margin','Gewinnmarge','Profit margins came under pressure.'],
-['merger','Fusion','The merger needs regulatory approval.'],
-['takeover bid','Übernahmeangebot','The board rejected the takeover bid.'],
-['stake','Beteiligung, Anteil','The fund bought a 5 % stake.'],
-['shareholder','Aktionär','Shareholders voted against the plan.'],
-['bid-ask spread','Geld-Brief-Spanne','Tight bid-ask spreads mean high liquidity.'],
-['order book','Orderbuch','The order book showed heavy selling.'],
-['limit order','limitierte Order','Place a limit order at €100.'],
-['stop-loss','Verlustbegrenzung, Stop-Loss-Order','His stop-loss was triggered at the open.'],
-['ticker symbol','Börsenkürzel','Deutsche Börse trades under the ticker symbol DB1.'],
-['trading volume','Handelsvolumen','Trading volume was thin before the holiday.'],
-['market maker','Market Maker, stellt laufend Kurse','Market makers widened their quotes.'],
-['clearing house','Clearingstelle','Eurex Clearing acts as the clearing house.'],
-['settlement','Abwicklung, Erfüllung eines Geschäfts','Settlement moves to T+1 in Europe.'],
-['benchmark','Vergleichsindex','The fund beat its benchmark.'],
-['to outperform','besser abschneiden als','Small caps outperformed large caps.'],
-['overweight / underweight','übergewichten / untergewichten','We are overweight European banks.'],
-['headline inflation','Gesamtinflation','Headline inflation eased to 2.1 %.'],
-['to price in','in den Kursen einpreisen','The rate cut is already priced in.'],
-['dead cat bounce','kurze Erholung nach starkem Fall','Was it a recovery or a dead cat bounce?'],
-["interest rate", "Zinssatz", "The central bank kept interest rates unchanged."],
-["central bank", "Zentralbank", "The central bank signalled further cuts."],
-["monetary policy", "Geldpolitik", "Monetary policy remains tight."],
-["fiscal policy", "Haushalts- und Steuerpolitik", "Fiscal policy is expected to loosen next year."],
-["GDP (gross domestic product)", "Bruttoinlandsprodukt (BIP)", "GDP grew 0.3 % in the third quarter."],
-["unemployment rate", "Arbeitslosenquote", "The unemployment rate fell to 5.8 %."],
-["payrolls", "Beschäftigtenzahlen (USA)", "Nonfarm payrolls beat expectations."],
-["consumer confidence", "Verbrauchervertrauen", "Consumer confidence hit a two-year low."],
-["supply chain", "Lieferkette", "Supply chain problems are easing."],
-["tariff", "Zoll", "The US imposed new tariffs on steel."],
-["trade deficit", "Handelsdefizit", "The trade deficit widened in October."],
-["exchange rate", "Wechselkurs", "A weaker exchange rate helps exporters."],
-["currency", "Währung", "The Swiss franc is seen as a safe currency."],
-["commodity", "Rohstoff", "Commodity prices rallied."],
-["crude oil", "Rohöl", "Crude oil fell below $70 a barrel."],
-["equities", "Aktien als Anlageklasse", "Investors rotated out of equities into bonds."],
-["fixed income", "festverzinsliche Wertpapiere", "Fixed income funds saw strong inflows."],
-["treasuries", "US-Staatsanleihen", "Treasuries rallied after the jobs report."],
-["Bund", "deutsche Bundesanleihe", "The 10-year Bund yield rose to 2.7 %."],
-["credit rating", "Bonitätsnote", "Moody’s cut the country’s credit rating."],
-["default", "Zahlungsausfall", "Investors fear a default."],
-["leverage", "Hebel, Verschuldungsgrad", "High leverage amplifies losses."],
-["hedge fund", "Hedgefonds", "The hedge fund bet against the pound."],
-["private equity", "Beteiligungskapital", "A private equity firm bought the company."],
-["venture capital", "Wagniskapital", "The startup raised venture capital."],
-["valuation", "Bewertung", "Tech valuations look stretched."],
-["earnings per share (EPS)", "Gewinn je Aktie", "EPS rose 12 % year on year."],
-["year on year", "im Vorjahresvergleich", "Sales were up 5 % year on year."],
-["quarter on quarter", "im Vergleich zum Vorquartal", "Growth slowed quarter on quarter."],
-["operating profit", "operativer Gewinn", "Operating profit beat forecasts."],
-["cash flow", "Cashflow, Mittelzufluss", "Free cash flow turned positive."],
-["balance sheet", "Bilanz", "The bank has a strong balance sheet."],
-["write-down", "Abschreibung", "The group took a €2 billion write-down."],
-["restructuring", "Umstrukturierung", "The restructuring will cost 3,000 jobs."],
-["layoffs", "Entlassungen", "The company announced layoffs."],
-["spin-off", "Abspaltung", "The spin-off will list in Frankfurt."],
-["listing", "Börsennotierung", "The company is planning a listing in New York."],
-["free float", "Streubesitz", "The free float is only 20 %."],
-["index rebalancing", "Indexanpassung", "The stock joins the DAX after the rebalancing."],
-["to rebound", "sich erholen", "Stocks rebounded in afternoon trading."],
-["to slump", "einbrechen", "Shares slumped 15 % on the warning."],
-["to soar", "in die Höhe schießen", "Gold prices soared to a record."],
-["to edge higher / lower", "leicht steigen / fallen", "The DAX edged higher at the open."],
-["to plunge", "abstürzen", "Oil plunged after the OPEC meeting."],
-["flat", "unverändert", "European stocks closed flat."],
-["session", "Handelstag", "It was a volatile session."],
-["opening bell / closing bell", "Handelsbeginn / Handelsschluss", "Stocks rose at the opening bell."],
-["investor sentiment", "Anlegerstimmung", "Investor sentiment improved."],
-["risk appetite", "Risikobereitschaft", "Risk appetite is returning."],
-["profit-taking", "Gewinnmitnahmen", "Profit-taking weighed on the index."],
-["to weigh on", "belasten", "Weak data weighed on the euro."],
-["to buoy", "stützen, beflügeln", "Strong earnings buoyed the market."],
-["outlook", "Ausblick", "The outlook remains uncertain."],
-["forecast", "Prognose", "Analysts cut their forecasts."],
-["windfall", "unerwarteter Gewinn", "Energy firms made a windfall profit."],
-["subsidy", "Subvention", "The government announced new subsidies."],
-["stimulus", "Konjunkturpaket", "China unveiled a stimulus package."],
-["regulator", "Aufsichtsbehörde", "The regulator fined the bank."],
-["compliance", "Einhaltung von Regeln", "Compliance costs are rising."],
-["insider trading", "Insiderhandel", "He was charged with insider trading."],
-["annual general meeting (AGM)", "Hauptversammlung", "Shareholders approved the dividend at the AGM."],
-["earnings season", "Berichtssaison", "Earnings season kicks off next week."],
-["ex-dividend date", "Ex-Dividenden-Tag", "The stock trades ex-dividend tomorrow."],
-["yield", "Rendite", "Bond yields climbed."],
-["basis point", "Basispunkt (0,01 %)", "The ECB cut rates by 25 basis points."],
-["hawkish / dovish", "geldpolitisch streng / locker", "The Fed sounded more hawkish."],
-["portfolio", "Depot, Portfolio", "Diversify your portfolio."],
-["diversification", "Streuung des Risikos", "Diversification reduces risk."],
-["compound interest", "Zinseszins", "Compound interest builds wealth over time."],
-["savings plan", "Sparplan", "Many young people use an ETF savings plan."],
-["pension fund", "Pensionsfonds", "Pension funds are buying bonds."],
-["asset manager", "Vermögensverwalter", "BlackRock is the largest asset manager."],
-["trading desk", "Handelsabteilung", "The trading desk was busy all day."],
-["exchange", "Börse (Handelsplatz)", "Deutsche Börse operates the Frankfurt exchange."],
-["derivatives", "Derivate", "Eurex is a derivatives exchange."],
-["clearing", "Verrechnung von Geschäften", "Clearing reduces counterparty risk."],
-["counterparty risk", "Kontrahentenrisiko", "Counterparty risk rose during the crisis."],
-["price discovery", "Preisfindung", "Auctions support price discovery."],
-["closing auction", "Schlussauktion", "Volume spiked in the closing auction."],
-["tick size", "kleinste Preisstufe", "New tick size rules apply from June."],
-["high-frequency trading", "Hochfrequenzhandel", "High-frequency trading adds liquidity."]];
-const VOC_SQ=[
-['qeveria','die Regierung','Qeveria miratoi buxhetin e ri.'],
-['kryeministri','der Premierminister','Kryeministri foli për ekonominë.'],
-['presidenti / presidentja','der Präsident / die Präsidentin','Presidentja priti ambasadorin gjerman.'],
-['Kuvendi','das Parlament (Kosovo und Albanien)','Kuvendi do të votojë nesër.'],
-['zgjedhjet','die Wahlen','Zgjedhjet mbahen në qershor.'],
-['partia','die Partei','Partia fitoi shumicën e votave.'],
-['opozita','die Opposition','Opozita kërkon zgjedhje të reja.'],
-['ministri','der Minister','Ministri tha se situata është nën kontroll.'],
-['ligji','das Gesetz','Ligji hyn në fuqi sot.'],
-['vendimi','die Entscheidung','Gjykata mori vendimin.'],
-['gjykata','das Gericht','Gjykata e Apelit e hodhi poshtë kërkesën.'],
-['prokuroria','die Staatsanwaltschaft','Prokuroria nisi një hetim.'],
-['hetimi','die Ermittlung','Hetimi është ende në vazhdim.'],
-['korrupsioni','die Korruption','Lufta kundër korrupsionit është prioritet.'],
-['policia','die Polizei','Policia njoftoi për një aksident.'],
-['arrestohet','wird festgenommen','Një person arrestohet në Prishtinë.'],
-['aksidenti','der Unfall','Aksidenti ndodhi në autostradë.'],
-['të lënduar','Verletzte','Sipas policisë, nuk ka të lënduar.'],
-['trafiku','der Verkehr','Trafiku është i rënduar në qendër.'],
-['kufiri','die Grenze','Pritjet në kufi janë të gjata.'],
-['Bashkimi Evropian (BE)','die Europäische Union','Kosova synon anëtarësimin në BE.'],
-['marrëveshja','das Abkommen','Marrëveshja u nënshkrua në Bruksel.'],
-['dialogu','der Dialog','Dialogu me Serbinë vazhdon.'],
-['bisedimet','die Gespräche, Verhandlungen','Bisedimet përfunduan pa rezultat.'],
-['pavarësia','die Unabhängigkeit','Kosova shpalli pavarësinë në vitin 2008.'],
-['njohja','die Anerkennung','Një shtet tjetër njohu pavarësinë e Kosovës.'],
-['veriu','der Norden','Situata në veri është e qetë.'],
-['siguria','die Sicherheit','Siguria në rajon është e rëndësishme.'],
-['ushtria','die Armee','Ushtria mori pjesë në stërvitje.'],
-['ekonomia','die Wirtschaft','Ekonomia u rrit me 4 për qind.'],
-['çmimet','die Preise','Çmimet e ushqimeve u rritën.'],
-['inflacioni','die Inflation','Inflacioni ra në 3 për qind.'],
-['rritja','der Anstieg, das Wachstum','Rritja ekonomike ishte e fortë.'],
-['ulja','die Senkung, der Rückgang','Ulja e çmimit të naftës ndihmon qytetarët.'],
-['tregu','der Markt','Tregu i punës po ndryshon.'],
-['bursa','die Börse','Bursa mbylli me rritje.'],
-['Banka Qendrore','die Zentralbank','Banka Qendrore uli normën e interesit.'],
-['norma e interesit','der Zinssatz','Norma e interesit mbetet e pandryshuar.'],
-['buxheti','der Haushalt','Buxheti për vitin e ardhshëm u miratua.'],
-['tatimi','die Steuer','Tatimi mbi pronën do të rritet.'],
-['investimi','die Investition','Investimi i huaj u rrit këtë vit.'],
-['papunësia','die Arbeitslosigkeit','Papunësia mbetet e lartë.'],
-['paga','der Lohn, das Gehalt','Pagat do të rriten nga janari.'],
-['pensioni','die Rente','Pensionet do të rriten pak.'],
-['mërgimtarët','die Auswanderer, Diaspora','Shumë mërgimtarë vijnë për festa.'],
-['qytetarët','die Bürger','Qytetarët protestuan para Kuvendit.'],
-['komuna','die Gemeinde (Kosovo)','Komuna e Prishtinës hapi një park të ri.'],
-['bashkia','die Gemeinde (Albanien)','Bashkia e Tiranës njoftoi punime në rrugë.'],
-['kryetari','der Bürgermeister, Vorsitzende','Kryetari i komunës takoi banorët.'],
-['protesta','der Protest, die Demo','Protesta ishte paqësore.'],
-['deklarata','die Erklärung','Ministria publikoi një deklaratë.'],
-['sipas','laut, gemäß','Sipas raportit, eksportet u rritën.'],
-['njoftoi','teilte mit, gab bekannt','Ministria njoftoi masa të reja.'],
-['tha','sagte','Ai tha se do të japë dorëheqje.'],
-['dorëheqja','der Rücktritt','Ministri dha dorëheqje.'],
-['sot / dje / nesër','heute / gestern / morgen','Takimi ishte dje, vendimi vjen nesër.'],
-['i rëndësishëm / e rëndësishme','wichtig','Ky është një lajm i rëndësishëm.'],
-['zyrtar','offiziell; der Beamte','Rezultatet zyrtare dalin nesër.'],
-['shëndetësia','das Gesundheitswesen','Shëndetësia ka nevojë për më shumë mjekë.'],
-['arsimi','die Bildung','Reforma në arsim nis në shtator.'],
-['moti','das Wetter','Moti do të jetë me diell.'],
-['reshjet','die Niederschläge','Reshjet e shiut vazhdojnë sot.'],
-['energjia elektrike / rryma','der Strom','Rryma u ndërpre në disa zona.'],
-['karburanti','der Kraftstoff','Çmimi i karburantit ra.'],
-['lajmet e fundit','die neuesten Nachrichten','Lexo lajmet e fundit nga Kosova.'],
-["lajmi", "die Nachricht", "Ky është një lajm i mirë."],
-["gazetari", "der Journalist", "Gazetari bëri një pyetje."],
-["intervista", "das Interview", "Ministri dha një intervistë."],
-["konferenca për shtyp", "die Pressekonferenz", "Kryeministri mbajti një konferencë për shtyp."],
-["takimi", "das Treffen", "Takimi zgjati dy orë."],
-["vizita", "der Besuch", "Presidentja është për vizitë në Berlin."],
-["ambasadori", "der Botschafter", "Ambasadori gjerman takoi kryeministrin."],
-["ministria", "das Ministerium", "Ministria e Financave publikoi të dhënat."],
-["votimi", "die Abstimmung", "Votimi u shty për javën tjetër."],
-["vota", "die Stimme (bei Wahlen)", "Partia mori shumë vota."],
-["fushata", "der Wahlkampf", "Fushata zgjedhore filloi sot."],
-["kandidati", "der Kandidat", "Kandidati prezantoi programin."],
-["koalicioni", "die Koalition", "Koalicioni ka shumicën në Kuvend."],
-["deputeti", "der Abgeordnete", "Deputeti kritikoi qeverinë."],
-["seanca", "die Sitzung", "Seanca e Kuvendit filloi në orën 10."],
-["projektligji", "der Gesetzentwurf", "Projektligji kaloi në lexim të parë."],
-["reforma", "die Reform", "Reforma në drejtësi vazhdon."],
-["drejtësia", "die Justiz", "Drejtësia duhet të jetë e pavarur."],
-["gjyqtari", "der Richter", "Gjyqtari shpalli vendimin."],
-["akuza", "die Anklage", "Prokuroria ngriti akuzë."],
-["dënimi", "die Strafe, Verurteilung", "Ai mori dënim me burg."],
-["burgu", "das Gefängnis", "Ai u dërgua në burg."],
-["krimi", "das Verbrechen", "Krimi i organizuar është problem."],
-["vjedhja", "der Diebstahl", "Policia hetoi një vjedhje."],
-["zjarri", "das Feuer, der Brand", "Zjarri u shua pas disa orësh."],
-["zjarrfikësit", "die Feuerwehr", "Zjarrfikësit erdhën shpejt."],
-["spitali", "das Krankenhaus", "I plagosuri u dërgua në spital."],
-["mjeku", "der Arzt", "Mjeku tha se gjendja është stabile."],
-["shkolla", "die Schule", "Shkollat hapen më 1 shtator."],
-["universiteti", "die Universität", "Universiteti i Prishtinës ka shumë studentë."],
-["studentët", "die Studenten", "Studentët protestuan për tarifat."],
-["autostrada", "die Autobahn", "Autostrada drejt Tiranës është e hapur."],
-["aeroporti", "der Flughafen", "Aeroporti i Prishtinës pati rekord udhëtarësh."],
-["fluturimi", "der Flug", "Fluturimi u anulua."],
-["udhëtarët", "die Reisenden", "Udhëtarët pritën në kufi."],
-["turizmi", "der Tourismus", "Turizmi u rrit këtë verë."],
-["bregdeti", "die Küste", "Bregdeti shqiptar ka shumë turistë."],
-["eksporti", "der Export", "Eksporti u rrit me 10 për qind."],
-["importi", "der Import", "Importi i energjisë është i lartë."],
-["biznesi", "das Unternehmen, Geschäft", "Bizneset kërkojnë më pak taksa."],
-["firma", "die Firma", "Firma punëson 200 punëtorë."],
-["punëtorët", "die Arbeiter", "Punëtorët kërkojnë paga më të larta."],
-["greva", "der Streik", "Mësuesit hynë në grevë."],
-["sindikata", "die Gewerkschaft", "Sindikata paralajmëroi grevë."],
-["kredia", "der Kredit", "Kreditë bankare u rritën."],
-["kursimet", "die Ersparnisse", "Qytetarët kanë më shumë kursime."],
-["remitancat", "Geldüberweisungen aus der Diaspora", "Remitancat janë të rëndësishme për ekonominë."],
-["borxhi", "die Schulden", "Borxhi publik u rrit."],
-["fitimi", "der Gewinn", "Banka pati fitim rekord."],
-["humbja", "der Verlust", "Kompania pati humbje."],
-["shitjet", "die Verkäufe, der Umsatz", "Shitjet u rritën në dhjetor."],
-["konsumatorët", "die Verbraucher", "Konsumatorët ankohen për çmimet."],
-["qiraja", "die Miete", "Qiratë në Prishtinë janë rritur."],
-["banesa", "die Wohnung", "Çmimet e banesave u rritën."],
-["ndërtimi", "der Bau", "Ndërtimi i rrugës përfundon vitin tjetër."],
-["projekti", "das Projekt", "Projekti financohet nga BE."],
-["financimi", "die Finanzierung", "Financimi u miratua."],
-["ndihma", "die Hilfe", "Gjermania dha ndihmë për Kosovën."],
-["liberalizimi i vizave", "die Visaliberalisierung", "Liberalizimi i vizave hyri në fuqi në vitin 2024."],
-["tensionet", "die Spannungen", "Tensionet në veri u rritën."],
-["paqja", "der Frieden", "Paqja në rajon është e rëndësishme."],
-["lufta", "der Krieg", "Lufta në Ukrainë vazhdon."],
-["festa", "das Fest, der Feiertag", "Sot është festë zyrtare."],
-["ndeshja", "das Spiel (Sport)", "Kombëtarja fitoi ndeshjen."],
-["Kombëtarja", "die Nationalmannschaft", "Kombëtarja e Kosovës luan sonte."],
-["shpejt", "schnell, bald", "Rezultatet pritet të dalin shpejt."],
-["ende", "noch", "Hetimi ende vazhdon."],
-["tashmë", "bereits", "Ligji tashmë është miratuar."],
-["megjithatë", "dennoch, jedoch", "Megjithatë, opozita nuk pajtohet."],
-["për shkak të", "wegen", "Rruga u mbyll për shkak të borës."],
-["bora", "der Schnee", "Bora shkaktoi probleme në trafik."],
-["temperaturat", "die Temperaturen", "Temperaturat do të bien."]];
-const BOXI=[0,1,2,4,7,14,30], PER_DAY=8;
-const DECKS={en:{n:'English',list:VOC_EN,key:'u2d.voc',doc:'vocab'},sq:{n:'Shqip',list:VOC_SQ,key:'u2d.voc.sq',doc:'vocab_sq'}};
-let deck=ld('u2d.deck','en'), VOC=DECKS[deck].list, VS=ld(DECKS[deck].key,{}), vShow=false;
-function setDeck(d){deck=d;sv('u2d.deck',d);VOC=DECKS[d].list;VS=ld(DECKS[d].key,{});vShow=false;renderVoc()}
-const dnum=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};
-function vPlan(extra=0){
-  const t=dnum();
-  if(VS._day===t&&VS._list&&!extra)return VS._list;
-  const due=VOC.map((v,i)=>i).filter(i=>VS[i]&&VS[i].due<=t).sort((a,b)=>VS[a].box-VS[b].box);
-  const fresh=VOC.map((v,i)=>i).filter(i=>!VS[i]);
-  const keep=VS._day===t?VS._list||[]:[];
-  let list=[...keep,...due.filter(i=>!keep.includes(i))];
-  const want=Math.max(PER_DAY,keep.length+extra)-list.length;
-  if(want>0)list=list.concat(fresh.slice(0,want));
-  if(!list.length)list=VOC.map((v,i)=>i).sort((a,b)=>(VS[a]?.due||0)-(VS[b]?.due||0)).slice(0,3);
-  VS._day=t;VS._list=list;if(!extra)VS._done=VS._done&&VS._dd===t?VS._done:[];VS._dd=t;
-  return list;
-}
-function vSave(){sv(DECKS[deck].key,VS);}
-function vListHTML(){
-  const seen=Object.keys(VS).filter(k=>!k.startsWith('_')&&VOC[k]).sort((a,b)=>(VS[b].seen||0)-(VS[a].seen||0));
-  if(!seen.length)return'<div class="vlist"><h3>Deine Wörter</h3><p class="done">Hier erscheinen alle Wörter, die du schon gelernt hast, zum Nachlesen.</p></div>';
-  const td=new Date().toDateString();
-  return `<div class="vlist"><h3>Deine Wörter (${seen.length} von ${VOC.length})</h3>${seen.map(k=>{const v=VOC[k],st=VS[k];return `<div class="vrow${st.seen&&new Date(st.seen).toDateString()===td?' today':''}"><span class="lv">Stufe ${st.box}</span><b>${esc(v[0])}</b><div class="m">${esc(v[1])}</div><div class="x">„${esc(v[2])}“</div></div>`}).join('')}</div>`;
-}
-function renderVoc(){
-  const list=vPlan(), done=VS._done||[], open=list.filter(i=>!done.includes(i));
-  const sw=`<div class="tabs" style="position:static;margin-bottom:10px">${Object.entries(DECKS).map(([k,d])=>`<button id="vd-${k}" class="${deck===k?'on':''}">${d.n}</button>`).join('')}</div>`;
-  const prog=list.map(i=>`<i class="${done.includes(i)?'d':i===open[0]?'c':''}"></i>`).join('');
-  if(!open.length){$('voc').innerHTML=`${sw}<div class="prog">${prog}</div><p class="done">Für heute geschafft: ${list.length} Begriffe. Morgen kommen fällige Wiederholungen und neue Wörter.</p><div class="act"><button id="vMore">3 weitere Wörter</button><button id="vAgain">Heute nochmal</button></div>${vListHTML()}`;return}
-  const i=open[0], v=VOC[i], st=VS[i];
-  $('voc').innerHTML=`${sw}<div class="prog">${prog}</div><button class="card glass" id="vCard"><div class="w">${esc(v[0])}</div><div class="k">${st?'Wiederholung · Stufe '+st.box:'Neues Wort'}</div>${vShow?`<div class="de">${esc(v[1])}</div><div class="ex">„${esc(v[2])}“</div>`:'<div class="tap">Antippen zum Aufdecken</div>'}</button>${vShow?'<div class="act"><button class="no" id="vNo">Nochmal</button><button class="yes" id="vYes">Wusste ich</button></div>':''}${vListHTML()}`;
-}
-$('voc').onclick=e=>{
-  const id=e.target.closest('button')?.id;if(!id)return;if(id.startsWith('vd-')){setDeck(id.slice(3));return}
-  const list=vPlan(), done=VS._done||(VS._done=[]), i=list.find(x=>!done.includes(x));
-  if(id==='vCard'){vShow=!vShow}
-  else if(id==='vYes'||id==='vNo'){
-    const st=VS[i]||{box:0,due:0};
-    if(id==='vYes'){if(!(st.due>dnum())){st.box=Math.min(st.box+1,BOXI.length-1);st.due=dnum()+BOXI[st.box]}done.push(i)}
-    else{st.box=1;st.due=dnum()+1;VS._list=list.filter(x=>x!==i).concat(i)} // ans Ende, heute nochmal
-    st.seen=Date.now();VS[i]=st;vShow=false;vSave();
-  }
-  else if(id==='vMore'){vPlan(3);vSave()}
-  else if(id==='vAgain'){VS._done=[];vSave()}
-  renderVoc();
-};
-renderVoc();
+/* Der Lernbereich (Vokabeln, Grammatik) steht in lernen.js */
+window.U2D={news:()=>[...items.values()]};
 
 /* ---------- Darstellung ---------- */
 function spark(pts,pc){
@@ -1074,7 +779,7 @@ function applyMv(scroll){
   for(const b of [...$('bbar').children,...$('side').children])b.classList.toggle('on',b.dataset.m===mv);
   $('more').innerHTML=NSUB.map(([k,l])=>`<button data-sub="${k}" class="glass${nsub===k?' on':''}">${l}</button>`).join('');
   if(mv==='top'){const h=new Date().getHours();$('scr').innerHTML='<span class="hi">'+(h<11?'Guten Morgen':h<18?'Guten Tag':'Guten Abend')+'</span>Dein Überblick'}else $('scr').textContent=SCR[mv];
-  renderNews();renderTopK();renderBrief();if(scroll)window.scrollTo({top:0});
+  renderNews();renderTopK();renderBrief();if(mv==='voc')window.LERN?.show();if(scroll)window.scrollTo({top:0});
 }
 function renderTopK(){if(!MKT.length||$('topk')._b)return;$('topk')._b=1;
   const T=(s,c)=>`<div class="tvt ${c}"><button data-s="${esc(s)}"><span>${esc(tvOf(s).n)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="tvx" data-tv="${esc(tvOf(s).v)}"></div></div>`;
@@ -1257,5 +962,6 @@ const mark=()=>{lastSeen[tab]=Date.now();sv('u2d.seen',lastSeen)};
 setTimeout(mark,8000);
 }
 </script>
+<script src="lernen.js?v=1" defer></script>
 </body>
 </html>

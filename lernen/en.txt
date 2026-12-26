@@ -1,0 +1,532 @@
+# b1 | Börse: Grundlagen
+bull market | Bullenmarkt: Phase steigender Kurse | Analysts say the [bull market] still has room to run.
+bear market | Bärenmarkt: Kurse fallen 20 % oder mehr vom Hoch | The index slipped into a [bear market] on Friday.
+earnings call | Telefonkonferenz zu Quartalszahlen mit Analysten | Shares jumped after the [earnings call].
+guidance | Prognose des Unternehmens für die Zukunft | The company raised its full-year [guidance].
+profit warning | Gewinnwarnung | The retailer issued a [profit warning].
+dividend yield | Dividendenrendite | The stock offers a [dividend yield] of 4 %.
+yield curve | Zinsstrukturkurve | An inverted [yield curve] often signals a recession.
+rate hike | Zinserhöhung | Markets are pricing in another [rate hike].
+rate cut | Zinssenkung | The ECB delivered a surprise [rate cut].
+sell-off | Ausverkauf, starke Verkaufswelle | Tech stocks led the [sell-off].
+rally | kräftiger Kursanstieg | European stocks [rallied] on the news.
+short selling | Leerverkauf: auf fallende Kurse wetten | [Short selling] was banned during the crisis.
+margin call | Nachschussforderung des Brokers | The hedge fund faced a [margin call].
+IPO (initial public offering) | Börsengang | The [IPO] was oversubscribed.
+blue chip | Standardwert, großes solides Unternehmen | Investors fled to [blue chips].
+market cap | Börsenwert | Its [market cap] topped $1 trillion.
+P/E ratio | Kurs-Gewinn-Verhältnis (KGV) | The stock trades at a [P/E ratio] of 25.
+volatility | Schwankungsbreite | [Volatility] spiked ahead of the vote.
+to hedge | absichern | Airlines [hedge] against rising fuel prices.
+liquidity | Liquidität, Handelbarkeit | [Liquidity] dried up in the bond market.
+bond yield | Anleiherendite | The 10-year [bond yield] rose to 2.6 %.
+spread | Abstand, z. B. Renditeabstand | The [spread] between Italian and German bonds widened.
+to beat / to miss estimates | Erwartungen übertreffen / verfehlen | Revenue [beat] estimates, but earnings missed.
+headwinds | Gegenwind, belastende Faktoren | The automaker cited [headwinds] from tariffs.
+tailwinds | Rückenwind | Lower energy prices provide [tailwinds].
+consensus estimate | durchschnittliche Analystenschätzung | Profit came in above the [consensus estimate].
+upgrade / downgrade | Hochstufung / Herabstufung | Goldman [downgraded] the stock to sell.
+price target | Kursziel | The bank lifted its [price target] to €250.
+share buyback | Aktienrückkauf | The board approved a €5 billion [share buyback].
+stock split | Aktiensplit | The [stock split] takes effect next week.
+core inflation | Kerninflation ohne Energie und Lebensmittel | [Core inflation] remained sticky.
+soft landing | sanfte Landung der Konjunktur | Investors are betting on a [soft landing].
+recession | Rezession | Germany narrowly avoided a [recession].
+quantitative easing | Anleihekäufe der Notenbank | The Fed ended [quantitative easing].
+safe haven | sicherer Hafen | Gold rose as investors sought [safe havens].
+risk-off | Anleger meiden Risiko | A [risk-off] mood gripped markets.
+all-time high | Rekordhoch | The DAX hit an [all-time high].
+correction | Korrektur: Rückgang um etwa 10 % | The Nasdaq is in [correction] territory.
+circuit breaker | automatische Handelsunterbrechung | A [circuit breaker] halted trading.
+pre-market / after-hours | vorbörslich / nachbörslich | The stock fell 5 % in [after-hours] trading.
+futures | Terminkontrakte | Dow [futures] point to a lower open.
+options | Optionen | [Options] traders are betting on a rebound.
+ETF (exchange-traded fund) | börsengehandelter Indexfonds | Inflows into ETFs hit a record.
+asset allocation | Aufteilung des Vermögens auf Anlageklassen | Review your [asset allocation] once a year.
+net worth | Nettovermögen | Her [net worth] is estimated at $2 billion.
+wealth management | Vermögensverwaltung | The bank is expanding its [wealth management] arm.
+capital gains | Kursgewinne, Veräußerungsgewinne | [Capital gains] are taxed at 25 %.
+due diligence | sorgfältige Prüfung vor einem Deal | The buyer is still conducting [due diligence].
+fiscal year | Geschäftsjahr | Sales grew 8 % in the [fiscal year].
+revenue | Umsatz | Quarterly [revenue] rose to $12 billion.
+profit margin | Gewinnmarge | [Profit margins] came under pressure.
+merger | Fusion | The [merger] needs regulatory approval.
+takeover bid | Übernahmeangebot | The board rejected the [takeover bid].
+stake | Beteiligung, Anteil | The fund bought a 5 % [stake].
+shareholder | Aktionär | [Shareholders] voted against the plan.
+bid-ask spread | Geld-Brief-Spanne | Tight [bid-ask spreads] mean high liquidity.
+order book | Orderbuch | The [order book] showed heavy selling.
+limit order | limitierte Order | Place a [limit order] at €100.
+stop-loss | Verlustbegrenzung, Stop-Loss-Order | His [stop-loss] was triggered at the open.
+ticker symbol | Börsenkürzel | Deutsche Börse trades under the [ticker symbol] DB1.
+trading volume | Handelsvolumen | [Trading volume] was thin before the holiday.
+market maker | Market Maker, stellt laufend Kurse | [Market makers] widened their quotes.
+clearing house | Clearingstelle | Eurex Clearing acts as the [clearing house].
+settlement | Abwicklung, Erfüllung eines Geschäfts | [Settlement] moves to T+1 in Europe.
+benchmark | Vergleichsindex | The fund beat its [benchmark].
+to outperform | besser abschneiden als | Small caps [outperformed] large caps.
+overweight / underweight | übergewichten / untergewichten | We are [overweight] European banks.
+headline inflation | Gesamtinflation | [Headline inflation] eased to 2.1 %.
+to price in | in den Kursen einpreisen | The rate cut is already [priced in].
+dead cat bounce | kurze Erholung nach starkem Fall | Was it a recovery or a [dead cat bounce]?
+interest rate | Zinssatz | The central bank kept [interest rates] unchanged.
+central bank | Zentralbank | The [central bank] signalled further cuts.
+monetary policy | Geldpolitik | [Monetary policy] remains tight.
+fiscal policy | Haushalts- und Steuerpolitik | [Fiscal policy] is expected to loosen next year.
+GDP (gross domestic product) | Bruttoinlandsprodukt (BIP) | [GDP] grew 0.3 % in the third quarter.
+unemployment rate | Arbeitslosenquote | The [unemployment rate] fell to 5.8 %.
+payrolls | Beschäftigtenzahlen (USA) | Nonfarm [payrolls] beat expectations.
+consumer confidence | Verbrauchervertrauen | [Consumer confidence] hit a two-year low.
+supply chain | Lieferkette | [Supply chain] problems are easing.
+tariff | Zoll | The US imposed new [tariffs] on steel.
+trade deficit | Handelsdefizit | The [trade deficit] widened in October.
+exchange rate | Wechselkurs | A weaker [exchange rate] helps exporters.
+currency | Währung | The Swiss franc is seen as a safe [currency].
+commodity | Rohstoff | [Commodity] prices rallied.
+crude oil | Rohöl | [Crude oil] fell below $70 a barrel.
+equities | Aktien als Anlageklasse | Investors rotated out of [equities] into bonds.
+fixed income | festverzinsliche Wertpapiere | [Fixed income] funds saw strong inflows.
+treasuries | US-Staatsanleihen | [Treasuries] rallied after the jobs report.
+Bund | deutsche Bundesanleihe | The 10-year [Bund] yield rose to 2.7 %.
+credit rating | Bonitätsnote | Moody’s cut the country’s [credit rating].
+default | Zahlungsausfall | Investors fear a [default].
+leverage | Hebel, Verschuldungsgrad | High [leverage] amplifies losses.
+hedge fund | Hedgefonds | The [hedge fund] bet against the pound.
+private equity | Beteiligungskapital | A [private equity] firm bought the company.
+venture capital | Wagniskapital | The startup raised [venture capital].
+valuation | Bewertung | Tech [valuations] look stretched.
+earnings per share (EPS) | Gewinn je Aktie | [EPS] rose 12 % year on year.
+year on year | im Vorjahresvergleich | Sales were up 5 % [year on year].
+quarter on quarter | im Vergleich zum Vorquartal | Growth slowed [quarter on quarter].
+operating profit | operativer Gewinn | [Operating profit] beat forecasts.
+cash flow | Cashflow, Mittelzufluss | Free [cash flow] turned positive.
+balance sheet | Bilanz | The bank has a strong [balance sheet].
+write-down | Abschreibung | The group took a €2 billion [write-down].
+restructuring | Umstrukturierung | The [restructuring] will cost 3,000 jobs.
+layoffs | Entlassungen | The company announced [layoffs].
+spin-off | Abspaltung | The [spin-off] will list in Frankfurt.
+listing | Börsennotierung | The company is planning a [listing] in New York.
+free float | Streubesitz | The [free float] is only 20 %.
+index rebalancing | Indexanpassung | The stock joins the DAX after the rebalancing.
+to rebound | sich erholen | Stocks [rebounded] in afternoon trading.
+to slump | einbrechen | Shares [slumped] 15 % on the warning.
+to soar | in die Höhe schießen | Gold prices [soared] to a record.
+to edge higher / lower | leicht steigen / fallen | The DAX [edged higher] at the open.
+to plunge | abstürzen | Oil [plunged] after the OPEC meeting.
+flat | unverändert | European stocks closed [flat].
+session | Handelstag | It was a volatile [session].
+opening bell / closing bell | Handelsbeginn / Handelsschluss | Stocks rose at the [opening bell].
+investor sentiment | Anlegerstimmung | [Investor sentiment] improved.
+risk appetite | Risikobereitschaft | [Risk appetite] is returning.
+profit-taking | Gewinnmitnahmen | [Profit-taking] weighed on the index.
+to weigh on | belasten | Weak data [weighed on] the euro.
+to buoy | stützen, beflügeln | Strong earnings [buoyed] the market.
+outlook | Ausblick | The [outlook] remains uncertain.
+forecast | Prognose | Analysts cut their [forecasts].
+windfall | unerwarteter Gewinn | Energy firms made a [windfall] profit.
+subsidy | Subvention | The government announced new [subsidies].
+stimulus | Konjunkturpaket | China unveiled a [stimulus] package.
+regulator | Aufsichtsbehörde | The [regulator] fined the bank.
+compliance | Einhaltung von Regeln | [Compliance] costs are rising.
+insider trading | Insiderhandel | He was charged with [insider trading].
+annual general meeting (AGM) | Hauptversammlung | Shareholders approved the dividend at the [AGM].
+earnings season | Berichtssaison | [Earnings season] kicks off next week.
+ex-dividend date | Ex-Dividenden-Tag | The stock trades [ex-dividend] tomorrow.
+yield | Rendite | Bond [yields] climbed.
+basis point | Basispunkt (0,01 %) | The ECB cut rates by 25 [basis points].
+hawkish / dovish | geldpolitisch streng / locker | The Fed sounded more [hawkish].
+portfolio | Depot, Portfolio | Diversify your [portfolio].
+diversification | Streuung des Risikos | [Diversification] reduces risk.
+compound interest | Zinseszins | [Compound interest] builds wealth over time.
+savings plan | Sparplan | Many young people use an ETF [savings plan].
+pension fund | Pensionsfonds | [Pension funds] are buying bonds.
+asset manager | Vermögensverwalter | BlackRock is the largest [asset manager].
+trading desk | Handelsabteilung | The [trading desk] was busy all day.
+exchange | Börse (Handelsplatz) | Deutsche Börse operates the Frankfurt [exchange].
+derivatives | Derivate | Eurex is a [derivatives] exchange.
+clearing | Verrechnung von Geschäften | [Clearing] reduces counterparty risk.
+counterparty risk | Kontrahentenrisiko | [Counterparty risk] rose during the crisis.
+price discovery | Preisfindung | Auctions support [price discovery].
+closing auction | Schlussauktion | Volume spiked in the [closing auction].
+tick size | kleinste Preisstufe | New [tick size] rules apply from June.
+high-frequency trading | Hochfrequenzhandel | [High-frequency trading] adds liquidity.
+# boerse2 | Börse: Fortgeschritten
+bellwether | Aktie oder Firma, die den Trend anzeigt | FedEx is seen as a [bellwether] for the global economy.
+froth | Überhitzung, spekulativer Überschwang | There is plenty of [froth] in the AI sector.
+capitulation | Kapitulation: Anleger verkaufen massenhaft am Tiefpunkt | Record volume can be a sign of [capitulation].
+melt-up | rasanter Kursanstieg aus Angst, etwas zu verpassen | Fear of missing out drove the [melt-up].
+rout | heftiger Kurssturz | The bond [rout] spread to equities.
+jitters | Nervosität | Market [jitters] returned ahead of the election.
+to be bullish on | optimistisch sein für | She [is bullish on] European banks.
+to be bearish on | pessimistisch sein für | Few analysts [are bearish on] the dollar.
+to go public | an die Börse gehen | The start-up plans to [go public] next spring.
+to go bust | pleitegehen | Two airlines [went bust] last winter.
+to break even | die Kosten decken, ohne Gewinn und Verlust sein | The division should [break even] by 2028.
+to cash in on | Kapital schlagen aus | Retailers [cashed in on] the holiday rush.
+to bail out | (finanziell) retten | The state had to [bail out] the lender.
+to underwrite | (Emission) garantieren; zeichnen | Three banks will [underwrite] the offering.
+to divest | sich trennen von, veräußern | The group will [divest] its food business.
+to roll over | (Schulden) verlängern, umschulden | The company failed to [roll over] its debt.
+to write off | abschreiben | The bank [wrote off] two billion in bad loans.
+to tap the market | Geld am Kapitalmarkt aufnehmen | Issuers rushed to [tap the market] before the summer.
+to trade at a discount | mit Abschlag gehandelt werden | European stocks [trade at a discount] to US peers.
+to pare losses | Verluste eingrenzen | The Dow [pared losses] in the final hour.
+to snap a losing streak | eine Verlustserie beenden | The Nasdaq [snapped a five-day losing streak].
+to come under pressure | unter Druck geraten | Carmakers [came under pressure] after the news.
+to be on track for | auf Kurs sein für | The index [is on track for] its best month this year.
+to hover around | sich um einen Wert bewegen | Oil has [hovered around] 70 dollars a barrel.
+to bottom out | die Talsohle erreichen | Analysts expect prices to [bottom out] soon.
+to level off | sich einpendeln, abflachen | Inflation has [levelled off] at two per cent.
+to outpace | schneller wachsen als, übertreffen | Wage growth [outpaced] inflation.
+to trim | kürzen, leicht reduzieren | The fund [trimmed] its position in Nvidia.
+to scoop up | aufkaufen, sich schnappen | Bargain hunters [scooped up] bank shares.
+to front-load | (Kosten, Käufe) vorziehen | Importers [front-loaded] orders ahead of the tariffs.
+to unwind | (Position) auflösen, abbauen | Traders are [unwinding] their yen bets.
+sideways market | Seitwärtsmarkt | In a [sideways market], patience pays off.
+resistance level | Widerstand (Charttechnik) | The stock failed at its [resistance level].
+support level | Unterstützung (Charttechnik) | Buyers stepped in at the [support level].
+moving average | gleitender Durchschnitt | The price fell below the 200-day [moving average].
+drawdown | Rückgang vom Höchststand | The fund suffered a [drawdown] of 30 per cent.
+risk premium | Risikoaufschlag | Investors demand a higher [risk premium].
+coupon | Zinszahlung einer Anleihe | The bond pays a [coupon] of four per cent.
+maturity | Laufzeit, Fälligkeit | Bonds with a [maturity] of ten years were in demand.
+face value | Nennwert | At maturity you receive the [face value].
+junk bond | Hochzinsanleihe mit schlechter Bonität | [Junk bonds] offer high yields and high risk.
+collateral | Sicherheit, Pfand | The loan requires [collateral].
+solvency | Zahlungsfähigkeit | Regulators test the [solvency] of the banks.
+insolvency | Insolvenz | The retailer filed for [insolvency].
+creditor | Gläubiger | [Creditors] will vote on the plan.
+debtor | Schuldner | The [debtor] missed two payments.
+proceeds | Erlös | The [proceeds] will be used to reduce debt.
+overheads | laufende Kosten, Gemeinkosten | Cutting [overheads] improved the margin.
+bottom line | Nettogewinn; das Fazit | Higher costs hurt the [bottom line].
+top line | Umsatz | [Top line] growth slowed to three per cent.
+turnover | Umsatz; Personalwechsel | Annual [turnover] exceeded one billion pounds.
+retained earnings | einbehaltene Gewinne | Growth was financed by [retained earnings].
+goodwill | Firmenwert | The group wrote down [goodwill] on the acquisition.
+hostile takeover | feindliche Übernahme | The board fought off a [hostile takeover].
+conglomerate | Mischkonzern | The [conglomerate] will split into three companies.
+subsidiary | Tochtergesellschaft | Its German [subsidiary] employs 4,000 people.
+joint venture | Gemeinschaftsunternehmen | They formed a [joint venture] to build batteries.
+economies of scale | Größenvorteile | Large producers benefit from [economies of scale].
+barrier to entry | Markteintrittsbarriere | Patents are a [barrier to entry].
+oversupply | Überangebot | [Oversupply] pushed chip prices down.
+bottleneck | Engpass | Shipping remains a [bottleneck].
+shortage | Mangel, Knappheit | A [shortage] of skilled workers slows growth.
+surge | starker Anstieg | A [surge] in energy costs hit households.
+slowdown | Abschwächung | The [slowdown] in China worries exporters.
+downturn | Abschwung | Families feel the economic [downturn].
+upswing | Aufschwung | The economy is on the [upswing].
+austerity | Sparpolitik | Years of [austerity] weakened public services.
+stagflation | Stagflation: Stillstand plus Inflation | Economists warn of [stagflation].
+hard landing | harte Landung (Konjunktur) | The Fed wants to avoid a [hard landing].
+purchasing power | Kaufkraft | Inflation erodes [purchasing power].
+disposable income | verfügbares Einkommen | [Disposable income] rose slightly.
+cost of living | Lebenshaltungskosten | The [cost of living] is higher in Munich.
+housing market | Wohnungsmarkt | The [housing market] is cooling.
+mortgage rate | Hypothekenzins | [Mortgage rates] climbed above four per cent.
+retail investor | Privatanleger | [Retail investors] piled into the stock.
+institutional investor | institutioneller Anleger | [Institutional investors] hold most of the shares.
+nest egg | Notgroschen, Ersparnisse fürs Alter | He invested his [nest egg] in index funds.
+passive income | passives Einkommen | Dividends are a form of [passive income].
+expense ratio | laufende Kosten eines Fonds | This ETF has a low [expense ratio].
+dollar-cost averaging | regelmäßig feste Beträge investieren | [Dollar-cost averaging] reduces the timing risk.
+to diversify | streuen | [Diversify] across regions and sectors.
+to liquidate | auflösen, verkaufen | The fund was forced to [liquidate] its holdings.
+to accrue | anfallen, auflaufen | Interest [accrues] daily.
+to amortise | tilgen, abschreiben | The loan is [amortised] over twenty years.
+to levy | (Steuern) erheben | The government will [levy] a tax on profits.
+to curb | eindämmen, zügeln | The central bank wants to [curb] inflation.
+to stoke | anheizen | Tariffs could [stoke] inflation.
+to dampen | dämpfen | High rates [dampen] demand.
+to spur | ankurbeln, anspornen | Tax cuts may [spur] investment.
+to hamper | behindern | Red tape [hampers] small firms.
+# news | News-Englisch: Politik und Welt
+to vow | geloben, feierlich versprechen | The minister [vowed] to fight corruption.
+to pledge | zusagen, versprechen | Donors [pledged] two billion euros in aid.
+to urge | dringend auffordern | Officials [urged] residents to stay indoors.
+to call for | fordern | The opposition [called for] new elections.
+to crack down on | hart vorgehen gegen | Police are [cracking down on] illegal gambling.
+to step down | zurücktreten | The chairman will [step down] in March.
+to oust | absetzen, verdrängen | The prime minister was [ousted] in a vote.
+to defy | trotzen, sich widersetzen | Protesters [defied] the curfew.
+to backfire | nach hinten losgehen | The campaign [backfired].
+to thwart | vereiteln | Security forces [thwarted] an attack.
+to loom | bedrohlich näher rücken | A government shutdown [looms].
+to grapple with | kämpfen mit, ringen mit | Hospitals are [grappling with] staff shortages.
+to spark | auslösen | The decision [sparked] protests.
+to quell | niederschlagen, ersticken | Troops were sent to [quell] the unrest.
+to denounce | öffentlich verurteilen | Allies [denounced] the attack.
+to allege | behaupten (ohne Beweis) | The lawsuit [alleges] fraud.
+to indict | anklagen | A grand jury [indicted] the former mayor.
+to acquit | freisprechen | The jury [acquitted] her of all charges.
+to plead guilty | sich schuldig bekennen | He [pleaded guilty] to tax evasion.
+to overturn | aufheben, kippen | The appeals court [overturned] the ruling.
+to uphold | bestätigen, aufrechterhalten | Judges [upheld] the ban.
+to ratify | ratifizieren | Parliament has yet to [ratify] the treaty.
+to impose sanctions | Sanktionen verhängen | The EU [imposed sanctions] on ten officials.
+to brace for | sich gefasst machen auf | The coast is [bracing for] a storm.
+to evacuate | evakuieren | Thousands were [evacuated] overnight.
+to be at odds with | uneins sein mit | London [is at odds with] Brussels.
+to be under fire | in der Kritik stehen | The agency [is under fire] for its response.
+to downplay | herunterspielen | The spokesman [downplayed] the risk.
+to shed light on | Aufschluss geben über | The report [sheds light on] working conditions.
+to come to light | ans Licht kommen | New details have [come to light].
+to pave the way for | den Weg ebnen für | The deal [paves the way for] peace talks.
+to take a toll on | seinen Tribut fordern von | The war is [taking a toll on] the economy.
+turmoil | Aufruhr, Turbulenzen | The country was thrown into political [turmoil].
+unrest | Unruhen | [Unrest] spread to other cities.
+upheaval | Umbruch, Umwälzung | It was a time of great [upheaval].
+stalemate | Pattsituation | Talks ended in [stalemate].
+deadlock | völliger Stillstand | Mediators tried to break the [deadlock].
+ceasefire | Waffenruhe | The [ceasefire] is holding for now.
+truce | Waffenstillstand | A Christmas [truce] was agreed.
+incumbent | Amtsinhaber | The [incumbent] lost by two points.
+landslide | Erdrutschsieg; Erdrutsch | She won by a [landslide].
+turnout | Wahlbeteiligung | [Turnout] reached 71 per cent.
+constituency | Wahlkreis | He represents a rural [constituency].
+swing voter | Wechselwähler | Both parties court [swing voters].
+runoff | Stichwahl | The top two candidates meet in a [runoff].
+coalition talks | Koalitionsverhandlungen | [Coalition talks] dragged on for weeks.
+bipartisan | parteiübergreifend | The bill has [bipartisan] support.
+loophole | Gesetzeslücke | The new law closes a [loophole].
+bill | Gesetzentwurf; Rechnung | The [bill] passed by one vote.
+red tape | Bürokratie, Papierkram | Businesses complain about [red tape].
+watchdog | Aufsichtsbehörde | The data [watchdog] fined the company.
+whistleblower | Hinweisgeber | A [whistleblower] leaked the documents.
+allegation | Vorwurf, Behauptung | She denies the [allegations].
+lawsuit | Klage | They filed a [lawsuit] against the city.
+verdict | Urteil (der Geschworenen) | The jury reached a [verdict].
+custody | Haft, Gewahrsam; Sorgerecht | The suspect remains in [custody].
+probe | Untersuchung | The [probe] will take months.
+casualties | Opfer (Tote und Verletzte) | The army reported heavy [casualties].
+death toll | Zahl der Todesopfer | The [death toll] rose to 40.
+survivor | Überlebender | [Survivors] were taken to hospital.
+aftermath | Nachwirkungen, Folgezeit | In the [aftermath] of the quake, water was scarce.
+outbreak | Ausbruch | The [outbreak] was contained quickly.
+curfew | Ausgangssperre | A [curfew] was imposed at nightfall.
+refugee | Flüchtling | The camp hosts 9,000 [refugees].
+asylum seeker | Asylbewerber | [Asylum seekers] wait months for a decision.
+foreign policy | Außenpolitik | Trade shapes [foreign policy].
+sovereignty | Souveränität | The treaty respects national [sovereignty].
+summit | Gipfel | Leaders will meet at a [summit] in June.
+envoy | Gesandter | The UN [envoy] arrived in Pristina.
+stance | Haltung, Standpunkt | Berlin hardened its [stance].
+rift | Riss, Zerwürfnis | The dispute exposed a [rift] within the party.
+backlash | Gegenreaktion | The plan caused a public [backlash].
+scrutiny | genaue Prüfung | The merger faces close [scrutiny].
+bargaining power | Verhandlungsmacht | The union has little [bargaining power].
+bargaining chip | Verhandlungsmasse, Trumpf | The hostages were used as a [bargaining chip].
+bystander | Unbeteiligter, Passant | A [bystander] called the police.
+breakthrough | Durchbruch | Negotiators announced a [breakthrough].
+setback | Rückschlag | The ruling is a [setback] for the government.
+milestone | Meilenstein | The launch marks a [milestone].
+# c1 | C1: Präzise ausdrücken
+ambiguous | mehrdeutig | The wording is deliberately [ambiguous].
+candid | offen, ehrlich | He was [candid] about his mistakes.
+compelling | überzeugend, fesselnd | She made a [compelling] case for change.
+concise | knapp, prägnant | Keep your answer [concise].
+conspicuous | auffällig | He was [conspicuous] by his absence.
+contentious | umstritten | Immigration is a [contentious] issue.
+cumbersome | umständlich, schwerfällig | The application process is [cumbersome].
+daunting | einschüchternd, gewaltig | It is a [daunting] task for a beginner.
+detrimental | schädlich | Lack of sleep is [detrimental] to your health.
+elusive | schwer zu fassen | A solution remains [elusive].
+exhaustive | erschöpfend, vollständig | This is not an [exhaustive] list.
+feasible | machbar | The plan is technically [feasible].
+futile | vergeblich, zwecklos | All attempts proved [futile].
+imminent | unmittelbar bevorstehend | An announcement is [imminent].
+inadvertent | versehentlich | It was an [inadvertent] error.
+inevitable | unvermeidlich | Change is [inevitable].
+intricate | verschachtelt, komplex | The watch has an [intricate] mechanism.
+lenient | nachsichtig, mild | The judge was surprisingly [lenient].
+meticulous | akribisch | She keeps [meticulous] records.
+mundane | alltäglich, banal | He escaped his [mundane] routine.
+notorious | berüchtigt | The junction is [notorious] for accidents.
+obsolete | veraltet | Fax machines are almost [obsolete].
+plausible | glaubhaft | That is a [plausible] explanation.
+prevalent | weit verbreitet | The virus is [prevalent] in cities.
+reluctant | widerwillig, zögerlich | He was [reluctant] to talk.
+resilient | widerstandsfähig | The labour market has been [resilient].
+robust | solide, kräftig | Demand remains [robust].
+scarce | knapp | Affordable flats are [scarce].
+sheer | schier, rein | I was amazed by the [sheer] size of it.
+sluggish | träge, schleppend | Growth is [sluggish].
+subtle | subtil, fein | There is a [subtle] difference.
+tangible | greifbar, spürbar | We have seen no [tangible] progress.
+tentative | vorläufig, zaghaft | They reached a [tentative] agreement.
+thorough | gründlich | The police carried out a [thorough] search.
+unprecedented | beispiellos | The scale of the damage is [unprecedented].
+viable | tragfähig, realisierbar | Is there a [viable] alternative?
+wary | misstrauisch, vorsichtig | Investors are [wary] of tech stocks.
+to acknowledge | zugeben, anerkennen | He [acknowledged] that mistakes were made.
+to advocate | befürworten, eintreten für | She [advocates] a four-day week.
+to alleviate | lindern | The medicine [alleviates] the pain.
+to anticipate | erwarten, vorhersehen | We did not [anticipate] any problems.
+to assert | behaupten, geltend machen | He [asserted] his right to speak.
+to compromise | Kompromiss schließen; gefährden | The leak [compromised] the operation.
+to concede | einräumen, zugestehen | She [conceded] defeat.
+to constitute | darstellen, ausmachen | This [constitutes] a breach of contract.
+to contemplate | nachdenken über, erwägen | He is [contemplating] a career change.
+to deter | abschrecken | High fines [deter] speeding.
+to diminish | abnehmen, schmälern | Her influence has [diminished].
+to discern | erkennen, wahrnehmen | I could not [discern] any difference.
+to embrace | annehmen, umarmen | Older people have [embraced] the technology.
+to emphasise | betonen | I want to [emphasise] one point.
+to endorse | (öffentlich) unterstützen | The union [endorsed] the candidate.
+to enhance | verbessern, steigern | Music can [enhance] concentration.
+to entail | mit sich bringen | The job [entails] a lot of travel.
+to exacerbate | verschlimmern | The drought [exacerbated] the crisis.
+to foster | fördern | The programme [fosters] cooperation.
+to hinder | behindern | Fog [hindered] the search.
+to imply | andeuten, implizieren | Are you [implying] that I lied?
+to infer | schließen, folgern | What can we [infer] from the data?
+to mitigate | abmildern | Trees [mitigate] the heat in cities.
+to neglect | vernachlässigen | He [neglected] his studies.
+to overlook | übersehen | It is easy to [overlook] small details.
+to presume | annehmen, vermuten | I [presume] you have heard the news.
+to refrain from | unterlassen, absehen von | Please [refrain from] smoking.
+to retain | behalten | Firms struggle to [retain] staff.
+to scrutinise | genau prüfen | Auditors [scrutinised] the accounts.
+to substantiate | belegen, untermauern | He could not [substantiate] his claims.
+to undermine | untergraben | Rumours [undermined] trust in the bank.
+to withstand | standhalten | The bridge can [withstand] strong winds.
+to yield | hervorbringen; nachgeben | The talks [yielded] no results.
+albeit | wenn auch | It was a success, [albeit] a small one.
+hence | daher, folglich | He was ill, [hence] his absence.
+notwithstanding | ungeachtet | [Notwithstanding] the rain, the match went ahead.
+thereby | dadurch | They cut costs, [thereby] raising profits.
+whereas | während, wohingegen | He likes cities, [whereas] she prefers the coast.
+nonetheless | nichtsdestotrotz | It was risky; we did it [nonetheless].
+arguably | wohl, womöglich | It is [arguably] the best film of the year.
+allegedly | angeblich | He [allegedly] took the money.
+virtually | praktisch, so gut wie | It is [virtually] impossible to park here.
+merely | lediglich | This is [merely] a suggestion.
+# phrasal | Phrasal Verbs
+to bring up | zur Sprache bringen; großziehen | Don't [bring up] politics at dinner.
+to call off | absagen | The match was [called off] because of snow.
+to carry out | durchführen | They [carried out] a survey.
+to catch up on | nachholen, aufarbeiten | I need to [catch up on] sleep.
+to come across | zufällig finden; wirken | I [came across] an old photo.
+to come up with | sich einfallen lassen | She [came up with] a brilliant idea.
+to cut down on | reduzieren, weniger konsumieren | I'm [cutting down on] sugar.
+to do without | auskommen ohne | I can't [do without] coffee.
+to drop out | abbrechen, aussteigen | He [dropped out] of university.
+to end up | landen, am Ende sein | We [ended up] in a tiny bar.
+to fall behind | zurückfallen | Don't [fall behind] with your payments.
+to fall for | hereinfallen auf; sich verlieben in | I can't believe I [fell for] that trick.
+to figure out | herausfinden, verstehen | I can't [figure out] how it works.
+to fill in for | vertreten, einspringen für | Can you [fill in for] me on Friday?
+to get away with | ungestraft davonkommen mit | He [got away with] cheating.
+to get by | über die Runden kommen | They [get by] on one salary.
+to get over | hinwegkommen über | It took her months to [get over] the flu.
+to give in | nachgeben | After hours of talks, they [gave in].
+to give up | aufgeben | Never [give up] on your dreams.
+to go through with | durchziehen | Will they [go through with] the plan?
+to hold up | aufhalten; standhalten | Sorry, I was [held up] in traffic.
+to keep up with | Schritt halten mit | I can't [keep up with] the news.
+to lay off | entlassen (betriebsbedingt) | The plant [laid off] 200 workers.
+to let down | enttäuschen, im Stich lassen | I won't [let] you [down].
+to live up to | gerecht werden | The film didn't [live up to] the hype.
+to look down on | herabsehen auf | He [looks down on] people without a degree.
+to look forward to | sich freuen auf | I'm [looking forward to] the weekend.
+to look into | untersuchen, prüfen | We will [look into] the matter.
+to look up to | aufschauen zu, bewundern | She [looks up to] her sister.
+to make up for | wiedergutmachen, ausgleichen | We must [make up for] lost time.
+to pass out | ohnmächtig werden | He [passed out] in the heat.
+to pick up on | bemerken, aufgreifen | The press [picked up on] the story.
+to point out | hinweisen auf | She [pointed out] a mistake.
+to put off | verschieben; abschrecken | Stop [putting off] the dentist.
+to put up with | ertragen, dulden | I won't [put up with] this noise.
+to rule out | ausschließen | The police [ruled out] arson.
+to run into | zufällig treffen; stoßen auf | I [ran into] my old teacher.
+to run out of | ausgehen, keinen Vorrat mehr haben | We've [run out of] milk.
+to set up | gründen, aufbauen | They [set up] a company in 2020.
+to sort out | klären, regeln | Let's [sort out] the details.
+to stand out | herausragen, auffallen | Her essay [stood out].
+to stick to | bei etwas bleiben | [Stick to] the plan!
+to take on | übernehmen; einstellen | She [took on] more responsibility.
+to take over | übernehmen (Firma, Führung) | A rival [took over] the firm.
+to tell apart | auseinanderhalten | I can't [tell] the twins [apart].
+to turn down | ablehnen; leiser machen | He [turned down] the job offer.
+to turn out | sich herausstellen | It [turned out] to be true.
+to turn up | auftauchen, erscheinen | She [turned up] an hour late.
+to work out | trainieren; aufgehen, klappen | Things didn't [work out] as planned.
+to wind up | landen; abwickeln (Firma) | The court [wound up] the company.
+# idiome | Redewendungen
+to bite the bullet | in den sauren Apfel beißen | I [bit the bullet] and paid the fine.
+to beat around the bush | um den heißen Brei herumreden | Stop [beating around the bush]!
+to call it a day | Feierabend machen, es gut sein lassen | It's late, let's [call it a day].
+to cut corners | an der falschen Stelle sparen, pfuschen | The builders [cut corners].
+to get cold feet | kalte Füße bekommen | He [got cold feet] before the wedding.
+to get out of hand | außer Kontrolle geraten | The party [got out of hand].
+to give someone the benefit of the doubt | im Zweifel für jemanden sein | I'll [give him the benefit of the doubt].
+to go the extra mile | sich besonders anstrengen | She always [goes the extra mile] for customers.
+to hit the nail on the head | den Nagel auf den Kopf treffen | You've [hit the nail on the head].
+to jump on the bandwagon | auf den Zug aufspringen | Everyone is [jumping on the AI bandwagon].
+to keep an eye on | im Auge behalten | [Keep an eye on] the interest rates.
+to let the cat out of the bag | die Katze aus dem Sack lassen | He [let the cat out of the bag].
+to make ends meet | über die Runden kommen | Many families can barely [make ends meet].
+to miss the boat | den Anschluss verpassen | Buy now or you'll [miss the boat].
+to play it by ear | spontan entscheiden | Let's [play it by ear] tonight.
+to pull someone's leg | jemanden auf den Arm nehmen | Relax, I'm just [pulling your leg].
+to put all your eggs in one basket | alles auf eine Karte setzen | Diversify: don't [put all your eggs in one basket].
+to sit on the fence | sich nicht festlegen | You can't [sit on the fence] forever.
+to spill the beans | etwas ausplaudern | Who [spilled the beans]?
+to take something with a grain of salt | etwas mit Vorsicht genießen | [Take his forecasts with a grain of salt].
+to throw in the towel | das Handtuch werfen | After three defeats he [threw in the towel].
+to weather the storm | die Krise überstehen | Strong firms will [weather the storm].
+a blessing in disguise | Glück im Unglück | Losing that job was [a blessing in disguise].
+a drop in the ocean | ein Tropfen auf den heißen Stein | The aid is just [a drop in the ocean].
+a piece of cake | ein Kinderspiel | The exam was [a piece of cake].
+across the board | durchweg, überall | Prices rose [across the board].
+at the end of the day | letzten Endes | [At the end of the day], it's your decision.
+in the long run | auf lange Sicht | [In the long run], quality pays off.
+on the verge of | kurz vor | The firm is [on the verge of] collapse.
+out of the blue | aus heiterem Himmel | The offer came [out of the blue].
+the elephant in the room | das offensichtliche, verschwiegene Problem | Nobody mentioned [the elephant in the room].
+the last straw | der Tropfen, der das Fass zum Überlaufen bringt | That email was [the last straw].
+the tip of the iceberg | die Spitze des Eisbergs | These cases are just [the tip of the iceberg].
+under the weather | angeschlagen, nicht ganz gesund | I'm feeling a bit [under the weather].
+up in the air | noch ungewiss | Our travel plans are still [up in the air].
+# falsch | Falsche Freunde
+actually | eigentlich, tatsächlich (nicht: aktuell) | I [actually] agree with you.
+eventually | schließlich, irgendwann (nicht: eventuell) | We [eventually] found the hotel.
+sensible | vernünftig (nicht: sensibel) | That was a [sensible] decision.
+sensitive | sensibel, empfindlich | He is [sensitive] to criticism.
+billion | Milliarde (nicht: Billion) | The deal is worth three [billion] euros.
+trillion | Billion (nicht: Trillion) | US debt exceeds 30 [trillion] dollars.
+to become | werden (nicht: bekommen) | She wants to [become] a doctor.
+chef | Koch (nicht: Chef) | The [chef] recommended the fish.
+current | aktuell, gegenwärtig | What is the [current] price?
+gymnasium | Turnhalle (nicht: Gymnasium) | We play basketball in the [gymnasium].
+to realise | erkennen, begreifen | I didn't [realise] it was so late.
+brave | mutig (nicht: brav) | The firefighter was very [brave].
+fabric | Stoff, Gewebe (nicht: Fabrik) | This [fabric] is soft.
+gift | Geschenk (nicht: Gift) | Thank you for the [gift].
+to overtake | überholen (nicht: übernehmen) | Don't [overtake] here!
+to oversee | beaufsichtigen (nicht: übersehen) | She [oversees] three departments.
+recipe | Kochrezept (nicht: Arztrezept) | Can I have the [recipe] for this cake?
+prescription | Arztrezept | You need a [prescription] for this drug.
+receipt | Quittung, Kassenbon | Keep the [receipt] for your tax return.
+rent | Miete (nicht: Rente) | The [rent] is due on the first.
+pension | Rente (nicht: Pension zum Übernachten) | He lives on a small [pension].
+self-conscious | gehemmt, unsicher (nicht: selbstbewusst) | He is [self-conscious] about his accent.
+self-confident | selbstbewusst | She gave a [self-confident] speech.
+sympathetic | mitfühlend (nicht: sympathisch) | The nurse was very [sympathetic].
+likeable | sympathisch | He is a very [likeable] guy.
+to wonder | sich fragen (nicht: sich wundern) | I [wonder] what happened.
+undertaker | Bestatter (nicht: Unternehmer) | The [undertaker] arranged the funeral.
+entrepreneur | Unternehmer | The young [entrepreneur] raised two million.
+decent | anständig, ordentlich (nicht: dezent) | They pay a [decent] wage.
+novel | Roman (nicht: Novelle) | His first [novel] was a bestseller.
+handy | praktisch (nicht: Handy) | This app is really [handy].
+provision | Bestimmung; Bereitstellung (nicht: Provision) | The law contains a [provision] on data protection.
+commission | Provision; Kommission | The agent earns a [commission].
+concern | Sorge, Anliegen (nicht: Konzern) | Safety is our main [concern].
+corporation | Konzern, Kapitalgesellschaft | The [corporation] employs 80,000 people.
+massive | riesig (nicht: massiv im Sinne von stabil) | There was a [massive] crowd.
+to control | steuern, beherrschen (nicht: kontrollieren) | You can [control] the lights with your phone.
+to check | kontrollieren, prüfen | Please [check] the figures again.
+serious | ernst (nicht: seriös) | This is a [serious] problem.
+reputable | seriös | Only buy from a [reputable] broker.

@@ -1,0 +1,31 @@
+# sq
+jam | sein | jam,je,është,jemi,jeni,janë | isha,ishe,ishte,ishim,ishit,ishin | qenë
+kam | haben | kam,ke,ka,kemi,keni,kanë | kisha,kishe,kishte,kishim,kishit,kishin | pasur
+bëj | machen | bëj,bën,bën,bëjmë,bëni,bëjnë | bëra,bëre,bëri,bëmë,bëtë,bënë | bërë
+them | sagen | them,thua,thotë,themi,thoni,thonë | thashë,the,tha,thamë,thatë,thanë | thënë
+vij | kommen | vij,vjen,vjen,vijmë,vini,vijnë | erdha,erdhe,erdhi,erdhëm,erdhët,erdhën | ardhur
+shoh | sehen | shoh,sheh,sheh,shohim,shihni,shohin | pashë,pe,pa,pamë,patë,panë | parë
+dua | wollen | dua,do,do,duam,doni,duan | desha,deshe,deshi,deshëm,deshët,deshën | dashur
+di | wissen | di,di,di,dimë,dini,dinë | dita,dite,diti,ditëm,ditët,ditën | ditur
+marr | nehmen | marr,merr,merr,marrim,merrni,marrin | mora,more,mori,morëm,morët,morën | marrë
+jap | geben | jap,jep,jep,japim,jepni,japin | dhashë,dhe,dha,dhamë,dhatë,dhanë | dhënë
+ha | essen | ha,ha,ha,hamë,hani,hanë | hëngra,hëngre,hëngri,hëngrëm,hëngrët,hëngrën | ngrënë
+pi | trinken | pi,pi,pi,pimë,pini,pinë | piva,pive,piu,pimë,pitë,pinë | pirë
+fle | schlafen | fle,fle,fle,flemë,flini,flenë | fjeta,fjete,fjeti,fjetëm,fjetët,fjetën | fjetur
+flas | sprechen | flas,flet,flet,flasim,flisni,flasin | fola,fole,foli,folëm,folët,folën | folur
+blej | kaufen | blej,blen,blen,blejmë,blini,blejnë | bleva,bleve,bleu,blemë,bletë,blenë | blerë
+shes | verkaufen | shes,shet,shet,shesim,shisni,shesin | shita,shite,shiti,shitëm,shitët,shitën | shitur
+paguaj | bezahlen | paguaj,paguan,paguan,paguajmë,paguani,paguajnë | pagova,pagove,pagoi,paguam,paguat,paguan | paguar
+shkruaj | schreiben | shkruaj,shkruan,shkruan,shkruajmë,shkruani,shkruajnë | shkrova,shkrove,shkroi,shkruam,shkruat,shkruan | shkruar
+pres | warten | pres,pret,pret,presim,prisni,presin | prita,prite,priti,pritëm,pritët,pritën | pritur
+hap | öffnen | hap,hap,hap,hapim,hapni,hapin | hapa,hape,hapi,hapëm,hapët,hapën | hapur
+mbyll | schließen | mbyll,mbyll,mbyll,mbyllim,mbyllni,mbyllin | mbylla,mbylle,mbylli,mbyllëm,mbyllët,mbyllën | mbyllur
+dal | hinausgehen | dal,del,del,dalim,dilni,dalin | dola,dole,doli,dolëm,dolët,dolën | dalë
+hyj | hineingehen | hyj,hyn,hyn,hyjmë,hyni,hyjnë | hyra,hyre,hyri,hymë,hytë,hynë | hyrë
+gjej | finden | gjej,gjen,gjen,gjejmë,gjeni,gjejnë | gjeta,gjete,gjeti,gjetëm,gjetët,gjetën | gjetur
+sjell | bringen | sjell,sjell,sjell,sjellim,sillni,sjellin | solla,solle,solli,sollëm,sollët,sollën | sjellë
+njoh | kennen | njoh,njeh,njeh,njohim,njihni,njohin | njoha,njohe,njohu,njohëm,njohët,njohën | njohur
+kthehem | zurückkommen | kthehem,kthehesh,kthehet,kthehemi,ktheheni,kthehen | u ktheva,u ktheve,u kthye,u kthyem,u kthyet,u kthyen | kthyer
+-oj | arbeiten=punoj; lernen=mësoj; lesen=lexoj; gehen=shkoj; suchen=kërkoj; anfangen=filloj; beenden=mbaroj; vergessen=harroj; helfen=ndihmoj; leben=jetoj; treffen=takoj; verdienen=fitoj; investieren=investoj; ausgeben=shpenzoj; vergleichen=krahasoj; verstehen=kuptoj; hören=dëgjoj; ändern=ndryshoj; versuchen=provoj; reisen=udhëtoj; genehmigen=miratoj; ablehnen=refuzoj; bestätigen=konfirmoj; anrufen=telefonoj; ansehen=shikoj
+# en
+be,was/were,been,sein; become,became,become,werden; begin,began,begun,beginnen; bend,bent,bent,biegen; bet,bet,bet,wetten; bite,bit,bitten,beißen; blow,blew,blown,blasen; break,broke,broken,brechen; bring,brought,brought,bringen; build,built,built,bauen; burst,burst,burst,platzen; buy,bought,bought,kaufen; catch,caught,caught,fangen; choose,chose,chosen,wählen; come,came,come,kommen; cost,cost,cost,kosten; cut,cut,cut,schneiden; deal,dealt,dealt,handeln; dig,dug,dug,graben; do,did,done,tun; draw,drew,drawn,zeichnen; drink,drank,drunk,trinken; drive,drove,driven,fahren; eat,ate,eaten,essen; fall,fell,fallen,fallen; feed,fed,fed,füttern; feel,felt,felt,fühlen; fight,fought,fought,kämpfen; find,found,found,finden; flee,fled,fled,fliehen; fly,flew,flown,fliegen; forbid,forbade,forbidden,verbieten; forget,forgot,forgotten,vergessen; forgive,forgave,forgiven,verzeihen; freeze,froze,frozen,frieren; get,got,got,bekommen; give,gave,given,geben; go,went,gone,gehen; grow,grew,grown,wachsen; hang,hung,hung,hängen; have,had,had,haben; hear,heard,heard,hören; hide,hid,hidden,verstecken; hit,hit,hit,treffen; hold,held,held,halten; hurt,hurt,hurt,verletzen; keep,kept,kept,behalten; know,knew,known,wissen; lay,laid,laid,legen; lead,led,led,führen; leave,left,left,verlassen; lend,lent,lent,verleihen; let,let,let,lassen; lie,lay,lain,liegen; lose,lost,lost,verlieren; make,made,made,machen; mean,meant,meant,bedeuten; meet,met,met,treffen; pay,paid,paid,bezahlen; put,put,put,setzen, stellen; quit,quit,quit,aufhören; read,read,read,lesen; ride,rode,ridden,reiten, fahren; ring,rang,rung,klingeln; rise,rose,risen,steigen; run,ran,run,rennen; say,said,said,sagen; see,saw,seen,sehen; seek,sought,sought,suchen; sell,sold,sold,verkaufen; send,sent,sent,senden; set,set,set,setzen; shake,shook,shaken,schütteln; shoot,shot,shot,schießen; show,showed,shown,zeigen; shrink,shrank,shrunk,schrumpfen; shut,shut,shut,schließen; sing,sang,sung,singen; sink,sank,sunk,sinken; sit,sat,sat,sitzen; sleep,slept,slept,schlafen; slide,slid,slid,rutschen; speak,spoke,spoken,sprechen; spend,spent,spent,ausgeben; split,split,split,teilen; spread,spread,spread,verbreiten; spring,sprang,sprung,springen; stand,stood,stood,stehen; steal,stole,stolen,stehlen; stick,stuck,stuck,kleben; strike,struck,struck,schlagen, streiken; swear,swore,sworn,schwören; sweep,swept,swept,fegen; swim,swam,swum,schwimmen; swing,swung,swung,schwingen; take,took,taken,nehmen; teach,taught,taught,unterrichten; tear,tore,torn,reißen; tell,told,told,erzählen; think,thought,thought,denken; throw,threw,thrown,werfen; undergo,underwent,undergone,durchmachen; understand,understood,understood,verstehen; wake,woke,woken,aufwachen; wear,wore,worn,tragen; weep,wept,wept,weinen; win,won,won,gewinnen; withdraw,withdrew,withdrawn,zurückziehen; write,wrote,written,schreiben

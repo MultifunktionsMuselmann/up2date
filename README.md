@@ -24,6 +24,17 @@ Die Kurse kommen live über die Bausteine von TradingView (Zuordnung in `index.h
 
 Auf der Startseite steht ab 08:00 Uhr das Morgenbriefing und ab 20:00 Uhr das Abendbriefing: Wetter, Kurse und die wichtigsten Meldungen der letzten Stunden je Bereich. Ausgewählt wird nach festen Regeln (Zahl der Quellen, Stichwörter, Alter), die Texte stammen aus den Kurzfassungen der Quellen. `.github/workflows/briefing.yml` stößt rund um beide Uhrzeiten einen frischen Abruf an.
 
+## Lernbereich (Vokabeln)
+
+Programm: `lernen.js`. Der Lernstoff liegt als Text im Ordner `lernen/` und lässt sich direkt ergänzen:
+
+- `en.txt`, `sq.txt`: ein Wort je Zeile, `Wort | Deutsch | Beispiel mit [Lücke] | Übersetzung | Formen`. Eine Zeile mit `#` beginnt ein neues Thema.
+- `en-grammatik.txt`, `sq-grammatik.txt`: `>` ist eine Regel, sonst `Satz mit ___ | richtig | falsch | falsch | falsch | Erklärung`. `!` schaltet automatisch erzeugte Aufgaben ein.
+- `verben.txt`: albanische Verbtabellen und unregelmäßige englische Verben.
+- `en-gross.json`: großer englischer Wortschatz, automatisch erstellt aus [Wiktionary](https://en.wiktionary.org/) (CC BY-SA 3.0, Auszug von Matthias Buchmeier) und [WordNet 3.1](https://wordnet.princeton.edu/) (Princeton University). Diese Datei steht ebenfalls unter CC BY-SA 3.0.
+
+Der Lernstand wird nur im Browser des jeweiligen Geräts gespeichert (`u2d.lern.en`, `u2d.lern.sq`). Nach Änderungen am Lernstoff `VER` in `lernen.js` und `?v=` in `index.html` erhöhen.
+
 ## Quellen oder Kurse ändern
 
 In `config.json`: `feeds` (Nachrichten), `markets` (Kurse), `extraSymbols` (Aktien für die Watchlist, Yahoo-Kürzel).

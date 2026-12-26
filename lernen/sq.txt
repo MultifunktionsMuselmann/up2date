@@ -1,0 +1,1280 @@
+# n1 | Nachrichten: Grundlagen
+qeveria | die Regierung | [Qeveria] miratoi buxhetin e ri.
+kryeministri | der Premierminister | [Kryeministri] foli për ekonominë.
+presidenti / presidentja | der Präsident / die Präsidentin | [Presidentja] priti ambasadorin gjerman.
+Kuvendi | das Parlament (Kosovo und Albanien) | [Kuvendi] do të votojë nesër.
+zgjedhjet | die Wahlen | [Zgjedhjet] mbahen në qershor.
+partia | die Partei | [Partia] fitoi shumicën e votave.
+opozita | die Opposition | [Opozita] kërkon zgjedhje të reja.
+ministri | der Minister | [Ministri] tha se situata është nën kontroll.
+ligji | das Gesetz | [Ligji] hyn në fuqi sot.
+vendimi | die Entscheidung | Gjykata mori [vendimin].
+gjykata | das Gericht | [Gjykata] e Apelit e hodhi poshtë kërkesën.
+prokuroria | die Staatsanwaltschaft | [Prokuroria] nisi një hetim.
+hetimi | die Ermittlung | [Hetimi] është ende në vazhdim.
+korrupsioni | die Korruption | Lufta kundër [korrupsionit] është prioritet.
+policia | die Polizei | [Policia] njoftoi për një aksident.
+arrestohet | wird festgenommen | Një person [arrestohet] në Prishtinë.
+aksidenti | der Unfall | [Aksidenti] ndodhi në autostradë.
+të lënduar | Verletzte | Sipas policisë, nuk ka [të lënduar].
+trafiku | der Verkehr | [Trafiku] është i rënduar në qendër.
+kufiri | die Grenze | Pritjet në [kufi] janë të gjata.
+Bashkimi Evropian (BE) | die Europäische Union | Kosova synon anëtarësimin në [BE].
+marrëveshja | das Abkommen | [Marrëveshja] u nënshkrua në Bruksel.
+dialogu | der Dialog | [Dialogu] me Serbinë vazhdon.
+bisedimet | die Gespräche, Verhandlungen | [Bisedimet] përfunduan pa rezultat.
+pavarësia | die Unabhängigkeit | Kosova shpalli [pavarësinë] në vitin 2008.
+njohja | die Anerkennung | Një shtet tjetër [njohu] pavarësinë e Kosovës.
+veriu | der Norden | Situata në [veri] është e qetë.
+siguria | die Sicherheit | [Siguria] në rajon është e rëndësishme.
+ushtria | die Armee | [Ushtria] mori pjesë në stërvitje.
+ekonomia | die Wirtschaft | [Ekonomia] u rrit me 4 për qind.
+çmimet | die Preise | [Çmimet] e ushqimeve u rritën.
+inflacioni | die Inflation | [Inflacioni] ra në 3 për qind.
+rritja | der Anstieg, das Wachstum | [Rritja] ekonomike ishte e fortë.
+ulja | die Senkung, der Rückgang | [Ulja] e çmimit të naftës ndihmon qytetarët.
+tregu | der Markt | [Tregu] i punës po ndryshon.
+bursa | die Börse | [Bursa] mbylli me rritje.
+Banka Qendrore | die Zentralbank | [Banka Qendrore] uli normën e interesit.
+norma e interesit | der Zinssatz | [Norma e interesit] mbetet e pandryshuar.
+buxheti | der Haushalt | [Buxheti] për vitin e ardhshëm u miratua.
+tatimi | die Steuer | [Tatimi] mbi pronën do të rritet.
+investimi | die Investition | [Investimi] i huaj u rrit këtë vit.
+papunësia | die Arbeitslosigkeit | [Papunësia] mbetet e lartë.
+paga | der Lohn, das Gehalt | [Pagat] do të rriten nga janari.
+pensioni | die Rente | [Pensionet] do të rriten pak.
+mërgimtarët | die Auswanderer, Diaspora | Shumë [mërgimtarë] vijnë për festa.
+qytetarët | die Bürger | [Qytetarët] protestuan para Kuvendit.
+komuna | die Gemeinde (Kosovo) | [Komuna] e Prishtinës hapi një park të ri.
+bashkia | die Gemeinde (Albanien) | [Bashkia] e Tiranës njoftoi punime në rrugë.
+kryetari | der Bürgermeister, Vorsitzende | [Kryetari] i komunës takoi banorët.
+protesta | der Protest, die Demo | [Protesta] ishte paqësore.
+deklarata | die Erklärung | Ministria publikoi një [deklaratë].
+sipas | laut, gemäß | [Sipas] raportit, eksportet u rritën.
+njoftoi | teilte mit, gab bekannt | Ministria [njoftoi] masa të reja.
+tha | sagte | Ai [tha] se do të japë dorëheqje.
+dorëheqja | der Rücktritt | Ministri dha [dorëheqje].
+sot / dje / nesër | heute / gestern / morgen | Takimi ishte [dje], vendimi vjen nesër.
+i rëndësishëm / e rëndësishme | wichtig | Ky është një lajm [i rëndësishëm].
+zyrtar | offiziell; der Beamte | Rezultatet [zyrtare] dalin nesër.
+shëndetësia | das Gesundheitswesen | [Shëndetësia] ka nevojë për më shumë mjekë.
+arsimi | die Bildung | Reforma në [arsim] nis në shtator.
+moti | das Wetter | [Moti] do të jetë me diell.
+reshjet | die Niederschläge | [Reshjet] e shiut vazhdojnë sot.
+energjia elektrike / rryma | der Strom | [Rryma] u ndërpre në disa zona.
+karburanti | der Kraftstoff | Çmimi i [karburantit] ra.
+lajmet e fundit | die neuesten Nachrichten | Lexo [lajmet e fundit] nga Kosova.
+lajmi | die Nachricht | Ky është një [lajm] i mirë.
+gazetari | der Journalist | [Gazetari] bëri një pyetje.
+intervista | das Interview | Ministri dha një [intervistë].
+konferenca për shtyp | die Pressekonferenz | Kryeministri mbajti një [konferencë] për shtyp.
+takimi | das Treffen | [Takimi] zgjati dy orë.
+vizita | der Besuch | Presidentja është për [vizitë] në Berlin.
+ambasadori | der Botschafter | [Ambasadori] gjerman takoi kryeministrin.
+ministria | das Ministerium | [Ministria] e Financave publikoi të dhënat.
+votimi | die Abstimmung | [Votimi] u shty për javën tjetër.
+vota | die Stimme (bei Wahlen) | Partia mori shumë [vota].
+fushata | der Wahlkampf | [Fushata] zgjedhore filloi sot.
+kandidati | der Kandidat | [Kandidati] prezantoi programin.
+koalicioni | die Koalition | [Koalicioni] ka shumicën në Kuvend.
+deputeti | der Abgeordnete | [Deputeti] kritikoi qeverinë.
+seanca | die Sitzung | [Seanca] e Kuvendit filloi në orën 10.
+projektligji | der Gesetzentwurf | [Projektligji] kaloi në lexim të parë.
+reforma | die Reform | [Reforma] në drejtësi vazhdon.
+drejtësia | die Justiz | [Drejtësia] duhet të jetë e pavarur.
+gjyqtari | der Richter | [Gjyqtari] shpalli vendimin.
+akuza | die Anklage | Prokuroria ngriti [akuzë].
+dënimi | die Strafe, Verurteilung | Ai mori [dënim] me burg.
+burgu | das Gefängnis | Ai u dërgua në [burg].
+krimi | das Verbrechen | [Krimi] i organizuar është problem.
+vjedhja | der Diebstahl | Policia hetoi një [vjedhje].
+zjarri | das Feuer, der Brand | [Zjarri] u shua pas disa orësh.
+zjarrfikësit | die Feuerwehr | [Zjarrfikësit] erdhën shpejt.
+spitali | das Krankenhaus | I plagosuri u dërgua në [spital].
+mjeku | der Arzt | [Mjeku] tha se gjendja është stabile.
+shkolla | die Schule | [Shkollat] hapen më 1 shtator.
+universiteti | die Universität | [Universiteti] i Prishtinës ka shumë studentë.
+studentët | die Studenten | [Studentët] protestuan për tarifat.
+autostrada | die Autobahn | [Autostrada] drejt Tiranës është e hapur.
+aeroporti | der Flughafen | [Aeroporti] i Prishtinës pati rekord udhëtarësh.
+fluturimi | der Flug | [Fluturimi] u anulua.
+udhëtarët | die Reisenden | [Udhëtarët] pritën në kufi.
+turizmi | der Tourismus | [Turizmi] u rrit këtë verë.
+bregdeti | die Küste | [Bregdeti] shqiptar ka shumë turistë.
+eksporti | der Export | [Eksporti] u rrit me 10 për qind.
+importi | der Import | [Importi] i energjisë është i lartë.
+biznesi | das Unternehmen, Geschäft | [Bizneset] kërkojnë më pak taksa.
+firma | die Firma | [Firma] punëson 200 punëtorë.
+punëtorët | die Arbeiter | [Punëtorët] kërkojnë paga më të larta.
+greva | der Streik | Mësuesit hynë në [grevë].
+sindikata | die Gewerkschaft | [Sindikata] paralajmëroi grevë.
+kredia | der Kredit | [Kreditë] bankare u rritën.
+kursimet | die Ersparnisse | Qytetarët kanë më shumë [kursime].
+remitancat | Geldüberweisungen aus der Diaspora | [Remitancat] janë të rëndësishme për ekonominë.
+borxhi | die Schulden | [Borxhi] publik u rrit.
+fitimi | der Gewinn | Banka pati [fitim] rekord.
+humbja | der Verlust | Kompania pati [humbje].
+shitjet | die Verkäufe, der Umsatz | [Shitjet] u rritën në dhjetor.
+konsumatorët | die Verbraucher | [Konsumatorët] ankohen për çmimet.
+qiraja | die Miete | [Qiratë] në Prishtinë janë rritur.
+banesa | die Wohnung | Çmimet e [banesave] u rritën.
+ndërtimi | der Bau | [Ndërtimi] i rrugës përfundon vitin tjetër.
+projekti | das Projekt | [Projekti] financohet nga BE.
+financimi | die Finanzierung | [Financimi] u miratua.
+ndihma | die Hilfe | Gjermania dha [ndihmë] për Kosovën.
+liberalizimi i vizave | die Visaliberalisierung | [Liberalizimi i vizave] hyri në fuqi në vitin 2024.
+tensionet | die Spannungen | [Tensionet] në veri u rritën.
+paqja | der Frieden | [Paqja] në rajon është e rëndësishme.
+lufta | der Krieg | [Lufta] në Ukrainë vazhdon.
+festa | das Fest, der Feiertag | Sot është [festë] zyrtare.
+ndeshja | das Spiel (Sport) | Kombëtarja fitoi [ndeshjen].
+Kombëtarja | die Nationalmannschaft | [Kombëtarja] e Kosovës luan sonte.
+shpejt | schnell, bald | Rezultatet pritet të dalin [shpejt].
+ende | noch | Hetimi [ende] vazhdon.
+tashmë | bereits | Ligji [tashmë] është miratuar.
+megjithatë | dennoch, jedoch | [Megjithatë], opozita nuk pajtohet.
+për shkak të | wegen | Rruga u mbyll [për shkak të] borës.
+bora | der Schnee | [Bora] shkaktoi probleme në trafik.
+temperaturat | die Temperaturen | [Temperaturat] do të bien.
+# boerse1 | Börse: Grundlagen
+aksioni | die Aktie | Çmimi i [aksionit] ra me tre për qind. | Der Preis der Aktie fiel um drei Prozent. | një aksion, disa aksione
+aksionari | der Aktionär | [Aksionarët] votuan kundër planit. | Die Aktionäre stimmten gegen den Plan. | një aksionar, disa aksionarë
+obligacioni | die Anleihe | Shteti shiti [obligacione] dhjetëvjeçare. | Der Staat verkaufte zehnjährige Anleihen. | një obligacion, disa obligacione
+letrat me vlerë | die Wertpapiere | Ai ruan [letrat me vlerë] në bankë. | Er verwahrt die Wertpapiere bei der Bank.
+bonot e thesarit | die Schatzwechsel, kurze Staatsanleihen | Qeveria emetoi [bono thesari]. | Die Regierung gab Schatzwechsel aus.
+indeksi | der Index | [Indeksi] DAX u mbyll në rritje. | Der DAX-Index schloss im Plus. | një indeks, disa indekse
+portofoli | das Portfolio, die Brieftasche | [Portofoli] im ka dhjetë aksione. | Mein Portfolio hat zehn Aktien. | një portofol, disa portofole
+investitori | der Anleger, Investor | [Investitorët] janë të kujdesshëm. | Die Anleger sind vorsichtig. | një investitor, disa investitorë
+brokeri | der Broker | [Brokeri] merr një tarifë të vogël. | Der Broker nimmt eine kleine Gebühr. | një broker, disa brokerë
+dividendi | die Dividende | Kompania paguan [dividend] çdo vit. | Die Firma zahlt jedes Jahr eine Dividende. | një dividend, disa dividendë
+kapitali | das Kapital | Kompanisë i duhet [kapital] i ri. | Die Firma braucht neues Kapital.
+llogaria | das Konto; die Rechnung | Hapa një [llogari] në bankë. | Ich habe ein Konto bei der Bank eröffnet. | një llogari, disa llogari
+çmimi | der Preis | [Çmimi] i arit u rrit. | Der Goldpreis stieg. | një çmim, disa çmime
+vlera | der Wert | [Vlera] e kompanisë u dyfishua. | Der Wert der Firma verdoppelte sich. | një vlerë, disa vlera
+vlera e tregut | der Marktwert | [Vlera e tregut] është mbi një miliard euro. | Der Marktwert liegt über einer Milliarde Euro.
+kthimi | die Rendite, der Ertrag; die Rückkehr | [Kthimi] nga investimi ishte pesë për qind. | Die Rendite der Investition betrug fünf Prozent. | një kthim, disa kthime
+rreziku | das Risiko, die Gefahr | [Rreziku] është i lartë. | Das Risiko ist hoch. | një rrezik, disa rreziqe
+blerësi | der Käufer | [Blerësit] po presin çmime më të ulëta. | Die Käufer warten auf niedrigere Preise. | një blerës, disa blerës
+shitësi | der Verkäufer | Sot ka më shumë [shitës] se blerës. | Heute gibt es mehr Verkäufer als Käufer. | një shitës, disa shitës
+blerja | der Kauf | [Blerja] e aksioneve zgjati pak minuta. | Der Kauf der Aktien dauerte wenige Minuten. | një blerje, disa blerje
+tregtimi | der Handel | [Tregtimi] fillon në orën nëntë. | Der Handel beginnt um neun Uhr.
+hapja | die Eröffnung | Pas [hapjes], indeksi ra pak. | Nach der Eröffnung fiel der Index leicht. | një hapje, disa hapje
+mbyllja | der Schluss, die Schließung | Në [mbyllje], aksioni vlente 40 euro. | Zum Handelsschluss war die Aktie 40 Euro wert. | një mbyllje, disa mbyllje
+tarifa | die Gebühr | Banka kërkon një [tarifë] mujore. | Die Bank verlangt eine monatliche Gebühr. | një tarifë, disa tarifa
+fondi i investimeve | der Investmentfonds | Kursimet e saj janë në një [fond investimesh]. | Ihre Ersparnisse sind in einem Investmentfonds. | një fond, disa fonde
+fondi i pensioneve | der Pensionsfonds | [Fondi i pensioneve] bleu obligacione. | Der Pensionsfonds kaufte Anleihen.
+plani i kursimit | der Sparplan | Me një [plan kursimi] investoj çdo muaj. | Mit einem Sparplan investiere ich jeden Monat.
+# boerse2 | Börse: Kurse und Bewegung
+rënia | der Rückgang, Fall | [Rënia] e bursës i tronditi investitorët. | Der Fall der Börse erschütterte die Anleger. | një rënie, disa rënie
+luhatja | die Schwankung | [Luhatjet] e çmimeve janë normale. | Preisschwankungen sind normal. | një luhatje, disa luhatje
+rekordi | der Rekord | Indeksi arriti një [rekord] të ri. | Der Index erreichte einen neuen Rekord. | një rekord, disa rekorde
+niveli | das Niveau, der Stand | Ari është në [nivelin] më të lartë të vitit. | Gold ist auf dem höchsten Stand des Jahres. | një nivel, disa nivele
+tregu në rritje | der Bullenmarkt | Në një [treg në rritje], shumica fitojnë. | In einem Bullenmarkt gewinnen die meisten.
+tregu në rënie | der Bärenmarkt | [Tregu në rënie] zgjati një vit. | Der Bärenmarkt dauerte ein Jahr.
+rimëkëmbja | die Erholung | Pas krizës erdhi [rimëkëmbja]. | Nach der Krise kam die Erholung.
+paniku | die Panik | Mos shit nga [paniku]! | Verkaufe nicht aus Panik!
+pasiguria | die Unsicherheit | [Pasiguria] e frenon tregun. | Die Unsicherheit bremst den Markt.
+besimi | das Vertrauen, der Glaube | [Besimi] i investitorëve po kthehet. | Das Vertrauen der Anleger kehrt zurück.
+pritshmëritë | die Erwartungen | Rezultatet i tejkaluan [pritshmëritë]. | Die Ergebnisse übertrafen die Erwartungen.
+parashikimi | die Prognose | [Parashikimi] për vitin e ardhshëm është i mirë. | Die Prognose für das nächste Jahr ist gut. | një parashikim, disa parashikime
+analisti | der Analyst | [Analistët] presin rritje. | Die Analysten erwarten Wachstum. | një analist, disa analistë
+oferta | das Angebot | Kur [oferta] është e madhe, çmimi bie. | Wenn das Angebot groß ist, fällt der Preis. | një ofertë, disa oferta
+kërkesa | die Nachfrage; die Forderung | [Kërkesa] për ar po rritet. | Die Nachfrage nach Gold steigt. | një kërkesë, disa kërkesa
+mesatarja | der Durchschnitt | [Mesatarja] e vitit ishte dy për qind. | Der Jahresdurchschnitt war zwei Prozent.
+përqindja | der Prozentsatz | Çfarë [përqindje] fitove? | Wie viel Prozent hast du gewonnen? | një përqindje, disa përqindje
+pika e përqindjes | der Prozentpunkt | Norma u ul me një çerek [pike përqindjeje]. | Der Zinssatz sank um einen viertel Prozentpunkt.
+likuiditeti | die Liquidität | Tregu ka [likuiditet] të mjaftueshëm. | Der Markt hat genug Liquidität.
+kontratat e së ardhmes | die Futures, Terminkontrakte | [Kontratat e së ardhmes] për naftën ranë. | Die Öl-Futures fielen.
+opsionet | die Optionen | [Opsionet] janë për investitorë me përvojë. | Optionen sind etwas für erfahrene Anleger. | një opsion, disa opsione
+kapitalizimi i tregut | die Marktkapitalisierung | [Kapitalizimi i tregut] i Apple është i jashtëzakonshëm. | Die Marktkapitalisierung von Apple ist außergewöhnlich.
+spekulimi | die Spekulation | Kjo nuk është investim, por [spekulim]. | Das ist keine Geldanlage, sondern Spekulation. | një spekulim, disa spekulime
+flluska | die Blase | Disa flasin për një [flluskë] teknologjike. | Manche sprechen von einer Technologieblase. | një flluskë, disa flluska
+# firma | Unternehmen und Zahlen
+kompania | die Firma, das Unternehmen | [Kompania] ka njëqind punonjës. | Die Firma hat hundert Mitarbeiter. | një kompani, disa kompani
+ndërmarrja | der Betrieb, das Unternehmen | [Ndërmarrjet] e vogla kanë nevojë për kredi. | Kleine Unternehmen brauchen Kredite. | një ndërmarrje, disa ndërmarrje
+drejtori ekzekutiv | der Vorstandschef, CEO | [Drejtori ekzekutiv] dha dorëheqjen. | Der Vorstandschef trat zurück.
+asambleja e aksionarëve | die Hauptversammlung | [Asambleja e aksionarëve] mbahet në maj. | Die Hauptversammlung findet im Mai statt.
+të ardhurat | die Einnahmen, das Einkommen | [Të ardhurat] u rritën me tetë për qind. | Die Einnahmen stiegen um acht Prozent.
+qarkullimi | der Umsatz; der Umlauf | [Qarkullimi] vjetor kaloi dhjetë milionë euro. | Der Jahresumsatz überstieg zehn Millionen Euro.
+fitimi neto | der Nettogewinn | [Fitimi neto] ra për herë të parë. | Der Nettogewinn sank zum ersten Mal.
+shpenzimet | die Ausgaben, Kosten | Duhet t'i ulim [shpenzimet]. | Wir müssen die Ausgaben senken. | një shpenzim, disa shpenzime
+bilanci | die Bilanz | [Bilanci] tregon borxhet e kompanisë. | Die Bilanz zeigt die Schulden der Firma. | një bilanc, disa bilance
+raporti | der Bericht; das Verhältnis | [Raporti] vjetor doli dje. | Der Jahresbericht erschien gestern. | një raport, disa raporte
+tremujori | das Quartal | [Tremujori] i parë ishte i dobët. | Das erste Quartal war schwach. | një tremujor, disa tremujorë
+rezultatet | die Ergebnisse | [Rezultatet] u publikuan sot. | Die Ergebnisse wurden heute veröffentlicht. | një rezultat, disa rezultate
+viti financiar | das Geschäftsjahr | [Viti financiar] mbaron në dhjetor. | Das Geschäftsjahr endet im Dezember.
+falimentimi | die Insolvenz, Pleite | Firma është afër [falimentimit]. | Die Firma steht kurz vor der Insolvenz.
+bashkimi | die Fusion; die Union | [Bashkimi] i dy bankave u miratua. | Die Fusion der zwei Banken wurde genehmigt. | një bashkim, disa bashkime
+konkurrenca | die Konkurrenz, der Wettbewerb | [Konkurrenca] i ul çmimet. | Der Wettbewerb senkt die Preise.
+sektori | die Branche, der Sektor | [Sektori] i teknologjisë po rritet. | Die Technologiebranche wächst. | një sektor, disa sektorë
+fabrika | die Fabrik | [Fabrika] do të mbyllet në verë. | Die Fabrik wird im Sommer geschlossen. | një fabrikë, disa fabrika
+prodhimi | die Produktion | [Prodhimi] i makinave u ngadalësua. | Die Autoproduktion verlangsamte sich.
+klienti | der Kunde | [Klientët] janë të kënaqur. | Die Kunden sind zufrieden. | një klient, disa klientë
+punonjësi | der Mitarbeiter | Çdo [punonjës] merr një shpërblim. | Jeder Mitarbeiter bekommt einen Bonus. | një punonjës, disa punonjës
+punëdhënësi | der Arbeitgeber | [Punëdhënësi] paguan sigurimet. | Der Arbeitgeber zahlt die Versicherungen. | një punëdhënës, disa punëdhënës
+vendi i punës | der Arbeitsplatz | U hapën dyqind [vende pune]. | Zweihundert Arbeitsplätze entstanden. | një vend pune, disa vende pune
+industria e automobilave | die Autoindustrie | [Industria e automobilave] është në krizë. | Die Autoindustrie steckt in der Krise.
+gjysmëpërçuesit | die Halbleiter | [Gjysmëpërçuesit] përdoren në çdo telefon. | Halbleiter werden in jedem Telefon verwendet.
+inteligjenca artificiale | die künstliche Intelligenz | [Inteligjenca artificiale] po e ndryshon tregun. | Die künstliche Intelligenz verändert den Markt.
+zinxhiri i furnizimit | die Lieferkette | [Zinxhiri i furnizimit] u ndërpre. | Die Lieferkette wurde unterbrochen.
+kontrata | der Vertrag | Ata nënshkruan një [kontratë] të re. | Sie unterschrieben einen neuen Vertrag. | një kontratë, disa kontrata
+# geld | Geld, Bank, Zinsen
+paraja | das Geld | Nuk kam [para] me vete. | Ich habe kein Geld dabei. | para, paratë
+paratë e gatshme | das Bargeld | Këtu pranohen vetëm [para të gatshme]. | Hier wird nur Bargeld angenommen.
+kartëmonedha | der Geldschein | Më jepni një [kartëmonedhë] prej dhjetë eurosh. | Geben Sie mir einen Zehn-Euro-Schein. | një kartëmonedhë, disa kartëmonedha
+monedha | die Währung; die Münze | Euro është [monedha] e Kosovës. | Der Euro ist die Währung des Kosovo. | një monedhë, disa monedha
+valuta | die (fremde) Währung, Devise | Këmbej [valutë] në aeroport. | Ich tausche Devisen am Flughafen. | një valutë, disa valuta
+kursi i këmbimit | der Wechselkurs | Sa është [kursi i këmbimit] sot? | Wie ist der Wechselkurs heute?
+kriptomonedha | die Kryptowährung | [Kriptomonedhat] luhaten shumë. | Kryptowährungen schwanken stark. | një kriptomonedhë, disa kriptomonedha
+interesi | der Zins; das Interesse | Banka jep tre për qind [interes]. | Die Bank gibt drei Prozent Zinsen. | një interes, disa interesa
+interesi i përbërë | der Zinseszins | [Interesi i përbërë] punon për ty. | Der Zinseszins arbeitet für dich.
+politika monetare | die Geldpolitik | [Politika monetare] mbetet e shtrënguar. | Die Geldpolitik bleibt straff.
+Banka Qendrore Evropiane | die Europäische Zentralbank (EZB) | [Banka Qendrore Evropiane] uli normat. | Die Europäische Zentralbank senkte die Zinsen.
+huaja | das Darlehen | Ai mori një [hua] nga vëllai. | Er nahm ein Darlehen von seinem Bruder. | një hua, disa hua
+kësti | die Rate | E paguaj makinën me [këste]. | Ich zahle das Auto in Raten. | një këst, disa këste
+hipoteka | die Hypothek | Shtëpia është nën [hipotekë]. | Das Haus ist mit einer Hypothek belastet. | një hipotekë, disa hipoteka
+depozita | die Einlage, das Guthaben | [Depozitat] janë të siguruara. | Die Einlagen sind versichert. | një depozitë, disa depozita
+transferta | die Überweisung | [Transferta] zgjat një ditë. | Die Überweisung dauert einen Tag. | një transfertë, disa transferta
+bankomati | der Geldautomat | Ku është [bankomati] më i afërt? | Wo ist der nächste Geldautomat? | një bankomat, disa bankomate
+karta bankare | die Bankkarte | E humba [kartën bankare]. | Ich habe die Bankkarte verloren.
+fatura | die Rechnung | [Fatura] e rrymës është e lartë. | Die Stromrechnung ist hoch. | një faturë, disa fatura
+pasuria | das Vermögen | [Pasuria] e tij është në aksione. | Sein Vermögen steckt in Aktien. | një pasuri, disa pasuri
+pasuritë e paluajtshme | die Immobilien | Ajo investon në [pasuri të paluajtshme]. | Sie investiert in Immobilien.
+sigurimi | die Versicherung | Pa [sigurim] nuk mund ta ngasësh makinën. | Ohne Versicherung darfst du das Auto nicht fahren. | një sigurim, disa sigurime
+garancia | die Garantie, Sicherheit | Banka kërkon një [garanci]. | Die Bank verlangt eine Sicherheit. | një garanci, disa garanci
+kreditori | der Gläubiger | [Kreditorët] presin paratë e tyre. | Die Gläubiger warten auf ihr Geld. | një kreditor, disa kreditorë
+tatimpaguesi | der Steuerzahler | [Tatimpaguesit] e mbajnë shtetin. | Die Steuerzahler tragen den Staat. | një tatimpagues, disa tatimpagues
+# wirtschaft | Wirtschaft und Handel
+prodhimi i brendshëm bruto | das Bruttoinlandsprodukt (BIP) | [Prodhimi i brendshëm bruto] u rrit me katër për qind. | Das BIP wuchs um vier Prozent.
+rritja ekonomike | das Wirtschaftswachstum | [Rritja ekonomike] është e ngadaltë. | Das Wirtschaftswachstum ist langsam.
+recesioni | die Rezession | Vendi hyri në [recesion]. | Das Land geriet in eine Rezession.
+kriza | die Krise | [Kriza] preku të gjithë. | Die Krise traf alle. | një krizë, disa kriza
+borxhi publik | die Staatsverschuldung | [Borxhi publik] po rritet. | Die Staatsverschuldung steigt.
+deficiti | das Defizit | [Deficiti] tregtar u thellua. | Das Handelsdefizit wurde größer. | një deficit, disa deficite
+tregtia | der Handel | [Tregtia] me Gjermaninë është e rëndësishme. | Der Handel mit Deutschland ist wichtig.
+dogana | der Zoll | Malli u ndal në [doganë]. | Die Ware wurde am Zoll aufgehalten. | një doganë, disa dogana
+tarifat doganore | die Zölle (Abgaben) | SHBA vendosi [tarifa doganore] të reja. | Die USA führten neue Zölle ein.
+sanksionet | die Sanktionen | [Sanksionet] kundër Rusisë vazhdojnë. | Die Sanktionen gegen Russland gehen weiter. | një sanksion, disa sanksione
+malli | die Ware; die Sehnsucht | [Malli] arrin nesër. | Die Ware kommt morgen an. | një mall, disa mallra
+lëndët e para | die Rohstoffe | [Lëndët e para] u shtrenjtuan. | Die Rohstoffe wurden teurer. | një lëndë e parë, disa lëndë të para
+nafta | das Erdöl; der Diesel | Një fuçi [naftë] kushton 70 dollarë. | Ein Barrel Öl kostet 70 Dollar.
+gazi | das Gas | [Gazi] vjen me tubacion. | Das Gas kommt per Pipeline. | një gaz, disa gaze
+ari | das Gold | [Ari] konsiderohet strehë e sigurt. | Gold gilt als sicherer Hafen.
+argjendi | das Silber | [Argjendi] është më i lirë se ari. | Silber ist billiger als Gold.
+energjia e rinovueshme | die erneuerbare Energie | Kosova investon në [energji të rinovueshme]. | Kosovo investiert in erneuerbare Energie.
+bujqësia | die Landwirtschaft | Shumë familje jetojnë nga [bujqësia]. | Viele Familien leben von der Landwirtschaft.
+tregu i punës | der Arbeitsmarkt | [Tregut të punës] i mungojnë zejtarët. | Dem Arbeitsmarkt fehlen Handwerker.
+subvencioni | die Subvention | Fermerët morën [subvencione]. | Die Bauern bekamen Subventionen. | një subvencion, disa subvencione
+shporta e konsumit | der Warenkorb | [Shporta e konsumit] kushton më shumë. | Der Warenkorb kostet mehr.
+varfëria | die Armut | [Varfëria] mbetet problem. | Die Armut bleibt ein Problem.
+emigrimi | die Auswanderung | [Emigrimi] i të rinjve po shtohet. | Die Auswanderung der Jungen nimmt zu.
+zhvillimi | die Entwicklung | [Zhvillimi] i vendit kërkon kohë. | Die Entwicklung des Landes braucht Zeit. | një zhvillim, disa zhvillime
+# verbgeld | Verben: Geld und Börse
+blej | kaufen | Dje [bleva] pesë aksione. | Gestern kaufte ich fünf Aktien. | bleva, kam blerë
+shes | verkaufen | Ajo i [shiti] të gjitha. | Sie verkaufte alles. | shita, kam shitur
+investoj | investieren | Unë [investoj] pak çdo muaj. | Ich investiere jeden Monat ein wenig. | investova, kam investuar
+fitoj | verdienen, gewinnen | Sa [fiton] në muaj? | Wie viel verdienst du im Monat? | fitova, kam fituar
+humbas | verlieren | Ai [humbi] shumë para. | Er verlor viel Geld. | humba, kam humbur
+kursej | sparen | [Kursej] për një shtëpi. | Ich spare für ein Haus. | kurseva, kam kursyer
+shpenzoj | ausgeben | Mos [shpenzo] më shumë se fiton! | Gib nicht mehr aus, als du verdienst! | shpenzova, kam shpenzuar
+paguaj | bezahlen | Kush [pagoi] faturën? | Wer hat die Rechnung bezahlt? | pagova, kam paguar
+kushton | kosten | Sa [kushton] kjo? | Wie viel kostet das? | kushtoi, ka kushtuar
+këmbej | wechseln, tauschen | Dua të [këmbej] njëqind euro. | Ich möchte hundert Euro wechseln. | këmbeva, kam këmbyer
+rritet | steigen, wachsen | Çmimi po [rritet]. | Der Preis steigt gerade. | u rrit, është rritur
+bie | fallen | Aksioni [ra] përsëri. | Die Aktie fiel wieder. | ra, ka rënë
+ulet | sinken; sich setzen | Interesi do të [ulet]. | Der Zins wird sinken. | u ul, është ulur
+luhatet | schwanken | Kursi [luhatet] çdo ditë. | Der Kurs schwankt jeden Tag. | u luhat, është luhatur
+mbyllet | schließen (sich) | Bursa [mbyllet] në orën pesë e gjysmë. | Die Börse schließt um halb sechs. | u mbyll, është mbyllur
+hapet | öffnen (sich) | Tregu [hapet] në mëngjes. | Der Markt öffnet am Morgen. | u hap, është hapur
+arrij | erreichen, ankommen | Indeksi [arriti] 26 mijë pikë. | Der Index erreichte 26.000 Punkte. | arrita, kam arritur
+parashikoj | vorhersagen | Askush nuk mund ta [parashikojë] tregun. | Niemand kann den Markt vorhersagen. | parashikova, kam parashikuar
+tejkaloj | übertreffen | Fitimi i [tejkaloi] pritshmëritë. | Der Gewinn übertraf die Erwartungen. | tejkalova, kam tejkaluar
+rrezikoj | riskieren | Mos [rrezikoni] të gjitha paratë! | Riskieren Sie nicht das ganze Geld! | rrezikova, kam rrezikuar
+krahasoj | vergleichen | Gjithmonë i [krahasoj] çmimet. | Ich vergleiche immer die Preise. | krahasova, kam krahasuar
+llogaris | rechnen, berechnen | [Llogarit] sa fitove! | Berechne, wie viel du gewonnen hast! | llogarita, kam llogaritur
+mbaj | halten, behalten | Do t'i [mbaj] aksionet për dhjetë vjet. | Ich werde die Aktien zehn Jahre halten. | mbajta, kam mbajtur
+përfitoj | profitieren | Eksportuesit [përfitojnë] nga kursi. | Die Exporteure profitieren vom Kurs. | përfitova, kam përfituar
+falimentoj | pleitegehen | Kompania [falimentoi] vitin e kaluar. | Die Firma ging letztes Jahr pleite. | falimentova, kam falimentuar
+dyfishohet | sich verdoppeln | Fitimi u [dyfishua]. | Der Gewinn verdoppelte sich. | u dyfishua, është dyfishuar
+huazoj | leihen | A mund të [huazoj] pak para? | Kann ich etwas Geld leihen? | huazova, kam huazuar
+tregtoj | handeln (mit) | Ata [tregtojnë] me naftë. | Sie handeln mit Öl. | tregtova, kam tregtuar
+# adjgeld | Eigenschaften und Redemittel zur Börse
+i shtrenjtë / e shtrenjtë | teuer | Ky aksion është [i shtrenjtë]. | Diese Aktie ist teuer.
+i lirë / e lirë | billig; frei | Nafta është më [e lirë] se dje. | Das Öl ist billiger als gestern.
+i qëndrueshëm / e qëndrueshme | stabil, nachhaltig | Euro mbetet [i qëndrueshëm]. | Der Euro bleibt stabil.
+i rrezikshëm / e rrezikshme | riskant, gefährlich | Leva është [e rrezikshme]. | Der Hebel ist riskant.
+i sigurt / e sigurt | sicher | Asnjë investim nuk është krejt [i sigurt]. | Keine Geldanlage ist ganz sicher.
+i lartë / e lartë | hoch | Inflacioni është ende [i lartë]. | Die Inflation ist noch hoch.
+i ulët / e ulët | niedrig | Interesi është [i ulët]. | Der Zins ist niedrig.
+i dobët / e dobët | schwach | Dollari është [i dobët]. | Der Dollar ist schwach.
+i fortë / e fortë | stark | Tremujori ishte [i fortë]. | Das Quartal war stark.
+afatgjatë | langfristig | Mendo në mënyrë [afatgjatë]. | Denke langfristig.
+afatshkurtër | kurzfristig | Ky është vetëm një problem [afatshkurtër]. | Das ist nur ein kurzfristiges Problem.
+fitimprurës / fitimprurëse | gewinnbringend, rentabel | Biznesi është [fitimprurës]. | Das Geschäft ist rentabel.
+vjetor / vjetore | jährlich | Raporti [vjetor] ka njëqind faqe. | Der Jahresbericht hat hundert Seiten.
+mujor / mujore | monatlich | Pagesa [mujore] është 200 euro. | Die monatliche Zahlung beträgt 200 Euro.
+i papritur / e papritur | unerwartet, plötzlich | Rënia ishte [e papritur]. | Der Fall kam unerwartet.
+në rritje | steigend, im Plus | Bursat evropiane janë [në rritje]. | Die europäischen Börsen sind im Plus.
+në rënie | fallend, im Minus | Tokio u mbyll [në rënie]. | Tokio schloss im Minus.
+me humbje | mit Verlust | E shita [me humbje]. | Ich habe es mit Verlust verkauft.
+me fitim | mit Gewinn | E shita [me fitim]. | Ich habe es mit Gewinn verkauft.
+për qind | Prozent | DAX fitoi një [për qind]. | Der DAX gewann ein Prozent.
+në krahasim me | im Vergleich zu | [Në krahasim me] vitin e kaluar, shitjet ranë. | Im Vergleich zum Vorjahr sanken die Verkäufe.
+nga fillimi i vitit | seit Jahresbeginn | [Nga fillimi i vitit] ari u rrit me 20 për qind. | Seit Jahresbeginn stieg Gold um 20 Prozent.
+mesatarisht | im Durchschnitt | [Mesatarisht] fitohen shtatë për qind në vit. | Im Durchschnitt gewinnt man sieben Prozent im Jahr.
+rreth | rund, etwa; um herum | Kushton [rreth] tridhjetë euro. | Es kostet rund dreißig Euro.
+pothuajse | fast, beinahe | [Pothuajse] të gjitha aksionet ranë. | Fast alle Aktien fielen.
+mbi | über, auf | Çmimi është [mbi] njëqind euro. | Der Preis liegt über hundert Euro.
+nën | unter | Aksioni ra [nën] dhjetë euro. | Die Aktie fiel unter zehn Euro.
+Sa është kursi sot? | Wie steht der Kurs heute?
+A ia vlen? | Lohnt es sich?
+Nuk ia vlen. | Es lohnt sich nicht.
+# politik | Nachrichten: Politik und Staat
+shteti | der Staat | [Shteti] duhet t'i mbrojë qytetarët. | Der Staat muss die Bürger schützen. | një shtet, disa shtete
+kushtetuta | die Verfassung | Vendimi shkel [kushtetutën]. | Die Entscheidung verletzt die Verfassung. | një kushtetutë, disa kushtetuta
+Gjykata Kushtetuese | das Verfassungsgericht | [Gjykata Kushtetuese] shpalli vendimin. | Das Verfassungsgericht verkündete das Urteil.
+shumica | die Mehrheit | Qeveria ka [shumicën] në Kuvend. | Die Regierung hat die Mehrheit im Parlament.
+pakica | die Minderheit | Të drejtat e [pakicave] mbrohen me ligj. | Die Rechte der Minderheiten sind gesetzlich geschützt. | një pakicë, disa pakica
+votuesi | der Wähler | [Votuesit] vendosin të dielën. | Die Wähler entscheiden am Sonntag. | një votues, disa votues
+kabineti | das Kabinett | [Kabineti] i ri u betua. | Das neue Kabinett wurde vereidigt.
+kryetari i Kuvendit | der Parlamentspräsident | [Kryetari i Kuvendit] hapi seancën. | Der Parlamentspräsident eröffnete die Sitzung.
+zëvendësministri | der stellvertretende Minister | [Zëvendësministri] nuk komentoi. | Der stellvertretende Minister äußerte sich nicht.
+zëdhënësi | der Sprecher | [Zëdhënësi] konfirmoi lajmin. | Der Sprecher bestätigte die Nachricht. | një zëdhënës, disa zëdhënës
+propozimi | der Vorschlag | [Propozimi] u refuzua. | Der Vorschlag wurde abgelehnt. | një propozim, disa propozime
+masat | die Maßnahmen | Qeveria njoftoi [masa] të reja. | Die Regierung kündigte neue Maßnahmen an. | një masë, disa masa
+e drejta | das Recht | Çdokush ka [të drejtë] ankese. | Jeder hat das Recht auf Beschwerde. | një e drejtë, disa të drejta
+barazia | die Gleichheit | [Barazia] është vlerë evropiane. | Gleichheit ist ein europäischer Wert.
+liria | die Freiheit | [Liria] e shtypit është e rëndësishme. | Die Pressefreiheit ist wichtig.
+anëtarësimi | die Mitgliedschaft, der Beitritt | [Anëtarësimi] në BE kërkon reforma. | Der EU-Beitritt erfordert Reformen.
+integrimi | die Integration | [Integrimi] evropian është qëllimi kryesor. | Die europäische Integration ist das Hauptziel.
+ambasada | die Botschaft | [Ambasada] gjermane është e mbyllur sot. | Die deutsche Botschaft ist heute geschlossen. | një ambasadë, disa ambasada
+aleati | der Verbündete | SHBA mbetet [aleati] më i fortë. | Die USA bleiben der stärkste Verbündete. | një aleat, disa aleatë
+kërcënimi | die Bedrohung | [Kërcënimi] merret seriozisht. | Die Bedrohung wird ernst genommen. | një kërcënim, disa kërcënime
+armëpushimi | der Waffenstillstand | [Armëpushimi] nisi në mesnatë. | Der Waffenstillstand begann um Mitternacht.
+sulmi | der Angriff | [Sulmi] shkaktoi dëme. | Der Angriff verursachte Schäden. | një sulm, disa sulme
+kundërshtimi | der Widerstand, die Ablehnung | Plani hasi në [kundërshtim]. | Der Plan stieß auf Widerstand.
+pajtohem | zustimmen, einverstanden sein | Nuk [pajtohem] me këtë vendim. | Ich bin mit dieser Entscheidung nicht einverstanden. | u pajtova, jam pajtuar
+miratoj | genehmigen, verabschieden | Kuvendi [miratoi] ligjin. | Das Parlament verabschiedete das Gesetz. | miratova, kam miratuar
+refuzoj | ablehnen | Ajo [refuzoi] të përgjigjet. | Sie lehnte es ab zu antworten. | refuzova, kam refuzuar
+# bericht | Nachrichten: Unfälle, Justiz, Berichte
+i dyshuari | der Verdächtige | [I dyshuari] u arrestua në Prizren. | Der Verdächtige wurde in Prizren festgenommen.
+viktima | das Opfer | [Viktima] ishte 40 vjeçe. | Das Opfer war 40 Jahre alt. | një viktimë, disa viktima
+dëshmitari | der Zeuge | [Dëshmitari] pa gjithçka. | Der Zeuge hat alles gesehen. | një dëshmitar, disa dëshmitarë
+avokati | der Anwalt | [Avokati] do të ankohet. | Der Anwalt wird Berufung einlegen. | një avokat, disa avokatë
+gjykimi | der Prozess; das Urteilsvermögen | [Gjykimi] fillon të hënën. | Der Prozess beginnt am Montag. | një gjykim, disa gjykime
+ankesa | die Beschwerde, Berufung | [Ankesa] u hodh poshtë. | Die Beschwerde wurde abgewiesen. | një ankesë, disa ankesa
+paraburgimi | die Untersuchungshaft | Gjykata caktoi një muaj [paraburgim]. | Das Gericht ordnete einen Monat Untersuchungshaft an.
+gjoba | die Geldstrafe | Shoferi mori një [gjobë]. | Der Fahrer bekam eine Geldstrafe. | një gjobë, disa gjoba
+shoferi | der Fahrer | [Shoferi] humbi kontrollin. | Der Fahrer verlor die Kontrolle. | një shofer, disa shoferë
+këmbësori | der Fußgänger | Një [këmbësor] u përplas nga një makinë. | Ein Fußgänger wurde von einem Auto erfasst. | një këmbësor, disa këmbësorë
+automjeti | das Fahrzeug | [Automjeti] doli nga rruga. | Das Fahrzeug kam von der Straße ab. | një automjet, disa automjete
+vendi i ngjarjes | der Tatort, Ort des Geschehens | Policia arriti në [vendin e ngjarjes]. | Die Polizei traf am Ort des Geschehens ein.
+dëmi | der Schaden | [Dëmet] janë të mëdha. | Die Schäden sind groß. | një dëm, disa dëme
+përmbytjet | die Überschwemmungen | [Përmbytjet] bllokuan disa rrugë. | Überschwemmungen blockierten mehrere Straßen. | një përmbytje, disa përmbytje
+tërmeti | das Erdbeben | [Tërmeti] u ndje në Tiranë. | Das Erdbeben war in Tirana zu spüren. | një tërmet, disa tërmete
+stuhia | der Sturm | [Stuhia] rrëzoi pemë. | Der Sturm warf Bäume um. | një stuhi, disa stuhi
+i plagosur / e plagosur | verletzt, verwundet | Dy persona mbetën [të plagosur]. | Zwei Personen wurden verletzt.
+burimi | die Quelle | Sipas [burimeve] tona, takimi u shty. | Unseren Quellen zufolge wurde das Treffen verschoben. | një burim, disa burime
+njoftimi | die Mitteilung | [Njoftimi] erdhi vonë në mbrëmje. | Die Mitteilung kam spät am Abend. | një njoftim, disa njoftime
+rasti | der Fall; die Gelegenheit | Policia po e heton [rastin]. | Die Polizei untersucht den Fall. | një rast, disa raste
+shkaku | die Ursache | [Shkaku] i zjarrit nuk dihet. | Die Ursache des Brandes ist unbekannt. | një shkak, disa shkaqe
+pasoja | die Folge | Vendimi ka [pasoja] të rënda. | Die Entscheidung hat schwere Folgen. | një pasojë, disa pasoja
+ndodh | passieren, geschehen | Çfarë [ndodhi]? | Was ist passiert? | ndodhi, ka ndodhur
+heton | ermittelt, untersucht | Prokuroria [heton] rastin. | Die Staatsanwaltschaft untersucht den Fall. | hetoi, ka hetuar
+konfirmoj | bestätigen | Ministria e [konfirmoi] vizitën. | Das Ministerium bestätigte den Besuch. | konfirmova, kam konfirmuar
+paralajmëroj | warnen | Ekspertët [paralajmërojnë] për rreziqe. | Experten warnen vor Gefahren. | paralajmërova, kam paralajmëruar
+deklaroj | erklären | Presidentja [deklaroi] se vizita u shty. | Die Präsidentin erklärte, der Besuch sei verschoben. | deklarova, kam deklaruar
+përplasja | der Zusammenstoß, die Auseinandersetzung | [Përplasja] ndodhi në mbrëmje. | Der Zusammenstoß passierte am Abend. | një përplasje, disa përplasje
+zhduket | verschwinden | Djali u [zhduk] dje. | Der Junge verschwand gestern. | u zhduk, është zhdukur
+shpëtoj | retten; davonkommen | Zjarrfikësit [shpëtuan] tre vetë. | Die Feuerwehr rettete drei Menschen. | shpëtova, kam shpëtuar
+# verbinden | Verbindungswörter
+sepse | weil | Nuk erdha [sepse] isha i sëmurë. | Ich kam nicht, weil ich krank war.
+por | aber | Është shtrenjtë, [por] ia vlen. | Es ist teuer, aber es lohnt sich.
+nëse | wenn, falls | [Nëse] bie shi, rrimë në shtëpi. | Wenn es regnet, bleiben wir zu Hause.
+kur | wann; wenn, als | [Kur] isha fëmijë, jetoja në fshat. | Als ich ein Kind war, lebte ich im Dorf.
+ndërsa | während | Ajo punon, [ndërsa] ai fle. | Sie arbeitet, während er schläft.
+prandaj | deshalb | Isha i lodhur, [prandaj] shkova në shtëpi. | Ich war müde, deshalb ging ich nach Hause.
+edhe pse | obwohl | Doli jashtë, [edhe pse] ishte ftohtë. | Er ging hinaus, obwohl es kalt war.
+që | dass; der/die/das (Relativ) | Shpresoj [që] vjen. | Ich hoffe, dass du kommst.
+se | dass; als (Vergleich) | Tha [se] vjen nesër. | Er sagte, dass er morgen kommt.
+derisa | bis; solange | Prit këtu [derisa] të kthehem. | Warte hier, bis ich zurückkomme.
+para se | bevor | Më telefono [para se] të nisesh. | Ruf mich an, bevor du losfährst.
+pasi | nachdem; da | [Pasi] hëngrëm, dolëm. | Nachdem wir gegessen hatten, gingen wir raus.
+gjithashtu | auch, ebenfalls | Ajo flet [gjithashtu] gjermanisht. | Sie spricht auch Deutsch.
+për shembull | zum Beispiel | Më pëlqejnë frutat, [për shembull] rrushi. | Ich mag Obst, zum Beispiel Trauben.
+nga njëra anë | einerseits | [Nga njëra anë] është lirë, nga ana tjetër është larg. | Einerseits ist es billig, andererseits ist es weit.
+në fakt | tatsächlich, eigentlich | [Në fakt], unë jam nga Rosenheimi. | Eigentlich bin ich aus Rosenheim.
+sidomos | besonders | Më pëlqen deti, [sidomos] në mbrëmje. | Ich mag das Meer, besonders am Abend.
+ndoshta | vielleicht | [Ndoshta] vij nesër. | Vielleicht komme ich morgen.
+sigurisht | natürlich, sicher | [Sigurisht] që po! | Natürlich ja!
+zakonisht | normalerweise | [Zakonisht] zgjohem në orën shtatë. | Normalerweise wache ich um sieben auf.
+përveç | außer | Erdhën të gjithë [përveç] Agimit. | Alle kamen außer Agim.
+në vend të | anstatt, anstelle von | [Në vend të] kafesë mora çaj. | Anstelle von Kaffee nahm ich Tee.
+# verben | Wichtige Verben
+jam | sein | Unë [jam] në punë. | Ich bin bei der Arbeit. | isha, kam qenë
+kam | haben | [Kam] dy vëllezër. | Ich habe zwei Brüder. | pata, kam pasur
+bëj | machen, tun | Çfarë po [bën]? | Was machst du gerade? | bëra, kam bërë
+them | sagen | Më [thuaj] të vërtetën! | Sag mir die Wahrheit! | thashë, kam thënë
+shkoj | gehen, fahren | [Shkova] në Prishtinë. | Ich fuhr nach Prishtina. | shkova, kam shkuar
+vij | kommen | Kur [vjen] në shtëpi? | Wann kommst du nach Hause? | erdha, kam ardhur
+shoh | sehen | Nuk e [pashë] filmin. | Ich habe den Film nicht gesehen. | pashë, kam parë
+dua | wollen, lieben | [Dua] një kafe. | Ich möchte einen Kaffee. | desha, kam dashur
+mund | können, dürfen | A [mund] të më ndihmosh? | Kannst du mir helfen? | munda, kam mundur
+duhet | müssen, sollen | [Duhet] të iki tani. | Ich muss jetzt gehen. | u desh, është dashur
+di | wissen | Nuk e [di]. | Ich weiß es nicht. | dita, kam ditur
+njoh | kennen | E [njeh] vëllain tim? | Kennst du meinen Bruder? | njoha, kam njohur
+marr | nehmen, bekommen | [Mora] një letër. | Ich bekam einen Brief. | mora, kam marrë
+jap | geben | Ma [jep] librin! | Gib mir das Buch! | dhashë, kam dhënë
+ha | essen | Kemi [ngrënë] mirë. | Wir haben gut gegessen. | hëngra, kam ngrënë
+pi | trinken, rauchen | Çfarë do të [pish]? | Was möchtest du trinken? | piva, kam pirë
+fle | schlafen | [Fjeta] vetëm pesë orë. | Ich schlief nur fünf Stunden. | fjeta, kam fjetur
+punoj | arbeiten | Ku [punon] ti? | Wo arbeitest du? | punova, kam punuar
+mësoj | lernen, lehren | Po [mësoj] shqip. | Ich lerne gerade Albanisch. | mësova, kam mësuar
+lexoj | lesen | [Lexoj] lajmet çdo mëngjes. | Ich lese jeden Morgen die Nachrichten. | lexova, kam lexuar
+shkruaj | schreiben | Më [shkruaj] më vonë! | Schreib mir später! | shkrova, kam shkruar
+flas | sprechen | A [flet] anglisht? | Sprichst du Englisch? | fola, kam folur
+kuptoj | verstehen | Nuk të [kuptova]. | Ich habe dich nicht verstanden. | kuptova, kam kuptuar
+dëgjoj | hören | [Dëgjoj] radio në makinë. | Ich höre im Auto Radio. | dëgjova, kam dëgjuar
+pyes | fragen | [Pyeta] mjekun. | Ich fragte den Arzt. | pyeta, kam pyetur
+përgjigjem | antworten | Pse nuk [përgjigjesh]? | Warum antwortest du nicht? | u përgjigja, jam përgjigjur
+gjej | finden | Nuk i [gjej] çelësat. | Ich finde die Schlüssel nicht. | gjeta, kam gjetur
+kërkoj | suchen; verlangen | [Kërkoj] punë. | Ich suche Arbeit. | kërkova, kam kërkuar
+pres | warten; schneiden | Të [prita] një orë. | Ich habe eine Stunde auf dich gewartet. | prita, kam pritur
+filloj | anfangen | Filmi [fillon] në orën tetë. | Der Film fängt um acht an. | fillova, kam filluar
+mbaroj | beenden, fertig werden | Kur [mbaron] punën? | Wann hast du Feierabend? | mbarova, kam mbaruar
+hap | öffnen | [Hape] dritaren! | Öffne das Fenster! | hapa, kam hapur
+mbyll | schließen | [Mbylle] derën! | Schließ die Tür! | mbylla, kam mbyllur
+kthehem | zurückkommen | [Kthehem] pas një ore. | Ich komme in einer Stunde zurück. | u ktheva, jam kthyer
+harroj | vergessen | E [harrova] telefonin. | Ich habe das Telefon vergessen. | harrova, kam harruar
+kujtoj | erinnern, denken | Më [kujton] gjyshin. | Du erinnerst mich an Opa. | kujtova, kam kujtuar
+ndihmoj | helfen | Të [ndihmoj]? | Soll ich dir helfen? | ndihmova, kam ndihmuar
+jetoj | leben, wohnen | [Jetojmë] në Gjermani. | Wir leben in Deutschland. | jetova, kam jetuar
+ndryshoj | ändern | Gjithçka [ndryshoi]. | Alles änderte sich. | ndryshova, kam ndryshuar
+vendos | entscheiden; hinstellen | Ende nuk kam [vendosur]. | Ich habe mich noch nicht entschieden. | vendosa, kam vendosur
+provoj | versuchen, probieren | [Provoje] edhe një herë! | Versuch es noch einmal! | provova, kam provuar
+sjell | bringen | Na [sillni] llogarinë, ju lutem! | Bringen Sie uns bitte die Rechnung! | solla, kam sjellë
+iki | weggehen | Ajo [iku] herët. | Sie ging früh weg. | ika, kam ikur
+hyj | hineingehen, eintreten | [Hyr] brenda! | Komm herein! | hyra, kam hyrë
+dal | hinausgehen, ausgehen | Sonte [dalim] për darkë. | Heute Abend gehen wir essen. | dola, kam dalë
+takoj | treffen | E [takova] në qytet. | Ich traf ihn in der Stadt. | takova, kam takuar
+# familie | Alltag: Familie und Menschen
+familja | die Familie |  |  | ohne Artikel: familje
+nëna | die Mutter |  |  | ohne Artikel: nënë
+babai | der Vater |  |  | ohne Artikel: baba
+vëllai | der Bruder |  |  | ohne Artikel: vëlla
+motra | die Schwester |  |  | ohne Artikel: motër
+djali | der Junge, Sohn |  |  | ohne Artikel: djalë
+vajza | das Mädchen, die Tochter |  |  | ohne Artikel: vajzë
+biri | der Sohn |  |  | ohne Artikel: bir
+bija | die Tochter |  |  | ohne Artikel: bijë
+gjyshi | der Großvater |  |  | ohne Artikel: gjysh
+gjyshja | die Großmutter |  |  | ohne Artikel: gjyshe
+xhaxhai | der Onkel (Bruder des Vaters) |  |  | ohne Artikel: xhaxha
+daja | der Onkel (Bruder der Mutter) |  |  | ohne Artikel: dajë
+halla | die Tante (Schwester des Vaters) |  |  | ohne Artikel: hallë
+tezja | die Tante (Schwester der Mutter) |  |  | ohne Artikel: teze
+kushëriri | der Cousin |  |  | ohne Artikel: kushëri
+kushërira | die Cousine |  |  | ohne Artikel: kushërirë
+nipi | der Neffe, Enkel |  |  | ohne Artikel: nip
+mbesa | die Nichte, Enkelin |  |  | ohne Artikel: mbesë
+burri | der Mann, Ehemann |  |  | ohne Artikel: burrë
+gruaja | die Frau, Ehefrau |  |  | ohne Artikel: grua
+nusja | die Braut, Schwiegertochter |  |  | ohne Artikel: nuse
+dhëndri | der Bräutigam, Schwiegersohn |  |  | ohne Artikel: dhëndër
+vjehrri | der Schwiegervater |  |  | ohne Artikel: vjehërr
+vjehrra | die Schwiegermutter |  |  | ohne Artikel: vjehrrë
+fëmija | das Kind |  |  | ohne Artikel: fëmijë
+foshnja | das Baby |  |  | ohne Artikel: foshnjë
+prindi | der Elternteil |  |  | ohne Artikel: prind
+shoku | der Freund, Kamerad |  |  | ohne Artikel: shok
+shoqja | die Freundin (Kameradin) |  |  | ohne Artikel: shoqe
+miku | der Freund, Gast |  |  | ohne Artikel: mik
+fqinji | der Nachbar |  |  | ohne Artikel: fqinj
+mysafiri | der Gast |  |  | ohne Artikel: mysafir
+njeriu | der Mensch |  |  | ohne Artikel: njeri
+personi | die Person |  |  | ohne Artikel: person
+emri | der Name |  |  | ohne Artikel: emër
+mbiemri | der Nachname |  |  | ohne Artikel: mbiemër
+mosha | das Alter |  |  | ohne Artikel: moshë
+dasma | die Hochzeit |  |  | ohne Artikel: dasmë
+ditëlindja | der Geburtstag |  |  | ohne Artikel: ditëlindje
+dashuria | die Liebe |  |  | ohne Artikel: dashuri
+jeta | das Leben |  |  | ohne Artikel: jetë
+# essen | Alltag: Essen und Trinken
+buka | das Brot |  |  | ohne Artikel: bukë
+uji | das Wasser |  |  | ohne Artikel: ujë
+qumështi | die Milch |  |  | ohne Artikel: qumësht
+djathi | der Käse |  |  | ohne Artikel: djathë
+kosi | der Joghurt |  |  | ohne Artikel: kos
+veza | das Ei |  |  | ohne Artikel: vezë
+mishi | das Fleisch |  |  | ohne Artikel: mish
+peshku | der Fisch |  |  | ohne Artikel: peshk
+pula | das Huhn |  |  | ohne Artikel: pulë
+orizi | der Reis |  |  | ohne Artikel: oriz
+patatja | die Kartoffel |  |  | ohne Artikel: patate
+domatja | die Tomate |  |  | ohne Artikel: domate
+kastraveci | die Gurke |  |  | ohne Artikel: kastravec
+qepa | die Zwiebel |  |  | ohne Artikel: qepë
+hudhra | der Knoblauch |  |  | ohne Artikel: hudhër
+speci | die Paprika |  |  | ohne Artikel: spec
+molla | der Apfel |  |  | ohne Artikel: mollë
+dardha | die Birne |  |  | ohne Artikel: dardhë
+portokalli | die Orange |  |  | ohne Artikel: portokall
+limoni | die Zitrone |  |  | ohne Artikel: limon
+rrushi | die Trauben |  |  | ohne Artikel: rrush
+shalqiri | die Wassermelone |  |  | ohne Artikel: shalqi
+pjeshka | der Pfirsich |  |  | ohne Artikel: pjeshkë
+luleshtrydhja | die Erdbeere |  |  | ohne Artikel: luleshtrydhe
+fiku | die Feige |  |  | ohne Artikel: fik
+ulliri | die Olive |  |  | ohne Artikel: ulli
+vaji | das Öl |  |  | ohne Artikel: vaj
+kripa | das Salz |  |  | ohne Artikel: kripë
+sheqeri | der Zucker |  |  | ohne Artikel: sheqer
+mielli | das Mehl |  |  | ohne Artikel: miell
+gjalpi | die Butter |  |  | ohne Artikel: gjalpë
+mjalti | der Honig |  |  | ohne Artikel: mjaltë
+supa | die Suppe |  |  | ohne Artikel: supë
+sallata | der Salat |  |  | ohne Artikel: sallatë
+byreku | der Burek |  |  | ohne Artikel: byrek
+ëmbëlsira | die Süßspeise |  |  | ohne Artikel: ëmbëlsirë
+akullorja | das Eis |  |  | ohne Artikel: akullore
+kafeja | der Kaffee |  |  | ohne Artikel: kafe
+çaji | der Tee |  |  | ohne Artikel: çaj
+lëngu | der Saft |  |  | ohne Artikel: lëng
+vera | der Wein; der Sommer |  |  | ohne Artikel: verë
+birra | das Bier |  |  | ohne Artikel: birrë
+rakia | der Raki |  |  | ohne Artikel: raki
+mëngjesi | das Frühstück; der Morgen |  |  | ohne Artikel: mëngjes
+dreka | das Mittagessen |  |  | ohne Artikel: drekë
+darka | das Abendessen |  |  | ohne Artikel: darkë
+pjata | der Teller |  |  | ohne Artikel: pjatë
+gota | das Glas |  |  | ohne Artikel: gotë
+thika | das Messer |  |  | ohne Artikel: thikë
+piruni | die Gabel |  |  | ohne Artikel: pirun
+luga | der Löffel |  |  | ohne Artikel: lugë
+restoranti | das Restaurant |  |  | ohne Artikel: restorant
+kamerieri | der Kellner |  |  | ohne Artikel: kamerier
+porosia | die Bestellung |  |  | ohne Artikel: porosi
+# haus | Alltag: Haus und Dinge
+shtëpia | das Haus |  |  | ohne Artikel: shtëpi
+dhoma | das Zimmer |  |  | ohne Artikel: dhomë
+kuzhina | die Küche |  |  | ohne Artikel: kuzhinë
+banja | das Bad |  |  | ohne Artikel: banjë
+dera | die Tür |  |  | ohne Artikel: derë
+dritarja | das Fenster |  |  | ohne Artikel: dritare
+muri | die Wand, Mauer |  |  | ohne Artikel: mur
+çatia | das Dach |  |  | ohne Artikel: çati
+dyshemeja | der Fußboden |  |  | ohne Artikel: dysheme
+shkalla | die Treppe, Leiter |  |  | ohne Artikel: shkallë
+ballkoni | der Balkon |  |  | ohne Artikel: ballkon
+kopshti | der Garten |  |  | ohne Artikel: kopsht
+oborri | der Hof |  |  | ohne Artikel: oborr
+tryeza | der Tisch |  |  | ohne Artikel: tryezë
+karrigia | der Stuhl |  |  | ohne Artikel: karrige
+shtrati | das Bett |  |  | ohne Artikel: shtrat
+dollapi | der Schrank |  |  | ohne Artikel: dollap
+divani | das Sofa |  |  | ohne Artikel: divan
+llamba | die Lampe |  |  | ohne Artikel: llambë
+pasqyra | der Spiegel |  |  | ohne Artikel: pasqyrë
+çelësi | der Schlüssel |  |  | ohne Artikel: çelës
+frigoriferi | der Kühlschrank |  |  | ohne Artikel: frigorifer
+soba | der Ofen |  |  | ohne Artikel: sobë
+sapuni | die Seife |  |  | ohne Artikel: sapun
+peshqiri | das Handtuch |  |  | ohne Artikel: peshqir
+jastëku | das Kissen |  |  | ohne Artikel: jastëk
+batanija | die Decke |  |  | ohne Artikel: batanije
+ora | die Uhr, Stunde |  |  | ohne Artikel: orë
+çanta | die Tasche |  |  | ohne Artikel: çantë
+kutia | die Schachtel |  |  | ohne Artikel: kuti
+libri | das Buch |  |  | ohne Artikel: libër
+letra | das Papier, der Brief |  |  | ohne Artikel: letër
+lapsi | der Bleistift |  |  | ohne Artikel: laps
+gazeta | die Zeitung |  |  | ohne Artikel: gazetë
+kompjuteri | der Computer |  |  | ohne Artikel: kompjuter
+ekrani | der Bildschirm |  |  | ohne Artikel: ekran
+fjalëkalimi | das Passwort |  |  | ohne Artikel: fjalëkalim
+mbeturina | der Abfall |  |  | ohne Artikel: mbeturinë
+dhurata | das Geschenk |  |  | ohne Artikel: dhuratë
+lodra | das Spielzeug |  |  | ohne Artikel: lodër
+# koerper | Alltag: Körper und Gesundheit
+trupi | der Körper |  |  | ohne Artikel: trup
+koka | der Kopf |  |  | ohne Artikel: kokë
+fytyra | das Gesicht |  |  | ohne Artikel: fytyrë
+syri | das Auge |  |  | ohne Artikel: sy
+veshi | das Ohr |  |  | ohne Artikel: vesh
+hunda | die Nase |  |  | ohne Artikel: hundë
+goja | der Mund |  |  | ohne Artikel: gojë
+dhëmbi | der Zahn |  |  | ohne Artikel: dhëmb
+gjuha | die Zunge, Sprache |  |  | ohne Artikel: gjuhë
+flokët | die Haare |  |  | ohne Artikel: flokë
+qafa | der Hals |  |  | ohne Artikel: qafë
+shpatulla | die Schulter |  |  | ohne Artikel: shpatull
+krahu | der Arm |  |  | ohne Artikel: krah
+dora | die Hand |  |  | ohne Artikel: dorë
+gishti | der Finger |  |  | ohne Artikel: gisht
+shpina | der Rücken |  |  | ohne Artikel: shpinë
+gjoksi | die Brust |  |  | ohne Artikel: gjoks
+barku | der Bauch |  |  | ohne Artikel: bark
+zemra | das Herz |  |  | ohne Artikel: zemër
+gjaku | das Blut |  |  | ohne Artikel: gjak
+këmba | das Bein, der Fuß |  |  | ohne Artikel: këmbë
+gjuri | das Knie |  |  | ohne Artikel: gju
+lëkura | die Haut |  |  | ohne Artikel: lëkurë
+dhimbja | der Schmerz |  |  | ohne Artikel: dhimbje
+sëmundja | die Krankheit |  |  | ohne Artikel: sëmundje
+kolla | der Husten |  |  | ohne Artikel: kollë
+temperatura | das Fieber, die Temperatur |  |  | ohne Artikel: temperaturë
+ilaçi | das Medikament |  |  | ohne Artikel: ilaç
+barnatorja | die Apotheke (Kosovo) |  |  | ohne Artikel: barnatore
+farmacia | die Apotheke |  |  | ohne Artikel: farmaci
+infermierja | die Krankenschwester |  |  | ohne Artikel: infermiere
+dentisti | der Zahnarzt |  |  | ohne Artikel: dentist
+receta | das Rezept |  |  | ohne Artikel: recetë
+shëndeti | die Gesundheit |  |  | ohne Artikel: shëndet
+gjumi | der Schlaf |  |  | ohne Artikel: gjumë
+ushqimi | die Nahrung |  |  | ohne Artikel: ushqim
+# reisen | Unterwegs: Stadt und Reisen
+rruga | die Straße, der Weg |  |  | ohne Artikel: rrugë
+qyteti | die Stadt |  |  | ohne Artikel: qytet
+fshati | das Dorf |  |  | ohne Artikel: fshat
+sheshi | der Platz |  |  | ohne Artikel: shesh
+ura | die Brücke |  |  | ohne Artikel: urë
+kalaja | die Burg, Festung |  |  | ohne Artikel: kala
+xhamia | die Moschee |  |  | ohne Artikel: xhami
+kisha | die Kirche |  |  | ohne Artikel: kishë
+dyqani | der Laden |  |  | ohne Artikel: dyqan
+furra | die Bäckerei |  |  | ohne Artikel: furrë
+hoteli | das Hotel |  |  | ohne Artikel: hotel
+stacioni | die Station, der Bahnhof |  |  | ohne Artikel: stacion
+treni | der Zug |  |  | ohne Artikel: tren
+autobusi | der Bus |  |  | ohne Artikel: autobus
+makina | das Auto |  |  | ohne Artikel: makinë
+biçikleta | das Fahrrad |  |  | ohne Artikel: biçikletë
+aeroplani | das Flugzeug |  |  | ohne Artikel: aeroplan
+anija | das Schiff |  |  | ohne Artikel: anije
+bileta | das Ticket |  |  | ohne Artikel: biletë
+pasaporta | der Reisepass |  |  | ohne Artikel: pasaportë
+valixhja | der Koffer |  |  | ohne Artikel: valixhe
+pushimi | die Pause, der Urlaub |  |  | ohne Artikel: pushim
+plazhi | der Strand |  |  | ohne Artikel: plazh
+harta | die Karte |  |  | ohne Artikel: hartë
+adresa | die Adresse |  |  | ohne Artikel: adresë
+semafori | die Ampel |  |  | ohne Artikel: semafor
+parkingu | der Parkplatz |  |  | ohne Artikel: parking
+udhëtimi | die Reise |  |  | ohne Artikel: udhëtim
+vendi | der Ort, das Land |  |  | ohne Artikel: vend
+bota | die Welt |  |  | ohne Artikel: botë
+gjermanisht | Deutsch (Sprache)
+shqip | Albanisch (Sprache)
+majtas | links
+djathtas | rechts
+drejt | geradeaus; in Richtung
+afër | nah
+larg | weit
+këtu | hier
+atje | dort
+brenda | drinnen
+jashtë | draußen
+lart | oben
+poshtë | unten
+para | vor
+pas | hinter, nach
+mes | zwischen, inmitten
+# natur | Natur, Wetter, Tiere
+dielli | die Sonne |  |  | ohne Artikel: diell
+hëna | der Mond |  |  | ohne Artikel: hënë
+ylli | der Stern |  |  | ohne Artikel: yll
+qielli | der Himmel |  |  | ohne Artikel: qiell
+reja | die Wolke |  |  | ohne Artikel: re
+shiu | der Regen |  |  | ohne Artikel: shi
+era | der Wind, Geruch |  |  | ohne Artikel: erë
+mjegulla | der Nebel |  |  | ohne Artikel: mjegull
+akulli | das Eis |  |  | ohne Artikel: akull
+deti | das Meer |  |  | ohne Artikel: det
+liqeni | der See |  |  | ohne Artikel: liqen
+lumi | der Fluss |  |  | ohne Artikel: lumë
+mali | der Berg |  |  | ohne Artikel: mal
+fusha | das Feld, die Ebene |  |  | ohne Artikel: fushë
+pylli | der Wald |  |  | ohne Artikel: pyll
+pema | der Baum |  |  | ohne Artikel: pemë
+lulja | die Blume |  |  | ohne Artikel: lule
+bari | das Gras |  |  | ohne Artikel: bar
+toka | die Erde, der Boden |  |  | ohne Artikel: tokë
+guri | der Stein |  |  | ohne Artikel: gur
+rëra | der Sand |  |  | ohne Artikel: rërë
+ajri | die Luft |  |  | ohne Artikel: ajër
+qeni | der Hund |  |  | ohne Artikel: qen
+macja | die Katze |  |  | ohne Artikel: mace
+kali | das Pferd |  |  | ohne Artikel: kalë
+lopa | die Kuh |  |  | ohne Artikel: lopë
+delja | das Schaf |  |  | ohne Artikel: dele
+dhia | die Ziege |  |  | ohne Artikel: dhi
+zogu | der Vogel |  |  | ohne Artikel: zog
+shqiponja | der Adler |  |  | ohne Artikel: shqiponjë
+ariu | der Bär |  |  | ohne Artikel: ari
+ujku | der Wolf |  |  | ohne Artikel: ujk
+dhelpra | der Fuchs |  |  | ohne Artikel: dhelpër
+gjarpri | die Schlange |  |  | ohne Artikel: gjarpër
+bleta | die Biene |  |  | ohne Artikel: bletë
+nxehtësia | die Hitze |  |  | ohne Artikel: nxehtësi
+ftohtësia | die Kälte |  |  | ohne Artikel: ftohtësi
+# zeit | Zeit, Tage, Jahreszeiten
+koha | die Zeit, das Wetter |  |  | ohne Artikel: kohë
+dita | der Tag |  |  | ohne Artikel: ditë
+nata | die Nacht |  |  | ohne Artikel: natë
+mbrëmja | der Abend |  |  | ohne Artikel: mbrëmje
+mesdita | der Mittag |  |  | ohne Artikel: mesditë
+java | die Woche |  |  | ohne Artikel: javë
+muaji | der Monat |  |  | ohne Artikel: muaj
+viti | das Jahr |  |  | ohne Artikel: vit
+shekulli | das Jahrhundert |  |  | ohne Artikel: shekull
+e hëna | der Montag |  |  | ohne Artikel: e hënë
+e marta | der Dienstag |  |  | ohne Artikel: e martë
+e mërkura | der Mittwoch |  |  | ohne Artikel: e mërkurë
+e enjtja | der Donnerstag |  |  | ohne Artikel: e enjte
+e premtja | der Freitag |  |  | ohne Artikel: e premte
+e shtuna | der Samstag |  |  | ohne Artikel: e shtunë
+e diela | der Sonntag |  |  | ohne Artikel: e diel
+fundjava | das Wochenende |  |  | ohne Artikel: fundjavë
+pranvera | der Frühling |  |  | ohne Artikel: pranverë
+vjeshta | der Herbst |  |  | ohne Artikel: vjeshtë
+dimri | der Winter |  |  | ohne Artikel: dimër
+janari | der Januar |  |  | ohne Artikel: janar
+shkurti | der Februar |  |  | ohne Artikel: shkurt
+marsi | der März |  |  | ohne Artikel: mars
+prilli | der April |  |  | ohne Artikel: prill
+maji | der Mai |  |  | ohne Artikel: maj
+qershori | der Juni |  |  | ohne Artikel: qershor
+korriku | der Juli |  |  | ohne Artikel: korrik
+gushti | der August |  |  | ohne Artikel: gusht
+shtatori | der September |  |  | ohne Artikel: shtator
+tetori | der Oktober |  |  | ohne Artikel: tetor
+nëntori | der November |  |  | ohne Artikel: nëntor
+dhjetori | der Dezember |  |  | ohne Artikel: dhjetor
+tani | jetzt
+pastaj | dann, danach
+gjithmonë | immer
+shpesh | oft
+ndonjëherë | manchmal
+kurrë | nie, niemals
+rrallë | selten
+pardje | vorgestern
+pasnesër | übermorgen
+vjet | letztes Jahr
+sivjet | dieses Jahr
+herët | früh
+vonë | spät
+menjëherë | sofort
+akoma | noch
+përsëri | wieder
+# eigenschaft | Eigenschaften
+i madh / e madhe | groß
+i vogël / e vogël | klein
+i mirë / e mirë | gut
+i keq / e keqe | schlecht
+i bukur / e bukur | schön
+i shëmtuar / e shëmtuar | hässlich
+i ri / e re | neu, jung
+i vjetër / e vjetër | alt
+i gjatë / e gjatë | lang, groß (Person)
+i shkurtër / e shkurtër | kurz
+i gjerë / e gjerë | breit
+i ngushtë / e ngushtë | eng
+i rëndë / e rëndë | schwer
+i lehtë / e lehtë | leicht
+i vështirë / e vështirë | schwierig
+i shpejtë / e shpejtë | schnell
+i ngadaltë / e ngadaltë | langsam
+i nxehtë / e nxehtë | heiß
+i ftohtë / e ftohtë | kalt
+i ngrohtë / e ngrohtë | warm
+i pastër / e pastër | sauber
+i pistë / e pistë | schmutzig
+i plotë / e plotë | voll
+bosh | leer
+i hapur / e hapur | offen
+i mbyllur / e mbyllur | geschlossen
+i lumtur / e lumtur | glücklich
+i trishtuar / e trishtuar | traurig
+i lodhur / e lodhur | müde
+i uritur / e uritur | hungrig
+i etur / e etur | durstig
+i sëmurë / e sëmurë | krank
+i shëndetshëm / e shëndetshme | gesund
+i pasur / e pasur | reich
+i varfër / e varfër | arm
+i zgjuar / e zgjuar | klug; wach
+i sjellshëm / e sjellshme | höflich, brav
+i ndershëm / e ndershme | ehrlich
+i zemëruar / e zemëruar | wütend
+i qetë / e qetë | ruhig
+i zhurmshëm / e zhurmshme | laut
+i ëmbël / e ëmbël | süß
+i hidhur / e hidhur | bitter
+i thartë / e thartë | sauer
+i njëjtë / e njëjtë | gleich
+i ndryshëm / e ndryshme | verschieden
+i mundshëm / e mundshme | möglich
+i pamundur / e pamundur | unmöglich
+i nevojshëm / e nevojshme | nötig
+i saktë / e saktë | richtig, genau
+i gabuar / e gabuar | falsch
+i vërtetë / e vërtetë | wahr, echt
+i kuq / e kuqe | rot
+i zi / e zezë | schwarz
+i bardhë / e bardhë | weiß
+i kaltër / e kaltër | blau
+blu | blau
+i gjelbër / e gjelbër | grün
+i verdhë / e verdhë | gelb
+gri | grau
+kafe | braun; der Kaffee
+rozë | rosa
+# arbeit | Arbeit, Schule, Büro
+puna | die Arbeit |  |  | ohne Artikel: punë
+profesioni | der Beruf |  |  | ohne Artikel: profesion
+shefi | der Chef |  |  | ohne Artikel: shef
+kolegu | der Kollege |  |  | ohne Artikel: koleg
+zyra | das Büro |  |  | ohne Artikel: zyrë
+mbledhja | die Besprechung |  |  | ohne Artikel: mbledhje
+detyra | die Aufgabe |  |  | ohne Artikel: detyrë
+provimi | die Prüfung |  |  | ohne Artikel: provim
+mësuesi | der Lehrer |  |  | ohne Artikel: mësues
+nxënësi | der Schüler |  |  | ohne Artikel: nxënës
+klasa | die Klasse |  |  | ohne Artikel: klasë
+mësimi | der Unterricht, die Lektion |  |  | ohne Artikel: mësim
+fjala | das Wort |  |  | ohne Artikel: fjalë
+fjalia | der Satz |  |  | ohne Artikel: fjali
+fjalori | das Wörterbuch |  |  | ohne Artikel: fjalor
+pyetja | die Frage |  |  | ohne Artikel: pyetje
+përgjigjja | die Antwort |  |  | ohne Artikel: përgjigje
+gabimi | der Fehler |  |  | ohne Artikel: gabim
+shembulli | das Beispiel |  |  | ohne Artikel: shembull
+faqja | die Seite, Wange |  |  | ohne Artikel: faqe
+numri | die Nummer, Zahl |  |  | ohne Artikel: numër
+përvoja | die Erfahrung |  |  | ohne Artikel: përvojë
+njohuria | die Kenntnis |  |  | ohne Artikel: njohuri
+diploma | das Diplom |  |  | ohne Artikel: diplomë
+aplikimi | die Bewerbung |  |  | ohne Artikel: aplikim
+formulari | das Formular |  |  | ohne Artikel: formular
+nënshkrimi | die Unterschrift |  |  | ohne Artikel: nënshkrim
+ndërrimi | der Wechsel, die Schicht |  |  | ohne Artikel: ndërrim
+inxhinieri | der Ingenieur |  |  | ohne Artikel: inxhinier
+kuzhinieri | der Koch |  |  | ohne Artikel: kuzhinier
+muratori | der Maurer |  |  | ohne Artikel: murator
+elektricisti | der Elektriker |  |  | ohne Artikel: elektricist
+postieri | der Postbote |  |  | ohne Artikel: postier
+shitorja | der Laden (Kosovo) |  |  | ohne Artikel: shitore
+mjeti | das Mittel, Werkzeug |  |  | ohne Artikel: mjet
+plani | der Plan |  |  | ohne Artikel: plan
+qëllimi | das Ziel, der Zweck |  |  | ohne Artikel: qëllim
+problemi | das Problem |  |  | ohne Artikel: problem
+zgjidhja | die Lösung |  |  | ohne Artikel: zgjidhje
+mundësia | die Möglichkeit |  |  | ohne Artikel: mundësi
+ndryshimi | die Änderung |  |  | ohne Artikel: ndryshim
+vëmendja | die Aufmerksamkeit |  |  | ohne Artikel: vëmendje
+përpjekja | die Anstrengung, der Versuch |  |  | ohne Artikel: përpjekje
+suksesi | der Erfolg |  |  | ohne Artikel: sukses
+ideja | die Idee |  |  | ohne Artikel: ide
+mendimi | die Meinung, der Gedanke |  |  | ohne Artikel: mendim
+arsyeja | der Grund |  |  | ohne Artikel: arsye
+pjesa | der Teil |  |  | ohne Artikel: pjesë
+lloji | die Art, Sorte |  |  | ohne Artikel: lloj
+fillimi | der Anfang |  |  | ohne Artikel: fillim
+fundi | das Ende |  |  | ohne Artikel: fund
+# saetze | Sätze für jeden Tag
+Mirëmëngjes! | Guten Morgen!
+Mirëdita! | Guten Tag!
+Mirëmbrëma! | Guten Abend!
+Natën e mirë! | Gute Nacht!
+Si je? | Wie geht es dir?
+Jam mirë, faleminderit. | Mir geht es gut, danke.
+Po ti? | Und du?
+Si quhesh? | Wie heißt du?
+Quhem ... | Ich heiße ...
+Nga je? | Woher kommst du?
+Ku jeton? | Wo wohnst du?
+Sa vjeç je? | Wie alt bist du?
+Gëzohem që u njohëm. | Freut mich, dich kennenzulernen.
+Faleminderit shumë! | Vielen Dank!
+S'ka përse. | Gern geschehen.
+Të lutem / Ju lutem | Bitte (du / Sie)
+Më fal! | Entschuldige!
+Më vjen keq. | Es tut mir leid.
+Mirupafshim! | Auf Wiedersehen!
+Shihemi nesër! | Bis morgen!
+Nuk e kuptoj. | Ich verstehe das nicht.
+Mund ta përsërisësh? | Kannst du das wiederholen?
+Fol më ngadalë, të lutem. | Sprich bitte langsamer.
+Çfarë do të thotë kjo? | Was bedeutet das?
+Si thuhet në shqip? | Wie sagt man das auf Albanisch?
+Flas pak shqip. | Ich spreche ein bisschen Albanisch.
+Sa kushton? | Wie viel kostet es?
+Llogarinë, ju lutem! | Die Rechnung, bitte!
+Ku është tualeti? | Wo ist die Toilette?
+Sa është ora? | Wie spät ist es?
+Kam uri. | Ich habe Hunger.
+Kam etje. | Ich habe Durst.
+Jam i lodhur. / Jam e lodhur. | Ich bin müde. (Mann / Frau)
+Kam nevojë për ndihmë. | Ich brauche Hilfe.
+Nuk ka problem. | Kein Problem.
+Prit pak! | Warte kurz!
+Hajde! | Komm!
+Ikim! | Gehen wir!
+Të bëftë mirë! | Guten Appetit!
+Gëzuar! | Prost!
+Gëzuar ditëlindjen! | Alles Gute zum Geburtstag!
+Gëzuar Vitin e Ri! | Frohes neues Jahr!
+Urime! | Glückwunsch!
+Suksese! | Viel Erfolg!
+Rrugë të mbarë! | Gute Reise!
+Shëndet! | Gesundheit!
+Kujdes! | Vorsicht!
+Të dua. | Ich liebe dich.
+Më mungon. | Du fehlst mir.
+Ke të drejtë. | Du hast recht.
+Nuk jam dakord. | Ich bin nicht einverstanden.
+Çfarë ka të re? | Was gibt es Neues?
+# verben2 | Noch mehr Verben
+analizoj | analysieren |  |  | analizova, kam analizuar
+anuloj | stornieren, absagen |  |  | anulova, kam anuluar
+aplikoj | sich bewerben |  |  | aplikova, kam aplikuar
+aprovoj | genehmigen |  |  | aprovova, kam aprovuar
+argumentoj | argumentieren |  |  | argumentova, kam argumentuar
+arsyetoj | begründen |  |  | arsyetova, kam arsyetuar
+besoj | glauben |  |  | besova, kam besuar
+bllokoj | blockieren |  |  | bllokova, kam bllokuar
+dërgoj | schicken |  |  | dërgova, kam dërguar
+dëshiroj | wünschen |  |  | dëshirova, kam dëshiruar
+dëshmoj | bezeugen |  |  | dëshmova, kam dëshmuar
+diskutoj | diskutieren |  |  | diskutova, kam diskutuar
+drejtoj | leiten, führen |  |  | drejtova, kam drejtuar
+dyshoj | zweifeln, verdächtigen |  |  | dyshova, kam dyshuar
+ekzistoj | existieren |  |  | ekzistova, kam ekzistuar
+emëroj | ernennen |  |  | emërova, kam emëruar
+financoj | finanzieren |  |  | financova, kam financuar
+fluturoj | fliegen |  |  | fluturova, kam fluturuar
+formoj | bilden |  |  | formova, kam formuar
+fotografoj | fotografieren |  |  | fotografova, kam fotografuar
+ftoj | einladen |  |  | ftova, kam ftuar
+garantoj | garantieren |  |  | garantova, kam garantuar
+gaboj | sich irren |  |  | gabova, kam gabuar
+gjykoj | urteilen, richten |  |  | gjykova, kam gjykuar
+imagjinoj | sich vorstellen |  |  | imagjinova, kam imagjinuar
+importoj | importieren |  |  | importova, kam importuar
+eksportoj | exportieren |  |  | eksportova, kam eksportuar
+informoj | informieren |  |  | informova, kam informuar
+kaloj | vorbeigehen, verbringen |  |  | kalova, kam kaluar
+këndoj | singen |  |  | këndova, kam kënduar
+komentoj | kommentieren |  |  | komentova, kam komentuar
+komunikoj | kommunizieren |  |  | komunikova, kam komunikuar
+konkurroj | konkurrieren |  |  | konkurrova, kam konkurruar
+kontrolloj | kontrollieren |  |  | kontrollova, kam kontrolluar
+krijoj | erschaffen, gründen |  |  | krijova, kam krijuar
+kritikoj | kritisieren |  |  | kritikova, kam kritikuar
+kundërshtoj | widersprechen, ablehnen |  |  | kundërshtova, kam kundërshtuar
+lejoj | erlauben |  |  | lejova, kam lejuar
+luftoj | kämpfen |  |  | luftova, kam luftuar
+ngarkoj | laden, beauftragen |  |  | ngarkova, kam ngarkuar
+mbështes | unterstützen |  |  | mbështeta, kam mbështetur
+mbroj | verteidigen, schützen |  |  | mbrojta, kam mbrojtur
+mendoj | denken |  |  | mendova, kam menduar
+menaxhoj | managen |  |  | menaxhova, kam menaxhuar
+mungoj | fehlen |  |  | mungova, kam munguar
+ndaloj | anhalten, verbieten |  |  | ndalova, kam ndaluar
+ndërtoj | bauen |  |  | ndërtova, kam ndërtuar
+ndikoj | beeinflussen |  |  | ndikova, kam ndikuar
+notoj | schwimmen |  |  | notova, kam notuar
+numëroj | zählen |  |  | numërova, kam numëruar
+ofroj | anbieten |  |  | ofrova, kam ofruar
+organizoj | organisieren |  |  | organizova, kam organizuar
+pastroj | putzen |  |  | pastrova, kam pastruar
+pagëzoj | taufen |  |  | pagëzova, kam pagëzuar
+përdor | benutzen |  |  | përdora, kam përdorur
+përfaqësoj | vertreten |  |  | përfaqësova, kam përfaqësuar
+përfundoj | abschließen, beenden |  |  | përfundova, kam përfunduar
+përgatis | vorbereiten |  |  | përgatita, kam përgatitur
+përjashtoj | ausschließen |  |  | përjashtova, kam përjashtuar
+përkthej | übersetzen |  |  | përktheva, kam përkthyer
+përmbledh | zusammenfassen |  |  | përmblodha, kam përmbledhur
+përmend | erwähnen |  |  | përmenda, kam përmendur
+përshëndes | grüßen |  |  | përshëndeta, kam përshëndetur
+përshkruaj | beschreiben |  |  | përshkrova, kam përshkruar
+pranoj | akzeptieren, zugeben |  |  | pranova, kam pranuar
+premtoj | versprechen |  |  | premtova, kam premtuar
+protestoj | protestieren |  |  | protestova, kam protestuar
+pushoj | sich ausruhen |  |  | pushova, kam pushuar
+publikoj | veröffentlichen |  |  | publikova, kam publikuar
+qëndroj | bleiben, stehen |  |  | qëndrova, kam qëndruar
+raportoj | berichten |  |  | raportova, kam raportuar
+reagoj | reagieren |  |  | reagova, kam reaguar
+realizoj | verwirklichen |  |  | realizova, kam realizuar
+rekomandoj | empfehlen |  |  | rekomandova, kam rekomanduar
+rezervoj | reservieren |  |  | rezervova, kam rezervuar
+riparoj | reparieren |  |  | riparova, kam riparuar
+sulmoj | angreifen |  |  | sulmova, kam sulmuar
+siguroj | sichern, besorgen |  |  | sigurova, kam siguruar
+shijoj | genießen |  |  | shijova, kam shijuar
+shkaktoj | verursachen |  |  | shkaktova, kam shkaktuar
+shmang | vermeiden |  |  | shmanga, kam shmangur
+shoqëroj | begleiten |  |  | shoqërova, kam shoqëruar
+shpjegoj | erklären |  |  | shpjegova, kam shpjeguar
+shpresoj | hoffen |  |  | shpresova, kam shpresuar
+synoj | anstreben, bezwecken |  |  | synova, kam synuar
+testoj | testen |  |  | testova, kam testuar
+tregoj | zeigen, erzählen |  |  | tregova, kam treguar
+trashëgoj | erben |  |  | trashëgova, kam trashëguar
+ulëris | schreien |  |  | ulërita, kam ulëritur
+vallëzoj | tanzen |  |  | vallëzova, kam vallëzuar
+vazhdoj | weitermachen, andauern |  |  | vazhdova, kam vazhduar
+veproj | handeln |  |  | veprova, kam vepruar
+verifikoj | überprüfen |  |  | verifikova, kam verifikuar
+vëzhgoj | beobachten |  |  | vëzhgova, kam vëzhguar
+vizitoj | besuchen |  |  | vizitova, kam vizituar
+vlerësoj | schätzen, bewerten |  |  | vlerësova, kam vlerësuar
+vonoj | verspäten, aufhalten |  |  | vonova, kam vonuar
+votoj | wählen, abstimmen |  |  | votova, kam votuar
+zbatoj | umsetzen, anwenden |  |  | zbatova, kam zbatuar
+zbuloj | entdecken |  |  | zbulova, kam zbuluar
+zgjidh | lösen |  |  | zgjidha, kam zgjidhur
+zhvilloj | entwickeln |  |  | zhvillova, kam zhvilluar
+zvogëloj | verkleinern |  |  | zvogëlova, kam zvogëluar
+# abstrakt | Gedanken und Begriffe
+ndjenja | das Gefühl |  |  | ohne Artikel: ndjenjë
+gëzimi | die Freude |  |  | ohne Artikel: gëzim
+frika | die Angst |  |  | ohne Artikel: frikë
+zemërimi | die Wut |  |  | ohne Artikel: zemërim
+trishtimi | die Traurigkeit |  |  | ohne Artikel: trishtim
+shpresa | die Hoffnung |  |  | ohne Artikel: shpresë
+ëndrra | der Traum |  |  | ohne Artikel: ëndërr
+dëshira | der Wunsch |  |  | ohne Artikel: dëshirë
+kujtimi | die Erinnerung |  |  | ohne Artikel: kujtim
+kujdesi | die Vorsicht, Sorgfalt |  |  | ohne Artikel: kujdes
+durimi | die Geduld |  |  | ohne Artikel: durim
+guximi | der Mut |  |  | ohne Artikel: guxim
+forca | die Kraft |  |  | ohne Artikel: forcë
+dobësia | die Schwäche |  |  | ohne Artikel: dobësi
+fuqia | die Macht |  |  | ohne Artikel: fuqi
+respekti | der Respekt |  |  | ohne Artikel: respekt
+nderi | die Ehre |  |  | ohne Artikel: nder
+turpi | die Scham |  |  | ohne Artikel: turp
+e vërteta | die Wahrheit
+gënjeshtra | die Lüge |  |  | ohne Artikel: gënjeshtër
+sekreti | das Geheimnis |  |  | ohne Artikel: sekret
+pyetësori | der Fragebogen |  |  | ohne Artikel: pyetësor
+kuptimi | die Bedeutung, der Sinn |  |  | ohne Artikel: kuptim
+dallimi | der Unterschied |  |  | ohne Artikel: dallim
+ngjashmëria | die Ähnlichkeit |  |  | ohne Artikel: ngjashmëri
+mënyra | die Art und Weise |  |  | ohne Artikel: mënyrë
+rregulli | die Regel, Ordnung |  |  | ohne Artikel: rregull
+përjashtimi | die Ausnahme |  |  | ohne Artikel: përjashtim
+kushti | die Bedingung |  |  | ohne Artikel: kusht
+rrethana | der Umstand |  |  | ohne Artikel: rrethanë
+situata | die Situation |  |  | ohne Artikel: situatë
+gjendja | der Zustand |  |  | ohne Artikel: gjendje
+ndikimi | der Einfluss |  |  | ohne Artikel: ndikim
+efekti | der Effekt |  |  | ohne Artikel: efekt
+avantazhi | der Vorteil |  |  | ohne Artikel: avantazh
+disavantazhi | der Nachteil |  |  | ohne Artikel: disavantazh
+epërsia | die Überlegenheit |  |  | ohne Artikel: epërsi
+përgjegjësia | die Verantwortung |  |  | ohne Artikel: përgjegjësi
+detaji | das Detail |  |  | ohne Artikel: detaj
+pamja | der Anblick, die Aufnahme |  |  | ohne Artikel: pamje
+pikëpamja | der Standpunkt |  |  | ohne Artikel: pikëpamje
+opinioni | die Meinung |  |  | ohne Artikel: opinion
+këshilla | der Rat, Ratschlag |  |  | ohne Artikel: këshillë
+vullneti | der Wille |  |  | ohne Artikel: vullnet
+zakoni | die Gewohnheit, der Brauch |  |  | ohne Artikel: zakon
+tradita | die Tradition |  |  | ohne Artikel: traditë
+kultura | die Kultur |  |  | ohne Artikel: kulturë
+historia | die Geschichte |  |  | ohne Artikel: histori
+e kaluara | die Vergangenheit
+e ardhmja | die Zukunft
+e tashmja | die Gegenwart
+fati | das Glück, Schicksal |  |  | ohne Artikel: fat
+rastësia | der Zufall |  |  | ohne Artikel: rastësi
+surpriza | die Überraschung |  |  | ohne Artikel: surprizë
+interesimi | das Interesse |  |  | ohne Artikel: interesim
+dyshimi | der Zweifel, Verdacht |  |  | ohne Artikel: dyshim
+mbështetja | die Unterstützung |  |  | ohne Artikel: mbështetje
+kritika | die Kritik |  |  | ohne Artikel: kritikë
+lavdërimi | das Lob |  |  | ohne Artikel: lavdërim
+ofendimi | die Beleidigung |  |  | ohne Artikel: ofendim
+konflikti | der Konflikt |  |  | ohne Artikel: konflikt
+pajtimi | die Versöhnung, Einigung |  |  | ohne Artikel: pajtim
+besnikëria | die Treue |  |  | ohne Artikel: besnikëri
+mikpritja | die Gastfreundschaft |  |  | ohne Artikel: mikpritje
+# gesell | Nachrichten: Gesellschaft und Medien
+shoqëria | die Gesellschaft |  |  | ohne Artikel: shoqëri
+populli | das Volk |  |  | ohne Artikel: popull
+popullsia | die Bevölkerung |  |  | ohne Artikel: popullsi
+banori | der Einwohner |  |  | ohne Artikel: banor
+i huaj / e huaj | fremd, Ausländer
+refugjati | der Flüchtling |  |  | ohne Artikel: refugjat
+diaspora | die Diaspora |  |  | ohne Artikel: diasporë
+brezi | die Generation
+rinia | die Jugend |  |  | ohne Artikel: rini
+të moshuarit | die älteren Menschen
+organizata | die Organisation |  |  | ohne Artikel: organizatë
+institucioni | die Institution |  |  | ohne Artikel: institucion
+shoqata | der Verein |  |  | ohne Artikel: shoqatë
+anëtari | das Mitglied |  |  | ohne Artikel: anëtar
+vullnetari | der Freiwillige |  |  | ohne Artikel: vullnetar
+eksperti | der Experte |  |  | ohne Artikel: ekspert
+studimi | die Studie, das Studium |  |  | ohne Artikel: studim
+kërkimi | die Forschung, Suche |  |  | ohne Artikel: kërkim
+shkenca | die Wissenschaft |  |  | ohne Artikel: shkencë
+teknologjia | die Technologie |  |  | ohne Artikel: teknologji
+rrjetet sociale | die sozialen Netzwerke
+faqja e internetit | die Website |  |  | ohne Artikel: faqe interneti
+televizioni | das Fernsehen |  |  | ohne Artikel: televizion
+artikulli | der Artikel |  |  | ohne Artikel: artikull
+titulli | die Überschrift, der Titel |  |  | ohne Artikel: titull
+publiku | das Publikum, die Öffentlichkeit |  |  | ohne Artikel: publik
+shtypi | die Presse |  |  | ohne Artikel: shtyp
+ngjarja | das Ereignis |  |  | ohne Artikel: ngjarje
+fotografia | das Foto |  |  | ohne Artikel: fotografi
+pamjet | die Aufnahmen
+thashethemet | das Gerücht, der Klatsch |  |  | ohne Artikel: thashethem
+mashtrimi | der Betrug |  |  | ohne Artikel: mashtrim
+dhuna | die Gewalt |  |  | ohne Artikel: dhunë
+arma | die Waffe |  |  | ohne Artikel: armë
+ushtari | der Soldat |  |  | ohne Artikel: ushtar
+vrasja | der Mord |  |  | ohne Artikel: vrasje
+vdekja | der Tod |  |  | ohne Artikel: vdekje
+varrimi | die Beerdigung |  |  | ohne Artikel: varrim
+lindja | die Geburt, der Osten |  |  | ohne Artikel: lindje
+martesa | die Ehe, Heirat |  |  | ohne Artikel: martesë
+divorci | die Scheidung |  |  | ohne Artikel: divorc
+feja | die Religion |  |  | ohne Artikel: fe
+Krishtlindjet | Weihnachten
+Bajrami | das Zuckerfest, Opferfest
+Pashkët | Ostern
+jugu | der Süden |  |  | ohne Artikel: jug
+perëndimi | der Westen, Sonnenuntergang |  |  | ohne Artikel: perëndim
+rajoni | die Region |  |  | ohne Artikel: rajon
+kryeqyteti | die Hauptstadt |  |  | ohne Artikel: kryeqytet
+flamuri | die Flagge |  |  | ohne Artikel: flamur
+himni | die Hymne |  |  | ohne Artikel: himn
+sporti | der Sport |  |  | ohne Artikel: sport
+futbolli | der Fußball |  |  | ohne Artikel: futboll
+lojtari | der Spieler |  |  | ohne Artikel: lojtar
+ekipi | die Mannschaft |  |  | ohne Artikel: ekip
+trajneri | der Trainer |  |  | ohne Artikel: trajner
+fitorja | der Sieg |  |  | ohne Artikel: fitore
+kampionati | die Meisterschaft |  |  | ohne Artikel: kampionat
+goli | das Tor |  |  | ohne Artikel: gol
+# eigenschaft2 | Eigenschaften: Fortgeschritten
+i dukshëm / e dukshme | sichtbar, deutlich
+i fshehtë / e fshehtë | geheim
+i veçantë / e veçantë | besonders, speziell
+i përbashkët / e përbashkët | gemeinsam
+i përgjithshëm / e përgjithshme | allgemein
+i zakonshëm / e zakonshme | gewöhnlich
+i jashtëzakonshëm / e jashtëzakonshme | außergewöhnlich
+i njohur / e njohur | bekannt
+i panjohur / e panjohur | unbekannt
+i famshëm / e famshme | berühmt
+i fundit / e fundit | letzter
+i parë / e parë | erster
+i dytë / e dytë | zweiter
+i tretë / e tretë | dritter
+i ardhshëm / e ardhshme | nächster, zukünftig
+i kaluar / e kaluar | vergangen, vorig
+i sotëm / e sotme | heutig
+i përditshëm / e përditshme | täglich
+i papranueshëm / e papranueshme | inakzeptabel
+i pavarur / e pavarur | unabhängig
+i drejtë / e drejtë | gerecht, gerade
+i padrejtë / e padrejtë | ungerecht
+i ligjshëm / e ligjshme | legal
+i paligjshëm / e paligjshme | illegal
+i dobishëm / e dobishme | nützlich
+i kotë / e kotë | vergeblich, nutzlos
+i thellë / e thellë | tief
+i butë / e butë | weich, sanft
+i ashpër / e ashpër | hart, streng
+i guximshëm / e guximshme | mutig
+i duruar / e duruar | geduldig
+i përgjegjshëm / e përgjegjshme | verantwortlich
+i suksesshëm / e suksesshme | erfolgreich
+i përsosur / e përsosur | perfekt
+i dyshimtë / e dyshimtë | verdächtig
+i habitur / e habitur | überrascht
+i shqetësuar / e shqetësuar | besorgt
+i kënaqur / e kënaqur | zufrieden
+krenar / krenare | stolz
+xheloz / xheloze | eifersüchtig
+dembel / dembele | faul
+punëtor / punëtore | fleißig; Arbeiter
+kombëtar / kombëtare | national
+ndërkombëtar / ndërkombëtare | international
+vendor / vendore | örtlich, lokal
+publik / publike | öffentlich
+privat / private | privat
+ekonomik / ekonomike | wirtschaftlich
+politik / politike | politisch
+shtetëror / shtetërore | staatlich
+digjital / digjitale | digital
+# adverb | Kleine Wörter mit großer Wirkung
+vërtet | wirklich
+vetëm | nur, allein
+bashkë | zusammen
+veçmas | getrennt
+mjaft | ziemlich, genug
+tepër | zu, übermäßig
+pak | wenig, ein bisschen
+shumë | viel, sehr
+më shumë | mehr
+më pak | weniger
+së paku | mindestens
+maksimumi | höchstens
+saktësisht | genau
+afërsisht | ungefähr
+kryesisht | hauptsächlich
+pjesërisht | teilweise
+plotësisht | vollständig
+veçanërisht | insbesondere
+fatkeqësisht | leider
+fatmirësisht | glücklicherweise
+papritur | plötzlich
+ngadalë | langsam
+qartë | klar, deutlich
+mirë | gut
+keq | schlecht
+kështu | so
+ndryshe | anders, sonst
+gjithkund | überall
+askund | nirgendwo
+diku | irgendwo
+dikush | jemand
+askush | niemand
+diçka | etwas
+asgjë | nichts
+gjithçka | alles
+të gjithë | alle
+secili | jeder
+disa | einige
+asnjë | kein, keiner
+tjetër | anderer
+vetë | selbst
+më në fund | endlich
+së pari | zuerst
+së dyti | zweitens
+në fund | am Ende
+në fillim | am Anfang
+ndërkohë | inzwischen
+së shpejti | demnächst
+kohët e fundit | in letzter Zeit
+deri tani | bis jetzt
+prej | seit, von
+gjatë | während; lang
+brenda një jave | innerhalb einer Woche
+kundër | gegen
+falë | dank
+në lidhje me | in Bezug auf
+në rast se | falls
+me siguri | sicherlich
+sipas meje | meiner Meinung nach
+me fjalë të tjera | mit anderen Worten
+nga ana tjetër | andererseits
