@@ -1064,9 +1064,10 @@ function briefFit(i){
   if(i.cat==='boerse')return /tagesschau/.test(i.src)?2.5:/n-tv|Süddeutsche|Handelsblatt/.test(i.src)?1.5:/wallstreet|finanznachrichten/i.test(i.src)?-1.5:0;
   return 0;
 }
+const BR_H={mo:6,ab:18},uhr=e=>String(BR_H[e]).padStart(2,'0')+':00'; // Uhrzeiten der Briefings
 function edition(now=new Date()){
   const c=new Date(now),h=now.getHours();c.setMinutes(0,0,0);let e='ab';
-  if(h>=20)c.setHours(20);else if(h>=8){c.setHours(8);e='mo'}else{c.setDate(c.getDate()-1);c.setHours(20)}
+  if(h>=BR_H.ab)c.setHours(BR_H.ab);else if(h>=BR_H.mo){c.setHours(BR_H.mo);e='mo'}else{c.setDate(c.getDate()-1);c.setHours(BR_H.ab)}
   return {e,cut:c.getTime(),key:e+c.getFullYear()+'-'+(c.getMonth()+1)+'-'+c.getDate(),n:e==='mo'?'Morgenbriefing':'Abendbriefing'};
 }
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -1094,7 +1095,7 @@ function buildBrief(){
   if(BR&&BR.key===ed.key&&BR.done){if(!BR.wx.length&&RG.wx.length){BR.wx=briefWx(ed);sv('u2d.brief6',BR)}return}
   if(!newsReady)return;
   const p=briefPick(ed);if(!Object.values(p).some(l=>l.length))return;
-  // Fertig, sobald ein Abruf nach 08:00 bzw. 20:00 Uhr da ist. Danach bleibt das Briefing unverändert.
+  // Fertig, sobald ein Abruf nach der Uhrzeit des Briefings da ist. Danach bleibt das Briefing unverändert.
   BR={key:ed.key,e:ed.e,cut:ed.cut,done:lastNewsT>=ed.cut&&liveT>0,dt:lastNewsT,p,wx:briefWx(ed)};sv('u2d.brief6',BR);
   sv('u2d.brOld',[...ld('u2d.brOld',[]).filter(o=>o.k!==ed.key).slice(-2),{k:ed.key,l:Object.values(p).flat().map(i=>({title:i.title,link:i.link,desc:i.desc,cat:i.cat,t:i.t}))}]);
 }
@@ -1105,15 +1106,15 @@ function renderBrief(){
   const box=$('boxBrief'),ed=edition(),b=BR&&BR.key===ed.key?BR:null;box.dataset.e=ed.e;
   const r=n=>Math.round(n),mo=ed.e==='mo';
   const ic=mo?'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/>':'<path d="M20 14.2A8.2 8.2 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2z"/>';
-  let x=`<div class="bh"><i><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg></i><div><h2>${ed.n}</h2><span>${new Date(ed.cut).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}, ${mo?'08:00':'20:00'} Uhr</span></div></div>`;
+  let x=`<div class="bh"><i><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg></i><div><h2>${ed.n}</h2><span>${new Date(ed.cut).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}, ${uhr(ed.e)} Uhr</span></div></div>`;
   if(!b)x+=`<p class="bwx">${loadErr?'Das Briefing braucht Internet. Drücke oben auf „Aktualisieren“, sobald du verbunden bist.':'Dein Briefing wird zusammengestellt …'}</p>`;
   else{
-    if(b.wx.length)x+=`<p class="bwx">${mo?'Wetter heute':'Wetter morgen'}: ${b.wx.map(w=>`${w.n} ${r(w.lo)}° bis ${r(w.hi)}°, ${WC(w.c)}`).join('. ')}.</p>`;
+    if(b.wx.length)x+=`<p class="bwx">${mo||new Date().getDate()!==new Date(ed.cut).getDate()?'Wetter heute':'Wetter morgen'}: ${b.wx.map(w=>`${w.n} ${r(w.lo)}° bis ${r(w.hi)}°, ${WC(w.c)}`).join('. ')}.</p>`;
     x+='<!--tv-->';
     const A=BR_AREAS.filter(([c])=>b.p[c]?.length);
     if(!brOpen)x+=`<ul class="bshort">${A.map(([c,l])=>`<li><span>${esc(l)}</span><a href="${esc(b.p[c][0].link)}" target="_blank" rel="noopener">${esc(b.p[c][0].title)}</a></li>`).join('')}</ul>`;
     else x+=A.map(([c,l])=>`<div class="bs"><h3>${esc(l)}</h3>${b.p[c].map(i=>`<a href="${esc(i.link)}" target="_blank" rel="noopener"><span>${esc(i.title)}</span>${i.desc&&i.desc!==i.title?`<small>${esc(i.desc)}</small>`:''}<em>${esc(i.src)}, ${hm(i.t)} Uhr</em></a>`).join('')}<button class="all" data-go="${c}">Mehr aus ${esc(l)}</button></div>`).join('');
-    x+=`<div class="bf"><button class="pri" id="brTog" aria-expanded="${brOpen}">${brOpen?'Weniger anzeigen':'Ganzes Briefing lesen'}</button>${brOpen?`<p>${b.dt>=b.cut?'':`Die Meldungen sind von ${dayW(b.dt)}, ${hm(new Date(b.dt))} Uhr. `}Nächstes Briefing ${mo?'heute um 20:00':new Date().getHours()>=20?'morgen um 08:00':'heute um 08:00'} Uhr.</p>`:''}</div>`;
+    x+=`<div class="bf"><button class="pri" id="brTog" aria-expanded="${brOpen}">${brOpen?'Weniger anzeigen':'Ganzes Briefing lesen'}</button>${brOpen?`<p>${b.dt>=b.cut?'':`Die Meldungen sind von ${dayW(b.dt)}, ${hm(new Date(b.dt))} Uhr. `}Nächstes Briefing ${mo?'heute um '+uhr('ab'):(new Date().getHours()>=BR_H.ab?'morgen':'heute')+' um '+uhr('mo')} Uhr.</p>`:''}</div>`;
   }
   if(!box.children.length)box.innerHTML='<div></div><div class="btv"><div class="tvx" id="brTv"></div><div class="tvx" id="brTv2"></div></div><div></div>';
   const [x1,x2='']=x.split('<!--tv-->'),[p1,ptv,p2]=box.children;ptv.hidden=!b||!brOpen;
@@ -1126,7 +1127,7 @@ $('boxBrief').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='brTog'){brOpen=!brOpen;renderBrief();if(!brOpen)$('boxBrief').scrollIntoView({block:'nearest'});$('brTog')?.focus({preventScroll:true})}
   else if(b.dataset.s)openDetail(b.dataset.s);
   else if(b.dataset.go){const c=b.dataset.go;if(c==='boerse')mv='boerse';else{mv='news';nsub=c;if(c==='region')chip='alle';sv('u2d.nsub',nsub)}sv('u2d.mv2',mv);applyMv(true)}};
-/* Neue Ausgabe: beim ersten Öffnen nach 08:00/20:00 Uhr einmal frisch laden, mit Schlüssel auch den GitHub-Abruf */
+/* Neue Ausgabe: beim ersten Öffnen nach 06:00/18:00 Uhr einmal frisch laden, mit Schlüssel auch den GitHub-Abruf */
 async function briefFresh(){
   const ed=edition();brKey=ed.key;
   if(ld(TOK,'')&&lastNewsT<ed.cut&&ld('u2d.brReq','')!==ed.key){sv('u2d.brReq',ed.key);await refresh(true)}

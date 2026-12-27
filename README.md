@@ -26,7 +26,7 @@ Zeigt auf der Börsenseite, wie sich die wichtigsten Aktien am letzten Handelsta
 
 ## Briefings
 
-Auf der Startseite steht ab 08:00 Uhr das Morgenbriefing und ab 20:00 Uhr das Abendbriefing: Wetter, Kurse und die wichtigsten Meldungen der letzten Stunden je Bereich. Ausgewählt wird nach festen Regeln (Zahl der Quellen, Stichwörter, Alter), die Texte stammen aus den Kurzfassungen der Quellen. `.github/workflows/briefing.yml` stößt rund um beide Uhrzeiten einen frischen Abruf an.
+Auf der Startseite steht ab 06:00 Uhr das Morgenbriefing und ab 18:00 Uhr das Abendbriefing (Uhrzeiten: `BR_H` in `index.html`): Wetter, Kurse und die wichtigsten Meldungen der letzten Stunden je Bereich. Ausgewählt wird nach festen Regeln (Zahl der Quellen, Stichwörter, Alter), die Texte stammen aus den Kurzfassungen der Quellen. `.github/workflows/briefing.yml` stößt rund um beide Uhrzeiten einen frischen Abruf an.
 
 ## Jede Nachricht nur einmal
 
