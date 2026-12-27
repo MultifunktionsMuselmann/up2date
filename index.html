@@ -928,12 +928,13 @@ function renderMarkets(){
 function drawHero(){tv($('tvHero'),'symbol-overview',tvArea(TVHERO.map(s=>[(tvOf(s)||{}).n,tvOf(s).v+'|1D'])))}
 let nq='';
 const PROMO=/finanznachrichten|wallstreet/i;
+const SAMMEL=/\b(alle|die) (nachrichten|news|entwicklungen|meldungen|infos) (im|zum) |\bim (live|news)blog$/i; // Sammelseiten ohne eigene Nachricht, nicht auf der Startseite
 function view(){
   const now=Date.now();
   if(nq.length>1&&mv==='news'){const w=norm(nq).split(' ').filter(Boolean);
     return GX.filter(g=>[g.i,...g.auch].some(i=>{const x=norm(i.title+' '+i.src+' '+(i.desc||''));return w.every(q=>x.includes(q))})).sort((x,y)=>y.i.t-x.i.t).slice(0,60)}
   if(tab==='top'){
-    const c=GT.filter(g=>g.sc>=1&&now-g.i.t<504e5&&!PROMO.test(g.i.src)).sort((x,y)=>y.sc-x.sc||y.i.t-x.i.t);
+    const c=GT.filter(g=>g.sc>=1&&now-g.i.t<504e5&&!PROMO.test(g.i.src)&&!SAMMEL.test(g.i.title)).sort((x,y)=>y.sc-x.sc||y.i.t-x.i.t);
     const br=BR&&BR.key===edition().key?Object.values(BR.p).flat():[]; // steht schon im Briefing
     const l=GLEICH.auswahl(c.filter(g=>!br.some(b=>b.link===g.i.link||g.auch.some(i=>i.link===b.link))),24,br);
     const o=l.filter(g=>!isRead(g)).concat(l.filter(isRead)),k=o.slice(0,5).findIndex(g=>g.i.img&&safeUrl(g.i.img)&&!isRead(g)); // oben groß: die wichtigste Meldung mit Bild
