@@ -301,16 +301,27 @@ body[data-mv=voc][data-lv]:not([data-lv=home]) .scr{display:none}
 .dtop .ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #dName{font:700 22px/1.2 -apple-system,"SF Pro Display",Inter,sans-serif}
 #dSub{font-size:13px;color:var(--mute)}
-.dpx{margin-top:16px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
-#dPx{font:700 46px/1.05 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-#dCh{font-weight:700;font-size:15px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.1)}
+/* feste Zeilen: Beim Schieben ändern sich die Zahlen, aber nichts springt */
+.dpx{margin-top:14px;height:50px;overflow:hidden;white-space:nowrap}.dpz{display:flex;align-items:center;gap:10px;height:28px;margin-top:2px}
+#dPx{font:700 42px/50px -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+#dPx.wort{font-size:24px;letter-spacing:-.01em}
+#dCh{font-weight:700;font-size:15px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.1);white-space:nowrap;font-variant-numeric:tabular-nums}
 #dCh.up{background:var(--mint);color:#002b0f}#dCh.dn{background:var(--rose);color:#fff}
-#dWhen{font-size:13px;color:var(--mute);margin-top:6px;min-height:18px}
+#dWhen{flex:1;min-width:0;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dv.zieht #dWhen{visibility:hidden}
 .seg{display:flex;gap:4px;padding:4px;margin-top:14px;border-radius:999px;background:rgba(118,118,128,.24)}
 .seg button{flex:1;min-height:36px;border:0;background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;font-weight:600;font-size:14px;color:var(--mute)}
 .seg button.on{background:var(--g-blue);color:#fff;box-shadow:0 4px 14px rgba(10,132,255,.4)}
-.dfig{position:relative;height:260px;margin-top:12px;touch-action:pan-y}
-.dfig svg{position:absolute;inset:0;width:100%;height:100%}
+/* Diagramm mit Finger-Punkt: links vom Punkt farbig, rechts davon dunkel */
+.dfig{--p:22px;position:relative;height:clamp(230px,calc(100vh - 490px),340px);height:clamp(230px,calc(100dvh - 490px),340px);margin:6px calc(-1*var(--p)) 0;touch-action:pan-y;cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;outline-offset:-3px}
+.dfig svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;color:#30d158;font:500 13px -apple-system,"SF Pro Text",Inter,sans-serif;font-variant-numeric:tabular-nums}
+.dfig svg.dn{color:#ff453a}.dfig text{fill:rgba(235,235,245,.5)}.dfig .leer{font-size:15px}
+.dfig .nl{stroke:rgba(235,235,245,.24);stroke-width:3;stroke-linecap:round;stroke-dasharray:0 7}
+.dfig polyline{fill:none;stroke-linejoin:round;stroke-linecap:round}
+#dRe{stroke:rgba(235,235,245,.13);stroke-width:3}#dLi{stroke:currentColor;stroke-width:3.2}
+#dPu circle{fill:currentColor}#dPu .h1{opacity:.14}#dPu .h2{opacity:.26}
+#dZt{font-size:15px;font-weight:600;fill:rgba(235,235,245,.72)}
+.dfig:not(.zieh) #dZt,.dfig:not(.zieh) #dRe{display:none}.dfig:not(.zieh):not(.frisch) #dPu .h1,.dfig:not(.zieh):not(.frisch) #dPu .h2{display:none}
+@media(prefers-reduced-motion:no-preference){.dfig.frisch:not(.zieh) #dPu .h1{animation:puls 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}}@keyframes puls{0%{transform:scale(.4);opacity:.3}80%,100%{transform:scale(1.1);opacity:0}}
 .dstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
 .dstats div{padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
 .dstats small{display:block;font-size:12px;color:var(--mute)}.dstats b{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -325,7 +336,7 @@ body[data-mv=voc][data-lv]:not([data-lv=home]) .scr{display:none}
  .dv{padding:0;align-items:stretch}
  .dsheet{max-height:none;height:100%;width:100%;border-radius:0;border:0;padding:calc(env(safe-area-inset-top) + 10px) max(16px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
  #dPx{font-size:40px}
- .dfig{height:230px}
+ .dfig{--p:16px}
  .dstats{grid-template-columns:repeat(2,minmax(0,1fr))}
  .dlinks a{justify-content:center;padding:12px 4px}.dlinks a::after{content:none}
 }
@@ -414,13 +425,10 @@ body.lock{position:fixed;left:0;right:0;overflow:hidden}
 .tvt.big>button{font-size:20px;padding:16px 18px 2px}.tvt.big .tvx{height:210px}.tvt.big{color:#fff}
 .btv{margin:12px 0 4px;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.62)}.brief[data-e=ab] .btv{background:rgba(10,8,40,.42)}
 #brTv,#brTv2{height:72px;min-height:72px}#brTv2{border-top:1px solid var(--bl)}.brief .tvx::before{color:var(--bm)}
-#dTv,#dRow{display:none}.dv.live #dTv,.dv.live #dRow{display:block}
-#dTv{height:clamp(300px,calc(100vh - 480px),560px);height:clamp(300px,calc(100dvh - 480px),560px);margin-top:12px;border-radius:22px;overflow:hidden;background:#0b0e16;box-shadow:inset 0 0 0 .5px rgba(200,214,255,.16)}
+#dRow{display:none}.dv.live:not(.past) #dRow{display:block}
 #dRow{--h:104px;margin-top:14px;border-radius:22px;padding-top:2px}#dRow .dh{position:absolute;left:16px;right:52px;bottom:0;height:42px;margin:0;display:flex;align-items:center}
-#dTv iframe{width:calc(100% + 2px)!important;height:calc(100% + 2px)!important;margin:-1px;max-width:none}
-.dh{font-size:14px;line-height:1.3;color:var(--mute);margin:10px 4px 0}.dv.live #dHint{display:none}.dv.past #dRow,.dv.past #dTvW{display:none}
-.dv.live .dpx,.dv.live #dWhen,.dv.live #dFig,.dv.live #dStats{display:none}
-#dFig{cursor:crosshair;-webkit-user-select:none;user-select:none}#dRange button{min-width:0;min-height:42px;padding:0 4px;font-size:15px}
+.dh{font-size:14px;line-height:1.35;color:var(--mute);margin:10px 4px 0}.dv.live:not(.past) #dStats{display:none}
+#dRange{margin-top:8px}#dRange button{min-width:0;min-height:42px;padding:0 4px;font-size:15px}
 @media(max-width:700px){.kgrid .tvt:last-child:nth-child(odd){grid-column:1/-1}.tvt:not(.big) .tvx{height:112px}.kgrid .tvt:last-child .tvx{height:128px}}
 
 /* ===== iOS 27 (Dez. 2026) =====
@@ -642,8 +650,6 @@ body.past #markt,body:not(.past) #alt,body.past .cols{display:none!important}
 .zl small.up{color:#2fc4a5}.zl small.dn{color:#ff6b75}
 #alt .vor,#alt .falt{border-radius:28px}#alt .mk{padding:4px 0}#alt .mk>.alle{position:static;margin:0 6px}
 @media(prefers-reduced-motion:no-preference){.neu{animation:tagIn .22s ease-out}}@keyframes tagIn{from{opacity:.25;transform:translateX(calc(var(--r,1)*18px))}to{opacity:1;transform:none}}
-#dTvW{position:relative}#dWi{display:none;position:absolute;inset:0;touch-action:pan-y;clip-path:polygon(0 0,100% 0,100% 100%,64px 100%,64px calc(100% - 84px),0 calc(100% - 84px))}
-@media(pointer:coarse){.dv.live.tag1 #dWi{display:block}}
 
 /* Börse */
 /* Liste mit Abschnitten: Symbol, Kürzel, Name, Kurs und Veränderung. Jede Zeile hat 60 px (Vorgabe von TradingView). */
@@ -725,12 +731,11 @@ body[data-mv=boerse] .markt{display:grid;grid-template-columns:minmax(0,1fr);gap
 <div class="dv" id="dv" hidden><div class="dsheet" role="dialog" aria-modal="true" aria-labelledby="dName">
   <div class="dtop"><button id="dBack" class="ib" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dti"><div id="dName"></div><div id="dSub"></div></div></div>
   <div class="tagb glass" id="tagD"><button data-tg="-1" aria-label="Tag davor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><label class="tagm"><b></b><small></small><input type="date" aria-label="Tag wählen"></label><button data-tg="1" aria-label="Tag danach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button class="th" data-tg="0">Heute</button></div>
-  <div class="dpx"><b id="dPx"></b><span id="dCh"></span></div><div id="dWhen"></div>
   <div class="glass mk" id="dRow"><div class="tvx" id="dKurs"></div><p class="dh"></p></div>
+  <div class="dpx"><b id="dPx"></b></div><div class="dpz"><span id="dCh"></span><span id="dWhen"></span></div>
+  <div class="dfig" id="dFig" role="slider" tabindex="0" aria-label="Kursverlauf, mit den Pfeiltasten durch die Zeit gehen" aria-valuemin="0"><svg id="dChart" aria-hidden="true"></svg></div>
   <div class="seg" id="dRange" role="group" aria-label="Zeitraum"></div>
-  <div class="dfig" id="dFig"><svg id="dChart" aria-label="Kursverlauf"></svg></div>
-  <div id="dTvW"><div class="tvx" id="dTv"></div><div id="dWi"></div></div>
-  <p class="dh" id="dHint">Halten: Preis. Nach links wischen: Tag davor.</p>
+  <p class="dh" id="dHint"></p>
   <div class="dstats" id="dStats"></div>
   <h3 class="dlh">Mehr ansehen</h3><div class="dlinks" id="dLinks"></div>
 </div></div>
@@ -771,6 +776,7 @@ body[data-mv=boerse] .markt{display:grid;grid-template-columns:minmax(0,1fr);gap
 </div>
 
 <script src="gleich.js?v=3"></script>
+<script src="kurven.js?v=1"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1020,7 +1026,7 @@ function renderTag(){
   for(const x of ['tagB','tagD']){const e=$(x),i=e.querySelector('input'),dt=x==='tagD',k=TAG&&(dt&&dSym?kursAm(dSym,TAG):kursAm('^GDAXI',TAG)?.d===TAG?{d:TAG}:kursAm('^GSPC',TAG));
     e.classList.toggle('alt',!!TAG);const br=e.offsetWidth;if(br){e.classList.toggle('eng',br<338);if(!dt)document.body.classList.toggle('eng',br<338)}
     e.querySelector('b').textContent=TAG?tagL(TAG,{weekday:'short',day:'numeric',month:br&&br<440?'short':'long',year:'numeric'}):'Heute, live';
-    e.querySelector('small').textContent=!TAG?'Tippen oder nach links wischen':k?.d===TAG?'Schlusskurse':'Börse geschlossen';
+    e.querySelector('small').textContent=!TAG?(dt?'Anderen Tag wählen':'Tippen oder nach links wischen'):k?.d===TAG?'Schlusskurse':'Börse geschlossen';
     e.querySelector('[data-tg="1"]').disabled=!TAG;e.querySelector('.th').hidden=!TAG;
     if(document.activeElement!==i)i.value=TAG||ymd(new Date());i.max=ymd(new Date());if(ARCH)i.min=ARCH.d[0]}
 }
@@ -1040,12 +1046,11 @@ function renderAlt(){
     `<div class="ml ml_f"><p class="tvn">Das sind die Schlusskurse der Börsen an diesem Tag. Rohstoffe sind Terminkurse. Deshalb gibt es kleine Unterschiede zum Live-Kurs.</p>${re.length?`<details class="glass falt" style="margin-top:16px"${restAuf?' open':''}><summary>Weitere Börsen</summary><div style="margin:0 -18px">${re.map(m=>zeile(m.s)).join('')}</div></details>`:''}</div>`;
 }
 // Nach links wischen: ein Tag zurück. Nach rechts: wieder Richtung heute.
-let gehalten=false;
 function wisch(el){let a=null;
-  el.addEventListener('touchstart',e=>{gehalten=false;a=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()}:null},{passive:true});
-  el.addEventListener('touchend',e=>{const z=a,c=e.changedTouches[0];a=null;if(!z||gehalten)return;const dx=c.clientX-z.x,dy=c.clientY-z.y;
+  el.addEventListener('touchstart',e=>{a=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()}:null},{passive:true});
+  el.addEventListener('touchend',e=>{const z=a,c=e.changedTouches[0];a=null;if(!z)return;const dx=c.clientX-z.x,dy=c.clientY-z.y;
     if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*2&&Date.now()-z.t<900)setTag(dx<0?-1:1)},{passive:true})}
-for(const x of ['markt','alt','tagB'])wisch($(x));wisch(document.querySelector('.dsheet'));
+for(const x of ['markt','alt','tagB','tagD'])wisch($(x)); // im Kurs nur auf der Leiste: Auf dem Diagramm bewegt der Finger den Punkt
 for(const x of ['tagB','tagD']){
   $(x).addEventListener('click',e=>{const b=e.target.closest('[data-tg]');if(b){const n=+b.dataset.tg;setTag(n||null)}else if(e.target.matches('input')){archiv().then(renderTag).catch(()=>{});try{e.target.showPicker?.()}catch(_){}}});
   $(x).addEventListener('change',e=>{const v=e.target.value;if(!v)setTag(null);else if(v!==TAG)setTag(v,v<(TAG||'9')?-1:1)})}
@@ -1287,90 +1292,119 @@ function tick(){const d=new Date();$('clk').textContent=d.toLocaleTimeString('de
 tick();setInterval(tick,15e3);
 
 /* ---------- Detailansicht ---------- */
-let HIST=null,histT=0,dSym=null,dRng='d',dZeit='1D',dAlt='t';
+let HIST=null,histT=0,dSym=null,dZ='1D',dAlt='t';
 async function loadHist(){if(HIST&&Date.now()-histT<3e5)return;try{const j=await getJSON('data/history.json');HIST=j.h||{};histT=Date.now()}catch(e){HIST=HIST||{}}}
-const RNG=[['d','1 Tag'],['m','1 Monat'],['y','1 Jahr'],['f','5 Jahre']];
-// Live-Diagramm von TradingView: lässt sich mit dem Finger in die Vergangenheit schieben, ältere Kurse lädt es nach
 const LZ=[['1D','1T','1 Tag'],['5D','1W','1 Woche'],['1M','1M','1 Monat'],['12M','1J','1 Jahr'],['60M','5J','5 Jahre'],['ALL','Alle','Gesamter Zeitraum']];
-const tvLauf=(s,range)=>({symbol:s,range,timezone:'Europe/Berlin',theme:'dark',style:'3',autosize:true,backgroundColor:'#0b0e16',gridColor:'rgba(200,214,255,0.06)',hide_top_toolbar:true,hide_side_toolbar:true,hide_volume:true,allow_symbol_change:false,save_image:false,calendar:false});
-function dSeries(){const h=(HIST||{})[dSym]||{};return dRng==='d'?(Q[dSym]||{}).pts||[]:h[dRng]||[]}
-function openDetail(sym){dSym=sym;dRng='d';dZeit='1D';dAlt='t';$('dv').hidden=false;lockBg(true);document.querySelector('.dsheet').scrollTop=0;renderTag();renderDetail();loadHist().then(renderDetail)}
-function closeDetail(){$('dv').hidden=true;for(const x of ['dTv','dKurs']){$(x)._k='';$(x).innerHTML=''}lockBg(false);if(mv!=='boerse')setTag(null);else renderTag()}
+/* Verlauf direkt vom Datendienst (kurven.js). Nur der offene Wert wird geladen, höchstens einmal pro Minute. */
+const LV=new Map();
+function lauf(s,z){
+  const k=s+'|'+z,e=LV.get(k)||{},alt=Date.now()-(e.t||0),max=z==='1D'?55e3:z==='5D'?3e5:18e5;LV.set(k,e);
+  if(e.lp||e.r&&alt<max||e.f&&Date.now()-e.f<12e4)return e;
+  e.lp=KURVEN.laden(s,z).then(r=>{e.r=r;e.t=Date.now();e.f=0},()=>{e.f=Date.now()}).then(()=>{e.lp=null;if(dSym===s&&dZ===z&&!TAG)renderDetail()});return e}
+// Ersatz aus den eigenen Daten, wenn der Datendienst nicht antwortet oder den Wert nicht kennt
+function ersatz(s,z){
+  const q=Q[s]||{},h=(HIST||{})[s]||{};
+  if(z==='1D'){const p=q.pts||[];return p.length>1?{p,base:q.pc,tag:ymd(new Date(p[p.length-1][0])),art:'uhr'}:null}
+  if(z==='5D'){const a=alteDatei(s);if(!a)return null;const p=KURVEN.duenn(Object.keys(a.v).sort().slice(-5).flatMap(x=>verlauf(a,x)),220);return p.length>1?{p,base:p[0][1],art:'tag'}:null}
+  const p=(z==='1M'?h.m:z==='12M'?h.y:h.f)||[];return p.length>1?{p,base:p[0][1],art:z==='1M'||z==='12M'?'datum':'monat'}:null}
+function alteDatei(s){const a=AR.get(s);if(a===undefined){AR.set(s,null);getJSON(archDatei(s)).then(j=>AR.set(s,j)).catch(()=>AR.set(s,{d:{},v:{}})).then(()=>{if(dSym===s)renderDetail()})}return a}
+function openDetail(sym){dSym=sym;dZ='1D';dAlt='t';$('dv').hidden=false;lockBg(true);document.querySelector('.dsheet').scrollTop=0;renderTag();renderDetail();loadHist().then(renderDetail)}
+function closeDetail(){$('dv').hidden=true;$('dKurs')._k='';$('dKurs').innerHTML='';dLos();lockBg(false);if(mv!=='boerse')setTag(null);else renderTag()}
 function knoepfe(l,an){const h=l.map(([k,t,a])=>`<button data-r="${k}" class="${k===an?'on':''}" aria-label="${a}" aria-pressed="${k===an}">${t}</button>`).join('');if($('dRange')._h!==h){$('dRange').innerHTML=h;$('dRange')._h=h}}
 /* Ein Kurs, wie er am gewählten Tag war */
 const AZ=[['t','1T','Dieser Tag'],['w','1W','Die Woche bis zu diesem Tag'],['m','1M','Der Monat bis zu diesem Tag'],['y','1J','Das Jahr bis zu diesem Tag']];
 function verlauf(a,tag){const v=a?.v[tag];return v?v[2].split(',').map((p,i)=>[(v[0]+i*v[1])*1e3,p===''?null:+p]).filter(p=>p[1]!=null):[]}
 function renderRueck(){
-  const k=kursAm(dSym,TAG),d=stellen(dSym),a=AR.get(dSym),o=k&&a?.d[k.d];
-  $('dv').classList.remove('live');$('dv').classList.add('past');$('dName').textContent=altName(dSym);$('dSub').textContent='Rückblick';$('dHint').hidden=false;knoepfe(AZ,dAlt);
-  $('dPx').textContent=fmt(k?.c,d);$('dCh').textContent=k?.p!=null?mitVz(k.p,2)+' % ('+mitVz(k.c-k.pc,d)+')':'–';$('dCh').className=k?.p>0?'up':k?.p<0?'dn':'';
-  $('dWhen').textContent=!k?'Für diesen Tag gibt es keinen Kurs.':k.d===TAG?'Schlusskurs am '+tagL(TAG):'Geschlossen. Letzter Schlusskurs am '+tagL(k.d);
+  const k=kursAm(dSym,TAG),d=stellen(dSym),a=alteDatei(dSym),o=k&&a?.d[k.d];
+  $('dv').classList.remove('live');$('dv').classList.add('past');$('dName').textContent=altName(dSym);$('dSub').textContent='Rückblick';knoepfe(AZ,dAlt);
   let pts=[],base=null;
   if(k){if(dAlt==='t'){pts=verlauf(a,k.d);base=k.pc}
-    else if(dAlt==='w')pts=ARCH.d.filter((x,i)=>i<=k.i&&ARCH.c[dSym][i]!=null).slice(-5).flatMap(x=>verlauf(a,x));
+    else if(dAlt==='w')pts=KURVEN.duenn(ARCH.d.filter((x,i)=>i<=k.i&&ARCH.c[dSym][i]!=null).slice(-5).flatMap(x=>verlauf(a,x)),220);
     else{const ab=new Date(k.d+'T12:00');ab.setDate(ab.getDate()-(dAlt==='m'?31:366));const von=ymd(ab);pts=ARCH.d.map((x,i)=>[+new Date(x+'T12:00'),ARCH.c[dSym][i],x]).filter((x,i)=>i<=k.i&&x[1]!=null&&x[2]>=von)}}
-  drawDetail(pts,base,d,{f:dAlt==='t'?'uhr':dAlt==='w'?'tag':'datum',gleich:dAlt==='w',leer:!a?'Lädt …':'Nur der Schlusskurs ist bekannt. 1M zeigt die Wochen davor.'});
+  dRuhe={px:fmt(k?.c,d),v:k?.c,base:dAlt==='t'||pts.length<2?k?.pc:pts[0][1],d,wann:!k?'Kein Kurs an diesem Tag':k.d===TAG?'Schlusskurs':'Kurs vom '+kurzL(k.d)};
+  drawDetail(pts,base,d,{art:dAlt==='t'?'uhr':dAlt==='w'?'tag':'datum',leer:!a?'Lädt …':'Nur der Schlusskurs ist bekannt. 1M zeigt die Wochen davor.'});
   const c=ARCH?.c[dSym]||[];let z=c.length-1;while(z>=0&&c[z]==null)z--;const jetzt=z>=0&&k&&z>k.i?(c[z]/k.c-1)*100:null;
   $('dStats').innerHTML=[['Eröffnung',fmt(o?.[0],d)],['Tageshoch',fmt(o?.[1],d)],['Tagestief',fmt(o?.[2],d)],['Schluss',fmt(k?.c,d)],['Tag davor',fmt(k?.pc,d)],[jetzt!=null?'Seitdem bis '+kurzL(ARCH.d[z]):'Seitdem',jetzt!=null?mitVz(jetzt,1)+' %':'–']].map(([x,y])=>`<div><small>${x}</small><b>${esc(y)}</b></div>`).join('');
   links(altName(dSym));
-  if(a===undefined){AR.set(dSym,null);const s=dSym;getJSON(archDatei(s)).then(j=>AR.set(s,j)).catch(()=>AR.set(s,{d:{},v:{}})).then(()=>{if(TAG&&dSym===s)renderDetail()})}
 }
 function links(name){const t=encodeURIComponent(name),y=encodeURIComponent(dSym);
   $('dLinks').innerHTML=[['finanzen.net','https://www.finanzen.net/suchergebnis.asp?_search='+t],['onvista','https://www.onvista.de/suche/?searchValue='+t],['Yahoo Finance','https://finance.yahoo.com/quote/'+y]].map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${l}</a>`).join('')}
+const FINGER=()=>matchMedia('(pointer:coarse)').matches?'Finger auf die Linie legen und schieben.':'Fahr mit der Maus über die Linie.';
 function renderDetail(){
-  if(!dSym||$('dv').hidden)return;
+  if(!dSym||$('dv').hidden)return;if(dZug){dZug.neu=1;return} // während der Finger auf der Linie liegt, nichts umbauen
+  $('dHint').textContent=FINGER();
   if(TAG&&ARCH)return renderRueck();
-  $('dv').classList.remove('past');$('dv').classList.toggle('tag1',dZeit==='1D');
-  const q=Q[dSym]||{},m=MKT.find(x=>x.s===dSym)||{},d=m.d||2,name=m.n||nameOf(dSym)||dSym;
-  $('dName').textContent=name;
-  $('dSub').textContent=[m.g,q.ex,q.cur,dSym].filter(Boolean).join(' · ');
-  const pts=dSeries(),base=dRng==='d'?q.pc:(pts[0]||[])[1],last=q.px!=null?q.px:(pts[pts.length-1]||[])[1];
-  const ch=base?(last/base-1)*100:null;
-  $('dPx').textContent=fmt(last,d);
-  $('dCh').textContent=ch!=null?pctS(ch)+' ('+(last-base>0?'+':'')+fmt(last-base,d)+')':'–';
-  $('dCh').className=ch>0?'up':ch<0?'dn':'';
-  $('dWhen').textContent=(dRng==='d'?'Heute':RNG.find(r=>r[0]===dRng)[1])+(q.t?', Stand '+hm(q.t)+' Uhr':'');
-  const lv=tvOf(dSym);$('dv').classList.toggle('live',!!lv);$('dHint').hidden=false;
-  knoepfe(lv?LZ:RNG.map(([k,l])=>[k,l,l]),lv?dZeit:dRng);
-  if(lv){$('dSub').textContent=[m.g,lv.v.startsWith('NASDAQ')||lv.v.startsWith('NYSE')||lv.v.startsWith('BMF')?'15 Min. verzögert':'Echtzeit'].filter(Boolean).join(', ');
-    tv($('dKurs'),'market-overview',{height:104,dateRange:'1D',showChart:false,showSymbolLogo:true,showFloatingTooltip:false,tabs:[{title:name,symbols:[{s:lv.v,d:name.slice(0,30)}]}]});
-    tv($('dTv'),'advanced-chart',tvLauf(lv.v,dZeit));const tp=matchMedia('(pointer:coarse)').matches;$('dRow').querySelector('.dh').textContent=dZeit==='1D'?(tp?'Nach links wischen: Kurse vom Tag davor.':'Mit den Pfeilen oben gehst du zum Tag davor.'):tp?'Diagramm ziehen: ältere Kurse. Finger drauf halten: Preis.':'Diagramm ziehen: ältere Kurse. Draufzeigen: Preis.'}
-  drawDetail(pts,base,d,{f:dRng==='d'?'uhr':dRng==='f'?'monat':'datum',leer:HIST||dRng==='d'?'Für diesen Zeitraum gibt es noch keine Daten.':'Lädt …'});
-  const st=[['Vortag',fmt(q.pc,d)],['Tageshoch',fmt(q.dh,d)],['Tagestief',fmt(q.dl,d)],['52 W. Hoch',fmt(q.yh,d)],['52 W. Tief',fmt(q.yl,d)],['Währung',q.cur||'–']];
-  $('dStats').innerHTML=st.map(([a,b])=>`<div><small>${a}</small><b>${esc(b)}</b></div>`).join('');
+  const q=Q[dSym]||{},m=MKT.find(x=>x.s===dSym)||{},d=m.d||2,name=m.n||nameOf(dSym)||dSym,lv=tvOf(dSym);
+  $('dv').classList.remove('past');$('dv').classList.toggle('live',!!lv);$('dName').textContent=name;knoepfe(LZ,dZ);
+  if(lv){const spaet=/^(NASDAQ|NYSE|BMF)/.test(lv.v);$('dSub').textContent=m.g||'Aktie';$('dRow').querySelector('.dh').textContent=spaet?'Kurs, 15 Min. verzögert':'Live-Kurs';
+    tv($('dKurs'),'market-overview',{height:104,dateRange:'1D',showChart:false,showSymbolLogo:true,showFloatingTooltip:false,tabs:[{title:name,symbols:[{s:lv.v,d:name.slice(0,30)}]}]})}
+  else $('dSub').textContent=[m.g,q.ex,q.cur].filter(Boolean).join(', ');
+  const e=lauf(dSym,dZ),r=e.r||(e.f?ersatz(dSym,dZ):null),p=r?.p||[],n=p.length-1,zl=LZ.find(x=>x[0]===dZ);
+  let wort=zl[2],wann='';
+  if(n>0&&r.art!=='monat'&&dZ!=='60M'){const t=p[n][0],w=dayW(t);
+    if(dZ==='1D')wort=w==='heute'?'Heute':w==='gestern'?'Gestern':tagL(ymd(new Date(t)),{weekday:'long',day:'numeric',month:'numeric'});
+    wann='Stand '+[(dZ!=='1D'||!lv)&&w!=='heute'?kurzL(ymd(new Date(t))):'',r.art==='datum'?'':hm(t)+' Uhr'].filter(Boolean).join(', ').replace(/^$/,'heute')+(e.r?'':', nicht live')}
+  if(lv&&dSym==='^GSPTSE')$('dHint').textContent+=' Der Verlauf zeigt den großen TSX-Index.';
+  dRuhe={px:lv?wort:fmt((e.r&&p[n]?.[1])??q.px??p[n]?.[1],d),wort:!!lv,v:p[n]?.[1],base:r?.base,d,wann};
+  drawDetail(p,r?.base,d,{art:r?.art,leer:!r&&(e.lp||!e.f)?'Verlauf wird geladen …':'Dieser Verlauf ist gerade nicht erreichbar.'});
+  if(!lv)$('dStats').innerHTML=[['Vortag',fmt(q.pc,d)],['Tageshoch',fmt(q.dh,d)],['Tagestief',fmt(q.dl,d)],['52 W. Hoch',fmt(q.yh,d)],['52 W. Tief',fmt(q.yl,d)],['Währung',q.cur||'–']].map(([a,b])=>`<div><small>${a}</small><b>${esc(b)}</b></div>`).join('');
   links(name);
 }
+/* ---------- Diagramm mit Punkt unter dem Finger ----------
+   In Ruhe ist die ganze Linie farbig. Liegt der Finger darauf, fährt der Punkt mit: links davon bleibt die Linie farbig,
+   rechts wird sie dunkel, über dem Punkt steht die Zeit, oben der Kurs von damals. */
+let dRuhe=null,dZug=null,dD=null,dUhr=0,dBild=0;
+const ohneP=x=>x.replace(/\./g,'');
+const wannL=(t,a)=>{const x=new Date(t);return a==='monat'?ohneP(x.toLocaleDateString('de-DE',{month:'long',year:'numeric'})):a==='datum'?x.toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'}):ohneP(x.toLocaleDateString('de-DE',{month:'short'})).replace(/^/,x.getDate()+'. ')+' · '+hm(t)};
+function kopf(px,v,base,d,wort){
+  const p=base&&v!=null?(v/base-1)*100:null;$('dPx').textContent=px;$('dPx').classList.toggle('wort',!!wort);
+  $('dCh').textContent=p==null?'–':mitVz(p,Math.abs(p)<1e3?2:0)+' % ('+mitVz(v-base,d)+')';$('dCh').className=p>0?'up':p<0?'dn':''}
+function ruhe(){const r=dRuhe||{};$('dFig').classList.remove('zieh');$('dv').classList.remove('zieht');kopf(r.px??'–',r.v,r.base,r.d||2,r.wort);$('dWhen').textContent=r.wann||'';if(dD)punkt(dD.xy.length-1)}
+function xMarken(pts,xs,R,art){ // Beschriftung unten: [Stelle, Text]
+  const n=pts.length-1,t0=pts[0][0],t1=pts[n][0],M=[],lang=t1-t0,max=Math.max(2,Math.floor(R/(art==='uhr'||lang>8e10?56:lang>8e9?60:70)));
+  if(art==='uhr'){const x=new Date(t0);x.setHours(0,0,0,0);const st=[5,10,15,30,60,120,180,240,300,360].find(k=>Math.floor((t1-x)/6e4/k)-Math.ceil((t0-x)/6e4/k)<max)||360;
+    for(let t=+x;t<=t1;t+=st*6e4)if(t>=t0)M.push([xs[0]+(t-t0)/((t1-t0)||1)*(xs[n]-xs[0]),hm(t)])}
+  else{ // Marken an Tages-, Monats- oder Jahresanfängen
+    const s=lang>8e10?x=>x.getFullYear():lang>8e9?x=>x.getMonth():x=>x.toDateString(),K=pts.map(p=>s(new Date(p[0]))),A=K.map((k,i)=>i).filter(i=>i&&K[i]!==K[i-1]);
+    if(lang<8e9&&A.length<7)for(const i of [0,...A])M.push([xs[i]+14,new Date(pts[i][0]).toLocaleDateString('de-DE',{weekday:'short'})]);
+    else{const st=Math.ceil(A.length/max);for(let k=(A.length-1)%st>>1;k<A.length;k+=st){const x=new Date(pts[A[k]][0]),mon=ohneP(x.toLocaleDateString('de-DE',{month:'short'}));
+      M.push([xs[A[k]],lang>8e10||lang>8e9&&!x.getMonth()?String(x.getFullYear()):lang>8e9?mon:x.getDate()+'. '+mon])}}}
+  let v='',e=-99;return M.filter(([x,t])=>{const b=t.length*3.7;if(x-b<4||x+b>R+34||t===v||x-b<e+8)return false;v=t;e=x+b;return true})}
 function drawDetail(pts,base,d,o){
-  const s=$('dChart'),W=s.clientWidth,H=s.clientHeight;
-  if(!pts||pts.length<2||!W){s.innerHTML=`<text x="${W/2||150}" y="${H/2||100}" text-anchor="middle" fill="rgba(235,235,245,.5)" font-size="14">${o.leer}</text>`;s._p=null;return}
-  const ys=pts.map(p=>p[1]).concat(base!=null?[base]:[]),mn=Math.min(...ys),mx=Math.max(...ys),r=mx-mn||1;
-  const L=6,R=W-62,T=12,B=H-26,t0=pts[0][0],t1=pts[pts.length-1][0]||t0+1;
-  const xs=pts.map((p,i)=>L+(o.gleich?i/(pts.length-1):(p[0]-t0)/((t1-t0)||1))*(R-L)),Y=v=>B-(v-mn)/r*(B-T);
-  const line=pts.map((p,i)=>xs[i].toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ');
-  const up=pts[pts.length-1][1]>=(base!=null?base:pts[0][1]),col=up?'#30d158':'#ff453a';
-  const lf=t=>o.f==='uhr'?hm(t):new Date(t).toLocaleDateString('de-DE',o.f==='monat'?{month:'short',year:'numeric'}:{day:'numeric',month:'short'});
-  const g='rgba(235,235,245,.45)';
-  s.innerHTML=`<defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".35"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
-  ${[0,.5,1].map(f=>{const v=mn+r*f;return `<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,.07)"/><text x="${W-2}" y="${Y(v)+4}" text-anchor="end" fill="${g}" font-size="11">${esc(fmt(v,d))}</text>`}).join('')}
-  ${base!=null&&o.f==='uhr'?`<line x1="${L}" x2="${R}" y1="${Y(base)}" y2="${Y(base)}" stroke="rgba(235,235,245,.35)" stroke-dasharray="3 5"/>`:''}
-  <polygon points="${xs[0]},${B} ${line} ${xs[xs.length-1]},${B}" fill="url(#dg)"/>
-  <polyline points="${line}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-  <text x="${L}" y="${H-6}" fill="${g}" font-size="11">${esc(lf(t0))}</text><text x="${R}" y="${H-6}" text-anchor="end" fill="${g}" font-size="11">${esc(lf(t1))}</text>
-  <g id="dCur" visibility="hidden"><line id="dCl" y1="${T}" y2="${B}" stroke="rgba(255,255,255,.5)"/><circle id="dCc" r="5" fill="${col}" stroke="#fff" stroke-width="2"/></g>`;
-  s._p={pts,xs,Y,L,R,d,f:o.f};
-}
-function scrub(e){const s=$('dChart'),P=s._p;if(!P)return;const b=s.getBoundingClientRect(),x=Math.max(P.L,Math.min(P.R,e.clientX-b.left));
-  let n=0;P.xs.forEach((v,i)=>{if(Math.abs(v-x)<Math.abs(P.xs[n]-x))n=i});const best=P.pts[n];
-  const cx=P.xs[n],cy=P.Y(best[1]);$('dCur').setAttribute('visibility','visible');$('dCl').setAttribute('x1',cx);$('dCl').setAttribute('x2',cx);$('dCc').setAttribute('cx',cx);$('dCc').setAttribute('cy',cy);
-  const dt=new Date(best[0]);$('dPx').textContent=fmt(best[1],P.d);$('dWhen').textContent=(P.f==='uhr'?'':dt.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'long',year:'numeric'}))+(P.f==='tag'?', ':'')+(P.f==='uhr'||P.f==='tag'?hm(best[0])+' Uhr':'')}
-// Finger halten (oder mit der Maus draufzeigen) zeigt den Preis, wischen wechselt den Tag
-let dZug=null;
-$('dFig').addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;const z=dZug={x:e.clientX,art:''};z.uhr=setTimeout(()=>{if(dZug===z&&!z.art){z.art='preis';gehalten=true;$('dFig').setPointerCapture?.(e.pointerId);scrub(e)}},220)});
-$('dFig').addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){scrub(e);return}const z=dZug;if(!z)return;if(z.art==='preis')scrub(e);else if(Math.abs(e.clientX-z.x)>8){z.art='weg';clearTimeout(z.uhr)}});
-const dLos=e=>{const z=dZug;if(!z)return;clearTimeout(z.uhr);dZug=null;if(z.art==='weg'||e.type==='pointercancel'&&!z.art)return;if(!z.art)scrub(e);setTimeout(()=>{if(!dZug)renderDetail()},1800)};
-$('dFig').addEventListener('pointerup',dLos);$('dFig').addEventListener('pointercancel',dLos);
-$('dFig').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')renderDetail()});
-$('dRange').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;const k=b.dataset.r;if(TAG)dAlt=k;else if(tvOf(dSym))dZeit=k;else dRng=k;renderDetail()};
+  const s=$('dChart'),W=s.clientWidth,H=s.clientHeight;$('dFig').classList.remove('frisch');
+  if(!pts||pts.length<2||!W){s.innerHTML=`<text class="leer" x="${W/2||150}" y="${H/2||100}" text-anchor="middle">${o.leer}</text>`;dD=null;ruhe();return}
+  const n=pts.length-1,b0=base||pts[0][1],ys=pts.map(p=>p[1]).concat(b0),mn=Math.min(...ys),mx=Math.max(...ys),r=mx-mn||Math.abs(mx)*.001||1;
+  const pr=v=>(v/b0-1)*100,sp=pr(mn+r)-pr(mn),st=sp<4?2:sp<100?1:0,yL=[0,1,2,3].map(k=>fmt(pr(mn+r*k/3),st).replace('-','−').replace(/^−(0(,0+)?)$/,'$1')+' %');
+  const R=W-34-Math.max(...yL.map(x=>x.length))*7,T=42,B=H-36,t0=pts[0][0],t1=pts[n][0],Y=v=>B-(v-mn)/r*(B-T);
+  const xs=pts.map((p,i)=>1+(o.art==='uhr'?(p[0]-t0)/((t1-t0)||1):i/n)*(R-1)),xy=pts.map((p,i)=>xs[i].toFixed(1)+','+Y(p[1]).toFixed(1));
+  s.innerHTML=yL.map((x,k)=>`<text x="${W-14}" y="${(Y(mn+r*k/3)+4.5).toFixed(1)}" text-anchor="end">${esc(x)}</text>`).join('')+
+    xMarken(pts,xs,R,o.art).map(([x,t])=>`<text x="${x.toFixed(1)}" y="${H-10}" text-anchor="middle">${esc(t)}</text>`).join('')+
+    `<line class="nl" x1="3" x2="${R+6}" y1="${Y(b0).toFixed(1)}" y2="${Y(b0).toFixed(1)}"/><polyline id="dRe"/><polyline id="dLi"/><g id="dPu"><circle class="h1" r="22"/><circle class="h2" r="14"/><circle r="6.5"/></g><text id="dZt" y="17" text-anchor="middle"></text>`;
+  dD={pts,xs,xy,Y,W,d,b0,art:o.art,n};$('dFig').setAttribute('aria-valuemax',n);
+  $('dFig').classList.toggle('frisch',!TAG&&Date.now()-t1<18e5&&o.art==='uhr');ruhe()}
+function punkt(n){const D=dD;D.i=n;const [t,v]=D.pts[n];
+  $('dLi').setAttribute('points',D.xy.slice(0,n+1).join(' '));$('dRe').setAttribute('points',D.xy.slice(n).join(' '));
+  $('dPu').setAttribute('transform',`translate(${D.xs[n].toFixed(1)} ${D.Y(v).toFixed(1)})`);$('dChart').classList.toggle('dn',v<D.b0);
+  $('dFig').setAttribute('aria-valuenow',n);$('dFig').setAttribute('aria-valuetext',wannL(t,D.art)+', '+fmt(v,D.d))}
+function zeig(n){const D=dD;if(!D)return;clearTimeout(dUhr);n=Math.max(0,Math.min(D.n,n));$('dFig').classList.add('zieh');$('dv').classList.add('zieht');punkt(n);
+  const [t,v]=D.pts[n],z=$('dZt');kopf(fmt(v,D.d),v,D.b0,D.d);z.textContent=wannL(t,D.art);const b=z.getComputedTextLength()/2+10;z.setAttribute('x',Math.max(b,Math.min(D.W-b,D.xs[n])))}
+function scrub(x){const D=dD;if(!D)return;x-=$('dChart').getBoundingClientRect().left;let a=0,b=D.n;while(b-a>1){const m=(a+b)>>1;if(D.xs[m]<x)a=m;else b=m}zeig(x-D.xs[a]<D.xs[b]-x?a:b)}
+function dLos(){clearTimeout(dUhr);const neu=dZug?.neu;dZug=null;$('dFig').classList.remove('zieh');if(neu)renderDetail();else ruhe()}
+{const f=$('dFig'),bald=x=>{cancelAnimationFrame(dBild);dBild=requestAnimationFrame(()=>{if(dZug||x.maus)scrub(x.x)})};
+  f.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||!e.isPrimary||!dD)return;clearTimeout(dUhr);dZug={id:e.pointerId,x:e.clientX,y:e.clientY,t:Date.now(),neu:dZug?.neu};scrub(e.clientX)});
+  f.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){if(!e.buttons||dD)bald({x:e.clientX,maus:1});return}if(dZug&&dZug.id===e.pointerId)bald({x:e.clientX})});
+  // Sobald der Finger seitwärts geht oder kurz liegen bleibt, gehört die Bewegung dem Diagramm und die Seite rollt nicht mehr
+  f.addEventListener('touchmove',e=>{const z=dZug,c=e.touches[0];if(!z||e.touches.length>1)return;const dx=Math.abs(c.clientX-z.x),dy=Math.abs(c.clientY-z.y);if(!z.fest&&(dx>4&&dx>=dy||Date.now()-z.t>180&&dy<8))z.fest=1;if(z.fest&&e.cancelable)e.preventDefault()},{passive:false});
+  f.addEventListener('pointerup',e=>{if(dZug?.id!==e.pointerId)return;const kurz=Date.now()-dZug.t<250;cancelAnimationFrame(dBild);scrub(e.clientX);clearTimeout(dUhr);dUhr=setTimeout(dLos,kurz?2200:700)});
+  f.addEventListener('pointercancel',e=>{if(dZug?.id===e.pointerId){cancelAnimationFrame(dBild);dLos()}});
+  f.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){cancelAnimationFrame(dBild);dLos()}});
+  f.addEventListener('contextmenu',e=>{if(dZug)e.preventDefault()});
+  f.addEventListener('keydown',e=>{const k={ArrowLeft:-1,ArrowRight:1,PageDown:-10,PageUp:10,Home:-1e6,End:1e6}[e.key];if(!k||!dD)return;e.preventDefault();zeig((dD.i??dD.n)+k)});
+  f.addEventListener('blur',()=>{if(!dZug&&f.classList.contains('zieh'))dLos()})}
+$('dRange').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;if(TAG)dAlt=b.dataset.r;else dZ=b.dataset.r;dLos();renderDetail()};
+// Offener Kurs: Verlauf jede Minute nachladen
+setInterval(()=>{if(!$('dv').hidden&&!document.hidden&&!TAG&&dSym&&Date.now()-(LV.get(dSym+'|'+dZ)?.t||0)>55e3)renderDetail()},15e3);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('dv').hidden)renderDetail()});
 $('dBack').onclick=closeDetail;
 $('dv').onclick=e=>{if(e.target===$('dv'))closeDetail()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dv').hidden)closeDetail()});
