@@ -744,7 +744,7 @@ body[data-mv=boerse] .markt{display:grid;grid-template-columns:minmax(0,1fr);gap
     <div class="phead"><button id="bBack" class="ib" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Einstellungen</h2><button class="pri" id="bDone">Fertig</button></div>
     <label id="lTxt">Schriftgröße</label>
     <div class="seg txt" id="sTxt" role="group" aria-labelledby="lTxt"><button data-z="1">Normal</button><button data-z="1.12">Groß</button><button data-z="1.25">Sehr groß</button></div>
-    <label for="sWl">Meine Aktien (Yahoo-Kürzel, mit Komma getrennt)</label>
+    <label for="sWl">Welche Aktien angezeigt werden (Yahoo-Kürzel, mit Komma getrennt)</label>
     <input type="text" id="sWl">
     <p class="hint">Beispiele: DB1.DE (Deutsche Börse), SAP.DE, AAPL, ^GDAXI. Verfügbar sind alle DAX-40-Werte und große US- und Europa-Aktien, weitere in config.json ergänzen.</p>
     <label for="sGl">Glas der Leisten, wie der Regler in iOS 27</label>
@@ -954,7 +954,7 @@ const TVM={'^GDAXI':['CAPITALCOM:GER40'],'^MDAXI':['ACTIVTRADES:GERMID50'],'^STO
 const TVS={'BRK-B':'NYSE:BRK.B','JPM':'NYSE:JPM','TSM':'NYSE:TSM','MC.PA':'GETTEX:MOH'};
 /* Börse als Liste: Abschnitt, Überschrift, so viele Zeilen am Anfang, Werte */
 const ABT=[['i','Indizes',6,['^GDAXI','^DJI','^GSPC','^NDX','^STOXX50E','^MDAXI','^VIX','^RUT','^FTSE','^FCHI','^SSMI','FTSEMIB.MI','^IBEX','^AEX','^N225','^HSI','CN50','399001.SZ','^AXJO','^GSPTSE','^BVSP']],
-['a','Meine Aktien',6],
+['a','Aktien',6],
 ['r','Rohstoffe',6,['GC=F','SI=F','HG=F','BZ=F','CL=F','NG=F']],
 ['w','Währungen',6,['EURUSD=X','EURCHF=X','EURGBP=X','EURJPY=X','DXY']],
 ['k','Krypto',6,['BTC-EUR','ETH-EUR']]];
@@ -1069,7 +1069,7 @@ function liste(k,titel,max,syms){
   if(el._h!==h){el.innerHTML=h;el._h=h}
   if(L.length)tv(el.querySelector('.tvx'),'market-overview',{height:H,dateRange:'1D',showChart:false,showSymbolLogo:true,showFloatingTooltip:false,tabs:[{title:titel,symbols:L.map(s=>({s:tvOf(s).v,...(nameOf(s)?{d:nameOf(s).slice(0,30)}:{})}))}]},MINB);
   el.querySelector('.ot').innerHTML=ot.length?`<p class="st">Nicht live, ${standK()}</p>`+ot.map(s=>{const q=Q[s]||{},c=q.p>0?'up':q.p<0?'dn':'';
-    return `<div class="row" data-s="${esc(s)}"><span class="nm" title="${esc(s)}">${esc(q.name&&q.name!==s?q.name:s)}</span><span class="v">${esc(fmt(q.px))}</span><span class="v ${c}">${q.err?'<span class="err">Fehler</span>':esc(pctS(q.p))}</span></div>`}).join(''):syms.length?'':'<div class="empty">Noch keine Aktien. Tippe auf „Ändern“.</div>';
+    return `<div class="row" data-s="${esc(s)}"><span class="nm" title="${esc(s)}">${esc(q.name&&q.name!==s?q.name:s)}</span><span class="v">${esc(fmt(q.px))}</span><span class="v ${c}">${q.err?'<span class="err">Fehler</span>':esc(pctS(q.p))}</span></div>`}).join(''):syms.length?'':'<div class="empty">Keine Aktien ausgewählt. Tippe auf „Ändern“.</div>';
 }
 function renderMarkets(){
   if(!MKT.length)return;
