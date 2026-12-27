@@ -762,12 +762,15 @@ const LEERLAUF=/^(schlagzeilen|newsticker|bayern [1-5]\b|br24 ?live|das wetter\b
 // Der Bayerische Rundfunk meldet auch Weltnachrichten: In „Region“ bleibt nur, was wirklich mit Bayern zu tun hat
 const BY_ORT=/(bayer|bayr|münch|franken|fränk|schwab|schwäb|oberpfalz|nürnberg|augsburg|regensburg|würzburg|ingolstadt|passau|landshut|bamberg|erlangen|fürth|allgäu|chiemg|rosenheim|traunstein|altötting|mühldorf|tegernsee|garmisch|wendelstein|alpen|csu|söder|aiwanger|landkreis|oktoberfest)/i;
 const BY_WELT=/(ukrain|russ|china|chines|gaza|israel|iran|syrien|libanon|trump|\bus-|\busa\b|papst|vatikan|nahost|taiwan|venezuela|kuba|türkei|afrika|kongo|kinshasa|\beu\b)/i;
-function ort(i){if(i.cat==='region'&&i.r==='by'&&!BY_ORT.test(i.title)){const w=BY_WELT.test(i.title);if(w||i.src==='BR'){i.cat=w?'welt':'de';delete i.r}}return i}
+// Börsen-Feeds bringen auch Politik, Sport und Eigenwerbung
+const BOE_WEG=/in-eigener-sache|webinar/i,BOE_POL=/^(POLITIK|KULTUR|WETTER|VERMISCHTES)\b/,BOE_SPORT=/(bundesliga|premier league|manchester|liverpool|fc bayern|tabellen(ende|führ|spitze|platz)|spieltag|elfmeter|dfb|fußball|weltcup|skispringen|vierschanzen|biathlon|handball|darts|grand slam)/i;
+function ort(i){if(i.cat==='boerse'&&!/aktie|anleger|dax|kurs/i.test(i.title)){if(BOE_POL.test(i.title)){i.cat=BY_WELT.test(i.title)?'welt':'de';i.title=i.title.replace(/^[A-ZÄÖÜ]+(\/ROUNDUP[ \d]*)?: */,'')}else if(BOE_SPORT.test(i.title))i.cat='de'}
+  if(i.cat==='region'&&i.r==='by'&&!BY_ORT.test(i.title)){const w=BY_WELT.test(i.title);if(w||i.src==='BR'){i.cat=w?'welt':'de';delete i.r}}return i}
 let GR=[],GX=[],GT=[],read=new Set(ld('u2d.read',[]));
 const isRead=g=>read.has(g.i.link)||g.auch.some(i=>read.has(i.link));
 const nSrc=g=>new Set([g.i,...g.auch].map(i=>i.src)).size;
 function score(){
-  const arr=[...items.values()].filter(i=>Date.now()-i.t<1728e5&&!LEERLAUF.test(i.title)).map(ort);
+  const arr=[...items.values()].filter(i=>Date.now()-i.t<1728e5&&!LEERLAUF.test(i.title)&&!BOE_WEG.test(i.link)).map(ort);
   GR=GLEICH.gruppen(arr);GX=GLEICH.gruppen(arr,{sprachen:true});
   const val=g=>{const a=g.i,s=a.title+' '+(a.desc||'');g.n=nSrc(g);return (KW3.test(a.title)?4:KW3.test(s)?2:0)+(KW1.test(s)?1:0)+Math.min(g.n-1,6)*1.2+(a.cat==='region'?-2:0)};
   GT=GX.map(g=>{const m=[g.i,...g.auch].filter(i=>i.cat!=='sq');return m.length?{i:m[0],auch:m.slice(1)}:null}).filter(Boolean);
@@ -910,7 +913,7 @@ const ABT=[['i','Indizes',6,['^GDAXI','^DJI','^GSPC','^NDX','^STOXX50E','^MDAXI'
 ['r','Rohstoffe',6,['GC=F','SI=F','HG=F','BZ=F','CL=F','NG=F']],
 ['w','Währungen',6,['EURUSD=X','EURCHF=X','EURGBP=X','EURJPY=X','DXY']],
 ['k','Krypto',6,['BTC-EUR','ETH-EUR']]];
-const ZNAME={'^VIX':'Schwankung (VIX)','^FTSE':'FTSE 100 London','^FCHI':'CAC 40 Paris','^SSMI':'SMI Schweiz','FTSEMIB.MI':'FTSE MIB Mailand','^IBEX':'IBEX 35 Madrid','^N225':'Nikkei 225 Tokio','^HSI':'Hang Seng Hongkong','^AXJO':'ASX 200 Australien','399001.SZ':'Shenzhen China','^BVSP':'Bovespa Brasilien','EURUSD=X':'Euro in US-Dollar','EURCHF=X':'Euro in Franken','EURGBP=X':'Euro in Pfund','EURJPY=X':'Euro in Yen'};
+const ZNAME={'^VIX':'Schwankung (VIX)','^FTSE':'FTSE 100 London','^FCHI':'CAC 40 Paris','^SSMI':'SMI Schweiz','FTSEMIB.MI':'FTSE MIB Mailand','^IBEX':'IBEX 35 Madrid','^N225':'Nikkei 225 Tokio','^HSI':'Hang Seng Hongkong','^AXJO':'ASX 200 Australien','399001.SZ':'Shenzhen China','^BVSP':'Bovespa Brasilien','EURUSD=X':'Euro in US-Dollar','EURCHF=X':'Euro in Franken','EURGBP=X':'Euro in Pfund','EURJPY=X':'Euro in Yen','DB1.DE':'Deutsche Börse'};
 const TVNOTE='<p class="tvn">Tippe auf eine Zeile, um den Verlauf zu sehen. Live-Kurse von <a href="https://de.tradingview.com/" target="_blank" rel="noopener">TradingView</a>. Indizes sind Echtzeitkurse von Brokern und können leicht vom offiziellen Stand abweichen.</p>';
 function tvOf(s){const m=MKT.find(x=>x.s===s);if(TVM[s])return {v:TVM[s][0],n:TVM[s][1]||m?.n||s};if(TVS[s])return {v:TVS[s],n:s};
   if(/^[A-Z0-9]+\.DE$/.test(s)&&s!=='1COV.DE')return {v:'GETTEX:'+s.slice(0,-3),n:s};if(/^[A-Z]{1,5}$/.test(s))return {v:'NASDAQ:'+s,n:s};return null}
@@ -943,7 +946,9 @@ function renderVor(){
 $('boxVor').onclick=e=>{const v=e.target.closest('[data-v]'),b=e.target.closest('[data-s]');if(v){vg=v.dataset.v;renderVor();$('boxVor').querySelector('.on')?.focus({preventScroll:true})}else if(b)openDetail(b.dataset.s)};
 let restAuf=false;const mlAuf=new Set(),ZH=60,FUSS=44,MINB=300;
 $('markt').addEventListener('toggle',e=>{if(e.target.closest?.('#rest'))restAuf=e.target.open},true);
-const nameOf=s=>ZNAME[s]||WICHTIG.find(w=>w.s===s)?.n||(Q[s]?.name&&Q[s].name!==s?Q[s].name:'')||(tvOf(s)?.n!==s&&tvOf(s)?.n)||'';
+// „DEUTSCHE BOERSE AG N“ vom Datendienst wird zu „Deutsche Boerse AG“
+const sauber=n=>{n=n.replace(/ (N|I|P|NA|O ?\.?N\.?|VZ\.?|INH.*)$/,'').trim();return /[a-zß-ÿ]/.test(n)?n:n.replace(/[A-ZÄÖÜ]{4,}/g,w=>w[0]+w.slice(1).toLowerCase())};
+const nameOf=s=>ZNAME[s]||WICHTIG.find(w=>w.s===s)?.n||MKT.find(m=>m.s===s)?.n||TVM[s]?.[1]||(Q[s]?.name&&Q[s].name!==s?sauber(Q[s].name):'');
 /* Ein Abschnitt: die Zeilen zeichnet TradingView, darüber liegt je Zeile ein Knopf für den Verlauf */
 function liste(k,titel,max,syms){
   const el=$('ml_'+k),live=syms.filter(tvOf),ot=syms.filter(s=>!tvOf(s)),viel=live.length>max+1,L=viel&&!mlAuf.has(k)?live.slice(0,max):live,H=L.length*ZH+FUSS;
@@ -1098,7 +1103,7 @@ const dayW=t=>{const a=new Date(t),b=new Date(),k=Math.round((new Date(b.getFull
 function briefPick(ed){
   // POOL: Vorrat aus scripts/brief.mjs, falls Meldungen von vor dem Briefing schon aus der Liste gefallen sind
   const all0=new Map((POOL&&Math.abs(POOL.cut-ed.cut)<9e6?POOL.items:[]).map(i=>[i.link,i]));for(const i of items.values())all0.set(i.link,i);
-  const src=[...all0.values()].map(ort).filter(i=>i.cat!=='sq'&&i.t<=ed.cut&&i.t>ed.cut-864e5&&safeUrl(i.link)&&!LEERLAUF.test(i.title));
+  const src=[...all0.values()].map(ort).filter(i=>i.cat!=='sq'&&i.t<=ed.cut&&i.t>ed.cut-864e5&&safeUrl(i.link)&&!LEERLAUF.test(i.title)&&!BOE_WEG.test(i.link));
   // Was im letzten Briefing stand, kommt nicht noch einmal
   const old=ld('u2d.brOld',[]).filter(o=>o.k!==ed.key).flatMap(o=>o.l),all=[];
   for(const g of GLEICH.gruppen(src)){const a=g.i,x=a.title+' '+(a.desc||''),c=[a,...g.auch];
