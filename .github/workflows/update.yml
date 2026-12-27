@@ -25,6 +25,10 @@ jobs:
         with: { node-version: 22 }
       - run: npm ci --no-audit --no-fund
       - run: node scripts/fetch.mjs
+      # Alte Kurse sind ein Zusatz: klappt das nicht, geht der Rest trotzdem online
+      - run: node scripts/archiv.mjs
+        continue-on-error: true
+        timeout-minutes: 4
       - run: cp -r index.html gleich.js lernen.js lernen manifest.webmanifest sw.js config.json icons site/
       # Version in die Seite schreiben, damit offene Apps merken, dass es etwas Neues gibt
       - run: |
