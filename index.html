@@ -1019,7 +1019,7 @@ async function setTag(neu,ri){ // neu: Tag, null für heute oder -1/1 zum Blätt
 function renderTag(){
   for(const x of ['tagB','tagD']){const e=$(x),i=e.querySelector('input'),dt=x==='tagD',k=TAG&&(dt&&dSym?kursAm(dSym,TAG):kursAm('^GDAXI',TAG)?.d===TAG?{d:TAG}:kursAm('^GSPC',TAG));
     e.classList.toggle('alt',!!TAG);const br=e.offsetWidth;if(br){e.classList.toggle('eng',br<338);if(!dt)document.body.classList.toggle('eng',br<338)}
-    e.querySelector('b').textContent=TAG?tagL(TAG,{weekday:'short',day:'numeric',month:innerWidth<420?'short':'long',year:'numeric'}):'Heute, live';
+    e.querySelector('b').textContent=TAG?tagL(TAG,{weekday:'short',day:'numeric',month:br&&br<440?'short':'long',year:'numeric'}):'Heute, live';
     e.querySelector('small').textContent=!TAG?'Tippen oder nach links wischen':k?.d===TAG?'Schlusskurse':'Börse geschlossen';
     e.querySelector('[data-tg="1"]').disabled=!TAG;e.querySelector('.th').hidden=!TAG;
     if(document.activeElement!==i)i.value=TAG||ymd(new Date());i.max=ymd(new Date());if(ARCH)i.min=ARCH.d[0]}
