@@ -433,7 +433,7 @@ body.lock{position:fixed;left:0;right:0;overflow:hidden}
  --rim:0 0 0 .5px rgba(0,0,0,.85),inset 0 0 0 .5px rgba(200,214,255,.13),inset 0 1px 0 rgba(255,255,255,.10);
  --gbg:linear-gradient(180deg,rgba(74,84,108,calc(var(--ga)*.62)),rgba(20,24,34,var(--ga)));
  --gsh:0 0 0 .5px rgba(0,0,0,.9),inset 0 0 0 .5px rgba(214,224,255,.2),inset 0 1.2px .6px rgba(255,255,255,.42),inset 0 -1px .6px rgba(255,255,255,.1),0 14px 32px -10px rgba(0,0,0,.75);
- --orb:linear-gradient(160deg,#5fb0ff 0%,#2f7bff 48%,#3a4df0 100%);--c-region:#33d17a;--c-de:#ffb02e;--c-welt:#3f93ff;--c-en:#a874ff;--c-sq:#ff4d61;--c-boerse:#41c7f4}
+ --orb:linear-gradient(160deg,#5fb0ff 0%,#2f7bff 48%,#3a4df0 100%);--c-region:#2fc774;--c-de:#ffc446;--c-welt:#54a0ff;--c-en:#b27cff;--c-sq:#ff5c6e;--c-boerse:#41c7f4}
 html{background:var(--bg)}
 body{background:none;font-size:15.5px}
 /* Lichtschein oben, wie Licht hinter dunklem Glas */
@@ -487,10 +487,26 @@ body.sc .top.glass{box-shadow:0 .5px 0 rgba(0,0,0,.9),inset 0 -.5px 0 rgba(214,2
 body[data-mv=news] .more,.chips,.mf{display:flex!important;flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:2px 14px;scroll-padding:14px}
 .more::-webkit-scrollbar,.chips::-webkit-scrollbar,.mf::-webkit-scrollbar{display:none}.chips[hidden]{display:none!important}
 .more button,.chips button,.mf button{flex:0 0 auto;width:auto;min-height:46px;padding:0 18px;border-radius:23px;font-size:16px;font-weight:600;white-space:nowrap;background:var(--card);box-shadow:var(--rim);color:var(--ink)}
-.more button::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:9px;vertical-align:1px;background:var(--dc)}
-.more button.on{background:var(--orb);color:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.6),inset 0 1px .5px rgba(255,255,255,.5)}.more button.on::before{background:#fff}
+/* Rubriken als farbiges Liquid Glass: Grün wie die Berge, Gold aus der deutschen Flagge, Blau wie die Erde, Königslila, Rot wie die albanische Flagge.
+   --p Glasfarbe, --q ihr dunkler Ton, --s1/--s2 Verlauf, wenn ausgewählt */
+[data-sub=region]{--p:47,199,116;--q:14,104,56;--s1:#2ba862;--s2:#0b6235}
+[data-sub=de]{--p:255,196,70;--q:222,146,20;--a1:.50;--a2:.58;--s1:#ffd567;--s2:#f09c1c}
+[data-sub=welt]{--p:84,160,255;--q:28,78,205;--s1:#4189fa;--s2:#1845c2}
+[data-sub=en]{--p:178,124,255;--q:98,48,200;--s1:#9860f6;--s2:#5a29c1}
+[data-sub=sq]{--p:255,92,110;--q:168,22,46;--s1:#ee4659;--s2:#9e1329}
+body[data-mv=news] .more{gap:9px;padding-top:6px;padding-bottom:16px;margin-bottom:-12px}
+.more button{min-height:48px;border-radius:24px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35);
+ background:radial-gradient(90% 60% at 50% 0,rgba(255,255,255,.26),transparent 72%),linear-gradient(180deg,rgba(var(--p),var(--a1,.40)),rgba(var(--q),var(--a2,.52)));
+ box-shadow:0 0 0 .5px rgba(0,0,0,.85),inset 0 0 0 .75px rgba(var(--p),.50),inset 0 1.4px .7px rgba(255,255,255,.55),inset 0 -9px 14px -9px rgba(var(--p),.75)}
+.more button:hover{background:radial-gradient(90% 60% at 50% 0,rgba(255,255,255,.30),transparent 72%),linear-gradient(180deg,rgba(var(--p),.54),rgba(var(--q),.66))}
+.more button.on,.more button.on:hover{background:radial-gradient(90% 58% at 50% 0,rgba(255,255,255,.42),transparent 74%),linear-gradient(180deg,var(--s1),var(--s2));
+ box-shadow:0 0 0 .5px rgba(0,0,0,.6),inset 0 0 0 1.75px rgba(255,255,255,.88),inset 0 -10px 16px -10px rgba(var(--p),.9),0 8px 18px -5px rgba(var(--p),.60)}
+.more button[data-sub=de].on{color:#2b1700;text-shadow:none}
+/* Orte und Lichtschein in der Farbe der gewählten Rubrik */
+body[data-mv=news] .chips button.on{color:#fff;background:linear-gradient(180deg,rgba(var(--p),.30),rgba(var(--q),.36));box-shadow:0 0 0 .5px rgba(0,0,0,.8),inset 0 0 0 1.5px rgba(var(--p),.95)}
+body[data-mv=news]::before{background:radial-gradient(420px 280px at 24% 10px,rgba(var(--p),.24),transparent 72%),radial-gradient(330px 270px at 100% 90px,rgba(var(--q),.26),transparent 72%)}
 .chips{margin-bottom:14px}.chips button,.mf button{min-height:42px;font-size:15px;padding:0 16px}
-.chips button.on,.mf button.on{background:rgba(214,224,255,.92);color:#0b1020;box-shadow:none}
+.mf button.on{background:rgba(214,224,255,.92);color:#0b1020;box-shadow:none}
 
 /* Nachrichten: eine Karte je Geschichte */
 .news.glass{background:none;box-shadow:none;padding:0;border-radius:0}
@@ -558,7 +574,7 @@ body[data-mv=news] .more,.chips,.mf{display:flex!important;flex-wrap:nowrap;gap:
  body.sc .top.glass{border:0}
  .side{border:0;top:92px;padding:9px}.side button,.side button:hover{box-shadow:none}.side button:not(.on){background:none}.side button.on{box-shadow:inset 0 1px .5px rgba(255,255,255,.45),0 8px 20px -8px rgba(47,123,255,.7)}
  .orb{display:none}
- body[data-mv=news] .more,.chips,.mf{flex-wrap:wrap;margin-left:0;margin-right:0;padding:0}
+ body[data-mv=news] .more,.chips,.mf{flex-wrap:wrap;overflow:visible;margin-left:0;margin-right:0;padding:0}body[data-mv=news] .more{margin-bottom:6px}
  body[data-mv=top] .list{grid-template-columns:repeat(2,minmax(0,1fr))}.it.lead{grid-column:1/-1}
  .it.lead .card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0;align-items:center}.it.lead .card>img{grid-column:1;height:100%;min-height:260px}.it.lead .card>.tx{grid-column:2;padding:22px 24px}.it.lead .card::before{top:22px;bottom:22px;height:auto}
  .it.lead a.h{font-size:26px}.it.lead p.teaser{-webkit-line-clamp:5}
@@ -1011,14 +1027,14 @@ const TOPK=['^GDAXI','^DJI','^NDX','GC=F'];
 let mv=ld('u2d.mv2','top'), nsub=ld('u2d.nsub','region');
 if(!SCR[mv])mv='top';if(!NSUB.some(([k])=>k===nsub))nsub='region';
 function renderMore(){
-  const h=NSUB.map(([k,l])=>`<button data-sub="${k}" class="${nsub===k?'on':''}" aria-pressed="${nsub===k}" style="--dc:var(--c-${k})">${esc(l)}</button>`).join('');
+  const h=NSUB.map(([k,l])=>`<button data-sub="${k}" class="${nsub===k?'on':''}" aria-pressed="${nsub===k}">${esc(l)}</button>`).join('');
   if($('more')._h===h)return;const x=$('more').scrollLeft;$('more').innerHTML=h;$('more')._h=h;$('more').scrollLeft=x}
 function applyGlas(){document.documentElement.style.setProperty('--ga',(.3+(+S.glas||0)/100*.64).toFixed(2))}
 function applyTxt(){document.documentElement.style.setProperty('--fs',/^1(\.\d+)?$/.test(S.txt)?S.txt:'1');for(const b of $('sTxt').children){b.classList.toggle('on',b.dataset.z===S.txt);b.setAttribute('aria-pressed',b.dataset.z===S.txt)}}
 function suche(an){document.body.classList.toggle('sr',an);$('bSrch').setAttribute('aria-expanded',an);if(an)$('nq').focus();else if(nq||$('nq').value){nq=$('nq').value='';renderNews()}}
 function applyMv(scroll){
   mehr=0;offen.clear();if(mv!=='news'&&document.body.classList.contains('sr')){document.body.classList.remove('sr');nq=$('nq').value='';$('bSrch').setAttribute('aria-expanded',false)}
-  document.body.dataset.mv=mv;
+  document.body.dataset.mv=mv;if(mv==='news')document.body.dataset.sub=nsub;else delete document.body.dataset.sub;
   const t=mv==='news'?nsub:mv==='boerse'?'boerse':'top';
   if(tab!==t){lastSeen[tab]=Date.now();sv('u2d.seen',lastSeen);tab=t}
   for(const b of [...$('bbar').children,...$('side').children])b.classList.toggle('on',b.dataset.m===mv);
