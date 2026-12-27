@@ -1296,11 +1296,12 @@ let HIST=null,histT=0,dSym=null,dZ='1D',dAlt='t';
 async function loadHist(){if(HIST&&Date.now()-histT<3e5)return;try{const j=await getJSON('data/history.json');HIST=j.h||{};histT=Date.now()}catch(e){HIST=HIST||{}}}
 const LZ=[['1D','1T','1 Tag'],['5D','1W','1 Woche'],['1M','1M','1 Monat'],['12M','1J','1 Jahr'],['60M','5J','5 Jahre'],['ALL','Alle','Gesamter Zeitraum']];
 /* Verlauf direkt vom Datendienst (kurven.js). Nur der offene Wert wird geladen, höchstens einmal pro Minute. */
-const LV=new Map();
+const LV=new Map();let sperre=0; // Datendienst lässt gerade niemanden herein: 2 Minuten nicht mehr fragen
 function lauf(s,z){
   const k=s+'|'+z,e=LV.get(k)||{},alt=Date.now()-(e.t||0),max=z==='1D'?55e3:z==='5D'?3e5:18e5;LV.set(k,e);
   if(e.lp||e.r&&alt<max||e.f&&Date.now()-e.f<12e4)return e;
-  e.lp=KURVEN.laden(s,z).then(r=>{e.r=r;e.t=Date.now();e.f=0},()=>{e.f=Date.now()}).then(()=>{e.lp=null;if(dSym===s&&dZ===z&&!TAG)renderDetail()});return e}
+  const c=!!KURVEN.quelle(s)?.c;if(c&&Date.now()-sperre<12e4){e.f=sperre;return e}
+  e.lp=KURVEN.laden(s,z).then(r=>{e.r=r;e.t=Date.now();e.f=0},x=>{e.f=Date.now();if(c&&!/^kein/.test(x.message))sperre=e.f}).then(()=>{e.lp=null;if(dSym===s&&dZ===z&&!TAG)renderDetail()});return e}
 // Ersatz aus den eigenen Daten, wenn der Datendienst nicht antwortet oder den Wert nicht kennt
 function ersatz(s,z){
   const q=Q[s]||{},h=(HIST||{})[s]||{};
@@ -1346,7 +1347,7 @@ function renderDetail(){
     wann='Stand '+[(dZ!=='1D'||!lv)&&w!=='heute'?kurzL(ymd(new Date(t))):'',r.art==='datum'?'':hm(t)+' Uhr'].filter(Boolean).join(', ').replace(/^$/,'heute')+(e.r?'':', nicht live')}
   if(lv&&dSym==='^GSPTSE')$('dHint').textContent+=' Der Verlauf zeigt den großen TSX-Index.';
   dRuhe={px:lv?wort:fmt((e.r&&p[n]?.[1])??q.px??p[n]?.[1],d),wort:!!lv,v:p[n]?.[1],base:r?.base,d,wann};
-  drawDetail(p,r?.base,d,{art:r?.art,leer:!r&&(e.lp||!e.f)?'Verlauf wird geladen …':'Dieser Verlauf ist gerade nicht erreichbar.'});
+  drawDetail(p,r?.base,d,{art:r?.art,leer:!r&&(e.lp||!e.f||dZ==='5D'&&AR.get(dSym)===null)?'Verlauf wird geladen …':'Dieser Verlauf ist gerade nicht erreichbar.'});
   if(!lv)$('dStats').innerHTML=[['Vortag',fmt(q.pc,d)],['Tageshoch',fmt(q.dh,d)],['Tagestief',fmt(q.dl,d)],['52 W. Hoch',fmt(q.yh,d)],['52 W. Tief',fmt(q.yl,d)],['Währung',q.cur||'–']].map(([a,b])=>`<div><small>${a}</small><b>${esc(b)}</b></div>`).join('');
   links(name);
 }
