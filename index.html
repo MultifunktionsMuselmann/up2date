@@ -487,7 +487,7 @@ body.sc .top.glass{box-shadow:0 .5px 0 rgba(0,0,0,.9),inset 0 -.5px 0 rgba(214,2
 body[data-mv=news] .more,.chips,.mf{display:flex!important;flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:2px 14px;scroll-padding:14px}
 .more::-webkit-scrollbar,.chips::-webkit-scrollbar,.mf::-webkit-scrollbar{display:none}.chips[hidden]{display:none!important}
 .more button,.chips button,.mf button{flex:0 0 auto;width:auto;min-height:46px;padding:0 18px;border-radius:23px;font-size:16px;font-weight:600;white-space:nowrap;background:var(--card);box-shadow:var(--rim);color:var(--ink)}
-.more button::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:9px;vertical-align:1px;background:var(--dc)}.more button[data-sub=alle]::before{display:none}
+.more button::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:9px;vertical-align:1px;background:var(--dc)}
 .more button.on{background:var(--orb);color:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.6),inset 0 1px .5px rgba(255,255,255,.5)}.more button.on::before{background:#fff}
 .chips{margin-bottom:14px}.chips button,.mf button{min-height:42px;font-size:15px;padding:0 16px}
 .chips button.on,.mf button.on{background:rgba(214,224,255,.92);color:#0b1020;box-shadow:none}
@@ -732,8 +732,8 @@ const safeUrl=u=>/^https:\/\/[^\s'"`$\\<>]+$/.test(u);
 
 const norm=s=>s.toLowerCase().replace(/[^\p{L}\p{N} ]/gu,' ').replace(/\s+/g,' ').trim();
 /* Jede Geschichte nur einmal: gleich.js fasst Meldungen verschiedener Quellen zusammen.
-   GR = je Sprache getrennt (für die Rubriken), GX = über alle Sprachen („Alle“),
-   GT = wie GX, aber ohne Kosovo & Albanien (Startseite, Hinweise). Albanisches steht nur in seiner Rubrik und unter „Alle“. */
+   GR = je Sprache getrennt (für die Rubriken), GX = über alle Sprachen (Suche),
+   GT = wie GX, aber ohne Kosovo & Albanien (Startseite, Hinweise). Albanisches steht nur in seiner Rubrik. */
 const LEERLAUF=/^(schlagzeilen|newsticker|bayern [1-5]\b|br24 ?live|das wetter\b|münchen heute vom|wetter - |tv-programm)/i;
 let GR=[],GX=[],GT=[],read=new Set(ld('u2d.read',[]));
 const isRead=g=>read.has(g.i.link)||g.auch.some(i=>read.has(i.link));
@@ -939,7 +939,6 @@ function view(){
     const l=GLEICH.auswahl(c.filter(g=>!br.some(b=>b.link===g.i.link||g.auch.some(i=>i.link===b.link))),24,br);
     const o=l.filter(g=>!isRead(g)).concat(l.filter(isRead)),k=o.slice(0,5).findIndex(g=>g.i.img&&safeUrl(g.i.img)&&!isRead(g)); // oben groß: die wichtigste Meldung mit Bild
     if(k>0)o.unshift(...o.splice(k,1));return o}
-  if(tab==='alle')return GX.slice().sort((x,y)=>y.i.t-x.i.t).slice(0,120);
   let a=GR.filter(g=>g.cat===tab);const all=g=>[g.i,...g.auch];
   if(tab==='region'&&chip!=='alle')a=a.filter(g=>all(g).some(i=>i.r===chip));
   if(tab==='sq'&&chipSq!=='alle')a=a.filter(g=>all(g).some(i=>i.r===chipSq));
@@ -959,7 +958,7 @@ const zeit=t=>{const d=new Date();if(d-t<36e5)return 'Letzte Stunde';d.setHours(
 function renderNews(){
   if(mv==='voc')return;
   $('chips').hidden=(tab!=='region'&&tab!=='sq')||nq.length>1;
-  const sq=tab==='sq',cc=sq?chipSq:chip;$('chips').innerHTML=(sq?[['alle','Alle'],['ks','Kosovo'],['al','Albanien']]:[['alle','Alle'],['ro','Rosenheim'],['ch','Chiemgau'],['mu','München'],['by','Bayern']]).map(([k,l])=>`<button data-c="${k}" class="${cc===k?'on':''}" aria-pressed="${cc===k}">${l}</button>`).join('');renderReg();renderMore();
+  const sq=tab==='sq',cc=sq?chipSq:chip;$('chips').innerHTML=(sq?[['alle','Beide'],['ks','Kosovo'],['al','Albanien']]:[['alle','Ganze Region'],['ro','Rosenheim'],['ch','Chiemgau'],['mu','München'],['by','Bayern']]).map(([k,l])=>`<button data-c="${k}" class="${cc===k?'on':''}" aria-pressed="${cc===k}">${l}</button>`).join('');renderReg();renderMore();
   if(mv==='top')buildBrief();
   const alle=view(),[n0,n1]=ZEIGE[mv],a=alle.slice(0,n0+mehr*n1),H=[];let p='';
   $('nh').hidden=mv==='news';$('nh').firstElementChild.textContent=mv==='top'?'Wichtig heute':'Börsen-News';
@@ -967,12 +966,12 @@ function renderNews(){
     H.push(card(g,{lead:mv==='top'&&n===0&&!isRead(g)}))});
   const h=H.join('')||`<li class="empty">${!newsReady?'Nachrichten werden geladen …':nq.length>1?'Dazu gibt es gerade keine Meldung. Versuche ein anderes Wort.':'Hier gibt es gerade nichts. Drücke auf „Aktualisieren“ oder versuche es später.'}</li>`;
   if($('list')._h!==h){$('list').innerHTML=h;$('list')._h=h}
-  const rest=alle.length-a.length;$('bMehr').hidden=!alle.length||(!rest&&mv!=='top');$('bMehr').textContent=rest?'Mehr anzeigen':'Zu allen Nachrichten';$('bMehr').dataset.go=rest?'':'1';
+  const rest=alle.length-a.length;$('bMehr').hidden=!alle.length||(!rest&&mv!=='top');$('bMehr').textContent=rest?'Mehr anzeigen':'Zu den Nachrichten';$('bMehr').dataset.go=rest?'':'1';
   for(const i of items.values())i.fresh=false;
   renderBrief();
   updateBadge();
 }
-$('bMehr').onclick=()=>{if($('bMehr').dataset.go){mv='news';nsub='alle';sv('u2d.nsub',nsub);sv('u2d.mv2',mv);applyMv(true)}else{const n=$('list').querySelectorAll('.it').length;mehr++;renderNews();$('list').querySelectorAll('.it a.h')[n]?.focus({preventScroll:true})}};
+$('bMehr').onclick=()=>{if($('bMehr').dataset.go){mv='news';sv('u2d.mv2',mv);applyMv(true)}else{const n=$('list').querySelectorAll('.it').length;mehr++;renderNews();$('list').querySelectorAll('.it a.h')[n]?.focus({preventScroll:true})}};
 $('list').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const k=b.dataset.q;offen.has(k)?offen.delete(k):offen.add(k);renderNews();$('list').querySelector(`[data-q="${CSS.escape(k)}"]`)?.focus({preventScroll:true})});
 $('list').addEventListener('click',e=>{const h=e.target.closest('a');if(!h)return; // gelesen: alle Fassungen derselben Geschichte
   const l=h.getAttribute('href'),g=GX.find(g=>g.i.link===l||g.auch.some(i=>i.link===l)),m=g?[g.i,...g.auch].map(i=>i.link):[l];
@@ -1007,10 +1006,10 @@ $('bSave').onclick=()=>{
 
 /* ---------- App-Bildschirme ---------- */
 const SCR={top:'Start',news:'Nachrichten',boerse:'Börse',voc:'Vokabeln'};
-const NSUB=[['alle','Alle'],['region','Region'],['de','Deutschland'],['welt','Welt'],['en','English'],['sq','Kosovo & Albanien']];
+const NSUB=[['region','Region'],['de','Deutschland'],['welt','Welt'],['en','English'],['sq','Kosovo & Albanien']];
 const TOPK=['^GDAXI','^DJI','^NDX','GC=F'];
-let mv=ld('u2d.mv2','top'), nsub=ld('u2d.nsub','alle');
-if(!SCR[mv])mv='top';
+let mv=ld('u2d.mv2','top'), nsub=ld('u2d.nsub','region');
+if(!SCR[mv])mv='top';if(!NSUB.some(([k])=>k===nsub))nsub='region';
 function renderMore(){
   const h=NSUB.map(([k,l])=>`<button data-sub="${k}" class="${nsub===k?'on':''}" aria-pressed="${nsub===k}" style="--dc:var(--c-${k})">${esc(l)}</button>`).join('');
   if($('more')._h===h)return;const x=$('more').scrollLeft;$('more').innerHTML=h;$('more')._h=h;$('more').scrollLeft=x}

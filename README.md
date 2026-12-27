@@ -30,7 +30,7 @@ Auf der Startseite steht ab 08:00 Uhr das Morgenbriefing und ab 20:00 Uhr das Ab
 
 ## Jede Nachricht nur einmal
 
-`gleich.js` erkennt, ob mehrere Quellen über dieselbe Geschichte berichten, auch wenn die Überschriften verschieden sind (Deutsch, Englisch, Albanisch). Gezeigt wird eine Karte, die anderen öffnet man mit „weitere Quellen“. Jede Geschichte steht nur in einer Rubrik. Kosovo & Albanien erscheint nur in seiner Rubrik und unter „Alle“, nicht auf der Startseite und nicht im Briefing. Was im Briefing steht, kommt auf der Startseite nicht noch einmal, und das Abendbriefing wiederholt das Morgenbriefing nicht. Ländernamen und gemeinsame Begriffe stehen oben in der Datei.
+`gleich.js` erkennt, ob mehrere Quellen über dieselbe Geschichte berichten, auch wenn die Überschriften verschieden sind (Deutsch, Englisch, Albanisch). Gezeigt wird eine Karte, die anderen öffnet man mit „weitere Quellen“. Jede Geschichte steht nur in einer Rubrik. Kosovo & Albanien erscheint nur in seiner Rubrik, nicht auf der Startseite und nicht im Briefing. Was im Briefing steht, kommt auf der Startseite nicht noch einmal, und das Abendbriefing wiederholt das Morgenbriefing nicht. Ländernamen und gemeinsame Begriffe stehen oben in der Datei.
 
 ## Neue Version der App
 
