@@ -1,5 +1,6 @@
 // Holt alle Nachrichten-Feeds und Kurse und schreibt sie als JSON nach site/data.
 // Läuft per GitHub Actions (siehe .github/workflows/update.yml).
+import * as B from './brief.mjs';
 import { XMLParser } from 'fast-xml-parser';
 import fs from 'node:fs/promises';
 
@@ -114,7 +115,13 @@ const key = i => i.cat + '|' + i.title.toLowerCase().replace(/[^\p{L}\p{N}]/gu, 
 for (const i of items) { const o = best.get(key(i)); if (!o || rank(i) < rank(o)) best.set(key(i), i); }
 items = items.filter(i => best.get(key(i)) === i);
 const perCat = {};
-let keep = items.filter(i => (perCat[i.cat + (i.r || '')] = (perCat[i.cat + (i.r || '')] || 0) + 1) <= (i.r ? 100 : 150));
+const cut = B.cutOf(now, await B.hours()), nB = {}, fuerB = new Set(), nurB = new Set();
+let keep = items.filter(i => {
+  const a = (perCat[i.cat + (i.r || '')] = (perCat[i.cat + (i.r || '')] || 0) + 1) <= (i.r ? 100 : 150);
+  const b = B.inWindow(i, cut) && (nB[i.cat] = (nB[i.cat] || 0) + 1) <= B.MAX;
+  if (b) { fuerB.add(i.link); if (!a) nurB.add(i.link); }
+  return a || b;
+});
 
 // ---------- Abo-Artikel aussortieren ----------
 // Verlage müssen Bezahlartikel für Suchmaschinen mit isAccessibleForFree=false kennzeichnen.
@@ -150,7 +157,12 @@ await pool(keep, 16, async i => {
   note(u.hostname, v ? 'abo' : 'frei');
 });
 nPaid = keep.filter(i => i.paid).length;
+const bezahlt = new Set(keep.filter(i => i.paid).map(i => i.link));
 keep = keep.filter(i => !i.paid);
+const vorrat = B.pool(keep.filter(i => fuerB.has(i.link)), await prev('brief.json'), cut, bezahlt);
+await fs.writeFile(OUT + '/brief.json', JSON.stringify(vorrat));
+console.log('Briefing-Vorrat:', new Date(cut).toISOString(), vorrat.items.length);
+keep = keep.filter(i => !nurB.has(i.link));
 await fs.writeFile(OUT + '/checked3.json', JSON.stringify(chk));
 console.log('Abo-Artikel entfernt:', nPaid, 'nicht prüfbar:', nBlind);
 await fs.writeFile(OUT + '/news.json', JSON.stringify({ t: Date.now(), paid: nPaid, blind: nBlind, stat, items: keep, feeds: cfg.feeds.map(f => ({ id: f.id, cat: f.cat, name: f.name, ...status[f.id] })) }));

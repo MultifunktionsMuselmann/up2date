@@ -735,7 +735,7 @@ const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let S=Object.assign({},DEF,ld('u2d.s',{}));
 let sent=ld('u2d.sent',{}), alerts=ld('u2d.alerts',[]), lastSeen=ld('u2d.seen',{});
 const items=new Map(), Q={};
-let MKT=[], WICHTIG=[], TAGE={}, feedsInfo=[], tab='top', chip='alle', chipSq='alle', newsReady=false, dataT=0, loadErr='', lastNewsT=0;
+let MKT=[], WICHTIG=[], TAGE={}, POOL=null, feedsInfo=[], tab='top', chip='alle', chipSq='alle', newsReady=false, dataT=0, loadErr='', lastNewsT=0;
 const KW3=/(eilmeldung|\+\+\+|kriegserklärung|krieg\b|invasion|einmarsch|atomwaffe|nuklear|anschlag|terror|putsch|staatsstreich|erdbeben|tsunami|pandemie|leitzins|zinsentscheid|zinssenkung|zinserhöhung|crash|kurssturz|börsenbeben|rücktritt|regierungskrise|misstrauensvotum|neuwahl|notstand|waffenstillstand|zölle|staatspleite|bankenkrise|ausnahmezustand)/i;
 const KW1=/(ezb|fed\b|notenbank|lagarde|powell|inflation|rezession|nato|bundeskanzler|kanzler|sanktion|taiwan|russland|ukraine|iran|israel|china|opec|ölpreis|gaspreis|insolvenz|gewinnwarnung|übernahme|rekordhoch|allzeithoch|bundesregierung|dax)/i;
 
@@ -774,7 +774,7 @@ const mergeLive=()=>{for(const [k,i] of LIVE)if(Date.now()-i.t<1728e5){const o=i
 async function load(){
   try{
     if(!MKT.length){const c=await getJSON('config.json');MKT=c.markets||[];WICHTIG=c.wichtig||[];renderMarkets()}
-    const [n,m]=await Promise.all([getJSON('data/news.json'),getJSON('data/markets.json')]);
+    const ek=edition().key,[n,m,bp]=await Promise.all([getJSON('data/news.json'),getJSON('data/markets.json'),BR&&BR.key===ek&&BR.done?null:getJSON('data/brief.json').catch(()=>null)]);if(bp?.items)POOL=bp;
     if(n.t!==lastNewsT){const old=new Set(items.keys());lastNewsT=n.t;items.clear();
       for(const i of n.items||[])if(safeUrl(i.link))items.set(i.link,Object.assign({},i,{fresh:newsReady&&!old.has(i.link)}));
       mergeLive();feedsInfo=n.feeds||[];score();newsAlerts();newsReady=true;window.LERN?.news()}
@@ -1073,7 +1073,9 @@ function edition(now=new Date()){
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const dayW=t=>{const a=new Date(t),b=new Date(),k=Math.round((new Date(b.getFullYear(),b.getMonth(),b.getDate())-new Date(a.getFullYear(),a.getMonth(),a.getDate()))/864e5);return k===0?'heute':k===1?'gestern':a.toLocaleDateString('de-DE',{weekday:'long'})};
 function briefPick(ed){
-  const src=[...items.values()].filter(i=>i.cat!=='sq'&&i.t<=ed.cut&&i.t>ed.cut-864e5&&safeUrl(i.link)&&!LEERLAUF.test(i.title));
+  // POOL: Vorrat aus scripts/brief.mjs, falls Meldungen von vor dem Briefing schon aus der Liste gefallen sind
+  const all0=new Map((POOL&&Math.abs(POOL.cut-ed.cut)<9e6?POOL.items:[]).map(i=>[i.link,i]));for(const i of items.values())all0.set(i.link,i);
+  const src=[...all0.values()].filter(i=>i.cat!=='sq'&&i.t<=ed.cut&&i.t>ed.cut-864e5&&safeUrl(i.link)&&!LEERLAUF.test(i.title));
   // Was im letzten Briefing stand, kommt nicht noch einmal
   const old=ld('u2d.brOld',[]).filter(o=>o.k!==ed.key).flatMap(o=>o.l),all=[];
   for(const g of GLEICH.gruppen(src)){const a=g.i,x=a.title+' '+(a.desc||''),c=[a,...g.auch];
