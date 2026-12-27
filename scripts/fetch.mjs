@@ -177,7 +177,23 @@ await pool(syms, 6, async s => {
   }
 });
 if (Object.values(q).some(x => x.err)) { const o = (await prev('markets.json'))?.q || {}; for (const s in q) if (q[s].err && o[s] && !o[s].err) q[s] = o[s]; }
-await fs.writeFile(OUT + '/markets.json', JSON.stringify({ t: Date.now(), q }));
+// Schlusskurse der wichtigsten Aktien für die Blase „Vortag“: [Handelstag, Schlusskurs], nur abgeschlossene Tage
+const tage = { ...((await prev('markets.json'))?.tage || {}) };
+await pool((cfg.wichtig || []).map(x => x.s), 6, async s => {
+  for (const host of ['query1', 'query2']) {
+    try {
+      const j = JSON.parse((await get(`https://${host}.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s)}?interval=1d&range=10d`, 15000)).toString('utf8'));
+      const r = j.chart?.result?.[0]; if (!r) throw new Error('leer');
+      const m = r.meta, cl = r.indicators?.quote?.[0]?.close || [], tag = t => new Date((t + (m.gmtoffset || 0)) * 1e3).toISOString().slice(0, 10), now = Date.now() / 1e3;
+      const l = (r.timestamp || []).map((t, i) => [tag(t), r6(cl[i])]).filter(x => x[1] != null);
+      const zu = m.currentTradingPeriod?.regular?.end;           // läuft der Handel heute noch, zählt der Tag nicht
+      if (l.length && l[l.length - 1][0] === tag(now) && !(zu && now > zu + 900)) l.pop();
+      if (l.length > 1) tage[s] = l.slice(-5);
+      return;
+    } catch (e) { }
+  }
+});
+await fs.writeFile(OUT + '/markets.json', JSON.stringify({ t: Date.now(), q, tage }));
 
 // ---------- Verlauf (1 Monat / 1 Jahr / 5 Jahre) für die Detailansicht ----------
 // Nur alle 6 Stunden neu, damit der Aktualisieren-Knopf schnell bleibt.
@@ -203,5 +219,6 @@ if (!reuse) await pool(syms.filter(s => !q[s]?.err), 6, async s => {
   if (h.y || h.f) hist[s] = h;
 });
 await fs.writeFile(OUT + '/history.json', JSON.stringify({ t: reuse ? oldH.t : Date.now(), h: hist }));
+console.log('Vortag:', Object.keys(tage).length, JSON.stringify(Object.entries(tage).map(([s, l]) => [s, l[l.length - 1][0]]).slice(0, 12)));
 console.log('Verlauf:', Object.keys(hist).length);
 console.log('Kurse:', Object.values(q).filter(x => !x.err).length, '/', syms.length);

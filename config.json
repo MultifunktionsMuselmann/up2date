@@ -812,5 +812,67 @@
   "RO.SW",
   "SHEL.L",
   "TSM"
+ ],
+ "wichtig": [
+  {
+   "s": "SAP.DE",
+   "n": "SAP",
+   "g": "Deutschland"
+  },
+  {
+   "s": "SIE.DE",
+   "n": "Siemens",
+   "g": "Deutschland"
+  },
+  {
+   "s": "ALV.DE",
+   "n": "Allianz",
+   "g": "Deutschland"
+  },
+  {
+   "s": "DTE.DE",
+   "n": "Telekom",
+   "g": "Deutschland"
+  },
+  {
+   "s": "AIR.DE",
+   "n": "Airbus",
+   "g": "Deutschland"
+  },
+  {
+   "s": "RHM.DE",
+   "n": "Rheinmetall",
+   "g": "Deutschland"
+  },
+  {
+   "s": "AAPL",
+   "n": "Apple",
+   "g": "USA"
+  },
+  {
+   "s": "MSFT",
+   "n": "Microsoft",
+   "g": "USA"
+  },
+  {
+   "s": "NVDA",
+   "n": "NVIDIA",
+   "g": "USA"
+  },
+  {
+   "s": "AMZN",
+   "n": "Amazon",
+   "g": "USA"
+  },
+  {
+   "s": "GOOGL",
+   "n": "Google",
+   "g": "USA"
+  },
+  {
+   "s": "TSLA",
+   "n": "Tesla",
+   "g": "USA"
+  }
  ]
 }

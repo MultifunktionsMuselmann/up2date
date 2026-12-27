@@ -20,13 +20,17 @@ Artikel, die der Verlag als Bezahlartikel kennzeichnet, sortiert `scripts/fetch.
 
 Die Kurse kommen live über die Bausteine von TradingView (Zuordnung in `index.html`, `TVM`). Indizes sind Echtzeitkurse von Brokern wie OANDA und weichen leicht vom offiziellen Stand ab, US-Aktien sind 15 Minuten verzögert. Was es dort nicht gibt (z. B. TecDAX, KOSPI), kommt vom letzten Abruf bei GitHub und steht mit Uhrzeit unter „Weitere Börsen, nicht live“.
 
+## Blase „Vortag“
+
+Zeigt auf der Börsenseite, wie sich die wichtigsten Aktien am letzten Handelstag vor heute verändert haben (Schlusskurs gegen Schlusskurs davor). Die Aktien stehen in `config.json` unter `wichtig`, die Schlusskurse holt `scripts/fetch.mjs` nach `data/markets.json` (`tage`).
+
 ## Briefings
 
 Auf der Startseite steht ab 08:00 Uhr das Morgenbriefing und ab 20:00 Uhr das Abendbriefing: Wetter, Kurse und die wichtigsten Meldungen der letzten Stunden je Bereich. Ausgewählt wird nach festen Regeln (Zahl der Quellen, Stichwörter, Alter), die Texte stammen aus den Kurzfassungen der Quellen. `.github/workflows/briefing.yml` stößt rund um beide Uhrzeiten einen frischen Abruf an.
 
 ## Jede Nachricht nur einmal
 
-`gleich.js` erkennt, ob mehrere Quellen über dieselbe Geschichte berichten, auch wenn die Überschriften verschieden sind (Deutsch, Englisch, Albanisch). Gezeigt wird eine Karte, die anderen Quellen stehen klein unter „Auch bei“. Jede Geschichte steht nur in einer Rubrik. Was im Briefing steht, kommt auf der Startseite nicht noch einmal, und das Abendbriefing wiederholt das Morgenbriefing nicht. Ländernamen und gemeinsame Begriffe stehen oben in der Datei.
+`gleich.js` erkennt, ob mehrere Quellen über dieselbe Geschichte berichten, auch wenn die Überschriften verschieden sind (Deutsch, Englisch, Albanisch). Gezeigt wird eine Karte, die anderen öffnet man mit „weitere Quellen“. Jede Geschichte steht nur in einer Rubrik. Kosovo & Albanien erscheint nur in seiner Rubrik und unter „Alle“, nicht auf der Startseite und nicht im Briefing. Was im Briefing steht, kommt auf der Startseite nicht noch einmal, und das Abendbriefing wiederholt das Morgenbriefing nicht. Ländernamen und gemeinsame Begriffe stehen oben in der Datei.
 
 ## Neue Version der App
 
@@ -34,7 +38,7 @@ Der GitHub-Ablauf schreibt die Version in die Seite und in `version.txt`. Die Ap
 
 ## Aussehen
 
-Die Regeln für das Design im Stil von iOS 27 stehen am Ende des `<style>`-Blocks in `index.html`. Der Regler „Glas“ in den Einstellungen setzt `--ga`.
+Die Regeln für das Design im Stil von iOS 27 stehen am Ende des `<style>`-Blocks in `index.html`. Der Regler „Glas“ in den Einstellungen setzt `--ga`, „Schriftgröße“ setzt `--fs`. Wie viele Meldungen zuerst zu sehen sind, steht in `ZEIGE`.
 
 ## Lernbereich (Vokabeln)
 

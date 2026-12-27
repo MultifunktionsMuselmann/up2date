@@ -122,9 +122,6 @@ function nah(a, b, X, ka = thema(a), kb = thema(b)) {
   return !!gleich(a, b, X) || (SPR(a.cat) === SPR(b.cat) && kos(a, b, X) > .2);
 }
 function kos(a, b, X) { let s = 0; for (const [w, x] of a._w) { const y = b._w.get(w); if (y) { const f = X.idf(w); s += x * y * f * f } } return s / (a._n * b._n) }
-/* Meldung über ein fernes Land, obwohl sie von einer Quelle aus Kosovo oder Albanien kommt */
-const NAH = new Set(['#serbien', '#mazedonien', '#montenegro']);
-function fern(i) { return [...i._t].some(w => ORT(w) && !NAH.has(w)) && !i._w.has('#kosovo') && !i._w.has('#albanien') }
-const api = { auswahl, nah, fern, thema, gruppen, gleich, vorbereiten, worte, SPR };
+const api = { auswahl, nah, thema, gruppen, gleich, vorbereiten, worte, SPR };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.GLEICH = api;
 })(typeof window !== 'undefined' ? window : globalThis);

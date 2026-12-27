@@ -359,8 +359,8 @@ const pct = s => Math.round(s[0] / (s[0] + s[1]) * 100);
 const bar = (a, b) => `<i class="lbar"><i style="width:${b ? Math.max(a ? 2 : 0, Math.min(100, a / b * 100)) : 0}%"></i></i>`;
 const german = w => HELP ? `<p class="lger" lang="de">${esc(w.de)}${w.x2 ? `<br>${esc(w.x2)}` : ''}</p>` : '';
 const wInfo = (w, noex) => `${w.f ? `<p class="lf">${esc(w.f)}</p>` : ''}${w.ex && !noex ? `<p class="lex">${markd(w.ex)}</p>` : ''}${german(w)}`;
-const open2 = {};                                       // lange Listen: erst sechs Zeilen, Rest auf Wunsch
-const fold2 = (a, k, f) => (open2[k] ? a : a.slice(0, 6)).map(f).join('') + (a.length > 6 ? `<button class="lmore" data-op="${k}">${open2[k] ? x('less') : x('every', a.length)}</button>` : '');
+const open2 = {};                                       // lange Listen: erst drei Zeilen, Rest auf Wunsch
+const fold2 = (a, k, f) => (open2[k] ? a : a.slice(0, 3)).map(f).join('') + (a.length > 3 ? `<button class="lmore" data-op="${k}">${open2[k] ? x('less') : x('every', a.length)}</button>` : '');
 function vHome() {
   const d = D[L], p = PP[L], t = day(), due = d.words.filter(w => p.w[w.w] && p.w[w.w][1] <= t).length, known = d.words.filter(sure).length, seen = d.words.filter(w => p.w[w.w]).length, td = p.d[t] || [0, 0];
   const wk = Array.from({ length: 7 }, (_, i) => { const k = t - 6 + i; return { v: p.d[k]?.[0] || 0, l: x('wd')[k % 7] } }), mx = Math.max(20, ...wk.map(y => y.v));
