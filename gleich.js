@@ -3,7 +3,7 @@
 (root => {
 'use strict';
 // Gleiche Begriffe in Deutsch, Englisch und Albanisch (Wortanfänge, ohne Akzente)
-const KON = `ukraine:ukrain;russland:russland russisch russ russia rusi rusis ruse rusve;putin:putin;selenskyj:selensk zelensk;israel:israel izrael;libanon:libanon lebanon liban;hisbollah:hisbolla hezbolla hezboll;gaza:gaza gaze;hamas:hamas;iran:iran;irak:irak iraq;syrien:syri siri;tuerkei:turkei turk turq;china:china chines chinese kine kinez;taiwan:taiwan;japan:japan japon;korea:korea kore;indien:indien india indi;usa:usa amerika america amerik shba;trump:trump;weisseshaus:whitehouse;grossbritannien:britisch grossbrit britain british britan;frankreich:frankreich franzos france french franc;deutschland:germany german gjerman;italien:italien italy itali;spanien:spanien spain spanj;polen:polen poland poloni;finnland:finnland finnisch finland finnish finland;schweiz:schweiz switzerland swiss zvic;oesterreich:osterreich austria austri;serbien:serbien serbisch serbia serbian serbi serbe serbet;kosovo:kosov;albanien:albani shqip;kamerun:kamerun cameroon;papst:papst pope vatikan vatican;weihnacht:weihnacht christmas krishtlindj heiligab silvest;waffenruhe:waffenruh waffenstill feuerpaus ceasefire truce armepushim;angriff:angriff angreif attack strike sulm;tote:tote toten todesopfer getotet dead killed kills deaths vdekur vrare vdes viktima;verletzte:verletz injured wounded plagos lendua;drohne:drohn drone dron;rakete:raket missile rocket;erdbeben:erdbeb earthquake quake termet;wahl:wahl wahlen gewahlt election elections vote zgjedhj;ruecktritt:rucktritt tritt resign resigns doreheq;zoll:zolle zoll tariff tariffs tarifa;chip:chip chips cip;gesetz:gesetz law bill ligj;unterschrift:unterschr unterzeich sign signs signed nenshkr;raumstation:raumstation iss astronaut kozmonaut;brand:brand feuer grossbrand fire wildfire zjarr;flugzeug:flugzeug plane aircraft avion aeroplan;zug:zug train tren;massenpanik:massenpanik gedrange stampede crush;hitzewelle:hitzewell heatwave;ueberschwemmung:uberschwemm hochwasser flood permbyt;schiff:schiff ship anij;atom:atom nuklear nuclear berthamor;zinsen:leitzins zinsen rates interest;inflation:inflation inflacion;oel:olpreis rohol crude naft;gold:goldpreis gold ari;streik:streik grev;festnahme:festnahm festgenomm arrested arrest arresto arrestoh;polizei:polizei police polici;gericht:gericht court gjykat;praesident:prasident president presiden;premier:premier ministerprasident kryeminist;minister:minister ministri ministr;protest:protest proteste demonstr;nato:nato;eu:eu;un:uno;microsoft:microsoft;nvidia:nvidia;tesla:tesla;belgien:belgi;niederlande:niederland netherland dutch holand;kuba:kuba cuba;venezuela:venezuel;pakistan:pakist;afghanistan:afghan;libyen:libyen libya libi;kongo:kongo congo;peru:peru;bolivien:bolivi;australien:austral sydney;aegypten:agypt egypt egjipt;griechenland:griech greece greek greqi;ungarn:ungarn ungari hungar;rumaenien:ruman romani;mexiko:mexik mexic meksik;brasilien:brasil brazil;argentinien:argentin;kanada:kanad canad;schweden:schwed sweden swedish suedi;norwegen:norweg norway norvegj;daenemark:danem dane denmark;moldau:moldau moldov moldav;jemen:jemen yemen huthi houthi;saudi:saudi;nepal:nepal;bangladesch:banglad;sudan:sudan;nigeria:nigeri;bulgarien:bulgar;kroatien:kroat croat;bosnien:bosni;mazedonien:mazedon macedon maqedon;montenegro:monteneg malazez`;
+const KON = `sturm:sturm storm stuhi schneestur winterstur unwett blizzard;ukraine:ukrain kiew kyjiw kyiv;russland:russland russisch russ russia rusi rusis ruse rusve;putin:putin;selenskyj:selensk zelensk;israel:israel izrael;libanon:libanon lebanon liban;hisbollah:hisbolla hezbolla hezboll;gaza:gaza gaze;hamas:hamas;iran:iran;irak:irak iraq;syrien:syri siri;tuerkei:turkei turk turq;china:china chines chinese kine kinez;taiwan:taiwan;japan:japan japon;korea:korea kore;indien:indien india indi;usa:usa amerika america amerik shba;trump:trump;weisseshaus:whitehouse;grossbritannien:britisch grossbrit britain british britan;frankreich:frankreich franzos france french franc;deutschland:germany german gjerman;italien:italien italy itali;spanien:spanien spain spanj;polen:polen poland poloni;finnland:finnland finnisch finland finnish finland;schweiz:schweiz switzerland swiss zvic;oesterreich:osterreich austria austri;serbien:serbien serbisch serbia serbian serbi serbe serbet;kosovo:kosov;albanien:albani shqip;kamerun:kamerun cameroon;papst:papst pope vatikan vatican;weihnacht:weihnacht christmas krishtlindj heiligab silvest;waffenruhe:waffenruh waffenstill feuerpaus ceasefire truce armepushim;angriff:angriff angreif attack strike sulm;tote:tote toten todesopfer getotet dead killed kills deaths vdekur vrare vdes viktima;verletzte:verletz injured wounded plagos lendua;drohne:drohn drone dron;rakete:raket missile rocket;erdbeben:erdbeb earthquake quake termet;wahl:wahl wahlen gewahlt election elections vote zgjedhj;ruecktritt:rucktritt tritt resign resigns doreheq;zoll:zolle zoll tariff tariffs tarifa;chip:chip chips cip;gesetz:gesetz law bill ligj;unterschrift:unterschr unterzeich sign signs signed nenshkr;raumstation:raumstation iss astronaut kozmonaut;brand:brand feuer grossbrand fire wildfire zjarr;flugzeug:flugzeug plane aircraft avion aeroplan;zug:zug train tren;massenpanik:massenpanik gedrange stampede crush;hitzewelle:hitzewell heatwave;ueberschwemmung:uberschwemm hochwasser flood permbyt;schiff:schiff ship anij;atom:atom nuklear nuclear berthamor;zinsen:leitzins zinsen rates interest;inflation:inflation inflacion;oel:olpreis rohol crude naft;gold:goldpreis gold ari;streik:streik grev;festnahme:festnahm festgenomm arrested arrest arresto arrestoh;polizei:polizei police polici;gericht:gericht court gjykat;praesident:prasident president presiden;premier:premier ministerprasident kryeminist;minister:minister ministri ministr;protest:protest proteste demonstr;nato:nato;eu:eu;un:uno;microsoft:microsoft;nvidia:nvidia;tesla:tesla;belgien:belgi;niederlande:niederland netherland dutch holand;kuba:kuba cuba;venezuela:venezuel;pakistan:pakist;afghanistan:afghan;libyen:libyen libya libi;kongo:kongo congo;peru:peru;bolivien:bolivi;australien:austral sydney;aegypten:agypt egypt egjipt;griechenland:griech greece greek greqi;ungarn:ungarn ungari hungar;rumaenien:ruman romani;mexiko:mexik mexic meksik;brasilien:brasil brazil;argentinien:argentin;kanada:kanad canad;schweden:schwed sweden swedish suedi;norwegen:norweg norway norvegj;daenemark:danem dane denmark;moldau:moldau moldov moldav;jemen:jemen yemen huthi houthi;saudi:saudi;nepal:nepal;bangladesch:banglad;sudan:sudan;nigeria:nigeri;bulgarien:bulgar;kroatien:kroat croat;bosnien:bosni;mazedonien:mazedon macedon maqedon;montenegro:monteneg malazez`;
 const kon = new Map(); for (const z of KON.split(';')) { const [id, w] = z.split(':'); for (const x of w.split(' ')) kon.set(x, '#' + id) }
 const LEER = new Set(`der die das den dem des ein eine einen einem einer eines und oder aber auch auf aus bei bis durch fur gegen hat haben hatte ich ihr ihre ihren ihrer im in ins ist kann konnen machen mehr mit nach nicht nun nur ob ohne sagt sein seine seinen seiner sich sie sind so soll sollen uber um unter vom von vor war was weil wenn werden wer wie wieder will wir wird wurde wurden zu zum zur zwei drei noch schon jetzt heute gestern morgen neue neuen neuer neues alle alles viele diese dieser dieses dass denn doch dort hier immer keine kein beim damit davon jahr jahre jahren tag tage tagen woche uhr laut darum
  the a an and or but of to in on at by for from with as is are was were be been has have had it its his her their they he she we you who what when where why how not no new says said say after before over under more than into out up about amid this that these those will would could can may one two three first last year years day days week people
@@ -21,7 +21,8 @@ function worte(s) {
   for (let w of glatt(s).replace(/(\d)[ .,](?=\d{3}\b)/g, '$1').split(/[^a-z0-9]+/)) {
     if (!w || LEER.has(w) || (w.length < 3 && !/^\d\d$/.test(w) && w !== 'eu')) continue;
     if (/^(19|20)\d\d$/.test(w)) continue;                    // Jahreszahlen sagen nichts aus
-    o.push(stamm(w)); if (w.length > 8 && w.endsWith('gesetz')) o.push('#gesetz');
+    const t = stamm(w); o.push(t); if (t === '#selenskyj') o.push('#ukraine');
+    if (w.length > 8 && w.endsWith('gesetz')) o.push('#gesetz');
   }
   return o;
 }
@@ -90,7 +91,7 @@ function gruppen(list, o = {}) {
   }
   return L;
 }
-/* Für die Startseite strenger: dasselbe große Thema (z. B. Ukraine und Waffenruhe) nur einmal, je Schauplatz höchstens zwei Meldungen. Nach gruppen() aufrufen. */
+/* Für die Startseite strenger: dasselbe große Thema (z. B. Ukraine und Waffenruhe) nur einmal, je Land eine Meldung, eine zweite nur bei vielen Quellen. Nach gruppen() aufrufen. */
 function thema(i) { const k = new Set(); for (const w of i._w.keys()) if (w[0] === '#') k.add(w); return k }
 function auswahl(gr, max = 40, start = []) {
   const X = vorbereiten([...gr.map(g => g.i), ...start], api.X), T = start.map(i => ({ i, k: thema(i), s: 1 })), out = [];
@@ -98,9 +99,10 @@ function auswahl(gr, max = 40, start = []) {
     if (out.length >= max) break; const k = thema(g.i); let weg = false, ort = {};
     for (const o of T) {
       if (nah(o.i, g.i, X, o.k, k)) { weg = true; break }
-      if (!o.s) for (const w of g.i._t) if (LAND.has(w) && !ALLG.has(w) && w !== '#trump' && o.i._t.has(w)) ort[w] = (ort[w] || 0) + 1;
+      for (const w of g.i._t) if (ORT(w) && o.i._t.has(w)) ort[w] = (ort[w] || 0) + 1;
     }
-    if (weg || Object.values(ort).some(n => n >= 2)) continue;
+    const viel = (g.n || 1 + g.auch.length) >= 4;               // zweite Meldung zum selben Land nur, wenn viele berichten
+    if (weg || Object.values(ort).some(n => n >= (viel ? 2 : 1))) continue;
     T.push({ i: g.i, k }); out.push(g);
   }
   return out;
@@ -109,7 +111,12 @@ function auswahl(gr, max = 40, start = []) {
 function nah(a, b, X, ka = thema(a), kb = thema(b)) {
   let sach = 0, land = 0, ti = 0, to = 0;
   for (const w of kb) if (ka.has(w)) { if (LAND.has(w)) { if (!ALLG.has(w)) land++ } else sach++ }
-  for (const w of b._t) if (a._t.has(w) && !ALLG.has(w)) { ti++; if (ORT(w)) to++ }
+  let us = false, st = false;
+  for (const w of b._t) if (a._t.has(w)) {
+    if (w === '#usa') us = true; else if (w[0] === '#' && !LAND.has(w)) st = true;
+    if (!ALLG.has(w)) { ti++; if (ORT(w)) to++ }
+  }
+  if (us && st) return true;                                 // z. B. USA und Sturm in beiden Überschriften
   if (to && ti >= 2) return true;                            // z. B. Trump und Kuba in beiden Überschriften
   if (((sach && land) || sach >= 2) && ti) return true;
   return !!gleich(a, b, X) || (SPR(a.cat) === SPR(b.cat) && kos(a, b, X) > .2);
