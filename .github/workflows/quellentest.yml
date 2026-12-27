@@ -9,17 +9,5 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - run: |
-          O=https://multifunktionsmuselmann.github.io
-          UA='Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'
-          t(){ r=$(curl -s -m 12 -D /tmp/h -o /tmp/b -w '%{http_code} %{size_download}' -H "Origin: $O" -H "Referer: $O/" -A "$UA" "$2"); c=$(grep -i '^access-control-allow-origin' /tmp/h | tr -d '\r' | tail -1); echo "::notice title=$1::$r | ${c:-kein CORS} | $(head -c 160 /tmp/b | tr '\n' ' ')"; }
-          t yahoo-chart 'https://query1.finance.yahoo.com/v8/finance/chart/%5EGDAXI?interval=5m&range=1d'
-          t yahoo-spark 'https://query1.finance.yahoo.com/v8/finance/spark?symbols=%5EGDAXI,SAP.DE&interval=5m&range=1d'
-          t binance 'https://data-api.binance.vision/api/v3/klines?symbol=BTCEUR&interval=5m&limit=3'
-          t bitstamp 'https://www.bitstamp.net/api/v2/ohlc/btceur/?step=300&limit=3'
-          t kraken 'https://api.kraken.com/0/public/OHLC?pair=XBTEUR&interval=5'
-          t coinbase 'https://api.exchange.coinbase.com/products/BTC-EUR/candles?granularity=300'
-          t cnbc-chart 'https://ts-api.cnbc.com/harmony/app/charts/1D.json?symbol=.GDAXI'
-          t cnbc-quote 'https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=.GDAXI&requestMethod=itv&noform=1&output=json'
-          t onvista 'https://api.onvista.de/api/v1/instruments/INDEX/20735/snapshot'
-          t stooq 'https://stooq.com/q/l/?s=%5Edax&f=sd2t2ohlc&e=json'
+      - uses: actions/checkout@v4
+      - run: node scripts/qt.mjs

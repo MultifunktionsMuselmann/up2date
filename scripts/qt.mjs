@@ -1,0 +1,10 @@
+const O='https://multifunktionsmuselmann.github.io';let n=0;
+const zeig=(t,m)=>console.log(`::notice title=${String(++n).padStart(2,'0')} ${t}::${String(m).replace(/\r?\n/g,' ').slice(0,3000)}`);
+const g=async(u)=>{const r=await fetch(u,{headers:{origin:O,referer:O+'/','user-agent':'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Safari/604.1'},signal:AbortSignal.timeout(12000)});const t=await r.text();return {s:r.status,c:r.headers.get('access-control-allow-origin'),k:r.headers.get('cache-control'),t}};
+const kurz=t=>{try{const j=JSON.parse(t),f=(x,d=0)=>Array.isArray(x)?(x.length>4?[...x.slice(0,2).map(y=>f(y,d+1)),'…'+x.length,...x.slice(-2).map(y=>f(y,d+1))]:x.map(y=>f(y,d+1))):x&&typeof x==='object'?(d>3?'{…}':Object.fromEntries(Object.entries(x).map(([k,v])=>[k,f(v,d+1)]))):x;return JSON.stringify(f(j))}catch{return t.slice(0,300)}};
+const A='https://api.onvista.de/api/v1/';
+const s=JSON.parse((await g(A+'instruments/INDEX/20735/snapshot')).t);
+zeig('dax quoteList',JSON.stringify({q:s.quote,l:(s.quoteList?.list||[]).map(x=>[x.market?.name,x.market?.idNotation,x.codeQualityPrice,x.last,x.datetimeLast])}));
+const id=s.quote?.market?.idNotation||s.quote?.idNotation;
+for(const u of [`instruments/INDEX/20735/chart_history?idNotation=${id}&resolution=5m&startDate=2026-12-23&endDate=2026-12-27`,`instruments/INDEX/20735/chart_history?idNotation=${id}&range=D1`,`instruments/INDEX/20735/eod_history?idNotation=${id}&range=M1&startDate=2026-11-27`,`instruments/INDEX/20735/times_and_sales?idNotation=${id}&startDate=2026-12-23`,`instruments/query?searchValue=SAP&limit=3`,`stocks/ISIN:DE0007164600/snapshot`]){const r=await g(A+u).catch(e=>({s:e.message,t:''}));zeig(u.slice(0,70),r.s+' | '+r.c+' | '+kurz(r.t))}
+for(const u of ['https://ts-api.cnbc.com/harmony/app/charts/1D.json?symbol=.GDAXI','https://ts-api.cnbc.com/harmony/app/charts/5D.json?symbol=.GDAXI','https://ts-api.cnbc.com/harmony/app/charts/1D.json?symbol=NVDA']){const r=await g(u).catch(e=>({s:e.message,t:''}));zeig(u.slice(-40),r.s+' | '+r.c+' | '+kurz(r.t))}
