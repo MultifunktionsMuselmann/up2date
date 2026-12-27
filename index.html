@@ -319,7 +319,6 @@ body[data-mv=voc][data-lv]:not([data-lv=home]) .scr{display:none}
 .dlinks a{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:12px 14px;border-radius:16px;text-decoration:none;font-weight:600;font-size:14px;background:rgba(255,255,255,.08);border:1px solid var(--edge)}
 .dlinks a::after{content:"↗";opacity:.7}
 .dlinks a:hover{background:rgba(255,255,255,.14)}
-.dlinks a:first-child{background:var(--g-blue);border-color:transparent;color:#fff}
 .fig{cursor:pointer}
 .row[data-s]{cursor:pointer}
 @media(max-width:700px){
@@ -328,7 +327,7 @@ body[data-mv=voc][data-lv]:not([data-lv=home]) .scr{display:none}
  #dPx{font-size:40px}
  .dfig{height:230px}
  .dstats{grid-template-columns:repeat(2,minmax(0,1fr))}
- .dlinks{grid-template-columns:minmax(0,1fr)}
+ .dlinks a{justify-content:center;padding:12px 4px}.dlinks a::after{content:none}
 }
 
 /* Einstellungen: eigene Kopfzeile, nur das Blatt scrollt */
@@ -415,8 +414,12 @@ body.lock{position:fixed;left:0;right:0;overflow:hidden}
 .tvt.big>button{font-size:20px;padding:16px 18px 2px}.tvt.big .tvx{height:210px}.tvt.big{color:#fff}
 .btv{margin:12px 0 4px;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.62)}.brief[data-e=ab] .btv{background:rgba(10,8,40,.42)}
 #brTv,#brTv2{height:72px;min-height:72px}#brTv2{border-top:1px solid var(--bl)}.brief .tvx::before{color:var(--bm)}
-#dTv{display:none;height:min(56vh,460px)}.dv.live #dTv{display:block}
-.dv.live .dpx,.dv.live #dWhen,.dv.live #dRange,.dv.live #dFig,.dv.live #dStats{display:none}
+#dTv,#dRow{display:none}.dv.live #dTv,.dv.live #dRow{display:block}
+#dTv{height:clamp(300px,calc(100vh - 410px),600px);height:clamp(300px,calc(100dvh - 410px),600px);margin-top:12px;border-radius:22px;overflow:hidden;background:#0b0e16;box-shadow:inset 0 0 0 .5px rgba(200,214,255,.16)}
+#dRow{--h:104px;margin-top:14px;border-radius:22px;padding-top:2px}#dRow .dh{position:absolute;left:16px;right:52px;bottom:0;height:42px;margin:0;display:flex;align-items:center}
+.dh{font-size:14px;line-height:1.3;color:var(--mute);margin:10px 4px 0}.dv.live #dHint{display:none}
+.dv.live .dpx,.dv.live #dWhen,.dv.live #dFig,.dv.live #dStats{display:none}
+#dFig{cursor:grab;-webkit-user-select:none;user-select:none}#dRange button{min-width:0;min-height:42px;padding:0 4px;font-size:15px}
 @media(max-width:700px){.kgrid .tvt:last-child:nth-child(odd){grid-column:1/-1}.tvt:not(.big) .tvx{height:112px}.kgrid .tvt:last-child .tvx{height:128px}}
 
 /* ===== iOS 27 (Dez. 2026) =====
@@ -689,9 +692,10 @@ body[data-mv=boerse] .markt{display:grid;grid-template-columns:minmax(0,1fr);gap
 <div class="dv" id="dv" hidden><div class="dsheet" role="dialog" aria-modal="true" aria-labelledby="dName">
   <div class="dtop"><button id="dBack" class="ib" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dti"><div id="dName"></div><div id="dSub"></div></div></div>
   <div class="dpx"><b id="dPx"></b><span id="dCh"></span></div><div id="dWhen"></div>
-  <div class="seg" id="dRange"></div>
+  <div class="glass mk" id="dRow"><div class="tvx" id="dKurs"></div><p class="dh"></p></div>
+  <div class="seg" id="dRange" role="group" aria-label="Zeitraum"></div>
   <div class="dfig" id="dFig"><svg id="dChart" aria-label="Kursverlauf"></svg></div>
-  <div class="tvx" id="dTv"></div>
+  <div class="tvx" id="dTv"></div><p class="dh" id="dHint">Zieh das Diagramm nach rechts, um ältere Kurse zu sehen. Halte den Finger drauf, um den Preis zu sehen.</p>
   <div class="dstats" id="dStats"></div>
   <h3 class="dlh">Mehr ansehen</h3><div class="dlinks" id="dLinks"></div>
 </div></div>
@@ -929,7 +933,6 @@ function tv(el,name,cfg,minW){
     s.onerror=()=>{el.classList.add('off');el._k=''};el.addEventListener('load',()=>el.classList.add('ok'),{capture:true,once:true});c.append(s);el.append(hu)};
   tvIO.unobserve(el);tvIO.observe(el);
 }
-const tvArea=(symbols,o)=>Object.assign({symbols,chartOnly:false,autosize:true,showVolume:false,showMA:false,hideDateRanges:false,hideMarketStatus:false,hideSymbolLogo:true,scalePosition:'right',scaleMode:'Normal',fontSize:'11',valuesTracking:'1',changeMode:'price-and-percent',chartType:'area',lineWidth:2,lineType:0,backgroundColor:'rgba(0,0,0,0)',gridLineColor:'rgba(255,255,255,.06)',upColor:'#30d158',downColor:'#ff453a',lineColor:'#30d158',topColor:'rgba(48,209,88,.28)',bottomColor:'rgba(48,209,88,0)',dateRanges:['1d|5','1m|60','12m|1D','60m|1W','all|1M']},o);
 function tileHTML(m){const q=Q[m.s]||{};const c=q.p>0?'up':q.p<0?'dn':'';
     return `<button class="tile glass" data-s="${esc(m.s)}"><div class="t1"><span>${esc(m.n)}</span><span class="${c}">${q.err?'!':esc(pctS(q.p))}</span></div><div class="t2">${esc(fmt(q.px,m.d||2))}</div>${spark(q.pts,q.pc)}</button>`}
 /* Blase „Vortag“: die wichtigsten Aktien am letzten Handelstag vor heute (Schlusskurse aus markets.json) */
@@ -1177,26 +1180,37 @@ function tick(){const d=new Date();$('clk').textContent=d.toLocaleTimeString('de
 tick();setInterval(tick,15e3);
 
 /* ---------- Detailansicht ---------- */
-let HIST=null,histT=0,dSym=null,dRng='d';
+let HIST=null,histT=0,dSym=null,dRng='d',dZeit='1D',dWeg=0;
 async function loadHist(){if(HIST&&Date.now()-histT<3e5)return;try{const j=await getJSON('data/history.json');HIST=j.h||{};histT=Date.now()}catch(e){HIST=HIST||{}}}
 const RNG=[['d','1 Tag'],['m','1 Monat'],['y','1 Jahr'],['f','5 Jahre']];
-function dSeries(){const q=Q[dSym]||{},h=(HIST||{})[dSym]||{};return dRng==='d'?(q.pts||[]):(h[dRng]||[])}
-function openDetail(sym){dSym=sym;dRng='d';$('dv').hidden=false;lockBg(true);renderDetail();loadHist().then(renderDetail)}
-function closeDetail(){$('dv').hidden=true;$('dTv')._k='';$('dTv').innerHTML='';lockBg(false)}
+// Live-Diagramm von TradingView: lässt sich mit dem Finger in die Vergangenheit schieben, ältere Kurse lädt es nach
+const LZ=[['1D','1T','1 Tag'],['5D','1W','1 Woche'],['1M','1M','1 Monat'],['12M','1J','1 Jahr'],['60M','5J','5 Jahre'],['ALL','Alle','Gesamter Zeitraum']];
+const tvLauf=(s,range)=>({symbol:s,range,timezone:'Europe/Berlin',theme:'dark',style:'3',autosize:true,backgroundColor:'#0b0e16',gridColor:'rgba(200,214,255,0.06)',hide_top_toolbar:true,hide_side_toolbar:true,hide_volume:true,allow_symbol_change:false,save_image:false,calendar:false});
+// Eigenes Diagramm (nicht live): dWeg = so weit ist es in die Vergangenheit geschoben (ms)
+const LANG={m:2678e6,y:31622e6,f:1e14};
+function dAlle(){const h=(HIST||{})[dSym]||{},y0=(h.y||[])[0]?.[0]??1/0,m0=(h.m||[])[0]?.[0]??1/0;return [...(h.f||[]).filter(p=>p[0]<Math.min(y0,m0)),...(h.y||[]).filter(p=>p[0]<m0),...(h.m||[])]}
+function dSeries(){if(dRng==='d')return (Q[dSym]||{}).pts||[];
+  const a=dAlle();if(a.length<2)return a;const t1=a[a.length-1][0],h=HIST[dSym],t0=(dRng==='m'&&h.y||h.f||a)[0]?.[0]??a[0][0];dWeg=Math.max(0,Math.min(dWeg,t1-t0-LANG[dRng]));return a.filter(p=>p[0]<=t1-dWeg&&p[0]>=t1-dWeg-LANG[dRng])}
+function openDetail(sym){dSym=sym;dRng='d';dZeit='1D';dWeg=0;$('dv').hidden=false;lockBg(true);renderDetail();loadHist().then(renderDetail)}
+function closeDetail(){$('dv').hidden=true;for(const x of ['dTv','dKurs']){$(x)._k='';$(x).innerHTML=''}lockBg(false)}
 function renderDetail(){
   if(!dSym||$('dv').hidden)return;
   const q=Q[dSym]||{},m=MKT.find(x=>x.s===dSym)||{},d=m.d||2,name=m.n||nameOf(dSym)||dSym;
   $('dName').textContent=name;
   $('dSub').textContent=[m.g,q.ex,q.cur,dSym].filter(Boolean).join(' · ');
-  const pts=dSeries(),base=dRng==='d'?q.pc:(pts[0]||[])[1],last=q.px!=null?q.px:(pts[pts.length-1]||[])[1];
+  const pts=dSeries(),base=dRng==='d'?q.pc:(pts[0]||[])[1],last=q.px!=null&&!dWeg?q.px:(pts[pts.length-1]||[])[1];
   const ch=base?(last/base-1)*100:null;
   $('dPx').textContent=fmt(last,d);
   $('dCh').textContent=ch!=null?pctS(ch)+' ('+(last-base>0?'+':'')+fmt(last-base,d)+')':'–';
   $('dCh').className=ch>0?'up':ch<0?'dn':'';
-  $('dWhen').textContent=(dRng==='d'?'Heute':RNG.find(r=>r[0]===dRng)[1])+(q.t?' · Stand '+hm(q.t)+' Uhr':'');
-  $('dRange').innerHTML=RNG.map(([k,l])=>`<button data-r="${k}" class="${k===dRng?'on':''}">${l}</button>`).join('');
-  const lv=tvOf(dSym);$('dv').classList.toggle('live',!!lv);
-  if(lv){$('dSub').textContent=[m.g,lv.v.startsWith('NASDAQ')||lv.v.startsWith('NYSE')||lv.v.startsWith('BMF')?'15 Min. verzögert':'Echtzeit'].filter(Boolean).join(', ');tv($('dTv'),'symbol-overview',tvArea([[name,lv.v+'|1D']]))}
+  const tg=x=>new Date(x[0]).toLocaleDateString('de-DE',{day:'numeric',month:'short',year:'numeric'});
+  $('dWhen').textContent=dWeg&&pts.length?tg(pts[0])+' bis '+tg(pts[pts.length-1]):(dRng==='d'?'Heute':RNG.find(r=>r[0]===dRng)[1])+(q.t?', Stand '+hm(q.t)+' Uhr':'');
+  const lv=tvOf(dSym);$('dv').classList.toggle('live',!!lv);$('dHint').hidden=dRng==='d'||dRng==='f';
+  const rh=(lv?LZ:RNG.map(([k,l])=>[k,l,l])).map(([k,l,a])=>{const on=k===(lv?dZeit:dRng);return `<button data-r="${k}" class="${on?'on':''}" aria-label="${a}" aria-pressed="${on}">${l}</button>`}).join('');
+  if($('dRange')._h!==rh){$('dRange').innerHTML=rh;$('dRange')._h=rh}
+  if(lv){$('dSub').textContent=[m.g,lv.v.startsWith('NASDAQ')||lv.v.startsWith('NYSE')||lv.v.startsWith('BMF')?'15 Min. verzögert':'Echtzeit'].filter(Boolean).join(', ');
+    tv($('dKurs'),'market-overview',{height:104,dateRange:'1D',showChart:false,showSymbolLogo:true,showFloatingTooltip:false,tabs:[{title:name,symbols:[{s:lv.v,d:name.slice(0,30)}]}]});
+    tv($('dTv'),'advanced-chart',tvLauf(lv.v,dZeit));$('dRow').querySelector('.dh').textContent=matchMedia('(pointer:coarse)').matches?'Diagramm nach rechts ziehen: ältere Kurse. Finger drauf halten: Preis.':'Diagramm mit der Maus nach rechts ziehen: ältere Kurse. Draufzeigen: Preis.'}
   drawDetail(pts,base,d);
   const st=[['Vortag',fmt(q.pc,d)],['Tageshoch',fmt(q.dh,d)],['Tagestief',fmt(q.dl,d)],['52 W. Hoch',fmt(q.yh,d)],['52 W. Tief',fmt(q.yl,d)],['Währung',q.cur||'–']];
   $('dStats').innerHTML=st.map(([a,b])=>`<div><small>${a}</small><b>${esc(b)}</b></div>`).join('');
@@ -1227,9 +1241,17 @@ function scrub(e){const s=$('dChart'),P=s._p;if(!P)return;const b=s.getBoundingC
   let best=P.pts[0];for(const p of P.pts)if(Math.abs(P.X(p[0])-x)<Math.abs(P.X(best[0])-x))best=p;
   const cx=P.X(best[0]),cy=P.Y(best[1]);$('dCur').setAttribute('visibility','visible');$('dCl').setAttribute('x1',cx);$('dCl').setAttribute('x2',cx);$('dCc').setAttribute('cx',cx);$('dCc').setAttribute('cy',cy);
   $('dPx').textContent=fmt(best[1],P.d);$('dWhen').textContent=dRng==='d'?hm(best[0])+' Uhr':new Date(best[0]).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'long',year:'numeric'})}
-$('dFig').addEventListener('pointermove',scrub);$('dFig').addEventListener('pointerdown',scrub);
-$('dFig').addEventListener('pointerleave',()=>renderDetail());$('dFig').addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')setTimeout(renderDetail,1200)});
-$('dRange').onclick=e=>{const b=e.target.closest('[data-r]');if(b){dRng=b.dataset.r;renderDetail()}};
+// Ziehen schiebt in die Vergangenheit, Halten (oder mit der Maus draufzeigen) zeigt den Preis
+let dZug=null;
+$('dFig').addEventListener('pointerdown',e=>{const z=dZug={x:e.clientX,weg:dWeg,art:''};$('dFig').setPointerCapture?.(e.pointerId);
+  if(e.pointerType!=='mouse')z.uhr=setTimeout(()=>{if(dZug===z&&!z.art){z.art='preis';scrub(e)}},260)});
+$('dFig').addEventListener('pointermove',e=>{const z=dZug;if(!z){if(e.pointerType==='mouse')scrub(e);return}
+  const dx=e.clientX-z.x;if(!z.art&&Math.abs(dx)>7){z.art=LANG[dRng]&&dRng!=='f'?'zug':'preis';clearTimeout(z.uhr)}
+  if(z.art==='preis')scrub(e);else if(z.art==='zug'){dWeg=Math.max(0,z.weg+dx/($('dFig').clientWidth-68)*LANG[dRng]);renderDetail()}});
+const dLos=e=>{const z=dZug;if(!z)return;clearTimeout(z.uhr);dZug=null;if(z.art==='preis')setTimeout(()=>{if(!dZug)renderDetail()},1500);else if(!z.art)scrub(e)};
+$('dFig').addEventListener('pointerup',dLos);$('dFig').addEventListener('pointercancel',dLos);
+$('dFig').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!dZug)renderDetail()});
+$('dRange').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;if(tvOf(dSym))dZeit=b.dataset.r;else{dRng=b.dataset.r;dWeg=0}renderDetail()};
 $('dBack').onclick=closeDetail;
 $('dv').onclick=e=>{if(e.target===$('dv'))closeDetail()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dv').hidden)closeDetail()});
