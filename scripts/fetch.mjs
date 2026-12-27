@@ -52,6 +52,8 @@ const SQ = /[ëç]|(^|\s)(e|i|të|në|me|nga|për|dhe|do|një|se|u|ka|nuk|pas|si
 function goodTitle(title, feed) {
   // Google liefert auch Programm- und Übersichtsseiten: nur richtige Überschriften behalten.
   if (feed.url.includes('news.google.com') && title.split(/\s+/).filter(w => /\p{L}{2,}/u.test(w)).length < 4) return false;
+  // Übersichts- und Programmseiten ohne eigene Nachricht
+  if (/^(schlagzeilen|newsticker)$|^bayern [1-5]\b|^br24 ?live/i.test(title)) return false;
   if (feed.name === 'münchen.tv' && /^(türchen|münchen heute|das wetter|heimatgschichtn|m94|medien)/i.test(title)) return false;
   // Kosovo und Albanien nur auf Albanisch: englische Ausgaben derselben Seiten weglassen.
   if (feed.cat === 'sq' && ((title.match(EN) || []).length > 1 || (!SQ.test(title) && title.split(/\s+/).length > 4))) return false;

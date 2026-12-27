@@ -24,6 +24,14 @@ Die Kurse kommen live über die Bausteine von TradingView (Zuordnung in `index.h
 
 Auf der Startseite steht ab 08:00 Uhr das Morgenbriefing und ab 20:00 Uhr das Abendbriefing: Wetter, Kurse und die wichtigsten Meldungen der letzten Stunden je Bereich. Ausgewählt wird nach festen Regeln (Zahl der Quellen, Stichwörter, Alter), die Texte stammen aus den Kurzfassungen der Quellen. `.github/workflows/briefing.yml` stößt rund um beide Uhrzeiten einen frischen Abruf an.
 
+## Jede Nachricht nur einmal
+
+`gleich.js` erkennt, ob mehrere Quellen über dieselbe Geschichte berichten, auch wenn die Überschriften verschieden sind (Deutsch, Englisch, Albanisch). Gezeigt wird eine Karte, die anderen Quellen stehen klein unter „Auch bei“. Jede Geschichte steht nur in einer Rubrik. Was im Briefing steht, kommt auf der Startseite nicht noch einmal, und das Abendbriefing wiederholt das Morgenbriefing nicht. Ländernamen und gemeinsame Begriffe stehen oben in der Datei.
+
+## Aussehen
+
+Die Regeln für das Design im Stil von iOS 27 stehen am Ende des `<style>`-Blocks in `index.html`. Der Regler „Glas“ in den Einstellungen setzt `--ga`.
+
 ## Lernbereich (Vokabeln)
 
 Programm: `lernen.js`. Der Lernstoff liegt als Text im Ordner `lernen/` und lässt sich direkt ergänzen:

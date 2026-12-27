@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#06080d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="mobile-web-app-capable" content="yes">
@@ -270,37 +270,19 @@ body[data-mv=voc][data-lv]:not([data-lv=home]) .scr{display:none}
 @media(prefers-reduced-motion:no-preference){.it.fresh{animation:in .8s ease}@keyframes in{from{background:rgba(10,132,255,.14)}to{background:transparent}}}
 
 /* ===== Farbe & Form (Dez. 2026) ===== */
-:root{--g-blue:linear-gradient(135deg,#0a3dff 0%,#0a84ff 55%,#5e5ce6 100%);--g-violet:linear-gradient(135deg,#5e5ce6,#bf5af2);--g-teal:linear-gradient(135deg,#0fb5a4,#30d158);--g-amber:linear-gradient(135deg,#ff9f0a,#ffd60a);--g-rose:linear-gradient(135deg,#ff375f,#ff9f0a)}
+:root{--g-blue:linear-gradient(160deg,#5fb0ff 0%,#2f7bff 48%,#3a4df0 100%);--g-violet:linear-gradient(135deg,#5e5ce6,#bf5af2);--g-teal:linear-gradient(135deg,#0fb5a4,#30d158);--g-amber:linear-gradient(135deg,#ff9f0a,#ffd60a);--g-rose:linear-gradient(135deg,#ff375f,#ff9f0a)}
 .scr .hi{display:block;font-size:15px;font-weight:500;color:var(--mute);letter-spacing:0;margin-bottom:2px}
 #boxTop{padding:0;background:none;border:0;box-shadow:none}
-.mhero{position:relative;overflow:hidden;display:block;width:100%;text-align:left;border:0;border-radius:28px;padding:20px 20px 16px;color:#fff;background:radial-gradient(120% 140% at 100% 0%,rgba(191,90,242,.55),transparent 55%),linear-gradient(140deg,#071a55 0%,#0a3dff 55%,#0a84ff 100%);box-shadow:0 18px 50px rgba(10,80,255,.35),inset 0 1px 0 rgba(255,255,255,.3);min-height:0}
-.mhero:hover{background:radial-gradient(120% 140% at 100% 0%,rgba(191,90,242,.6),transparent 55%),linear-gradient(140deg,#0a1f66 0%,#1a4cff 55%,#2a94ff 100%)}
-.mhero .k{font-size:13px;opacity:.8;font-weight:500}
-.mhero .n{font:700 17px/1.2 -apple-system,"SF Pro Display",Inter,sans-serif;margin-top:2px}
-.mhero .px{font:700 44px/1.05 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.03em;margin-top:10px;font-variant-numeric:tabular-nums}
-.mhero .pill{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:999px;font-weight:600;font-size:14px;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.mhero .sp{position:absolute;right:16px;bottom:18px;width:44%;height:70px;opacity:.95}
-.mhero .sp svg{width:100%;height:100%}.mhero .sp polyline{stroke:#fff}
-.mhero::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;border:24px solid rgba(255,255,255,.08)}
 .kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
-.kc{display:block;text-align:left;border-radius:22px;padding:14px;min-height:0;border:1px solid var(--edge);background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03))}
-.kc.up{background:linear-gradient(160deg,rgba(48,209,88,.24),rgba(48,209,88,.04) 70%);border-color:rgba(48,209,88,.35)}
-.kc.dn{background:linear-gradient(160deg,rgba(255,69,58,.24),rgba(255,69,58,.04) 70%);border-color:rgba(255,69,58,.35)}
-.kc .n{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kc .v{font:700 19px/1.2 -apple-system,"SF Pro Display",Inter,sans-serif;margin-top:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.kc .p{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.1)}
-.kc.up .p{background:var(--mint);color:#002b0f}.kc.dn .p{background:var(--rose);color:#fff}
-.kc svg{display:block;width:100%;height:26px;margin-top:8px}
 .it .src::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--dc,#8e8e93)}
 .it[data-c=welt]{--dc:#0a84ff}.it[data-c=de]{--dc:#ffd60a}.it[data-c=region]{--dc:#30d158}.it[data-c=en]{--dc:#bf5af2}.it[data-c=sq]{--dc:#ff453a}.it[data-c=boerse]{--dc:#64d2ff}
 .more button.on{background:var(--g-blue);border-color:transparent;color:#fff;box-shadow:0 6px 18px rgba(10,132,255,.35)}
 .hero.glass{background:radial-gradient(90% 120% at 100% 0%,rgba(94,92,230,.28),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02))}
 .side button.on{background:var(--g-blue);color:#fff;box-shadow:0 6px 18px rgba(10,132,255,.35)}
-@media(min-width:701px){.kgrid{grid-template-columns:repeat(5,minmax(0,1fr))}.mhero{padding:26px 28px 22px}.mhero .px{font-size:56px}.mhero .sp{height:96px;width:46%}}
+@media(min-width:701px){.kgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:700px){
  .top{background:rgba(0,0,0,.9)}
  .kgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .kgrid .kc:last-child:nth-child(odd){grid-column:1/-1}
  .bbar{padding-top:8px}
  .bbar button{flex-direction:row;justify-content:center;gap:7px;min-height:48px;flex:1 1 0;border-radius:999px}
  .bbar button span{display:none}
@@ -308,7 +290,6 @@ body[data-mv=voc][data-lv]:not([data-lv=home]) .scr{display:none}
  .bbar button.on span{display:inline;font-size:14px;font-weight:600}
  .bbar svg{width:24px;height:24px}
 }
-.kc.up,.kc.dn{color:var(--ink)}
 @media(min-width:701px){
  .top{position:sticky;top:0;margin:0;border-radius:0;border:0;border-bottom:.5px solid rgba(255,255,255,.12);box-shadow:none;background:rgba(0,0,0,.85);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);padding:12px max(2.4vw,16px) 12px max(2.4vw,22px)}
  .top::before,.top::after{display:none}
@@ -372,7 +353,7 @@ body.lock{position:fixed;left:0;right:0;overflow:hidden}
 /* Aktualisieren, Bilder, Region */
 .ref{background:var(--blue)!important}
 @media(min-width:701px){.ref{width:auto;padding:0 16px 0 12px;gap:8px}}
-@media(max-width:700px){.toast{bottom:calc(env(safe-area-inset-bottom) + 88px)}.mhero .px{font-size:38px}.mhero .sp{width:34%;height:54px}.ref span{display:none}.more button{white-space:nowrap}body[data-mv=news] .more{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.toast{bottom:calc(env(safe-area-inset-bottom) + 88px)}.ref span{display:none}.more button{white-space:nowrap}body[data-mv=news] .more{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 28px);z-index:40;max-width:min(92vw,520px);width:max-content;padding:11px 18px;border-radius:20px;background:#2c2c2e;border:1px solid var(--edge);font-size:14.5px;font-weight:500;box-shadow:0 12px 36px rgba(0,0,0,.6)}
 .it.pic{grid-template-columns:minmax(0,1fr) 104px;column-gap:14px}
 .it.pic>*{grid-column:1}.it.pic>img{grid-column:2;grid-row:1/span 3;width:104px;height:78px;object-fit:cover;border-radius:12px;background:rgba(255,255,255,.06)}
@@ -446,6 +427,162 @@ body.lock{position:fixed;left:0;right:0;overflow:hidden}
 #dTv{display:none;height:min(56vh,460px)}.dv.live #dTv{display:block}
 .dv.live .dpx,.dv.live #dWhen,.dv.live #dRange,.dv.live #dFig,.dv.live #dStats{display:none}
 @media(max-width:700px){.kgrid .tvt:last-child:nth-child(odd){grid-column:1/-1}#tvHero{height:380px}.tvt:not(.big) .tvx{height:112px}.kgrid .tvt:last-child .tvx{height:128px}.tvq{padding:2px 4px}}
+
+/* ===== iOS 27 (Dez. 2026) =====
+   Glas nur für Bedienelemente, die über dem Inhalt schweben: dunkler Rand außen, helle Lichtkante innen, stärker gestreuter Hintergrund.
+   Inhalte liegen auf matten Karten mit einem Farbstreifen je Rubrik. --ga kommt vom Regler „Glas“ in den Einstellungen. */
+:root{--bg:#06080d;--ga:.62;--r:26px;--mute:rgba(226,232,246,.64);--dusk:rgba(226,232,246,.5);--line:rgba(200,214,255,.09);--edge:rgba(200,214,255,.12);
+ --card:linear-gradient(180deg,#191e2a,#121620);--card2:linear-gradient(180deg,#222938,#181d29);
+ --rim:0 0 0 .5px rgba(0,0,0,.85),inset 0 0 0 .5px rgba(200,214,255,.13),inset 0 1px 0 rgba(255,255,255,.10);
+ --gbg:linear-gradient(180deg,rgba(74,84,108,calc(var(--ga)*.62)),rgba(20,24,34,var(--ga)));
+ --gsh:0 0 0 .5px rgba(0,0,0,.9),inset 0 0 0 .5px rgba(214,224,255,.2),inset 0 1.2px .6px rgba(255,255,255,.42),inset 0 -1px .6px rgba(255,255,255,.1),0 14px 32px -10px rgba(0,0,0,.75);
+ --orb:linear-gradient(160deg,#5fb0ff 0%,#2f7bff 48%,#3a4df0 100%);--c-region:#33d17a;--c-de:#ffb02e;--c-welt:#3f93ff;--c-en:#a874ff;--c-sq:#ff4d61;--c-boerse:#41c7f4}
+html{background:var(--bg)}
+body{background:none;font-size:15.5px}
+/* Lichtschein oben, wie Licht hinter dunklem Glas */
+body::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:620px;pointer-events:none;background:
+ radial-gradient(340px 260px at 30% 40px,rgba(36,104,255,.40),transparent 72%),radial-gradient(300px 230px at 66% 130px,rgba(255,168,46,.17),transparent 72%),radial-gradient(330px 270px at 98% 190px,rgba(240,44,96,.24),transparent 72%)}
+body[data-mv=boerse]::before{filter:hue-rotate(-26deg)}body[data-mv=voc]::before{filter:hue-rotate(28deg)}
+button{background:rgba(200,214,255,.10);border:0;box-shadow:var(--rim);-webkit-backdrop-filter:none;backdrop-filter:none;transition:background .2s,transform .16s}
+button:hover{background:rgba(200,214,255,.16)}button:active{transform:scale(.97)}
+.pri,.ref{background:var(--orb)!important;border:0;box-shadow:0 0 0 .5px rgba(0,0,0,.6),inset 0 1px .5px rgba(255,255,255,.5),0 8px 20px -6px rgba(47,123,255,.65)}
+.pri:hover{background:var(--orb)!important;filter:brightness(1.08)}
+.glass{background:var(--card);border:0;box-shadow:var(--rim),0 12px 28px -14px rgba(0,0,0,.7);-webkit-backdrop-filter:none;backdrop-filter:none}
+.bbar.glass,.side.glass,.top.glass,.ib:not(.pri){background:var(--gbg);box-shadow:var(--gsh);-webkit-backdrop-filter:blur(30px) saturate(190%) brightness(1.06);backdrop-filter:blur(30px) saturate(190%) brightness(1.06)}
+
+/* Kopfzeile: oben unsichtbar, beim Scrollen eine einheitliche Glasleiste */
+.top.glass{margin:0;border-radius:0;top:0;padding:calc(env(safe-area-inset-top) + 9px) max(18px,env(safe-area-inset-right)) 9px max(20px,env(safe-area-inset-left));border:0;gap:12px;transition:background .25s,box-shadow .25s}
+body:not(.sc) .top.glass{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+body.sc .top.glass{box-shadow:0 .5px 0 rgba(0,0,0,.9),inset 0 -.5px 0 rgba(214,224,255,.16),0 12px 24px -16px rgba(0,0,0,.9)}
+.brand{font-size:22px}.brand b{color:#5fb0ff}
+.clock b{font-size:16px}.clock span{font-size:12.5px}
+.scr{padding:6px 6px 2px}.scr h1{font-size:36px;letter-spacing:-.028em}
+.scr .hi{font-size:16px;margin-bottom:3px}.scr div{font-size:13.5px;margin-top:5px}
+
+/* Leiste unten: schwebendes Glas, in der Mitte „Aktualisieren“ */
+.orb{position:relative;flex:none;width:58px;height:58px;min-height:58px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:var(--orb)!important;box-shadow:0 0 0 .5px rgba(0,0,0,.6),inset 0 1.5px 1px rgba(255,255,255,.6),inset 0 -8px 14px -6px rgba(20,20,120,.55),0 10px 26px -4px rgba(47,123,255,.75)}
+.orb svg{width:27px;height:27px;fill:none;stroke:#fff;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.orb::after{content:"";position:absolute;inset:-6px;border-radius:50%;opacity:0;background:conic-gradient(from 0deg,transparent 0 40%,#5fb0ff 70%,#ffb02e 88%,#ff4d61);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 3.5px),#000 calc(100% - 2.5px));mask:radial-gradient(closest-side,transparent calc(100% - 3.5px),#000 calc(100% - 2.5px))}
+.orb.spin::after{opacity:1;animation:spin 1.1s linear infinite}
+@media(max-width:700px){
+ #bRef{display:none}
+ body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+ body::after{content:"";position:fixed;z-index:7;left:0;right:0;bottom:0;height:calc(120px + env(safe-area-inset-bottom));pointer-events:none;background:linear-gradient(0deg,var(--bg) 18%,rgba(6,8,13,.72) 52%,transparent)}
+ .top{background:none}
+ .wrap{padding:4px max(14px,env(safe-area-inset-right)) 24px max(14px,env(safe-area-inset-left));gap:16px}
+ .cols{gap:16px}
+ .bbar.glass{left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));bottom:max(14px,calc(env(safe-area-inset-bottom) - 8px));padding:5px 6px;border-radius:36px;border:0;align-items:center;justify-content:space-between;gap:0}
+ .bbar button:not(.orb){flex:1 1 0;flex-direction:column;justify-content:center;gap:3px;min-height:56px;padding:4px 0 3px;border-radius:30px;color:rgba(232,238,252,.74);background:none;box-shadow:none}
+ .bbar button:not(.orb) span{display:block;font-size:10.5px;font-weight:600;letter-spacing:-.01em;line-height:1.1}
+ .bbar button:not(.orb).on{flex:1 1 0;color:#fff;background:rgba(214,224,255,.15);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.22)}
+ .bbar button.on span{font-size:10.5px}
+ .bbar svg{width:24px;height:24px}.bbar button.on:not(.orb) svg{stroke:#7cc0ff}
+ .bbar .orb,.bbar .orb.on{flex:0 0 64px;width:64px;height:64px;min-height:64px;padding:0;margin:-16px 3px;border-radius:50%}
+ .toast{bottom:calc(env(safe-area-inset-bottom) + 108px)}
+}
+
+/* Rubriken als Kacheln: Name oben, Zahl der Meldungen von heute unten */
+.srch{position:relative;display:none}body[data-mv=news] .srch{display:block}
+.srch svg{position:absolute;left:17px;top:50%;width:19px;height:19px;margin-top:-9.500px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;pointer-events:none}
+.srch input{width:100%;min-height:50px;padding:6px 18px 6px 46px;border:0;border-radius:25px;font-size:16.5px;background:var(--card);box-shadow:var(--rim);-webkit-appearance:none;appearance:none}
+.srch input::placeholder{color:var(--mute)}
+body[data-mv=news] .more{display:flex!important;flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:3px 14px 5px;scroll-padding:14px}
+.more::-webkit-scrollbar{display:none}
+.more button,.more button.glass{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:76px;min-height:80px;padding:10px 13px 9px;border-radius:24px;background:var(--card);box-shadow:var(--rim);color:var(--mute)}
+.more button small{font-size:13px;font-weight:600;line-height:1.1;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.more button small::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--dc)}.more button[data-sub=alle] small::before{display:none}
+.more button b{font:700 22px/1 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.more button.on{background:var(--orb);color:rgba(255,255,255,.9);box-shadow:0 0 0 .5px rgba(0,0,0,.6),inset 0 1px .5px rgba(255,255,255,.5),0 10px 22px -8px rgba(47,123,255,.7)}
+.more button.on b{color:#fff}.more button.on small::before{background:#fff}
+.chips{margin:0 -14px 12px;padding:2px 14px;gap:8px;display:flex!important;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.chips[hidden]{display:none!important}
+.chips button{flex:0 0 auto;width:auto;min-height:40px;font-size:14.5px;font-weight:600;padding:0 16px}
+.chips button.on,.mf button.on{background:rgba(214,224,255,.92);color:#0b1020;box-shadow:none}
+.mf{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px 14px;padding:2px 14px}.mf button{flex:0 0 auto;min-height:40px;font-size:14.5px;font-weight:600}
+
+/* Nachrichten: eine Karte je Geschichte */
+.news.glass{background:none;box-shadow:none;padding:0;border-radius:0}
+.nh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:10px 6px 12px}
+.nh h2{font:700 24px/1.2 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.022em;margin:0}
+.nh button{min-height:40px;padding:0 4px;background:none;box-shadow:none;color:#7cc0ff;font-weight:600}
+.list{margin:0;display:grid;gap:11px}
+.it,.it[data-c]{padding:0;border:0;display:block}
+.it[data-c=welt]{--dc:var(--c-welt)}.it[data-c=de]{--dc:var(--c-de)}.it[data-c=region]{--dc:var(--c-region)}.it[data-c=en]{--dc:var(--c-en)}.it[data-c=sq]{--dc:var(--c-sq)}.it[data-c=boerse]{--dc:var(--c-boerse)}
+.card{position:relative;border-radius:22px;background:var(--card);box-shadow:var(--rim),0 10px 22px -14px rgba(0,0,0,.8);padding:15px 15px 15px 20px;display:block;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3.5px;border-radius:0 3px 3px 0;background:var(--dc,#8e95a8);box-shadow:0 0 14px 1px var(--dc,transparent)}
+.it.pic .card{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:14px;align-items:start}
+.it.pic .card>img{grid-column:2;grid-row:1;width:92px;height:92px;object-fit:cover;border-radius:16px;background:rgba(200,214,255,.06)}
+.it.pic .card>.tx{grid-column:1;grid-row:1}
+.it .src::before{content:none}.meta{font-size:13px;color:var(--dusk);gap:3px 9px;margin-bottom:5px}.meta .src{color:var(--mute)}
+.meta .new{width:auto;height:auto;display:inline;margin:0;background:none;color:#7cc0ff;font-weight:700}
+.tag.hot{background:rgba(255,77,97,.17);color:#ff8a96;font-size:12px;padding:1px 9px}
+.it a.h{display:block;font:600 17.5px/1.32 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.012em}
+.it a.h::after{content:"";position:absolute;inset:0}
+.it p.teaser{margin-top:6px;font-size:14.5px;line-height:1.45}
+.it p.also{display:block;margin:9px 0 0;font-size:13px;line-height:1.5;color:var(--dusk);overflow:visible}
+.also a{position:relative;z-index:1;color:var(--mute);text-decoration:underline;text-decoration-color:rgba(200,214,255,.28);text-underline-offset:3px;padding:5px 0}
+.it.rd .card{background:#0e1119;box-shadow:inset 0 0 0 .5px rgba(200,214,255,.08)}.it.rd .card::before{opacity:.35;box-shadow:none}.it.rd a.h{color:var(--mute);font-weight:500}.it.rd img{opacity:.55}
+/* wichtigste Meldung groß */
+.it.lead .card{display:block;padding:0}.it.lead .card::before{top:auto;bottom:18px;height:88px}
+.it.lead .card>img{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:0}
+.it.lead .tx{padding:15px 18px 18px 20px}.it.lead a.h{font-size:23px;line-height:1.22;font-weight:700;letter-spacing:-.02em}
+/* Zeitleiste */
+.list.tl{position:relative;padding-left:52px}
+.list.tl::before{content:"";position:absolute;left:21px;top:14px;bottom:0;width:1px;background:linear-gradient(180deg,rgba(63,147,255,.9),rgba(200,214,255,.13) 90px)}
+.tl .it{position:relative}
+.rail{position:absolute;left:-52px;top:16px;width:43px;text-align:center;font-size:13px;line-height:20px;font-weight:600;color:var(--mute);background:var(--bg);border-radius:8px;font-variant-numeric:tabular-nums}
+.now{position:relative;height:26px;margin-left:-52px;display:flex;align-items:center}
+.now b{position:relative;z-index:1;font-size:13px;line-height:26px;width:52px;text-align:center;border-radius:13px;color:#fff;background:var(--orb);box-shadow:0 0 16px rgba(47,123,255,.65);font-variant-numeric:tabular-nums}
+.now::after{content:"";flex:1;height:2px;margin-left:-4px;border-radius:2px;background:linear-gradient(90deg,#2f7bff,rgba(47,123,255,.12))}
+.day{margin:16px 0 2px;font:700 19px/1.3 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.015em}
+@media(max-width:700px){.tl .it.pic .card{grid-template-columns:minmax(0,1fr) 78px;gap:12px}.tl .it.pic .card>img{width:78px;height:78px}.tl .it.pic .teaser{display:none}.tl .it a.h{font-size:16.5px}.it p.teaser{-webkit-line-clamp:3}}
+
+/* Kurse */
+.tvt{background:var(--card);border:0;box-shadow:var(--rim)}.tvt.big{background:radial-gradient(420px 220px at 100% 0,rgba(94,92,230,.42),transparent 70%),radial-gradient(360px 200px at 0 0,rgba(47,123,255,.34),transparent 70%),linear-gradient(180deg,#141a30,#0e1220);border-radius:26px}
+.tvt>button,.tvt>button:hover{background:none;box-shadow:none}
+.tvq{border-radius:26px}.hero.glass{background:radial-gradient(420px 240px at 100% 0,rgba(94,92,230,.3),transparent 70%),linear-gradient(180deg,#161c30,#10141f)}
+.tile{background:var(--card);border:0;box-shadow:var(--rim)}
+@media(max-width:700px){.tiles{background:var(--card);border:0;box-shadow:var(--rim)}.tile{background:none;box-shadow:none;border-bottom:1px solid var(--line)}}
+.reg .wx div{background:rgba(200,214,255,.07)}
+.wxd{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:12px}
+.wxd div{padding:11px 4px 10px;border-radius:19px;text-align:center;background:rgba(200,214,255,.07);font-size:12.5px;color:var(--mute);line-height:1.35}
+.wxd div:first-child{background:var(--orb);color:rgba(255,255,255,.9)}
+.wxd b{display:block;font:700 19px/1.25 -apple-system,"SF Pro Display",Inter,sans-serif;color:#fff;font-variant-numeric:tabular-nums}.wxd small{display:block;font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Briefing, Blätter, Meldung */
+.brief,.brief[data-e]{border-radius:28px;padding:20px 20px 16px}
+.brief[data-e=mo]{box-shadow:0 0 0 .5px rgba(0,0,0,.5),inset 0 1.2px .6px rgba(255,255,255,.75),0 18px 40px -14px rgba(255,140,50,.5)}
+.brief[data-e=ab]{box-shadow:0 0 0 .5px rgba(0,0,0,.8),inset 0 0 0 .5px rgba(214,204,255,.2),inset 0 1.2px .6px rgba(255,255,255,.42),0 18px 40px -14px rgba(84,50,210,.6)}
+.brief .bf .pri,.brief .bf .pri:hover{background:var(--bi)!important;box-shadow:none;min-height:46px;padding:0 20px;filter:none}
+.dsheet{border:0;box-shadow:var(--gsh),0 30px 80px rgba(0,0,0,.7);background:radial-gradient(420px 260px at 100% 0,rgba(94,92,230,.34),transparent 70%),radial-gradient(400px 240px at 0 0,rgba(47,123,255,.3),transparent 70%),#0b0e16}
+.panel.glass{background:linear-gradient(180deg,#171b26,#0d1018);box-shadow:var(--gsh)}.phead{background:#171b26;border-bottom-color:rgba(200,214,255,.12)}
+.seg button.on,.side button.on{background:var(--orb)}
+.toast{background:var(--gbg),rgba(18,22,32,.72);border:0;box-shadow:var(--gsh);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border-radius:24px;padding:13px 20px}
+.rng{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14px;color:var(--mute)}.rng input{width:100%;accent-color:#3f93ff;min-height:40px}
+/* Lernbereich */
+#boxVoc .tabs{background:rgba(200,214,255,.10);box-shadow:var(--rim)}.lopts button,.lgrid .glass{border:0}
+.lcard,.lcard:hover{background:linear-gradient(180deg,rgba(47,123,255,.2),rgba(47,123,255,.09));box-shadow:inset 0 0 0 .5px rgba(120,176,255,.5),inset 0 1px 0 rgba(255,255,255,.18)}
+.lrow,.lmore,.lrow:hover,.lmore:hover{box-shadow:none;background:none}.tabs button{box-shadow:none;background:none}
+
+@media(max-width:359px){.bbar button:not(.orb) span,.bbar button.on:not(.orb) span{font-size:9.5px;letter-spacing:-.03em}.bbar .orb,.bbar .orb.on{flex-basis:56px;width:56px;height:56px;min-height:56px;margin:-10px 1px}}
+
+/* Mac und PC */
+@media(min-width:701px){
+ body::before{height:760px;background:radial-gradient(60vw 420px at 22% 0,rgba(36,104,255,.36),transparent 74%),radial-gradient(52vw 360px at 62% 40px,rgba(255,168,46,.13),transparent 76%),radial-gradient(46vw 460px at 102% 120px,rgba(240,44,96,.22),transparent 74%)}
+ .top.glass{padding:12px max(2.4vw,22px)}
+ body.sc .top.glass{border:0}
+ .side{border:0;top:92px;padding:9px}.side button,.side button:hover{box-shadow:none}.side button:not(.on){background:none}.side button.on{box-shadow:inset 0 1px .5px rgba(255,255,255,.45),0 8px 20px -8px rgba(47,123,255,.7)}
+ .orb{display:none}.chips{margin:0 0 12px;padding:0;flex-wrap:wrap}
+ body[data-mv=news] .more{flex-wrap:wrap;margin:0;padding:0}.more button{min-width:108px}.mf{margin:0 0 14px;padding:0;flex-wrap:wrap}
+ body[data-mv=top] .list:not(.tl){grid-template-columns:repeat(2,minmax(0,1fr))}.it.lead{grid-column:1/-1}
+ .it.lead .card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0;align-items:center}.it.lead .card>img{grid-column:1;height:100%;min-height:260px}.it.lead .card>.tx{grid-column:2;padding:22px 24px}.it.lead .card::before{top:22px;bottom:22px;height:auto}
+ .it.lead a.h{font-size:26px}.it.lead p.teaser{-webkit-line-clamp:5}
+ .it.pic:not(.lead) .card{grid-template-columns:minmax(0,1fr) 112px}.it.pic:not(.lead) .card>img{width:112px;height:92px}
+ .list:not(.tl) .card{height:100%}
+ body.off .side{display:none}
+}
+@media(prefers-reduced-transparency:reduce){:root{--ga:.97}.bbar.glass,.side.glass,.top.glass,.ib,.toast{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+@media(prefers-contrast:more){:root{--mute:rgba(240,244,255,.86);--dusk:rgba(240,244,255,.78);--line:rgba(200,214,255,.3)}.card,.glass{box-shadow:inset 0 0 0 1px rgba(214,224,255,.45)}}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}.orb.spin::after{animation-duration:3s}}
 </style>
 </head>
 <body>
@@ -466,10 +603,12 @@ body.lock{position:fixed;left:0;right:0;overflow:hidden}
   <div class="cols">
     <section class="glass brief" id="boxBrief" aria-live="off"></section>
     <section class="topk" id="boxTop"><div id="mhero"></div><div class="kgrid" id="topk"></div></section>
+    <label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.500 4.500"/></svg><input type="search" id="nq" placeholder="Nachrichten suchen" autocomplete="off" aria-label="Nachrichten suchen"></label>
     <section class="more" id="more"></section>
     <section class="glass reg" id="boxReg" hidden></section>
     <div class="news glass">
       <h2 class="mh" id="mh"></h2>
+      <div class="nh" id="nh" hidden><h2>Wichtig heute</h2><button id="nAll">Alle anzeigen</button></div>
       <nav class="tabs" id="tabs"></nav>
       <div class="chips" id="chips" hidden></div>
       <ul class="list" id="list"></ul>
@@ -482,7 +621,7 @@ body.lock{position:fixed;left:0;right:0;overflow:hidden}
   </div>
 </main>
 
-<nav class="bbar glass" id="bbar"><button data-m="top"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>Top</span></button><button data-m="news"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9h10M7 13h10M7 17h6"/></svg><span>Nachrichten</span></button><button data-m="boerse"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Börse</span></button><button data-m="voc"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6M9 12h4"/></svg><span>Vokabeln</span></button></nav>
+<nav class="bbar glass" id="bbar"><button data-m="top"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>Top</span></button><button data-m="news"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9h10M7 13h10M7 17h6"/></svg><span>Nachrichten</span></button><button class="orb" id="bRef2" aria-label="Aktualisieren"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></button><button data-m="boerse"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Börse</span></button><button data-m="voc"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6M9 12h4"/></svg><span>Vokabeln</span></button></nav>
 <nav class="side glass" id="side"><button data-m="top"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>Top</span></button><button data-m="news"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9h10M7 13h10M7 17h6"/></svg><span>Nachrichten</span></button><button data-m="boerse"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Börse</span></button><button data-m="voc"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6M9 12h4"/></svg><span>Vokabeln</span></button></nav>
 <div class="notch"></div>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -507,6 +646,8 @@ body.lock{position:fixed;left:0;right:0;overflow:hidden}
     <select id="sMkt"><option value="0.7">Viele (früh melden)</option><option value="1">Normal</option><option value="1.5">Wenige (nur große Bewegungen)</option><option value="0">Aus</option></select>
     <label for="sNews">Als „sehr wichtig“ markieren</label>
     <select id="sNews"><option value="4">Viele</option><option value="6">Normal</option><option value="8">Nur Weltgeschehen</option><option value="99">Nie</option></select>
+    <label for="sGl">Glas der Leisten, wie der Regler in iOS 27</label>
+    <div class="rng"><span>Klarer</span><input type="range" id="sGl" min="0" max="100" step="5"><span>Getönter</span></div>
     <h2 style="margin-top:24px">Knopf lädt wirklich alles</h2>
     <p class="hint" style="font-size:14px">Ohne Schlüssel holt „Aktualisieren“ tagesschau, Deutsche Welle, New York Times und Wetter sofort. Die Kurse laufen immer live. Rosenheim, Kosovo und Albanien kommen vom letzten Abruf bei GitHub, der oft mehrere Stunden alt ist. Mit Schlüssel startet der Knopf auch diesen Abruf neu, das dauert etwa eine Minute.</p>
     <label for="sTok">GitHub-Schlüssel (freiwillig)</label>
@@ -520,12 +661,13 @@ body.lock{position:fixed;left:0;right:0;overflow:hidden}
   </div>
 </div>
 
+<script src="gleich.js?v=1"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CATS=[['top','Top'],['boerse','Börse'],['welt','Welt'],['de','Deutschland'],['region','Region'],['en','English'],['sq','Kosovo & Albanien']];
-const DEF={wl:'DB1.DE, SAP.DE, SIE.DE, ALV.DE, RHM.DE, NVDA',stock:3,mkt:'1',news:'6',hero:'^GDAXI'};
+const DEF={wl:'DB1.DE, SAP.DE, SIE.DE, ALV.DE, RHM.DE, NVDA',stock:3,mkt:'1',news:'6',hero:'^GDAXI',glas:55};
 const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let S=Object.assign({},DEF,ld('u2d.s',{}));
@@ -534,7 +676,6 @@ const items=new Map(), Q={};
 let MKT=[], feedsInfo=[], tab='top', chip='alle', chipSq='alle', newsReady=false, dataT=0, loadErr='', lastNewsT=0;
 const KW3=/(eilmeldung|\+\+\+|kriegserklärung|krieg\b|invasion|einmarsch|atomwaffe|nuklear|anschlag|terror|putsch|staatsstreich|erdbeben|tsunami|pandemie|leitzins|zinsentscheid|zinssenkung|zinserhöhung|crash|kurssturz|börsenbeben|rücktritt|regierungskrise|misstrauensvotum|neuwahl|notstand|waffenstillstand|zölle|staatspleite|bankenkrise|ausnahmezustand)/i;
 const KW1=/(ezb|fed\b|notenbank|lagarde|powell|inflation|rezession|nato|bundeskanzler|kanzler|sanktion|taiwan|russland|ukraine|iran|israel|china|opec|ölpreis|gaspreis|insolvenz|gewinnwarnung|übernahme|rekordhoch|allzeithoch|bundesregierung|dax)/i;
-const STOP=new Set('nicht diese dieser dieses einen einer eines nach über unter wieder heute gegen seine ihren ihrer werden wurde wurden sollen könnte zwischen mehr noch schon sowie damit dass deutschland'.split(' '));
 
 const fmt=(v,d=2)=>v==null||isNaN(v)?'–':v.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
 const pctS=p=>p==null||isNaN(p)?'':(p>0?'+':'')+fmt(p,2)+' %';
@@ -544,17 +685,22 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+
 const safeUrl=u=>/^https:\/\/[^\s'"`$\\<>]+$/.test(u);
 
 const norm=s=>s.toLowerCase().replace(/[^\p{L}\p{N} ]/gu,' ').replace(/\s+/g,' ').trim();
-const toks=s=>new Set(norm(s).split(' ').filter(w=>w.length>4&&!STOP.has(w)));
+/* Jede Geschichte nur einmal: gleich.js fasst Meldungen verschiedener Quellen zusammen.
+   GR = je Sprache getrennt (für die Rubriken), GX = über alle Sprachen (Startseite und „Alle“) */
+const LEERLAUF=/^(schlagzeilen|newsticker|bayern [1-5]\b|br24 ?live|das wetter\b|münchen heute vom|wetter - |tv-programm)/i;
+let GR=[],GX=[],read=new Set(ld('u2d.read',[]));
+const isRead=g=>read.has(g.i.link)||g.auch.some(i=>read.has(i.link));
+const nSrc=g=>new Set([g.i,...g.auch].map(i=>i.src)).size;
 function score(){
-  const arr=[...items.values()].filter(i=>Date.now()-i.t<36e6);
-  for(const i of arr)i.tk=i.tk||toks(i.title);
-  for(const a of arr){
-    const srcs=new Set([a.src]);
-    for(const b of arr){if(a===b||srcs.has(b.src))continue;let c=0;for(const w of a.tk)if(b.tk.has(w))c++;if(c>=3||(c>=2&&a.tk.size<=5))srcs.add(b.src)}
-    a.n=srcs.size;
-    const s=a.title+' '+a.desc;
-    a.sc=(KW3.test(a.title)?4:KW3.test(s)?2:0)+(KW1.test(s)?1:0)+Math.min(a.n-1,6)*1.2+(a.cat==='region'?-2:0);
-  }
+  const arr=[...items.values()].filter(i=>Date.now()-i.t<1728e5&&!LEERLAUF.test(i.title));
+  GR=GLEICH.gruppen(arr);GX=GLEICH.gruppen(arr,{sprachen:true});
+  const val=g=>{const a=g.i,s=a.title+' '+(a.desc||'');g.n=nSrc(g);return (KW3.test(a.title)?4:KW3.test(s)?2:0)+(KW1.test(s)?1:0)+Math.min(g.n-1,6)*1.2+(a.cat==='region'?-2:0)};
+  for(const g of GX)g.sc=val(g);
+  for(const g of GR){g.sc=val(g); // Rubrik: Heimat zuerst, sonst die der meisten Quellen
+    const c={};for(const i of [g.i,...g.auch])c[i.cat]=(c[i.cat]||0)+(i.cat==='region'&&(i.r==='ro'||i.r==='ch')?9:1);
+    g.cat=Object.keys(c).sort((x,y)=>c[y]-c[x]||(y===g.i.cat)-(x===g.i.cat))[0];
+    g.old=Math.min(g.i.t,...g.auch.map(i=>i.t))}
+  for(const g of GX){g.cat=g.i.cat;g.old=Math.min(g.i.t,...g.auch.map(i=>i.t))}
 }
 
 /* ---------- Daten laden (von GitHub Actions erzeugt) ---------- */
@@ -599,20 +745,20 @@ async function live(){
 const WC=c=>c===0?'klar':c<3?'heiter':c===3?'bedeckt':c<50?'Nebel':c<60?'Nieselregen':c<70?(c>65?'gefrierender Regen':'Regen'):c<80?'Schnee':c<83?'Schauer':c<87?'Schneeschauer':'Gewitter';
 async function regio(){
   await Promise.all([
-    grab('https://api.open-meteo.com/v1/forecast?latitude=47.856,48.137&longitude=12.129,11.575&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&forecast_days=2&timezone=Europe%2FBerlin').then(t=>{RG.wx=JSON.parse(t).map((w,i)=>({n:['Rosenheim','München'][i],t:w.current.temperature_2m,c:w.current.weather_code,hi:w.daily.temperature_2m_max[0],lo:w.daily.temperature_2m_min[0],days:(w.daily.time||[]).map((d,k)=>({d,hi:w.daily.temperature_2m_max[k],lo:w.daily.temperature_2m_min[k],c:w.daily.weather_code[k]}))}))}).catch(()=>{})]);
+    grab('https://api.open-meteo.com/v1/forecast?latitude=47.856,48.137&longitude=12.129,11.575&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&forecast_days=5&timezone=Europe%2FBerlin').then(t=>{RG.wx=JSON.parse(t).map((w,i)=>({n:['Rosenheim','München'][i],t:w.current.temperature_2m,c:w.current.weather_code,hi:w.daily.temperature_2m_max[0],lo:w.daily.temperature_2m_min[0],days:(w.daily.time||[]).map((d,k)=>({d,hi:w.daily.temperature_2m_max[k],lo:w.daily.temperature_2m_min[k],c:w.daily.weather_code[k]}))}))}).catch(()=>{})]);
   renderReg();renderBrief();
 }
 function renderReg(){
   const on=tab==='region'&&mv==='news';$('boxReg').hidden=!on;if(!on)return;
   const r=n=>Math.round(n);
   $('boxReg').hidden=!RG.wx.length;
-  $('boxReg').innerHTML=`<div class="wx">${RG.wx.map(w=>`<div>${w.n}<b>${r(w.t)}°</b><small>${WC(w.c)}, ${r(w.lo)}° bis ${r(w.hi)}°</small></div>`).join('')}</div>`;
+  $('boxReg').innerHTML=`<div class="wx">${RG.wx.map(w=>`<div>${w.n}<b>${r(w.t)}°</b><small>${WC(w.c)}, ${r(w.lo)}° bis ${r(w.hi)}°</small></div>`).join('')}</div><div class="wxd" aria-label="Rosenheim, die nächsten fünf Tage">${(RG.wx[0].days||[]).map((d,k)=>`<div>${k?new Date(d.d+'T12:00').toLocaleDateString('de-DE',{weekday:'short'}):'Heute'}<b>${r(d.hi)}°</b><small>${WC(d.c)}</small></div>`).join('')}</div>`;
 }
 /* Aktualisieren-Knopf */
 let toastT;function toast(m,keep){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);if(!keep)toastT=setTimeout(()=>{t.hidden=true},5000)}
 const TOK='u2d.tok',WF='https://api.github.com/repos/MultifunktionsMuselmann/up2date/actions/workflows/update.yml/dispatches';
 async function refresh(auto){
-  if(busy)return;busy=true;$('bRef').classList.add('spin');
+  if(busy)return;busy=true;$('bRef').classList.add('spin');$('bRef2').classList.add('spin');
   const before=new Set(items.keys()),cnt=()=>[...items.keys()].filter(k=>!before.has(k)).length;
   const say=n=>n?n+(n===1?' neue Meldung':' neue Meldungen'):'Keine neuen Meldungen';
   toast(auto?'Dein '+edition().n+' wird vorbereitet …':'Neue Meldungen werden geholt …',true);
@@ -627,16 +773,16 @@ async function refresh(auto){
     if(!r.ok){toast(r.status===401?'Der GitHub-Schlüssel ist ungültig oder abgelaufen. Trage in den Einstellungen einen neuen ein.':r.status===403||r.status===404?'Dem GitHub-Schlüssel fehlt das Recht „Actions: Lesen und Schreiben“ für up2date.':'GitHub meldet Fehler '+r.status+'.');return}
     for(let i=0;i<36;i++){await new Promise(f=>setTimeout(f,5000));try{const n=await getJSON('data/news.json');if(n.t>t0){await load();toast('Alles aktuell. '+say(cnt()));return}}catch(e){}}
     toast('GitHub braucht heute länger. Drücke in ein paar Minuten noch einmal.');
-  }finally{busy=false;$('bRef').classList.remove('spin')}
+  }finally{busy=false;$('bRef').classList.remove('spin');$('bRef2').classList.remove('spin')}
 }
 function newsAlerts(){
-  const th=+S.news, cand=[...items.values()].filter(i=>i.sc>=th&&Date.now()-i.t<54e5).sort((a,b)=>b.sc-a.sc);
-  for(const i of cand){
-    const key='n|'+norm(i.title).slice(0,60);
-    if(sent[key])continue;
-    sent[key]=Date.now();
+  const th=+S.news;
+  for(const g of GX.filter(g=>g.sc>=th&&Date.now()-g.i.t<54e5).sort((a,b)=>b.sc-a.sc)){
+    const ks=[g.i,...g.auch].map(i=>'n|'+i.link.slice(0,160));
+    if(ks.some(k=>sent[k])){for(const k of ks)sent[k]=sent[k]||Date.now();continue} // andere Quelle, gleiche Geschichte
+    for(const k of ks)sent[k]=Date.now();
     if(!newsReady)continue; // beim Start nicht alles auf einmal melden
-    notify('Sehr wichtig: '+i.title+' ('+i.src+(i.n>1?', '+i.n+' Quellen':'')+')','news');
+    notify('Sehr wichtig: '+g.i.title+' ('+g.i.src+(g.n>1?', '+g.n+' Quellen':'')+')','news');
     break;
   }
   sv('u2d.sent',sent);
@@ -717,28 +863,49 @@ function renderMarkets(){
   drawHero();renderTopK();
 }
 function drawHero(){tv($('tvHero'),'symbol-overview',tvArea(TVHERO.map(s=>[(tvOf(s)||{}).n,tvOf(s).v+'|1D'])))}
+let nq='';
+const PROMO=/finanznachrichten|wallstreet/i;
 function view(){
-  let a=[...items.values()];
-  if(tab==='top'){score();a=a.filter(i=>i.sc>=3&&Date.now()-i.t<36e6).sort((x,y)=>y.sc-x.sc||y.t-x.t);
-    const seen=[];a=a.filter(i=>{if(seen.some(t=>{let c=0;for(const w of i.tk)if(t.has(w))c++;return c>=3}))return false;seen.push(i.tk);return true}).slice(0,40)}
-  else{a=tab==='alle'?a:a.filter(i=>i.cat===tab);
-    if(tab==='region'&&chip!=='alle')a=a.filter(i=>i.r===chip);
-    if(tab==='sq'&&chipSq!=='alle')a=a.filter(i=>i.r===chipSq);
-    a.sort((x,y)=>y.t-x.t);a=a.slice(0,120)}
-  return a;
+  const now=Date.now();
+  if(nq.length>1&&mv==='news'){const w=norm(nq).split(' ').filter(Boolean);
+    return GX.filter(g=>[g.i,...g.auch].some(i=>{const x=norm(i.title+' '+i.src+' '+(i.desc||''));return w.every(q=>x.includes(q))})).sort((x,y)=>y.i.t-x.i.t).slice(0,60)}
+  if(tab==='top'){
+    const c=GX.filter(g=>g.sc>=1&&now-g.i.t<504e5&&!PROMO.test(g.i.src)).sort((x,y)=>y.sc-x.sc||y.i.t-x.i.t);
+    const br=BR&&BR.key===edition().key?Object.values(BR.p).flat():[]; // steht schon im Briefing
+    const l=GLEICH.auswahl(c.filter(g=>!br.some(b=>b.link===g.i.link||g.auch.some(i=>i.link===b.link))),24,br);
+    return l.filter(g=>!isRead(g)).concat(l.filter(isRead))}
+  if(tab==='alle')return GX.slice().sort((x,y)=>y.i.t-x.i.t).slice(0,120);
+  let a=GR.filter(g=>g.cat===tab);const all=g=>[g.i,...g.auch];
+  if(tab==='region'&&chip!=='alle')a=a.filter(g=>all(g).some(i=>i.r===chip));
+  if(tab==='sq'&&chipSq!=='alle')a=a.filter(g=>all(g).some(i=>i.r===chipSq));
+  return a.sort((x,y)=>y.i.t-x.i.t).slice(0,120);
+}
+const LANGOF={en:'en',sq:'sq'};
+function card(g,o){
+  const i=g.i,ls=lastSeen[tab]||0,pic=i.img&&safeUrl(i.img),oth=[],sn=new Set([i.src]);
+  for(const m of g.auch)if(!sn.has(m.src)&&safeUrl(m.link)){sn.add(m.src);oth.push(m)}
+  const isNew=ls&&g.old>ls&&!isRead(g);
+  return `<li class="it${i.fresh?' fresh':''}${pic?' pic':''}${o.lead&&pic?' lead':''}${isRead(g)?' rd':''}" data-c="${esc(g.cat)}">${o.rail?`<time class="rail">${hm(i.t)}</time>`:''}<article class="card">${pic?`<img src="${esc(i.img)}" alt="" ${o.lead?'':'loading="lazy" '}referrerpolicy="no-referrer">`:''}<div class="tx"><div class="meta"><span class="src">${esc(i.src)}</span>${o.rail?'':`<span>${esc(ago(i.t))}</span>`}${isNew?'<span class="new">neu</span>':''}${g.sc>=+S.news?'<span class="tag hot">sehr wichtig</span>':''}</div><a class="h" href="${esc(i.link)}" target="_blank" rel="noopener" lang="${LANGOF[i.cat]||'de'}">${esc(i.title)}</a>${i.desc&&i.desc!==i.title?`<p class="teaser">${esc(i.desc)}</p>`:''}${oth.length?`<p class="also">Auch bei ${oth.slice(0,oth.length===4?4:3).map(m=>`<a href="${esc(m.link)}" target="_blank" rel="noopener">${esc(m.src)}</a>`).join(', ')}${oth.length>4?` und ${oth.length-3} weiteren`:''}</p>`:''}</div></article></li>`;
 }
 function renderNews(){
-  const cnt=c=>c==='top'?'':[...items.values()].filter(i=>i.cat===c&&i.t>(lastSeen[c]||0)).length||'';
+  const cnt=c=>c==='top'?'':GR.filter(g=>g.cat===c&&g.old>(lastSeen[c]||0)).length||'';
   $('tabs').innerHTML=CATS.map(([k,l])=>`<button data-t="${k}" class="${tab===k?'on':''}">${l}<span class="n">${cnt(k)}</span></button>`).join('');
-  $('chips').hidden=tab!=='region'&&tab!=='sq';
-  const sq=tab==='sq',cc=sq?chipSq:chip;$('chips').innerHTML=(sq?[['alle','Alle'],['ks','Kosovo'],['al','Albanien']]:[['alle','Alle'],['ro','Rosenheim'],['ch','Chiemgau'],['mu','München'],['by','Bayern']]).map(([k,l])=>`<button data-c="${k}" class="${cc===k?'on':''}">${l}</button>`).join('');renderReg();
-  const a=view(), ls=lastSeen[tab]||0;
-  $('list').innerHTML=a.length?a.map(i=>`<li class="it${i.fresh?' fresh':''}${i.img&&safeUrl(i.img)?' pic':''}" data-c="${esc(i.cat)}"><div class="meta"><span class="src">${esc(i.src)}</span><span>${esc(ago(i.t))}</span>${i.sc>=+S.news&&i.sc<99?'<span class="tag hot">sehr wichtig</span>':i.n>2?`<span class="tag">${i.n} Quellen</span>`:''}</div><a class="h" href="${esc(i.link)}" target="_blank" rel="noopener">${i.t>ls&&ls?'<span class="new"></span>':''}${esc(i.title)}</a>${i.desc&&i.desc!==i.title?`<p class="teaser">${esc(i.desc)}</p>`:''}${i.img&&safeUrl(i.img)?`<img src="${esc(i.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}</li>`).join('')
-    :`<li class="empty">${newsReady?'Hier gibt es gerade nichts. Prüfe die Quellen in den Einstellungen.':'Nachrichten werden geladen …'}</li>`;
+  $('chips').hidden=(tab!=='region'&&tab!=='sq')||nq.length>1;
+  const sq=tab==='sq',cc=sq?chipSq:chip;$('chips').innerHTML=(sq?[['alle','Alle'],['ks','Kosovo'],['al','Albanien']]:[['alle','Alle'],['ro','Rosenheim'],['ch','Chiemgau'],['mu','München'],['by','Bayern']]).map(([k,l])=>`<button data-c="${k}" class="${cc===k?'on':''}">${l}</button>`).join('');renderReg();renderMore();
+  if(mv==='top'){buildBrief()}
+  const a=view(),rail=mv==='news',H=[],d0=new Date();let day='';
+  $('nh').hidden=mv!=='top';$('list').className='list'+(rail?' tl':'');
+  if(rail&&nq.length<2&&a.length)H.push(`<li class="now" aria-hidden="true"><b>${hm(Date.now())}</b></li>`);
+  a.forEach((g,n)=>{if(rail){const k=new Date(g.i.t).toDateString();if(k!==day){day=k;if(k!==d0.toDateString())H.push(`<li class="day">${new Date(g.i.t).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}</li>`)}}
+    H.push(card(g,{rail,lead:mv==='top'&&n===0&&!isRead(g)}))});
+  $('list').innerHTML=H.join('')||`<li class="empty">${!newsReady?'Nachrichten werden geladen …':nq.length>1?'Dazu gibt es gerade keine Meldung. Versuche ein anderes Wort.':'Hier gibt es gerade nichts. Prüfe die Quellen in den Einstellungen.'}</li>`;
   for(const i of items.values())i.fresh=false;
   renderBrief();
   updateBadge();
 }
+$('list').addEventListener('click',e=>{const h=e.target.closest('a');if(!h)return; // gelesen: alle Fassungen derselben Geschichte
+  const l=h.getAttribute('href'),g=GX.find(g=>g.i.link===l||g.auch.some(i=>i.link===l)),m=g?[g.i,...g.auch].map(i=>i.link):[l];
+  for(const k of m)read.add(k);read=new Set([...read].slice(-600));sv('u2d.read',[...read]);h.closest('.it')?.classList.add('rd')});
 function renderAlerts(){
   $('alerts').innerHTML=alerts.length?alerts.slice(0,12).map(a=>`<div class="al"><time>${esc(new Date(a.t).toDateString()===new Date().toDateString()?hm(a.t):new Date(a.t).toLocaleDateString('de-DE',{day:'numeric',month:'short'}))}</time>${esc(a.body)}</div>`).join(''):'<div class="empty">Noch keine Meldungen.</div>';
 }
@@ -753,9 +920,9 @@ function updateBadge(){}
 $('tiles').onclick=e=>{const g=e.target.closest('[data-g]');if(g){mg=g.dataset.g;renderMarkets();return}const b=e.target.closest('[data-s]');if(b){S.hero=b.dataset.s;sv('u2d.s',S);renderMarkets();openDetail(b.dataset.s)}};
 $('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;lastSeen[tab]=Date.now();tab=b.dataset.t;renderNews();$('mh').textContent=(CATS.find(c=>c[0]===tab)||[])[1]||'';setTimeout(()=>{lastSeen[tab]=Date.now();sv('u2d.seen',lastSeen)},4000)};
 $('chips').onclick=e=>{const b=e.target.closest('[data-c]');if(b){if(tab==='sq')chipSq=b.dataset.c;else chip=b.dataset.c;renderNews()}};
-$('bRef').onclick=()=>refresh();
+$('bRef').onclick=()=>refresh();$('bRef2').onclick=()=>refresh();
 function fillSet(){
-  $('sWl').value=S.wl;$('sTok').value=ld(TOK,'');$('sStock').value=S.stock;$('sMkt').value=S.mkt;$('sNews').value=S.news;
+  $('sWl').value=S.wl;$('sTok').value=ld(TOK,'');$('sStock').value=S.stock;$('sMkt').value=S.mkt;$('sNews').value=S.news;$('sGl').value=S.glas;
   $('feeds').innerHTML=feedsInfo.map(f=>`<div class="fd"><span></span><span>${esc(f.name)}<br><small>${esc((CATS.find(c=>c[0]===f.cat)||[])[1])}</small></span><span class="${f.ok?'ok':'err'}">${f.ok?esc(f.n)+' Meldungen':esc(f.msg||'Fehler')}</span></div>`).join('')||'<p class="hint">Noch keine Daten.</p>';
 }
 $('bSet').onclick=()=>{fillSet();$('ov').hidden=false};
@@ -771,16 +938,20 @@ $('bSave').onclick=()=>{
 
 /* ---------- App-Bildschirme ---------- */
 const SCR={top:'Top',news:'Nachrichten',boerse:'Börse',voc:'Vokabeln'};
-const NSUB=[['alle','Alle'],['welt','Welt'],['de','Deutschland'],['region','Region'],['en','English'],['sq','Kosovo & Albanien']];
+const NSUB=[['alle','Alle'],['region','Region'],['de','Deutschland'],['welt','Welt'],['en','English'],['sq','Kosovo & Albanien']];
 const TOPK=['^GDAXI','^DJI','^NDX','^STOXX50E','^N225','GC=F'];
 let mv=ld('u2d.mv2','top'), nsub=ld('u2d.nsub','alle');
 if(!SCR[mv])mv='top';
+function renderMore(){ // Zahl: Geschichten von heute
+  const d=new Date();d.setHours(0,0,0,0);const n=k=>k==='alle'?GX.filter(g=>g.i.t>=d).length:GR.filter(g=>g.cat===k&&g.i.t>=d).length;
+  const h=NSUB.map(([k,l])=>`<button data-sub="${k}" class="${nsub===k?'on':''}" aria-pressed="${nsub===k}" style="--dc:var(--c-${k})"><small>${esc(l)}</small><b>${newsReady?n(k):'–'}</b></button>`).join('');
+  if($('more')._h===h)return;const x=$('more').scrollLeft;$('more').innerHTML=h;$('more')._h=h;$('more').scrollLeft=x}
+function applyGlas(){document.documentElement.style.setProperty('--ga',(.3+(+S.glas||0)/100*.64).toFixed(2))}
 function applyMv(scroll){
   document.body.dataset.mv=mv;
   const t=mv==='news'?nsub:mv==='boerse'?'boerse':'top';
   if(tab!==t){lastSeen[tab]=Date.now();sv('u2d.seen',lastSeen);tab=t}
   for(const b of [...$('bbar').children,...$('side').children])b.classList.toggle('on',b.dataset.m===mv);
-  $('more').innerHTML=NSUB.map(([k,l])=>`<button data-sub="${k}" class="glass${nsub===k?' on':''}">${l}</button>`).join('');
   if(mv==='top'){const h=new Date().getHours();$('scr').innerHTML='<span class="hi">'+(h<11?'Guten Morgen':h<18?'Guten Tag':'Guten Abend')+'</span>Dein Überblick'}else $('scr').textContent=SCR[mv];
   $('scr').lang='de';$('scrSub').textContent=$('stat').textContent;
   renderNews();renderTopK();renderBrief();if(mv==='voc')window.LERN?.show();if(scroll)window.scrollTo({top:0});
@@ -820,29 +991,32 @@ function edition(now=new Date()){
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const dayW=t=>{const a=new Date(t),b=new Date(),k=Math.round((new Date(b.getFullYear(),b.getMonth(),b.getDate())-new Date(a.getFullYear(),a.getMonth(),a.getDate()))/864e5);return k===0?'heute':k===1?'gestern':a.toLocaleDateString('de-DE',{weekday:'long'})};
 function briefPick(ed){
-  const all=[...items.values()].filter(i=>i.t<=ed.cut&&i.t>ed.cut-864e5&&safeUrl(i.link)).map(i=>({i,k:toks(i.title)}));
-  for(const a of all){const s=new Set([a.i.src]);for(const b of all){if(s.has(b.i.src))continue;let c=0;for(const w of a.k)if(b.k.has(w))c++;if(c>=3||(c>=2&&a.k.size<=5))s.add(b.i.src)}
-    const x=a.i.title+' '+(a.i.desc||'');
-    a.v=briefFit(a.i)+(a.i.cat==='sq'||a.i.cat==='region'?0:(KW3.test(a.i.title)?3:0)+(KW1.test(x)?1:0))+(BR_UP.test(a.i.title)?1.5:0)-(BR_DOWN.test(x+' '+a.i.link)?5:0)+Math.min(s.size-1,6)*1.2+(a.i.t>ed.cut-432e5?(a.i.cat==='region'?1:2):(a.i.cat==='region'?0:-1))+(a.i.desc?.5:0)}
+  const src=[...items.values()].filter(i=>i.t<=ed.cut&&i.t>ed.cut-864e5&&safeUrl(i.link)&&!LEERLAUF.test(i.title));
+  // Was im letzten Briefing stand, kommt nicht noch einmal
+  const old=ld('u2d.brOld',[]).filter(o=>o.k!==ed.key).flatMap(o=>o.l),all=[];
+  for(const g of GLEICH.gruppen(src)){const a=g.i,x=a.title+' '+(a.desc||''),c=[a,...g.auch];
+    const best=c.slice().sort((p,q)=>briefFit(q)-briefFit(p)||q.t-p.t)[0],i=briefFit(best)>briefFit(a)+1?best:a;
+    g.i=i;g.v=briefFit(i)+(i.cat==='sq'||i.cat==='region'?0:(KW3.test(i.title)?3:0)+(KW1.test(x)?1:0))+(BR_UP.test(i.title)?1.5:0)-(BR_DOWN.test(x+' '+i.link)?5:0)+Math.min(nSrc({i,auch:c})-1,6)*1.2+(i.t>ed.cut-432e5?(i.cat==='region'?1:2):(i.cat==='region'?0:-1))+(i.desc?.5:0)-((i.cat==='sq'&&GLEICH.fern(i))||(i.cat==='region'&&g.auch.some(m=>m.cat!=='region'))?6:0);all.push(g)}
   all.sort((a,b)=>b.v-a.v||b.i.t-a.i.t);
-  const used=[],out={};
+  const X=GLEICH.vorbereiten([...src,...old]),used=[],out={};
   for(const [cat,,n] of BR_AREAS){const per={},res=[];
     for(const a of all){if(res.length>=n||(a.v<0&&res.length))break;
       if(a.i.cat!==cat||(per[a.i.src]||0)>=(cat==='de'||cat==='en'?1:2)||(cat==='en'&&/CNBC|Business/.test(a.i.src)))continue;
       if(cat==='sq'&&res.length===2&&res.every(r=>r.r===a.i.r))continue; // Kosovo und Albanien beide zeigen
-      if(used.some(t=>{let c=0;for(const w of a.k)if(t.has(w))c++;return c>=3||(c>=2&&a.k.size<=5)}))continue;
-      used.push(a.k);per[a.i.src]=(per[a.i.src]||0)+1;res.push({title:a.i.title,link:a.i.link,src:a.i.src,t:a.i.t,desc:(a.i.desc||'').slice(0,190).replace(/\s+\S*$/,m=>(a.i.desc||'').length>190?' …':m),r:a.i.r})}
+      if([...old,...used].some(u=>u.link===a.i.link||a.auch.some(i=>i.link===u.link))||old.some(u=>GLEICH.gleich(u,a.i,X))||used.some(u=>GLEICH.nah(u,a.i,X)))continue;
+      used.push(a.i);per[a.i.src]=(per[a.i.src]||0)+1;res.push({title:a.i.title,link:a.i.link,src:a.i.src,t:a.i.t,cat,desc:(a.i.desc||'').slice(0,190).replace(/\s+\S*$/,m=>(a.i.desc||'').length>190?' …':m),r:a.i.r})}
     out[cat]=res}
   return out;
 }
-let BR=ld('u2d.brief5',null),brOpen=false,brKey=edition().key;
+let BR=ld('u2d.brief6',null),brOpen=false,brKey=edition().key;
 function buildBrief(){
   const ed=edition();
-  if(BR&&BR.key===ed.key&&BR.done){if(!BR.wx.length&&RG.wx.length){BR.wx=briefWx(ed);sv('u2d.brief5',BR)}return}
+  if(BR&&BR.key===ed.key&&BR.done){if(!BR.wx.length&&RG.wx.length){BR.wx=briefWx(ed);sv('u2d.brief6',BR)}return}
   if(!newsReady)return;
   const p=briefPick(ed);if(!Object.values(p).some(l=>l.length))return;
   // Fertig, sobald ein Abruf nach 08:00 bzw. 20:00 Uhr da ist. Danach bleibt das Briefing unverändert.
-  BR={key:ed.key,e:ed.e,cut:ed.cut,done:lastNewsT>=ed.cut&&liveT>0,dt:lastNewsT,p,wx:briefWx(ed)};sv('u2d.brief5',BR);
+  BR={key:ed.key,e:ed.e,cut:ed.cut,done:lastNewsT>=ed.cut&&liveT>0,dt:lastNewsT,p,wx:briefWx(ed)};sv('u2d.brief6',BR);
+  sv('u2d.brOld',[...ld('u2d.brOld',[]).filter(o=>o.k!==ed.key).slice(-2),{k:ed.key,l:Object.values(p).flat().map(i=>({title:i.title,link:i.link,desc:i.desc,cat:i.cat,t:i.t}))}]);
 }
 function briefWx(ed){const d=new Date(ed.cut);if(ed.e==='ab')d.setDate(d.getDate()+1);const k=ymd(d);
   return RG.wx.map(w=>{const x=(w.days||[]).find(y=>y.d===k);return x&&{n:w.n,hi:x.hi,lo:x.lo,c:x.c}}).filter(Boolean)}
@@ -882,7 +1056,11 @@ setInterval(()=>{if(edition().key!==brKey){brKey=edition().key;brOpen=false;if(m
 $('mhero').onclick=e=>{const b=e.target.closest('[data-s]');if(b)openDetail(b.dataset.s)};
 const navClick=e=>{const b=e.target.closest('[data-m]');if(!b)return;mv=b.dataset.m;sv('u2d.mv2',mv);applyMv(true)};
 $('bbar').onclick=navClick;$('side').onclick=navClick;
-$('more').onclick=e=>{const b=e.target.closest('[data-sub]');if(!b)return;nsub=b.dataset.sub;sv('u2d.nsub',nsub);applyMv(false)};
+$('more').onclick=e=>{const b=e.target.closest('[data-sub]');if(!b)return;nsub=b.dataset.sub;sv('u2d.nsub',nsub);nq=$('nq').value='';applyMv(false);$('more').querySelector('.on')?.scrollIntoView({block:'nearest',inline:'nearest'})};
+$('nAll').onclick=()=>{mv='news';nsub='alle';sv('u2d.nsub',nsub);sv('u2d.mv2',mv);applyMv(true)};
+let nqT;$('nq').oninput=()=>{clearTimeout(nqT);nqT=setTimeout(()=>{nq=$('nq').value.trim();renderNews()},180)};
+$('sGl').oninput=()=>{S.glas=+$('sGl').value;applyGlas();sv('u2d.s',S)};applyGlas();
+const onSc=()=>document.body.classList.toggle('sc',scrollY>14||document.body.classList.contains('lock'));addEventListener('scroll',onSc,{passive:true});onSc();
 $('topk').onclick=e=>{const b=e.target.closest('[data-s]');if(b)openDetail(b.dataset.s)};
 function tick(){const d=new Date();$('clk').textContent=d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});$('dt').textContent=d.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short',year:'numeric'})}
 tick();setInterval(tick,15e3);
@@ -958,7 +1136,7 @@ $('ov').onclick=e=>{if(e.target===$('ov'))closeSet()};
 const doSave=$('bSave').onclick;$('bSave').onclick=()=>{doSave();lockBg(false)};$('bDone').onclick=$('bSave').onclick;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('ov').hidden)closeSet()}});
 /* ---------- Start ---------- */
-document.addEventListener('error',e=>{if(e.target.matches?.('.it>img')){e.target.parentNode.classList.remove('pic');e.target.remove()}},true);
+document.addEventListener('error',e=>{if(e.target.matches?.('.card>img')){e.target.closest('.it').classList.remove('pic','lead');e.target.remove()}},true);
 applyMv(false);renderAlerts();load().then(()=>Promise.all([live(),regio()])).then(briefFresh);
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 setInterval(()=>{renderStat();if(newsReady)renderNews()},6e4);
