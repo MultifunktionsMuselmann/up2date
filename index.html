@@ -751,7 +751,7 @@ async function regio(){
 function renderReg(){
   const on=tab==='region'&&mv==='news';$('boxReg').hidden=!on;if(!on)return;
   const r=n=>Math.round(n);
-  $('boxReg').hidden=!RG.wx.length;
+  $('boxReg').hidden=!RG.wx.length;if(!RG.wx.length)return; // ohne Wetter (z. B. offline) nur die Meldungen zeigen
   $('boxReg').innerHTML=`<div class="wx">${RG.wx.map(w=>`<div>${w.n}<b>${r(w.t)}°</b><small>${WC(w.c)}, ${r(w.lo)}° bis ${r(w.hi)}°</small></div>`).join('')}</div><div class="wxd" aria-label="Rosenheim, die nächsten fünf Tage">${(RG.wx[0].days||[]).map((d,k)=>`<div>${k?new Date(d.d+'T12:00').toLocaleDateString('de-DE',{weekday:'short'}):'Heute'}<b>${r(d.hi)}°</b><small>${WC(d.c)}</small></div>`).join('')}</div>`;
 }
 /* Aktualisieren-Knopf */
@@ -873,7 +873,8 @@ function view(){
     const c=GX.filter(g=>g.sc>=1&&now-g.i.t<504e5&&!PROMO.test(g.i.src)).sort((x,y)=>y.sc-x.sc||y.i.t-x.i.t);
     const br=BR&&BR.key===edition().key?Object.values(BR.p).flat():[]; // steht schon im Briefing
     const l=GLEICH.auswahl(c.filter(g=>!br.some(b=>b.link===g.i.link||g.auch.some(i=>i.link===b.link))),24,br);
-    return l.filter(g=>!isRead(g)).concat(l.filter(isRead))}
+    const o=l.filter(g=>!isRead(g)).concat(l.filter(isRead)),k=o.slice(0,5).findIndex(g=>g.i.img&&safeUrl(g.i.img)&&!isRead(g)); // oben groß: die wichtigste Meldung mit Bild
+    if(k>0)o.unshift(...o.splice(k,1));return o}
   if(tab==='alle')return GX.slice().sort((x,y)=>y.i.t-x.i.t).slice(0,120);
   let a=GR.filter(g=>g.cat===tab);const all=g=>[g.i,...g.auch];
   if(tab==='region'&&chip!=='alle')a=a.filter(g=>all(g).some(i=>i.r===chip));
