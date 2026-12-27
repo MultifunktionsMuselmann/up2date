@@ -46,7 +46,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .wrap{padding:16px max(2.4vw,12px) 40px;display:grid;gap:16px}
 .lbl{font-size:13px;font-weight:600;color:var(--mute);margin:0 4px 8px}
 .tiles+.lbl{margin-top:18px}
-.hero{padding:20px 22px 14px}
 .fig{position:relative;min-height:300px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .float{position:absolute;left:0;top:0;pointer-events:none}
@@ -128,10 +127,9 @@ aside h2,.panel h2{font:700 20px/1.2 -apple-system,"SF Pro Display",Inter,sans-s
 .scr h1{font:700 34px/1.1 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.02em;margin:0}
 .scr div{color:var(--mute);font-size:13px;margin-top:2px}
 .news .tabs{display:none}
-body:not([data-mv=boerse]) .hero,body:not([data-mv=boerse]) #tiles{display:none}
 body[data-mv=voc] .news{display:none}
-#boxVoc,#boxWl,#boxAl,#boxTop,#boxBrief,.more{display:none}body:not([data-mv=boerse]) #boxVor{display:none}
-body[data-mv=boerse] #boxWl,body[data-mv=boerse] #boxAl,body[data-mv=voc] #boxVoc,body[data-mv=top] #boxTop,body[data-mv=top] #boxBrief{display:block}
+#boxVoc,#boxAl,#boxTop,#boxBrief,.more,.markt{display:none}
+body[data-mv=boerse] #boxAl,body[data-mv=voc] #boxVoc,body[data-mv=top] #boxTop,body[data-mv=top] #boxBrief{display:block}
 body[data-mv=news] .more{display:flex;flex-wrap:wrap;gap:8px}
 .more button{min-height:40px;padding:0 16px;font-size:14px;font-weight:600}
 .more button.on{background:var(--blue);border-color:transparent}
@@ -256,14 +254,14 @@ body[data-mv=voc][data-lv]:not([data-lv=home]) .scr{display:none}
  .tile .t1 span:last-child{grid-column:3;grid-row:2;justify-self:end;font-size:12.5px;padding:1px 7px;border-radius:7px;color:#fff;background:rgba(255,255,255,.12)}
  .tile .t1 span.up:last-child{background:rgba(48,209,88,.85)}.tile .t1 span.dn:last-child{background:rgba(255,69,58,.85)}
  .tile svg{grid-column:2;grid-row:1/3;height:26px;margin:0}
- .hero{padding:14px 16px 10px}.fig{min-height:200px}
+ .fig{min-height:200px}
  .float .px{font-size:40px}
  .it a.h{font-size:16px}
  .ov{padding:0}.panel{border-radius:0;width:100%;padding:max(22px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) calc(30px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
 }
 @media(max-width:360px){.clock span{display:none}}
 [hidden]{display:none!important}
-@media(max-width:600px){.fig{min-height:230px}.stat{display:none}.hero{padding:16px}.top{padding-left:14px}}
+@media(max-width:600px){.fig{min-height:230px}.stat{display:none}.top{padding-left:14px}}
 @media(prefers-reduced-motion:no-preference){.it.fresh{animation:in .8s ease}@keyframes in{from{background:rgba(10,132,255,.14)}to{background:transparent}}}
 
 /* ===== Farbe & Form (Dez. 2026) ===== */
@@ -274,7 +272,6 @@ body[data-mv=voc][data-lv]:not([data-lv=home]) .scr{display:none}
 .it .src::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--dc,#8e8e93)}
 .it[data-c=welt]{--dc:#0a84ff}.it[data-c=de]{--dc:#ffd60a}.it[data-c=region]{--dc:#30d158}.it[data-c=en]{--dc:#bf5af2}.it[data-c=sq]{--dc:#ff453a}.it[data-c=boerse]{--dc:#64d2ff}
 .more button.on{background:var(--g-blue);border-color:transparent;color:#fff;box-shadow:0 6px 18px rgba(10,132,255,.35)}
-.hero.glass{background:radial-gradient(90% 120% at 100% 0%,rgba(94,92,230,.28),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02))}
 .side button.on{background:var(--g-blue);color:#fff;box-shadow:0 6px 18px rgba(10,132,255,.35)}
 @media(min-width:701px){.kgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:700px){
@@ -409,10 +406,7 @@ body.lock{position:fixed;left:0;right:0;overflow:hidden}
 .tvx::before{content:"Kurse werden geladen …";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--mute)}
 .tvx.ok::before{content:none}.tvx.off::before{content:"Live-Kurse sind gerade nicht erreichbar."}
 .tradingview-widget-container{height:100%;width:100%}
-#fig{cursor:auto;min-height:0}#tvHero{height:440px}
-.tvq{padding:4px 10px;border-radius:24px;overflow:hidden}
 .tvn{margin:10px 6px 0;font-size:12.5px;line-height:1.45;color:var(--mute)}.tvn a{color:#64a9ff}
-#rest .lbl{margin-top:20px}
 .tvt{border-radius:22px;border:1px solid var(--edge);background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03));overflow:hidden;min-width:0}
 .tvt>button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;padding:10px 14px 2px;background:none;border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;font:700 16px/1.2 -apple-system,"SF Pro Display",Inter,sans-serif;text-align:left}
 .tvt>button svg{width:16px;height:16px;flex:none;fill:none;stroke:var(--mute);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -423,7 +417,7 @@ body.lock{position:fixed;left:0;right:0;overflow:hidden}
 #brTv,#brTv2{height:72px;min-height:72px}#brTv2{border-top:1px solid var(--bl)}.brief .tvx::before{color:var(--bm)}
 #dTv{display:none;height:min(56vh,460px)}.dv.live #dTv{display:block}
 .dv.live .dpx,.dv.live #dWhen,.dv.live #dRange,.dv.live #dFig,.dv.live #dStats{display:none}
-@media(max-width:700px){.kgrid .tvt:last-child:nth-child(odd){grid-column:1/-1}#tvHero{height:380px}.tvt:not(.big) .tvx{height:112px}.kgrid .tvt:last-child .tvx{height:128px}.tvq{padding:2px 4px}}
+@media(max-width:700px){.kgrid .tvt:last-child:nth-child(odd){grid-column:1/-1}.tvt:not(.big) .tvx{height:112px}.kgrid .tvt:last-child .tvx{height:128px}}
 
 /* ===== iOS 27 (Dez. 2026) =====
    Glas nur für Bedienelemente, die über dem Inhalt schweben: dunkler Rand außen, helle Lichtkante innen, stärker gestreuter Hintergrund.
@@ -511,7 +505,7 @@ body[data-mv=news]::before{background:radial-gradient(420px 280px at 24% 10px,rg
 /* Nachrichten: eine Karte je Geschichte */
 .news.glass{background:none;box-shadow:none;padding:0;border-radius:0}
 .nh{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 14px;margin:8px 4px 14px}
-.nh h2,#boxWl>h2{font:700 24px/1.2 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.022em;margin:0}
+.nh h2{font:700 24px/1.2 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.022em;margin:0}
 .mehr{display:block;width:100%;min-height:52px;margin-top:14px;border-radius:26px;font-size:16.5px;font-weight:600;color:#8cc8ff}
 .list{margin:0;display:grid;gap:11px}
 .it,.it[data-c]{padding:0;border:0;display:block}
@@ -540,7 +534,6 @@ body[data-mv=news]::before{background:radial-gradient(420px 280px at 24% 10px,rg
 /* Kurse */
 .tvt{background:var(--card);border:0;box-shadow:var(--rim)}.tvt.big{background:radial-gradient(420px 220px at 100% 0,rgba(94,92,230,.42),transparent 70%),radial-gradient(360px 200px at 0 0,rgba(47,123,255,.34),transparent 70%),linear-gradient(180deg,#141a30,#0e1220);border-radius:26px}
 .tvt>button,.tvt>button:hover{background:none;box-shadow:none}
-.tvq{border-radius:26px}.hero.glass{background:radial-gradient(420px 240px at 100% 0,rgba(94,92,230,.3),transparent 70%),linear-gradient(180deg,#161c30,#10141f)}
 .tile{background:var(--card);border:0;box-shadow:var(--rim)}
 @media(max-width:700px){.tiles{background:var(--card);border:0;box-shadow:var(--rim)}.tile{background:none;box-shadow:none;border-bottom:1px solid var(--line)}}
 .reg .wx div{background:rgba(200,214,255,.07)}
@@ -603,7 +596,7 @@ body[data-mv=news]::before{background:radial-gradient(420px 280px at 24% 10px,rg
 /* Startseite */
 .bh span{font-size:14.5px}.bh h2{font-size:24px}.bwx{font-size:16.5px}
 .bshort span,.bs h3{font-size:14.5px}.bshort a{font-size:17.5px;line-height:1.36}.bshort li{padding:12px 0}
-.bs a{font-size:17.5px}.bs a small{font-size:15.5px}.bs a em{font-size:14px}.bf p{font-size:14px}.bs .all{min-height:42px;font-size:15px}
+.bs a{font-size:17.5px}.bs a small{font-size:15.5px}.bs a em{font-size:14px;display:block;margin-top:3px}.bf p{font-size:14px}.bs .all{min-height:42px;font-size:15px}
 .brief .bf .pri,.brief .bf .pri:hover{min-height:50px;font-size:16.5px}
 #boxTop .kgrid{margin-top:0}.kgrid .tvt .tvx,.kgrid .tvt:last-child .tvx{height:112px}.tvt>button{font-size:17px}
 
@@ -619,12 +612,23 @@ body[data-mv=news]::before{background:radial-gradient(420px 280px at 24% 10px,rg
 @media(max-width:359px){.bub{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Börse */
-#boxWl{padding:16px 18px}#boxWl>h2{margin-bottom:8px}#tiles>.nh{margin-top:6px}#tiles .mf{margin-bottom:14px}
-#rest{margin-top:14px}#rest .tiles{padding:0;background:none;box-shadow:none}
-.al{font-size:15.5px;padding:12px 0}.tvn{font-size:13.5px}#tvHero{height:400px}
+/* Liste mit Abschnitten: Symbol, Kürzel, Name, Kurs und Veränderung. Jede Zeile hat 60 px (Vorgabe von TradingView). */
+body[data-mv=boerse] .markt{display:grid;grid-template-columns:minmax(0,1fr);gap:24px 16px;margin-bottom:26px}
+.ml{min-width:0}
+.mh{display:flex;align-items:center;justify-content:space-between;min-height:36px;margin:0 8px 6px 16px}
+.mh h2{font:600 18px/1.3 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.01em;color:var(--mute);margin:0}
+.mh button,.mk>.alle{min-height:44px;margin:-4px 0;padding:0 10px;background:none;box-shadow:none;border:0;border-radius:14px;-webkit-backdrop-filter:none;backdrop-filter:none;font-size:16px;font-weight:600;color:#8cc8ff}
+.mk{position:relative;padding:5px 0 0;border-radius:26px;overflow:hidden}
+.mk .tvx{overflow:hidden;height:calc(var(--h)*var(--z,1))}.mk .tradingview-widget-container{position:relative}
+.mz{position:absolute;left:0;right:0;top:5px}
+.mz button,.mz button:hover{display:block;width:100%;height:calc(60px*var(--z,1));min-height:0;padding:0;margin:0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+@media(hover:hover){.mz button:hover{background:rgba(200,214,255,.06)}}
+.mz button:active{background:rgba(200,214,255,.12)}.mz button:focus-visible{outline:2px solid #3f93ff;outline-offset:-4px;border-radius:18px}
+.mk>.alle{position:absolute;left:6px;bottom:0;margin:0}
+.mk .row{padding:12px 18px}.mk .st{margin:0;padding:12px 18px 0;font-size:14px;color:var(--mute)}
+#rest .tiles{padding:0;background:none;box-shadow:none}#rest:not(:empty){margin-top:16px}
+.al{font-size:15.5px;padding:12px 0}.tvn{font-size:13.5px}
 .tile .t1 span:first-child{font-size:16.5px}.tile .t2{font-size:16px}
-@media(max-width:700px){#tvHero{height:330px}.hero{padding:8px 12px}
- .tvq.glass{margin:0 -14px;border-radius:0;padding:2px 0}#boxWl{padding:16px 0 4px;margin:0 -14px;border-radius:0}#boxWl>h2,#wlRest{padding:0 18px}}
 
 /* Einstellungen */
 .panel label{font-size:15.5px;color:var(--ink);font-weight:600;margin-top:22px}.panel .hint{font-size:14px;color:var(--mute)}
@@ -636,6 +640,7 @@ body[data-mv=news]::before{background:radial-gradient(420px 280px at 24% 10px,rg
  .bub{grid-template-columns:repeat(6,minmax(0,1fr))}#boxTop .kgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
  .vor{padding:18px 24px 24px}.mehr{width:auto;padding:0 28px}#boxTop .mehr{margin-top:14px}
 }
+@media(min-width:1200px){body[data-mv=boerse] .markt{grid-template-columns:repeat(6,minmax(0,1fr));gap:28px 18px}.ml{grid-column:span 2}#ml_i,#ml_a{grid-column:span 3}.vor,#mlFuss{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -649,12 +654,15 @@ body[data-mv=news]::before{background:radial-gradient(420px 280px at 24% 10px,rg
 
 <main id="app" class="wrap">
   <div class="scr"><div class="st"><h1 id="scr"></h1><div id="scrSub"></div></div><button class="ib" id="bSrch" aria-label="Nachrichten suchen" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.500 4.500"/></svg></button></div>
-  <section class="hero glass">
-    <div class="fig" id="fig"><div class="tvx" id="tvHero"></div></div>
-  </section>
-  <section class="glass vor" id="boxVor" hidden></section>
-  <section class="glass" id="boxWl"><h2>Meine Aktien</h2><div id="wl"></div></section>
-  <section id="tiles"></section>
+  <div class="markt" id="markt">
+    <section class="ml" id="ml_i"></section>
+    <section class="ml" id="ml_a"></section>
+    <section class="glass vor" id="boxVor" hidden></section>
+    <section class="ml" id="ml_r"></section>
+    <section class="ml" id="ml_w"></section>
+    <section class="ml" id="ml_k"></section>
+    <div class="ml" id="mlFuss"></div>
+  </div>
   <div class="cols">
     <section class="glass brief" id="boxBrief" aria-live="off"></section>
     <section class="topk" id="boxTop"><div class="nh"><h2>Börse</h2></div><div class="kgrid" id="topk"></div><button class="mehr" id="bKurse">Alle Kurse ansehen</button></section>
@@ -729,7 +737,7 @@ body[data-mv=news]::before{background:radial-gradient(420px 280px at 24% 10px,rg
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CATS=[['top','Top'],['boerse','Börse'],['welt','Welt'],['de','Deutschland'],['region','Region'],['en','English'],['sq','Kosovo & Albanien']];
-const DEF={wl:'DB1.DE, SAP.DE, SIE.DE, ALV.DE, RHM.DE, NVDA',stock:3,mkt:'1',news:'6',hero:'^GDAXI',glas:55,txt:'1'};
+const DEF={wl:'DB1.DE, SAP.DE, SIE.DE, ALV.DE, RHM.DE, NVDA',stock:3,mkt:'1',news:'6',glas:55,txt:'1'};
 const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let S=Object.assign({},DEF,ld('u2d.s',{}));
@@ -750,12 +758,16 @@ const norm=s=>s.toLowerCase().replace(/[^\p{L}\p{N} ]/gu,' ').replace(/\s+/g,' '
 /* Jede Geschichte nur einmal: gleich.js fasst Meldungen verschiedener Quellen zusammen.
    GR = je Sprache getrennt (für die Rubriken), GX = über alle Sprachen (Suche),
    GT = wie GX, aber ohne Kosovo & Albanien (Startseite, Hinweise). Albanisches steht nur in seiner Rubrik. */
-const LEERLAUF=/^(schlagzeilen|newsticker|bayern [1-5]\b|br24 ?live|das wetter\b|münchen heute vom|wetter - |tv-programm)/i;
+const LEERLAUF=/^(schlagzeilen|newsticker|bayern [1-5]\b|br24 ?live|das wetter\b|münchen heute vom|wetter - |tv-programm|zwölfuhrläuten|- )/i;
+// Der Bayerische Rundfunk meldet auch Weltnachrichten: In „Region“ bleibt nur, was wirklich mit Bayern zu tun hat
+const BY_ORT=/(bayer|bayr|münch|franken|fränk|schwab|schwäb|oberpfalz|nürnberg|augsburg|regensburg|würzburg|ingolstadt|passau|landshut|bamberg|erlangen|fürth|allgäu|chiemg|rosenheim|traunstein|altötting|mühldorf|tegernsee|garmisch|wendelstein|alpen|csu|söder|aiwanger|landkreis|oktoberfest)/i;
+const BY_WELT=/(ukrain|russ|china|chines|gaza|israel|iran|syrien|libanon|trump|\bus-|\busa\b|papst|vatikan|nahost|taiwan|venezuela|kuba|türkei|afrika|kongo|kinshasa|\beu\b)/i;
+function ort(i){if(i.cat==='region'&&i.r==='by'&&!BY_ORT.test(i.title)){const w=BY_WELT.test(i.title);if(w||i.src==='BR'){i.cat=w?'welt':'de';delete i.r}}return i}
 let GR=[],GX=[],GT=[],read=new Set(ld('u2d.read',[]));
 const isRead=g=>read.has(g.i.link)||g.auch.some(i=>read.has(i.link));
 const nSrc=g=>new Set([g.i,...g.auch].map(i=>i.src)).size;
 function score(){
-  const arr=[...items.values()].filter(i=>Date.now()-i.t<1728e5&&!LEERLAUF.test(i.title));
+  const arr=[...items.values()].filter(i=>Date.now()-i.t<1728e5&&!LEERLAUF.test(i.title)).map(ort);
   GR=GLEICH.gruppen(arr);GX=GLEICH.gruppen(arr,{sprachen:true});
   const val=g=>{const a=g.i,s=a.title+' '+(a.desc||'');g.n=nSrc(g);return (KW3.test(a.title)?4:KW3.test(s)?2:0)+(KW1.test(s)?1:0)+Math.min(g.n-1,6)*1.2+(a.cat==='region'?-2:0)};
   GT=GX.map(g=>{const m=[g.i,...g.auch].filter(i=>i.cat!=='sq');return m.length?{i:m[0],auch:m.slice(1)}:null}).filter(Boolean);
@@ -887,13 +899,19 @@ function spark(pts,pc){
 }
 /* ---------- Live-Kurse (TradingView) ---------- */
 // Yahoo-Kürzel -> [Echtzeit-Kürzel, abweichender Name]
-const TVM={'^GDAXI':['OANDA:DE30EUR'],'^MDAXI':['ACTIVTRADES:GERMID50'],'^STOXX50E':['OANDA:EU50EUR'],'^FTSE':['OANDA:UK100GBP'],'^FCHI':['OANDA:FR40EUR'],'^SSMI':['OANDA:CH20CHF'],'FTSEMIB.MI':['CAPITALCOM:IT40'],'^IBEX':['OANDA:ESPIXEUR'],'^AEX':['OANDA:NL25EUR'],
-'^DJI':['OANDA:US30USD'],'^GSPC':['OANDA:SPX500USD'],'^NDX':['OANDA:NAS100USD'],'^RUT':['OANDA:US2000USD'],'^VIX':['CAPITALCOM:VIX'],'^GSPTSE':['PEPPERSTONE:CA60','TSX 60 Kanada'],'^BVSP':['BMFBOVESPA:IBOV'],
-'^N225':['OANDA:JP225USD'],'^HSI':['OANDA:HK33HKD'],'^AXJO':['OANDA:AU200AUD'],'399001.SZ':['SZSE:399001'],
-'EURUSD=X':['OANDA:EURUSD'],'EURCHF=X':['OANDA:EURCHF'],'EURGBP=X':['OANDA:EURGBP'],'EURJPY=X':['OANDA:EURJPY'],'GC=F':['OANDA:XAUUSD'],'SI=F':['OANDA:XAGUSD'],'BZ=F':['OANDA:BCOUSD'],'CL=F':['OANDA:WTICOUSD'],'NG=F':['OANDA:NATGASUSD'],'HG=F':['OANDA:XCUUSD'],'BTC-EUR':['BITSTAMP:BTCEUR'],'ETH-EUR':['BITSTAMP:ETHEUR']};
+const TVM={'^GDAXI':['CAPITALCOM:GER40'],'^MDAXI':['ACTIVTRADES:GERMID50'],'^STOXX50E':['CAPITALCOM:EU50'],'^FTSE':['CAPITALCOM:UK100'],'^FCHI':['CAPITALCOM:FR40'],'^SSMI':['CAPITALCOM:SW20'],'FTSEMIB.MI':['CAPITALCOM:IT40'],'^IBEX':['CAPITALCOM:SP35'],'^AEX':['CAPITALCOM:NL25'],
+'^DJI':['CAPITALCOM:US30'],'^GSPC':['CAPITALCOM:SPX500'],'^NDX':['CAPITALCOM:NAS100'],'^RUT':['CAPITALCOM:RTY'],'^VIX':['CAPITALCOM:VIX'],'^GSPTSE':['PEPPERSTONE:CA60','TSX 60 Kanada'],'^BVSP':['BMFBOVESPA:IBOV'],
+'^N225':['CAPITALCOM:J225'],'^HSI':['CAPITALCOM:HK50'],'^AXJO':['CAPITALCOM:AU200'],'399001.SZ':['SZSE:399001'],'CN50':['CAPITALCOM:CN50','China A50'],
+'EURUSD=X':['OANDA:EURUSD'],'EURCHF=X':['OANDA:EURCHF'],'EURGBP=X':['OANDA:EURGBP'],'EURJPY=X':['OANDA:EURJPY'],'DXY':['CAPITALCOM:DXY','US-Dollar-Index'],'GC=F':['OANDA:XAUUSD'],'SI=F':['OANDA:XAGUSD'],'BZ=F':['CAPITALCOM:UKOIL'],'CL=F':['CAPITALCOM:USOIL'],'NG=F':['CAPITALCOM:NATURALGAS'],'HG=F':['OANDA:XCUUSD'],'BTC-EUR':['BITSTAMP:BTCEUR'],'ETH-EUR':['BITSTAMP:ETHEUR']};
 const TVS={'BRK-B':'NYSE:BRK.B','JPM':'NYSE:JPM','TSM':'NYSE:TSM','MC.PA':'GETTEX:MOH'};
-const TVHERO=['^GDAXI','^DJI','^NDX','GC=F','BTC-EUR'];
-const TVNOTE='<p class="tvn">Live-Kurse von <a href="https://de.tradingview.com/" target="_blank" rel="noopener">TradingView</a>. Indizes sind Echtzeitkurse von Brokern und können leicht vom offiziellen Stand abweichen.</p>';
+/* Börse als Liste: Abschnitt, Überschrift, so viele Zeilen am Anfang, Werte */
+const ABT=[['i','Indizes',6,['^GDAXI','^DJI','^GSPC','^NDX','^STOXX50E','^MDAXI','^VIX','^RUT','^FTSE','^FCHI','^SSMI','FTSEMIB.MI','^IBEX','^AEX','^N225','^HSI','CN50','399001.SZ','^AXJO','^GSPTSE','^BVSP']],
+['a','Meine Aktien',6],
+['r','Rohstoffe',6,['GC=F','SI=F','HG=F','BZ=F','CL=F','NG=F']],
+['w','Währungen',6,['EURUSD=X','EURCHF=X','EURGBP=X','EURJPY=X','DXY']],
+['k','Krypto',6,['BTC-EUR','ETH-EUR']]];
+const ZNAME={'^VIX':'Schwankung (VIX)','^FTSE':'FTSE 100 London','^FCHI':'CAC 40 Paris','^SSMI':'SMI Schweiz','FTSEMIB.MI':'FTSE MIB Mailand','^IBEX':'IBEX 35 Madrid','^N225':'Nikkei 225 Tokio','^HSI':'Hang Seng Hongkong','^AXJO':'ASX 200 Australien','399001.SZ':'Shenzhen China','^BVSP':'Bovespa Brasilien','EURUSD=X':'Euro in US-Dollar','EURCHF=X':'Euro in Franken','EURGBP=X':'Euro in Pfund','EURJPY=X':'Euro in Yen'};
+const TVNOTE='<p class="tvn">Tippe auf eine Zeile, um den Verlauf zu sehen. Live-Kurse von <a href="https://de.tradingview.com/" target="_blank" rel="noopener">TradingView</a>. Indizes sind Echtzeitkurse von Brokern und können leicht vom offiziellen Stand abweichen.</p>';
 function tvOf(s){const m=MKT.find(x=>x.s===s);if(TVM[s])return {v:TVM[s][0],n:TVM[s][1]||m?.n||s};if(TVS[s])return {v:TVS[s],n:s};
   if(/^[A-Z0-9]+\.DE$/.test(s)&&s!=='1COV.DE')return {v:'GETTEX:'+s.slice(0,-3),n:s};if(/^[A-Z]{1,5}$/.test(s))return {v:'NASDAQ:'+s,n:s};return null}
 const standK=()=>mktT?'Stand '+dayW(mktT)+', '+hm(mktT)+' Uhr':'';
@@ -903,15 +921,14 @@ function tv(el,name,cfg,minW){
   const k=name+JSON.stringify(cfg);if(el._k===k)return;el._k=k;el.className='tvx';el.innerHTML='';
   el._go=()=>{const s=document.createElement('script'),c=document.createElement('div');c.className='tradingview-widget-container';c.innerHTML='<div class="tradingview-widget-container__widget"></div>';
     s.async=true;s.src='https://s3.tradingview.com/external-embedding/embed-widget-'+name+'.js';s.textContent=JSON.stringify(Object.assign({locale:'de_DE',colorTheme:'dark',isTransparent:true,width:'100%',height:'100%'},cfg));
-    let hu=c;if(minW&&el.clientWidth<minW){const z=el.clientWidth/minW;hu=document.createElement('div');hu.append(c);hu.style.cssText=`width:${minW}px;height:${cfg.height}px;transform:scale(${z});transform-origin:0 0`;el.style.height=cfg.height*z+'px'}
+    let hu=c;if(minW){const f=+S.txt||1,z=Math.min(1,(el.clientWidth||minW)/minW);hu=document.createElement('div');hu.append(c); // Zeilenhöhe bleibt in jedem Browser und bei jeder Schriftgröße gleich
+      hu.style.cssText=`width:calc(100%/${f*z});height:${cfg.height}px;zoom:${1/f};transform:scale(${f*z});transform-origin:0 0`;el.closest('.mk')?.style.setProperty('--z',z)}
     s.onerror=()=>{el.classList.add('off');el._k=''};el.addEventListener('load',()=>el.classList.add('ok'),{capture:true,once:true});c.append(s);el.append(hu)};
   tvIO.unobserve(el);tvIO.observe(el);
 }
-function tvTable(el,groups){const n=groups.reduce((a,g)=>a+g.symbols.length,0),H=54+groups.length*36+n*36+40;if(el._h!==H){el._h=H;el.style.height=H+'px'}tv(el,'market-quotes',{height:H,showSymbolLogo:false,symbolsGroups:groups},436)}
 const tvArea=(symbols,o)=>Object.assign({symbols,chartOnly:false,autosize:true,showVolume:false,showMA:false,hideDateRanges:false,hideMarketStatus:false,hideSymbolLogo:true,scalePosition:'right',scaleMode:'Normal',fontSize:'11',valuesTracking:'1',changeMode:'price-and-percent',chartType:'area',lineWidth:2,lineType:0,backgroundColor:'rgba(0,0,0,0)',gridLineColor:'rgba(255,255,255,.06)',upColor:'#30d158',downColor:'#ff453a',lineColor:'#30d158',topColor:'rgba(48,209,88,.28)',bottomColor:'rgba(48,209,88,0)',dateRanges:['1d|5','1m|60','12m|1D','60m|1W','all|1M']},o);
-let mg='Europa';
 function tileHTML(m){const q=Q[m.s]||{};const c=q.p>0?'up':q.p<0?'dn':'';
-    return `<button class="tile glass${S.hero===m.s?' on':''}" data-s="${esc(m.s)}"><div class="t1"><span>${esc(m.n)}</span><span class="${c}">${q.err?'!':esc(pctS(q.p))}</span></div><div class="t2">${esc(fmt(q.px,m.d||2))}</div>${spark(q.pts,q.pc)}</button>`}
+    return `<button class="tile glass" data-s="${esc(m.s)}"><div class="t1"><span>${esc(m.n)}</span><span class="${c}">${q.err?'!':esc(pctS(q.p))}</span></div><div class="t2">${esc(fmt(q.px,m.d||2))}</div>${spark(q.pts,q.pc)}</button>`}
 /* Blase „Vortag“: die wichtigsten Aktien am letzten Handelstag vor heute (Schlusskurse aus markets.json) */
 let vg='Deutschland';
 function vortag(s){const a=(TAGE[s]||[]).filter(x=>x[0]<ymd(new Date())),n=a.length;return n<2?null:{d:a[n-1][0],c:a[n-1][1],p:(a[n-1][1]/a[n-2][1]-1)*100}}
@@ -924,24 +941,27 @@ function renderVor(){
   if(box._h!==h){box.innerHTML=h;box._h=h}
 }
 $('boxVor').onclick=e=>{const v=e.target.closest('[data-v]'),b=e.target.closest('[data-s]');if(v){vg=v.dataset.v;renderVor();$('boxVor').querySelector('.on')?.focus({preventScroll:true})}else if(b)openDetail(b.dataset.s)};
-let restAuf=false;$('tiles').addEventListener('toggle',e=>{if(e.target.closest?.('#rest'))restAuf=e.target.open},true);
+let restAuf=false;const mlAuf=new Set(),ZH=60,FUSS=44,MINB=300;
+$('markt').addEventListener('toggle',e=>{if(e.target.closest?.('#rest'))restAuf=e.target.open},true);
+const nameOf=s=>ZNAME[s]||WICHTIG.find(w=>w.s===s)?.n||(Q[s]?.name&&Q[s].name!==s?Q[s].name:'')||(tvOf(s)?.n!==s&&tvOf(s)?.n)||'';
+/* Ein Abschnitt: die Zeilen zeichnet TradingView, darüber liegt je Zeile ein Knopf für den Verlauf */
+function liste(k,titel,max,syms){
+  const el=$('ml_'+k),live=syms.filter(tvOf),ot=syms.filter(s=>!tvOf(s)),viel=live.length>max+1,L=viel&&!mlAuf.has(k)?live.slice(0,max):live,H=L.length*ZH+FUSS;
+  const h=`<div class="mh"><h2>${titel}</h2>${k==='a'?'<button data-wl>Ändern</button>':''}</div><div class="glass mk">${L.length?`<div class="tvx" style="--h:${H}px"></div><div class="mz">${L.map(s=>`<button data-s="${esc(s)}" aria-label="${esc(nameOf(s)||s)}, Verlauf ansehen"></button>`).join('')}</div>`:''}${viel?`<button class="alle" data-auf="${k}">${mlAuf.has(k)?'Weniger anzeigen':'Alle '+live.length+' anzeigen'}</button>`:''}<div class="ot"></div></div>`;
+  if(el._h!==h){el.innerHTML=h;el._h=h}
+  if(L.length)tv(el.querySelector('.tvx'),'market-overview',{height:H,dateRange:'1D',showChart:false,showSymbolLogo:true,showFloatingTooltip:false,tabs:[{title:titel,symbols:L.map(s=>({s:tvOf(s).v,...(nameOf(s)?{d:nameOf(s).slice(0,30)}:{})}))}]},MINB);
+  el.querySelector('.ot').innerHTML=ot.length?`<p class="st">Nicht live, ${standK()}</p>`+ot.map(s=>{const q=Q[s]||{},c=q.p>0?'up':q.p<0?'dn':'';
+    return `<div class="row" data-s="${esc(s)}"><span class="nm" title="${esc(s)}">${esc(q.name&&q.name!==s?q.name:s)}</span><span class="v">${esc(fmt(q.px))}</span><span class="v ${c}">${q.err?'<span class="err">Fehler</span>':esc(pctS(q.p))}</span></div>`}).join(''):syms.length?'':'<div class="empty">Noch keine Aktien. Tippe auf „Ändern“.</div>';
+}
 function renderMarkets(){
   if(!MKT.length)return;
-  if(!$('tvq'))$('tiles').innerHTML='<div class="nh"><h2>Märkte</h2></div><div class="mf" id="mf"></div><div class="glass tvq"><div class="tvx" id="tvq"></div></div>'+TVNOTE+'<div id="rest"></div>';
-  const GR=[...new Set(MKT.map(m=>m.g))],on=g=>g===mg,kurz=g=>g.startsWith('Devisen')?'Rohstoffe & Devisen':g.startsWith('Asien')?'Asien':g;
-  $('mf').innerHTML=GR.map(g=>`<button data-g="${esc(g)}" class="${mg===g?'on':''}">${esc(kurz(g))}</button>`).join('');
-  tvTable($('tvq'),GR.filter(on).map(g=>({name:kurz(g),symbols:[...MKT.filter(m=>m.g===g&&TVM[m.s]).map(m=>({name:TVM[m.s][0],displayName:TVM[m.s][1]||m.n})),...(g.startsWith('Asien')?[{name:'OANDA:CN50USD',displayName:'China A50'}]:[])]})));
-  const re=MKT.filter(m=>on(m.g)&&!TVM[m.s]);
-  $('rest').innerHTML=re.length?`<details class="glass falt"${restAuf?' open':''}><summary>Weitere Börsen (nicht live)</summary><p class="hint">${standK()}</p><div class="tiles">${re.map(tileHTML).join('')}</div></details>`:'';
+  for(const [k,t,n,s] of ABT)liste(k,t,n,s||wlSyms());
   renderVor();
-  const w=wlSyms(),lv=w.filter(tvOf),ot=w.filter(s=>!tvOf(s));
-  if(!$('wlTv'))$('wl').innerHTML='<div class="tvx" id="wlTv"></div><div id="wlRest"></div>';
-  $('wlTv').hidden=!lv.length;if(lv.length)tvTable($('wlTv'),[{name:'Meine Werte',symbols:lv.map(s=>({name:tvOf(s).v,displayName:(Q[s]?.name&&Q[s].name!==s?Q[s].name:tvOf(s).n).slice(0,26)}))}]);
-  $('wlRest').innerHTML=ot.length?`<div class="lbl" style="margin-top:12px">${standK()}</div>`+ot.map(s=>{const q=Q[s]||{};const c=q.p>0?'up':q.p<0?'dn':'';
-    return `<div class="row" data-s="${esc(s)}"><span class="nm" title="${esc(s)}">${esc(q.name&&q.name!==s?q.name:s)}</span><span class="v">${esc(fmt(q.px))}</span><span class="v ${c}">${q.err?'<span class="err">Fehler</span>':esc(pctS(q.p))}</span></div>`}).join(''):w.length?'':'<div class="empty">Keine Werte. In den Einstellungen hinzufügen.</div>';
-  drawHero();renderTopK();
+  if(!$('rest'))$('mlFuss').innerHTML=TVNOTE+'<div id="rest"></div>';
+  const re=MKT.filter(m=>!TVM[m.s]);
+  $('rest').innerHTML=re.length?`<details class="glass falt"${restAuf?' open':''}><summary>Weitere Börsen (nicht live)</summary><p class="hint">${standK()}</p><div class="tiles">${re.map(tileHTML).join('')}</div></details>`:'';
+  renderTopK();
 }
-function drawHero(){tv($('tvHero'),'symbol-overview',tvArea(TVHERO.map(s=>[(tvOf(s)||{}).n,tvOf(s).v+'|1D'])))}
 let nq='';
 const PROMO=/finanznachrichten|wallstreet/i;
 const SAMMEL=/\b(alle|die) (nachrichten|news|entwicklungen|meldungen|infos) (im|zum) |\bim (live|news)blog$/i; // Sammelseiten ohne eigene Nachricht, nicht auf der Startseite
@@ -1002,7 +1022,10 @@ function renderStat(){ // eine kurze Zeile unter der Überschrift
 function updateBadge(){}
 
 /* ---------- Bedienung ---------- */
-$('tiles').onclick=e=>{const g=e.target.closest('[data-g]');if(g){mg=g.dataset.g;renderMarkets();return}const b=e.target.closest('[data-s]');if(b){S.hero=b.dataset.s;sv('u2d.s',S);renderMarkets();openDetail(b.dataset.s)}};
+$('markt').onclick=e=>{const a=e.target.closest('[data-auf]'),b=e.target.closest('[data-s]');
+  if(e.target.closest('[data-wl]')){$('bSet').click();return}
+  if(a){const k=a.dataset.auf,zu=mlAuf.has(k);if(zu)mlAuf.delete(k);else mlAuf.add(k);renderMarkets();$('ml_'+k).querySelector('.alle')?.focus({preventScroll:true});if(zu)$('ml_'+k).scrollIntoView({block:'nearest'});return}
+  if(b&&!b.closest('#boxVor'))openDetail(b.dataset.s)};
 $('chips').onclick=e=>{const b=e.target.closest('[data-c]');if(b){if(tab==='sq')chipSq=b.dataset.c;else chip=b.dataset.c;renderNews()}};
 const doRef=()=>{refresh();neueVersion(1)};$('bRef').onclick=doRef;$('bRef2').onclick=doRef;
 function fillSet(){
@@ -1075,7 +1098,7 @@ const dayW=t=>{const a=new Date(t),b=new Date(),k=Math.round((new Date(b.getFull
 function briefPick(ed){
   // POOL: Vorrat aus scripts/brief.mjs, falls Meldungen von vor dem Briefing schon aus der Liste gefallen sind
   const all0=new Map((POOL&&Math.abs(POOL.cut-ed.cut)<9e6?POOL.items:[]).map(i=>[i.link,i]));for(const i of items.values())all0.set(i.link,i);
-  const src=[...all0.values()].filter(i=>i.cat!=='sq'&&i.t<=ed.cut&&i.t>ed.cut-864e5&&safeUrl(i.link)&&!LEERLAUF.test(i.title));
+  const src=[...all0.values()].map(ort).filter(i=>i.cat!=='sq'&&i.t<=ed.cut&&i.t>ed.cut-864e5&&safeUrl(i.link)&&!LEERLAUF.test(i.title));
   // Was im letzten Briefing stand, kommt nicht noch einmal
   const old=ld('u2d.brOld',[]).filter(o=>o.k!==ed.key).flatMap(o=>o.l),all=[];
   for(const g of GLEICH.gruppen(src)){const a=g.i,x=a.title+' '+(a.desc||''),c=[a,...g.auch];
@@ -1157,7 +1180,7 @@ function openDetail(sym){dSym=sym;dRng='d';$('dv').hidden=false;lockBg(true);ren
 function closeDetail(){$('dv').hidden=true;$('dTv')._k='';$('dTv').innerHTML='';lockBg(false)}
 function renderDetail(){
   if(!dSym||$('dv').hidden)return;
-  const q=Q[dSym]||{},m=MKT.find(x=>x.s===dSym)||{},d=m.d||2,name=m.n||(q.name&&q.name!==dSym?q.name:dSym);
+  const q=Q[dSym]||{},m=MKT.find(x=>x.s===dSym)||{},d=m.d||2,name=m.n||nameOf(dSym)||dSym;
   $('dName').textContent=name;
   $('dSub').textContent=[m.g,q.ex,q.cur,dSym].filter(Boolean).join(' · ');
   const pts=dSeries(),base=dRng==='d'?q.pc:(pts[0]||[])[1],last=q.px!=null?q.px:(pts[pts.length-1]||[])[1];
@@ -1206,7 +1229,6 @@ $('dBack').onclick=closeDetail;
 $('dv').onclick=e=>{if(e.target===$('dv'))closeDetail()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dv').hidden)closeDetail()});
 new ResizeObserver(()=>renderDetail()).observe($('dFig'));
-$('wl').onclick=e=>{const b=e.target.closest('[data-s]');if(b)openDetail(b.dataset.s)};
 
 /* Hintergrund sperren, solange ein Blatt offen ist (iOS) */
 let lockY=0;

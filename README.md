@@ -18,7 +18,7 @@ Artikel, die der Verlag als Bezahlartikel kennzeichnet, sortiert `scripts/fetch.
 
 ## Kurse
 
-Die Kurse kommen live über die Bausteine von TradingView (Zuordnung in `index.html`, `TVM`). Indizes sind Echtzeitkurse von Brokern wie OANDA und weichen leicht vom offiziellen Stand ab, US-Aktien sind 15 Minuten verzögert. Was es dort nicht gibt (z. B. TecDAX, KOSPI), kommt vom letzten Abruf bei GitHub und steht mit Uhrzeit unter „Weitere Börsen, nicht live“.
+Die Börsenseite ist eine Liste mit Abschnitten (Indizes, Meine Aktien, Rohstoffe, Währungen, Krypto; in `index.html`: `ABT`). Ein Tipp auf eine Zeile öffnet den Verlauf. Die Kurse kommen live über die Bausteine von TradingView (Zuordnung in `index.html`, `TVM`). Indizes sind Echtzeitkurse von Brokern wie Capital.com und weichen leicht vom offiziellen Stand ab, US-Aktien sind 15 Minuten verzögert. Was es dort nicht gibt (z. B. TecDAX, KOSPI), kommt vom letzten Abruf bei GitHub und steht mit Uhrzeit unter „Weitere Börsen, nicht live“.
 
 ## Blase „Vortag“
 
