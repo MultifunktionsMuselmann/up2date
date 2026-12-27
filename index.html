@@ -13,6 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="up2date">
+<meta name="u2d-version" content="__VERSION__">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -657,6 +658,8 @@ body[data-mv=news] .more{display:flex!important;flex-wrap:nowrap;gap:8px;overflo
     <div id="feeds"></div>
     <p class="hint">Quellen ändern: in der Datei config.json im GitHub-Repository.</p>
     <h2 style="margin-top:24px">Aufs iPhone legen</h2><p class="hint" style="font-size:14px">In Safari öffnen, unten auf Teilen tippen, dann „Zum Home-Bildschirm“. Danach startet up2date wie eine App.</p>
+    <h2 style="margin-top:24px">Version</h2><p class="hint" style="font-size:14px" id="ver"></p>
+    <div class="btns"><button id="bVer">Neueste Version laden</button></div>
     <div class="btns"><button class="pri" id="bSave">Speichern</button><button id="bClose">Schließen</button></div>
   </div>
 </div>
@@ -921,7 +924,7 @@ function updateBadge(){}
 $('tiles').onclick=e=>{const g=e.target.closest('[data-g]');if(g){mg=g.dataset.g;renderMarkets();return}const b=e.target.closest('[data-s]');if(b){S.hero=b.dataset.s;sv('u2d.s',S);renderMarkets();openDetail(b.dataset.s)}};
 $('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;lastSeen[tab]=Date.now();tab=b.dataset.t;renderNews();$('mh').textContent=(CATS.find(c=>c[0]===tab)||[])[1]||'';setTimeout(()=>{lastSeen[tab]=Date.now();sv('u2d.seen',lastSeen)},4000)};
 $('chips').onclick=e=>{const b=e.target.closest('[data-c]');if(b){if(tab==='sq')chipSq=b.dataset.c;else chip=b.dataset.c;renderNews()}};
-$('bRef').onclick=()=>refresh();$('bRef2').onclick=()=>refresh();
+const doRef=()=>{refresh();neueVersion(1)};$('bRef').onclick=doRef;$('bRef2').onclick=doRef;
 function fillSet(){
   $('sWl').value=S.wl;$('sTok').value=ld(TOK,'');$('sStock').value=S.stock;$('sMkt').value=S.mkt;$('sNews').value=S.news;$('sGl').value=S.glas;
   $('feeds').innerHTML=feedsInfo.map(f=>`<div class="fd"><span></span><span>${esc(f.name)}<br><small>${esc((CATS.find(c=>c[0]===f.cat)||[])[1])}</small></span><span class="${f.ok?'ok':'err'}">${f.ok?esc(f.n)+' Meldungen':esc(f.msg||'Fehler')}</span></div>`).join('')||'<p class="hint">Noch keine Daten.</p>';
@@ -1139,7 +1142,28 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('ov').hidden)
 /* ---------- Start ---------- */
 document.addEventListener('error',e=>{if(e.target.matches?.('.card>img')){e.target.closest('.it').classList.remove('pic','lead');e.target.remove()}},true);
 applyMv(false);renderAlerts();load().then(()=>Promise.all([live(),regio()])).then(briefFresh);
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{swReg=r}).catch(()=>{});
+/* ---------- Neue Version der App von selbst laden ----------
+   Der GitHub-Ablauf schreibt die Version in die Seite und in version.txt. Weicht beides ab, lädt die App neu. */
+let swReg=null,verT=0;
+const VERS=document.querySelector('meta[name=u2d-version]').content,verOk=/^\w{7} /.test(VERS);
+const verTx=v=>{const m=v.match(/^\w{7} (\d{4})-(\d\d)-(\d\d) (\d\d:\d\d)/);return m?`vom ${m[3]}.${m[2]}.${m[1]}, ${m[4]} Uhr`:'unbekannt'};
+$('ver').textContent='Du nutzt die Version '+verTx(VERS)+'. Neue Versionen lädt up2date von selbst.';
+const beiArbeit=()=>document.body.classList.contains('lock')||nq.length>0||(mv==='voc'&&(document.body.dataset.lv||'home')!=='home');
+async function neueVersion(art){ // art 1: blauer Knopf, 2: Knopf in den Einstellungen. Ergebnis true, wenn neu geladen wird
+  const force=art===2;
+  if(!verOk||(!art&&Date.now()-verT<3e4))return false;verT=Date.now();swReg?.update().catch(()=>{});
+  let v;try{v=(await grab('version.txt?t='+Date.now(),8000)).trim()}catch(e){return false}
+  if(!/^\w{7} /.test(v)||v===VERS)return false;
+  let last='';try{last=sessionStorage.getItem('u2d.vr')||''}catch(e){}
+  if(!force&&((!art&&last===v)||beiArbeit()))return false; // nicht mitten in einer Übung oder Eingabe, und nie im Kreis
+  try{sessionStorage.setItem('u2d.vr',v);sessionStorage.setItem('u2d.vneu','1')}catch(e){}
+  location.replace(location.pathname+'?v='+v.slice(0,7));return true;
+}
+$('bVer').onclick=async()=>{const b=$('bVer');b.disabled=true;b.textContent='Wird geprüft …';if(!await neueVersion(2)){b.textContent=verOk?'Du hast schon die neueste Version':'Prüfung nicht möglich';setTimeout(()=>{b.disabled=false;b.textContent='Neueste Version laden'},4000)}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)neueVersion()});addEventListener('pageshow',e=>{if(e.persisted)neueVersion()});
+setInterval(()=>{if(!document.hidden&&scrollY<200)neueVersion()},3e5);setTimeout(neueVersion,4000);
+try{if(sessionStorage.getItem('u2d.vneu')){sessionStorage.removeItem('u2d.vneu');setTimeout(()=>toast('up2date wurde aktualisiert.'),600)}}catch(e){}
 setInterval(()=>{renderStat();if(newsReady)renderNews()},6e4);
 const mark=()=>{lastSeen[tab]=Date.now();sv('u2d.seen',lastSeen)};
 setTimeout(mark,8000);

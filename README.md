@@ -28,6 +28,10 @@ Auf der Startseite steht ab 08:00 Uhr das Morgenbriefing und ab 20:00 Uhr das Ab
 
 `gleich.js` erkennt, ob mehrere Quellen über dieselbe Geschichte berichten, auch wenn die Überschriften verschieden sind (Deutsch, Englisch, Albanisch). Gezeigt wird eine Karte, die anderen Quellen stehen klein unter „Auch bei“. Jede Geschichte steht nur in einer Rubrik. Was im Briefing steht, kommt auf der Startseite nicht noch einmal, und das Abendbriefing wiederholt das Morgenbriefing nicht. Ländernamen und gemeinsame Begriffe stehen oben in der Datei.
 
+## Neue Version der App
+
+Der GitHub-Ablauf schreibt die Version in die Seite und in `version.txt`. Die App vergleicht beides beim Öffnen, beim Zurückholen aus dem Hintergrund, alle fünf Minuten und beim blauen Knopf und lädt sich dann selbst neu, außer mitten in einer Übung oder Eingabe.
+
 ## Aussehen
 
 Die Regeln für das Design im Stil von iOS 27 stehen am Ende des `<style>`-Blocks in `index.html`. Der Regler „Glas“ in den Einstellungen setzt `--ga`.

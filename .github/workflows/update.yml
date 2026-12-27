@@ -26,6 +26,12 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: node scripts/fetch.mjs
       - run: cp -r index.html gleich.js lernen.js lernen manifest.webmanifest sw.js config.json icons site/
+      # Version in die Seite schreiben, damit offene Apps merken, dass es etwas Neues gibt
+      - run: |
+          V="$(git log -1 --format='%h' --abbrev=7 | cut -c1-7) $(TZ=Europe/Berlin git log -1 --format=%cd --date=format-local:'%Y-%m-%d %H:%M')"
+          sed -i "s/__VERSION__/$V/" site/index.html
+          echo "$V" > site/version.txt
+          grep -c "$V" site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
