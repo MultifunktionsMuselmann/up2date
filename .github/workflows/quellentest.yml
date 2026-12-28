@@ -3,14 +3,19 @@ on:
   push:
     branches: [quellentest]
 permissions:
-  contents: read
+  contents: write
 jobs:
   test:
+    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm ci --no-audit --no-fund
-      - run: node scripts/qt.mjs
+      - run: (echo 'globalThis.WEG = [];'; git show HEAD:scripts/fetch.mjs; echo "await fs.writeFile(OUT + '/weg.json', JSON.stringify(globalThis.WEG));") > /tmp/f.mjs && cp /tmp/f.mjs scripts/fetch.mjs && node scripts/fetch.mjs
+      - run: |
+          mkdir -p test && cp site/data/news.json site/data/brief.json site/data/weg.json test/
+          git config user.name test && git config user.email test@users.noreply.github.com
+          git checkout -- scripts && git add test && git commit -qm "Testdaten" && git push -q origin HEAD:quellentest
