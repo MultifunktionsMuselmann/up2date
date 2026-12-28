@@ -3,25 +3,14 @@ on:
   push:
     branches: [quellentest]
 permissions:
-  contents: read
+  contents: write
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
-    strategy:
-      fail-fast: false
-      matrix:
-        modell: ['unsloth/gemma-4-26B-A4B-it-GGUF:UD-Q3_K_M','unsloth/gemma-4-26B-A4B-it-GGUF:UD-IQ4_XS']
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - run: npm ci --no-audit --no-fund
-      - env: { MODELL: "${{ matrix.modell }}", GH_TOKEN: "${{ github.token }}" }
-        run: |
-          nproc; free -m | head -2; df -h / | tail -1
-          URL=$(curl -s -H "authorization: Bearer $GH_TOKEN" 'https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=5' | grep -o 'https://[^"]*bin-ubuntu-x64\.\(tar\.gz\|zip\)' | head -1); echo "$URL"
-          mkdir -p /tmp/ll && cd /tmp/ll && curl -sL "$URL" -o l && (tar xzf l 2>/dev/null || unzip -q l); S=$(find /tmp/ll -name llama-server -type f | head -1); cd - >/dev/null
-          T0=$(date +%s); LD_LIBRARY_PATH=$(dirname $S) $S -hf "$MODELL" --no-mmproj -c 4096 -t 4 -np 1 --port 8080 --reasoning-budget 0 > /tmp/ll/log 2>&1 &
-          for i in $(seq 1 240); do sleep 2; curl -sf http://127.0.0.1:8080/health >/dev/null && break; done; echo "$(date +%s)" > /tmp/ll/bereit
-          echo "::notice title=00 Start::$(($(cat /tmp/ll/bereit)-T0)) s bis bereit, $(free -m | sed -n 2p), $(df -h / | tail -1)"; MODELL="$MODELL" node scripts/qt.mjs || { tail -c 1500 /tmp/ll/log | tr '\n' ' ' | sed 's/^/::notice title=99 Fehler::/'; }
+      - run: |
+          mkdir d && cd d
+          for f in news brief; do curl -sL "https://multifunktionsmuselmann.github.io/up2date/data/$f.json?t=$RANDOM" -o $f.json; done
+          git init -q -b test-daten; git add .; git -c user.name=test -c user.email=test@users.noreply.github.com commit -qm Testdaten
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" test-daten
