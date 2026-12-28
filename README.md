@@ -1,6 +1,6 @@
 # up2date
 
-Nachrichten- und Börsen-App: Deutschland, Welt, Rosenheim und München, Kosovo und Albanien, englische Nachrichten, Weltbörsen von DAX und Dow Jones bis Nikkei und Hang Seng.
+Nachrichten- und Börsen-App: Rosenheim und München, Deutschland (deutsche Nachrichten über Deutschland und die Welt), World (die ganze Welt auf Englisch), Kosovo und Albanien, Weltbörsen von DAX und Dow Jones bis Nikkei und Hang Seng.
 
 **App öffnen:** https://multifunktionsmuselmann.github.io/up2date/
 
@@ -32,7 +32,9 @@ Zeigt auf der Börsenseite, wie sich die wichtigsten Aktien am letzten Handelsta
 
 ## Briefings
 
-Auf der Startseite steht ab 06:00 Uhr das Morgenbriefing und ab 18:00 Uhr das Abendbriefing (Uhrzeiten: `BR_H` in `index.html`; `scripts/brief.mjs` hebt die Meldungen von davor auf, damit es auch später am Tag vollständig ist): Wetter, Kurse und die wichtigsten Meldungen der letzten Stunden je Bereich. Ausgewählt wird nach festen Regeln (Zahl der Quellen, Stichwörter, Alter), die Texte stammen aus den Kurzfassungen der Quellen. `.github/workflows/briefing.yml` stößt rund um beide Uhrzeiten einen frischen Abruf an.
+Auf der Startseite steht ab 06:00 Uhr das Morgenbriefing und ab 18:00 Uhr das Abendbriefing. Von 06:00 bis 09:00 und von 18:00 bis 20:00 Uhr wird es laufend aktualisiert, danach bleibt es stehen (Zeitfenster: `BR_Z` in `index.html`; `scripts/brief.mjs` hebt die Meldungen auf, damit es auch später am Tag vollständig ist).
+
+Oben steht „Das Wichtigste“: bis zu vier Meldungen, bei denen wirklich etwas Großes passiert ist. `briefing.js` wählt nach festen Regeln aus: Zahl der Redaktionen, die berichten, Platz auf den Startseiten von tagesschau, Spiegel, FAZ und BBC (`top` in `config.json`), Stichwörter und Alter. Meinung, Ratgeber, Sport und Liveticker zählen weniger. Was im letzten Briefing stand, kommt nur wieder, wenn mindestens vier Redaktionen Neues melden. Darunter folgen Region, Deutschland, World und Börse. Die Texte stammen unverändert aus den Quellen.
 
 ## Jede Nachricht nur einmal
 
@@ -60,6 +62,8 @@ Beide Abteilungen sind einsprachig (Texte in `TX` in `lernen.js`). In einer Rund
 Der Lernstand wird nur im Browser des jeweiligen Geräts gespeichert (`u2d.lern.en`, `u2d.lern.sq`). Nach Änderungen am Lernstoff `VER` in `lernen.js` und `?v=` in `index.html` erhöhen.
 
 ## Quellen oder Kurse ändern
+
+**Seriös:** Es stehen nur öffentlich-rechtliche Sender, Nachrichtenagenturen und große Redaktionen in der Liste, für die Region auch die Lokalportale. `scripts/fetch.mjs` lässt Klatsch, Werbung, Horoskope, Ratgeber, Rätsel, Videos und Meinungsbeiträge weg (`LEICHT`, `LEICHT_URL`). Sport erscheint nur, wenn er auf einer Startseite steht.
 
 In `config.json`: `feeds` (Nachrichten), `markets` (Kurse), `extraSymbols` (Aktien, die angezeigt werden können, Yahoo-Kürzel).
 

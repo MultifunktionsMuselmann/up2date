@@ -29,7 +29,7 @@ jobs:
       - run: node scripts/archiv.mjs
         continue-on-error: true
         timeout-minutes: 4
-      - run: cp -r index.html gleich.js kurven.js lernen.js lernen manifest.webmanifest sw.js config.json icons site/
+      - run: cp -r index.html gleich.js briefing.js kurven.js lernen.js lernen manifest.webmanifest sw.js config.json icons site/
       # Version in die Seite schreiben, damit offene Apps merken, dass es etwas Neues gibt
       - run: |
           V="$(git log -1 --format='%h' --abbrev=7 | cut -c1-7) $(TZ=Europe/Berlin git log -1 --format=%cd --date=format-local:'%Y-%m-%d %H:%M')"
