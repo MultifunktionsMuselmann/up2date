@@ -51,13 +51,23 @@ const parser = new XMLParser({ ignoreAttributes: false, textNodeName: '#t', proc
 const EN = /\b(the|of|and|with|for|after|are|was|were|from|to|by|that|it|its|his|her|will|has|have|not|who|new|says|over|against|at|in|on|is|people|killed|up|can|during|wishes|let|us)\b/gi;
 const SQ = /[ëç]|(^|\s)(e|i|të|në|me|nga|për|dhe|do|një|se|u|ka|nuk|pas|si|janë|po|ja|kundër|de|drejt|ndaj|mbi)(\s|$)/i;
 // Nur Nachrichten: kein Klatsch, keine Werbung, keine Ratgeber, Rätsel und Gewinnspiele, auch wenn eine seriöse Quelle sie führt
-const LEICHT_URL = /\/(leute|panorama\/leute|promis?|stars?|people|royals|unterhaltung|entertainment|showbiz|show-?biz|celebrit\w*|lifestyle|life-?style|leben|liebe|stil|style|mode|fashion|beauty|ratgeber|service|verbraucher|shopping|deals|gutschein\w*|angebote|anzeigen?|advertorial|sponsored|promotion|partner|horoskop\w*|raetsel|quiz|spiele|games|gewinnspiel\w*|kreuzwort\w*|reise|travel|auto|kochen|rezepte|food|genuss|tv|fernsehen|podcasts?|videos?|bilder|fotostrecke\w*|multimedia|fun|magazina|horoskopi|argetim|yjet|kuriozitete|roze)(\/|-\d|$)/i;
-const LEICHT = /(\banzeige\b|horoskop|gewinnspiel|kreuzworträtsel|\bquiz\b|\brätsel\b|lottozahlen|gutschein|rabatt|schnäppchen|black friday|dschungelcamp|\bbachelor|bauer sucht frau|let's dance|big brother|germany's next|promi\b|promis\b|so sexy|nackt-|heißes foto|das sind die (besten|schönsten)|die besten .*(angebote|tipps)|live im tv|im free-tv|im live-?stream|tv-programm|tagesschau \d\d:\d\d uhr|tagesschau in 100|podcast\b|webinar|in eigener sache|newsletter|bilder des (tages|jahres)|latest news bulletin|in pictures|your pictures|quiz of the)/i;
+const LEICHT_URL = /\/(leute|panorama\/leute|promis?|stars?|people|royals|unterhaltung|entertainment|showbiz|show-?biz|celebrit\w*|lifestyle|life-?style|leben|liebe|stil|style|mode|fashion|beauty|ratgeber|service|besser-leben|shopping|deals|gutschein\w*|angebote|anzeigen?|advertorial|sponsored|promotion|partner|horoskop\w*|raetsel|quiz|spiele|games|gewinnspiel\w*|kreuzwort\w*|reise|travel|auto|kochen|rezepte|food|genuss|tv|fernsehen|podcasts?|videos?|bilder|fotostrecke\w*|multimedia|fun|magazina|horoskopi|argetim|yjet|kuriozitete|roze|opinions?|meinung|kolumnen?|kommentare?|tv-shows|in-eigener-sache)(\/|-\d|$)|\/(werbung|in-eigener-sache|ratgeber)-/i;
+const LEICHT = /(\banzeige\b|horoskop|gewinnspiel|kreuzworträtsel|\bquiz\b|\brätsel\b|lottozahlen|gutschein|rabatt|schnäppchen|black friday|dschungelcamp|\bbachelor|bauer sucht frau|let's dance|big brother|germany's next|promi\b|promis\b|so sexy|nackt-|heißes foto|das sind die (besten|schönsten)|die besten .*(angebote|tipps)|live im tv|im free-tv|im live-?stream|tv-programm|tagesschau \d\d:\d\d uhr|tagesschau in 100|podcast\b|webinar|in eigener sache|newsletter|bilder des (tages|jahres)|latest news bulletin|in pictures|your pictures|quiz of the|karikatura e dit|übersicht für eilige|nachrichten des tages|news-überblick|testen sie ihr wissen|jahresquiz)/i;
+// Rubriken und Schlagwörter, die eine Quelle selbst vergibt
+const LEICHT_KAT = /^(lifestyle|horoskopi?|show-?biz\w*|magazina|argëtim|roze|kuriozitete|fun|leute|promis?|unterhaltung|ratgeber|anzeige|werbung|gewinnspiele?)$/i;
+const SPORT_URL = /\/(sports?|fussball|football|soccer|nfl|nba)\//i;
+const SPORT = /(bundesliga|premier league|champions league|tabellenende|spieltag|elfmeter|dfb|handball|darts|vierschanzen|biathlon|weltcup|grand slam|transfer.*(fc|klub))/i;
+// Telegrafi mischt viel Klatsch und Fußball darunter: nur Politik, Land und Leute, Wirtschaft, Welt
+const TEL_JA = /(kosov|shqip[eë]ri|serbi|maqedoni|mal i zi|bosnj|evrop|bashkimi evropian|\bbe\b|shba|ukrain|rusi|\biran|izrael|gaza|lindja e mesme|gjermani|zvic|franc|itali|greqi|turqi|kub[eë]|kin[eë]|nato|qeveri|kuvend|parlament|zgjedh|kryemin|presiden|minist|polici|gjykat|prokuror|specialj?a|aksident|tërmet|zjarr|ekonomi|energj|rrym|bank|çmim|lokale|komuna|trump|zelensk|putin|kurti|osmani|rama\b)/i;
+const TEL_NEIN = /(premier league|serie a|la liga|bundesliga|champions|ligue 1|futboll|transfer|chelsea|arsenal|milan|napoli|juventus|inter\b|barcelona|real madrid|tottenham|manchester|man utd|man city|liverpool|besiktas|roma\b|dua lipa|rita ora|big brother|vip\b|netflix|hollywood|aktor|këngëtar|\bmoti\b|flok[eë]|recet|shampo)/i;
 function seriös(title, link, feed) {
   let p = ''; try { p = new URL(link).pathname; } catch { }
   return !(LEICHT.test(title) || LEICHT_URL.test(p));
 }
-function goodTitle(title, feed, link = '') {
+function goodTitle(title, feed, link = '', kat = null) {
+  if (kat && kat.some(k => LEICHT_KAT.test(k))) return false;
+  if (kat && feed.name === 'Telegrafi') { const x = title + ' ' + kat.join(' '); if (!TEL_JA.test(x) || TEL_NEIN.test(x)) return false; }
+  if (feed.cat === 'boerse' && SPORT.test(title)) return false;
   if (!seriös(title, link, feed)) return false;
   // Google liefert auch Programm- und Übersichtsseiten: nur richtige Überschriften behalten.
   if (feed.url.includes('news.google.com') && title.split(/\s+/).filter(w => /\p{L}{2,}/u.test(w)).length < 4) return false;
@@ -75,7 +85,9 @@ function parseFeed(xml, feed) {
   for (const el of raw.slice(0, 40)) {
     let title = strip(val(el.title));
     let link = '';
-    for (const l of arr(el.link)) { const h = typeof l === 'object' ? (l['@_href'] || l['#t']) : l; if (h && (!link || (typeof l === 'object' && (l['@_rel'] ?? 'alternate') === 'alternate'))) link = String(h).trim(); }
+    const L = arr(el.link).map(l => typeof l === 'object' ? [String(l['@_href'] || l['#t'] || '').trim(), l['@_rel'] ?? 'alternate', l['@_type'] || ''] : [String(l).trim(), 'alternate', '']).filter(l => l[0] && !/^image/.test(l[2]) && !/\.(jpe?g|png|webp|gif)(\?|$)/i.test(l[0]));
+    link = (L.find(l => l[1] === 'alternate') || L[0] || [''])[0];
+    const kat = arr(el.category).map(c => strip(typeof c === 'object' ? (c['#t'] ?? c['@_term'] ?? c['@_label']) : c)).filter(Boolean), platz = raw.indexOf(el);
     link = link.replace(/^http:\/\//, 'https://');
     if (!title || !safeUrl(link)) continue;
     let src = feed.name;
@@ -87,12 +99,15 @@ function parseFeed(xml, feed) {
     const t = Date.parse(val(el.pubDate) || val(el['dc:date']) || val(el.published) || val(el.updated)) || Date.now();
     let desc = feed.url.includes('news.google.com') ? '' : strip(val(el.description) || val(el.summary) || val(el['content:encoded']) || val(el.content));
     if (desc.length > 400) desc = desc.slice(0, 400).replace(/\s+\S*$/, '') + ' …';
-    if (!goodTitle(title, feed, link)) { globalThis.WEG?.push([feed.name, title, link]); continue; }
+    // Sport nur, wenn er auf einer Startseite steht, also eine große Nachricht ist
+    if ((feed.cat === 'de' || feed.cat === 'en') && SPORT_URL.test(link) && !(feed.top && platz < 12)) { globalThis.WEG?.push([feed.name, title, link]); continue; }
+    if (!goodTitle(title, feed, link, kat)) { globalThis.WEG?.push([feed.name, title, link]); continue; }
     // BR24 mischt Bayern mit Welt und Sport: nur Bayern-Meldungen gehören zur Region.
     let cat = feed.cat, r = feed.r;
     if (feed.name === 'BR24' && !/br\.de\/nachrichten\/bayern\//.test(link)) { if (/\/(sport|netzwelt|kultur)\//.test(link)) continue; cat = 'de'; r = undefined; }
+    if (feed.name === 'WirtschaftsWoche' && /wiwo\.de\/politik\/(ausland|deutschland)\//.test(link)) cat = 'de';
     // top: Platz auf der Startseite der Redaktion. Was dort oben steht, hält die Redaktion für wichtig.
-    out.push({ title, link, src, t: Math.min(t, Date.now()), desc, cat, r, img: pic(el), top: feed.top && raw.indexOf(el) < 12 ? raw.indexOf(el) : undefined });
+    out.push({ title, link, src, t: Math.min(t, Date.now()), desc, cat, r, img: pic(el), k: feed.name === 'Telegrafi' ? 1 : undefined, top: feed.top && platz < 12 ? platz : undefined });
   }
   return out;
 }
@@ -115,7 +130,8 @@ for (const f of [...cfg.feeds].sort((a, b) => (a.top ? 1 : 0) - (b.top ? 1 : 0))
 // Meldungen sammeln: Manche Quellen führen nur die letzten ein bis zwei Stunden, GitHub ruft aber oft seltener ab.
 for (const it of (await prev('news.json'))?.items || []) {
   const f = cfg.feeds.find(x => x.name === it.src) || (/news\.google/.test(it.link) && cfg.feeds.find(x => x.url.includes('news.google') && x.r === it.r && it.src.toLowerCase().includes(x.name.toLowerCase().split(' ')[0])));
-  if (!f || !goodTitle(it.title, f, it.link)) continue;
+  if (!f || !goodTitle(it.title, f, it.link) || ((it.cat === 'de' || it.cat === 'en') && it.top == null && SPORT_URL.test(it.link)) || /\.(jpe?g|png|webp)(\?|$)/i.test(it.link)) continue;
+  if (it.src === 'Telegrafi' && !it.k) continue; // vor der Umstellung gesammelt, Schlagwörter unbekannt
   delete it.top; if (it.cat === 'welt') it.cat = 'de';
   const o = seen.get(it.link);
   if (!o) seen.set(it.link, it);
@@ -142,7 +158,7 @@ const FREE = /(^|\.)(tagesschau\.de|br\.de|dw\.com|zdfheute\.de|deutschlandfunk\
 // NYT: Freikontingent statt fester Schranke, deshalb ohne Einzelprüfung behalten.
 const METER = /(^|\.)nytimes\.com$/;
 // Bei diesen Verlagen gilt: lässt sich ein Artikel nicht prüfen, wird er nicht gezeigt.
-const MIXED = /(^|\.)(ovb-online\.de|sueddeutsche\.de|spiegel\.de|handelsblatt\.com|zeit\.de|faz\.net|wiwo\.de)$/;
+const MIXED = /(^|\.)(ovb-online\.de|sueddeutsche\.de|spiegel\.de|handelsblatt\.com|faz\.net|wiwo\.de)$/;
 const stat = {}, note = (h, k) => { (stat[h] ??= { frei: 0, abo: 0, blind: 0 })[k]++; };
 const MARK = /\bOVB\+|\bMerkur\+|\btz\+|\(S\+\)|CNBC Pro|nur für Abonnenten/i;
 // rosenheim24, chiemgau24, tz, Merkur und Schwesterportale nutzen stattdessen isPaywallContent / paywall:"hard".

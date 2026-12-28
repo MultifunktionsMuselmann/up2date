@@ -321,12 +321,6 @@
    "url": "https://rss.sueddeutsche.de/rss/Topthemen"
   },
   {
-   "id": "s2",
-   "cat": "de",
-   "name": "ZEIT",
-   "url": "https://newsfeed.zeit.de/politik/index"
-  },
-  {
    "id": "s3",
    "cat": "de",
    "name": "FAZ",
@@ -360,12 +354,6 @@
    "url": "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml"
   },
   {
-   "id": "w6",
-   "cat": "en",
-   "name": "The Guardian",
-   "url": "https://www.theguardian.com/world/rss"
-  },
-  {
    "id": "w7",
    "cat": "en",
    "name": "France 24",
@@ -376,13 +364,6 @@
    "cat": "en",
    "name": "CBC",
    "url": "https://www.cbc.ca/webfeed/rss/rss-world"
-  },
-  {
-   "id": "k1",
-   "cat": "sq",
-   "name": "Reporter.al",
-   "url": "https://reporter.al/feed/",
-   "r": "al"
   },
   {
    "id": "k2",
