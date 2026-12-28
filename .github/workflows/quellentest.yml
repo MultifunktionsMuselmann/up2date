@@ -1,0 +1,27 @@
+name: Quellentest
+on:
+  push:
+    branches: [quellentest]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        modell: ['ggml-org/gemma-3-4b-it-GGUF:Q4_K_M','unsloth/gemma-4-E4B-it-GGUF:Q4_K_M','unsloth/Qwen3.5-4B-GGUF:Q4_K_M','Qwen/Qwen3-8B-GGUF:Q4_K_M','unsloth/Qwen3.5-9B-GGUF:Q4_K_M']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci --no-audit --no-fund
+      - env: { MODELL: "${{ matrix.modell }}", GH_TOKEN: "${{ github.token }}" }
+        run: |
+          nproc; free -g | head -2
+          URL=$(curl -s -H "authorization: Bearer $GH_TOKEN" 'https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=5' | grep -o 'https://[^"]*bin-ubuntu-x64\.\(tar\.gz\|zip\)' | head -1); echo "$URL"
+          mkdir -p /tmp/ll && cd /tmp/ll && curl -sL "$URL" -o l && (tar xzf l 2>/dev/null || unzip -q l); S=$(find /tmp/ll -name llama-server -type f | head -1); cd - >/dev/null
+          T0=$(date +%s); LD_LIBRARY_PATH=$(dirname $S) $S -hf "$MODELL" --no-mmproj -c 4096 -t 4 -np 1 --port 8080 --reasoning-budget 0 > /tmp/ll/log 2>&1 &
+          for i in $(seq 1 240); do sleep 2; curl -sf http://127.0.0.1:8080/health >/dev/null && break; done; echo "$(date +%s)" > /tmp/ll/bereit
+          MODELL="$MODELL" node scripts/qt.mjs || { tail -c 1500 /tmp/ll/log | tr '\n' ' ' | sed 's/^/::notice title=99 Fehler::/'; }
