@@ -24,8 +24,8 @@ export function absatz(html, max = 1500) {
   return o.join(' ').slice(0, max).replace(/\s+\S*$/, '');
 }
 const PROMPT = {
-  de: 'Du bist Nachrichtenredakteur. Fasse die Meldungen zu EINER Zusammenfassung auf Deutsch zusammen, in deinen eigenen Worten, einfach und klar, 4 bis 5 Sätze, 60 bis 90 Wörter. Beginne mit dem Neuesten und Wichtigsten: Was ist passiert, wo, wer ist betroffen. Dann der Hintergrund und wie es weitergeht. Benutze ausschließlich Angaben aus den Texten, erfinde nichts dazu und lasse Unsicheres weg oder kennzeichne es. Sind Zahlen verschieden, nimm die neueste und schreibe „nach Angaben“. Nenne keine Zeitungen oder Sender, schreibe nichts darüber, was in den Texten fehlt, keine Überschrift, keine Aufzählung und keine Bewertung. Steht in den Texten nur wenig, schreibe nur 2 oder 3 Sätze und fülle nichts auf. Gib nur die Zusammenfassung aus.',
-  en: 'You are a news editor. Merge the reports into ONE summary in English, in your own words, plain and clear, 4 to 5 sentences, 60 to 90 words. Start with the latest and most important fact: what happened, where, who is affected. Then the background and what happens next. Use only information from the texts, invent nothing, and leave out or flag anything uncertain. If numbers differ, use the most recent one and say "according to officials" only if the texts say so. Do not name newspapers or broadcasters, do not mention what the texts leave out, no headline, no list, no opinion. If the texts contain little, write only 2 or 3 sentences and do not pad. Output only the summary.'
+  de: 'Du bist Nachrichtenredakteur. Fasse die Meldungen zu EINER Zusammenfassung auf Deutsch zusammen, in deinen eigenen Worten, einfach und klar, 4 bis 5 Sätze, 60 bis 90 Wörter. Beginne mit dem Neuesten und Wichtigsten: Was ist passiert, wo, wer ist betroffen. Dann der Hintergrund und wie es weitergeht. Benutze ausschließlich Angaben aus den Texten, erfinde nichts dazu und lasse Unsicheres weg oder kennzeichne es. Sind Zahlen verschieden, nimm die neueste und schreibe „nach Angaben“. Nenne keine Zeitungen oder Sender, schreibe nichts darüber, was in den Texten fehlt, keine Überschrift, keine Aufzählung und keine Bewertung. Steht in den Texten nur wenig, schreibe nur 2 oder 3 Sätze und fülle nichts auf. Höre mit der letzten Tatsache auf, ohne Schlusssatz wie „Es bleibt abzuwarten“. Gib nur die Zusammenfassung aus.',
+  en: 'You are a news editor. Merge the reports into ONE summary in English, in your own words, plain and clear, 4 to 5 sentences, 60 to 90 words. Start with the latest and most important fact: what happened, where, who is affected. Then the background and what happens next. Use only information from the texts, invent nothing, and leave out or flag anything uncertain. If numbers differ, use the most recent one and say "according to officials" only if the texts say so. Do not name newspapers or broadcasters, do not mention what the texts leave out, no headline, no list, no opinion. If the texts contain little, write only 2 or 3 sentences and do not pad. End with the last fact, without a closing line such as "It remains to be seen". Output only the summary.'
 };
 export async function stoff(i) { // Texte zu einer Geschichte sammeln
   const l = [{ src: i.src, link: i.link, title: i.title, desc: i.desc }, ...i.q.filter(q => (q.cat === 'en') === (i.cat === 'en'))].slice(0, 6), o = []; let voll = 0;
@@ -56,9 +56,12 @@ export async function frage(system, text, temp) {
   if (!r.ok) throw new Error('KI ' + r.status + ' ' + (await r.text()).slice(0, 200)); const j = await r.json();
   return { s: (j.choices[0].message.content || '').replace(/<think>[\s\S]*?<\/think>/g, '').replace(/\s+/g, ' ').trim(), u: j.usage, z: j.timings };
 }
+// Leere Schlusssätze weglassen
+const LEER = /(bleibt (abzuwarten|zu klären|unklar, (ob|wie)|spannend|damit)|wird weiterhin beobachtet|remains to be seen|remains unclear (if|whether|how)|continue to monitor)/i;
+const ohneFloskel = s => { const m = /^(.*[.!?]["“”»)]*)\s+(\S[^]*)$/.exec(s); return m && LEER.test(m[2]) && m[1].split(/\s+/).length >= 18 ? m[1] : s };
 export async function fasse(i) {
   const en = i.cat === 'en', q = await stoff(i); let letzte = '';
-  for (const t of [.2, .6]) { const a = await frage(PROMPT[en ? 'en' : 'de'], q, t), m = mangel(a.s, q, en, i.title); if (!m) return { s: a.s, q }; letzte = m + ' | ' + a.s; }
+  for (const t of [.2, .6]) { const a = await frage(PROMPT[en ? 'en' : 'de'], q, t); a.s = ohneFloskel(a.s); const m = mangel(a.s, q, en, i.title); if (!m) return { s: a.s, q }; letzte = m + ' | ' + a.s; }
   return { fehler: letzte, q };
 }
 let VORRAT = null;
