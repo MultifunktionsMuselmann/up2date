@@ -423,8 +423,6 @@ body.lock{position:fixed;left:0;right:0;overflow:hidden}
 .tvt .tvx{height:128px}
 .tvt.big{border-radius:28px;background:radial-gradient(120% 140% at 100% 0%,rgba(94,92,230,.45),transparent 55%),linear-gradient(140deg,#050b2a 0%,#0a1c6b 60%,#0f2f9e 100%)}
 .tvt.big>button{font-size:20px;padding:16px 18px 2px}.tvt.big .tvx{height:210px}.tvt.big{color:#fff}
-.btv{margin:12px 0 4px;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.62)}.brief[data-e=ab] .btv{background:rgba(10,8,40,.42)}
-#brTv,#brTv2{height:72px;min-height:72px}#brTv2{border-top:1px solid var(--bl)}.brief .tvx::before{color:var(--bm)}
 #dRow{display:none}.dv.live:not(.past) #dRow{display:block}
 #dRow{--h:104px;margin-top:14px;border-radius:22px;padding-top:2px}#dRow .dh{position:absolute;left:16px;right:52px;bottom:0;height:42px;margin:0;display:flex;align-items:center}
 .dh{font-size:14px;line-height:1.35;color:var(--mute);margin:10px 4px 0}.dv.live:not(.past) #dStats{display:none}
@@ -775,7 +773,7 @@ body[data-mv=boerse] .markt{display:grid;grid-template-columns:minmax(0,1fr);gap
 </div>
 
 <script src="gleich.js?v=4"></script>
-<script src="briefing.js?v=1"></script>
+<script src="briefing.js?v=2"></script>
 <script src="kurven.js?v=1"></script>
 <script>
 {
@@ -1198,7 +1196,6 @@ function renderTopK(){if(!MKT.length||$('topk')._b)return;$('topk')._b=1;
 }
 /* ---------- Morgen- und Abendbriefing ---------- */
 const BR_AREAS=BRIEF.BEREICHE; // welche Meldungen wohin gehören, steht in briefing.js
-const BR_MK={mo:['^GDAXI','^DJI','^N225','^HSI'],ab:['^GDAXI','^DJI','^STOXX50E','GC=F']};
 /* Zeitfenster: Von 06:00 bis 09:00 und von 18:00 bis 20:00 Uhr wird das Briefing laufend aktualisiert, danach bleibt es stehen. */
 const BR_Z={mo:[6,9],ab:[18,20]},uh=n=>String(n).padStart(2,'0')+':00 Uhr';
 function edition(now=new Date()){
@@ -1215,15 +1212,15 @@ function briefPick(ed){
   const src=[...all.values()].map(ort).filter(i=>safeUrl(i.link)&&i.cat!=='sport'&&!LEERLAUF.test(i.title)&&!BOE_WEG.test(i.link)&&!SAMMEL.test(i.title));
   return BRIEF.waehlen(src,Math.min(ed.cut,Date.now()),ld('u2d.brOld',[]).filter(o=>o.k!==ed.key).flatMap(o=>o.l.map(i=>({...i,c:o.c}))));
 }
-let BR=ld('u2d.brief7',null),brOpen=false,brKey=edition().key,brSig='';
+let BR=ld('u2d.brief8',null),brOpen=false,brKey=edition().key,brSig='';
 function buildBrief(){
   const ed=edition();
-  if(BR&&BR.key===ed.key&&(BR.done||brOpen&&Date.now()-BR.b<12e5)){if(!BR.wx.length&&RG.wx.length){BR.wx=briefWx(ed);sv('u2d.brief7',BR)}return} // beim Lesen nichts umstellen
+  if(BR&&BR.key===ed.key&&(BR.done||brOpen&&Date.now()-BR.b<12e5)){if(!BR.wx.length&&RG.wx.length){BR.wx=briefWx(ed);sv('u2d.brief8',BR)}return} // beim Lesen nichts umstellen
   const sig=[ed.key,ed.live,lastNewsT,liveT,RG.wx.length].join();if(!newsReady||sig===brSig&&BR?.key===ed.key)return;brSig=sig;
   const p=briefPick(ed);if(!Object.values(p).some(l=>l.length))return;
   // Fertig, sobald nach dem Ende des Zeitfensters frisch abgerufen wurde. Danach bleibt das Briefing unverändert.
   const dt=Math.max(lastNewsT,liveT);
-  BR={key:ed.key,e:ed.e,cut:ed.cut,done:!ed.live&&lastNewsT>=ed.cut&&liveT>0,b:Date.now(),dt:Math.min(dt,ed.cut),p,wx:briefWx(ed)};sv('u2d.brief7',BR);
+  BR={key:ed.key,e:ed.e,cut:ed.cut,done:!ed.live&&lastNewsT>=ed.cut&&liveT>0,b:Date.now(),dt:Math.min(dt,ed.cut),p,wx:briefWx(ed)};sv('u2d.brief8',BR);
   sv('u2d.brOld',[...ld('u2d.brOld',[]).filter(o=>o.k!==ed.key).slice(-2),{k:ed.key,c:Math.min(ed.cut,Date.now()),l:Object.values(p).flat().map(i=>({title:i.title,link:i.link,desc:i.desc,cat:i.cat,t:i.t}))}]);
 }
 function briefWx(ed){const d=new Date(ed.cut);if(ed.e==='ab')d.setDate(d.getDate()+1);const k=ymd(d);
@@ -1237,19 +1234,13 @@ function renderBrief(){
   if(!b)x+=`<p class="bwx">${loadErr?'Das Briefing braucht Internet. Drücke oben auf „Aktualisieren“, sobald du verbunden bist.':'Dein Briefing wird zusammengestellt …'}</p>`;
   else{
     if(b.wx.length)x+=`<p class="bwx">${mo||new Date().getDate()!==new Date(ed.cut).getDate()?'Wetter heute':'Wetter morgen'}: ${b.wx.map(w=>`${w.n} ${r(w.lo)}° bis ${r(w.hi)}°, ${WC(w.c)}`).join('. ')}.</p>`;
-    x+='<!--tv-->';
     const A=BR_AREAS.filter(([c])=>b.p[c]?.length);
     const quelle=i=>`${esc(i.src.replace(/ (Ausland|Inland|Politik|Wirtschaft|Unternehmen|Finanzen|Business|World)$/,''))}, ${dayW(i.t)==='heute'?'':dayW(i.t)+' '}${hm(i.t)} Uhr`,top=b.p.wichtig||[];
     x+=`<div class="bk${mo?' mo':''}"><h3>Das Wichtigste${ed.live?' gerade':mo?' vom Morgen':' vom Abend'}</h3>${top.map(i=>`<a href="${esc(i.link)}" target="_blank" rel="noopener"${i.cat==='en'?' lang="en"':''}><span>${esc(i.title)}</span>${brOpen&&i.desc&&i.desc!==i.title?`<small>${esc(i.desc)}</small>`:''}<em>${quelle(i)}${i.n>2?`, ${i.n} Quellen`:''}</em></a>`).join('')}</div>`;
     if(brOpen)x+=A.filter(([c])=>c!=='wichtig').map(([c,l])=>`<div class="bs"><h3>${esc(l)}</h3>${b.p[c].map(i=>`<a href="${esc(i.link)}" target="_blank" rel="noopener"${i.cat==='en'?' lang="en"':''}><span>${esc(i.title)}</span>${i.desc&&i.desc!==i.title?`<small>${esc(i.desc)}</small>`:''}<em>${quelle(i)}</em></a>`).join('')}<button class="all" data-go="${c}">Mehr aus ${esc(l)}</button></div>`).join('');
     x+=`<div class="bf"><button class="pri" id="brTog" aria-expanded="${brOpen}">${brOpen?'Weniger anzeigen':'Ganzes Briefing lesen'}</button><p>${ed.live?`Stand ${hm(b.dt)} Uhr. Wird bis ${uh(BR_Z[ed.e][1])} laufend aktualisiert.`:`Stand ${dayW(b.dt)==='heute'?'':dayW(b.dt)+', '}${hm(b.dt)} Uhr.${brOpen?` Nächstes Briefing ${mo?'heute ab '+uh(BR_Z.ab[0]):(new Date().getHours()>=BR_Z.ab[0]?'morgen':'heute')+' ab '+uh(BR_Z.mo[0])}.`:''}`}</p></div>`;
   }
-  if(!box.children.length)box.innerHTML='<div></div><div class="btv"><div class="tvx" id="brTv"></div><div class="tvx" id="brTv2"></div></div><div></div>';
-  const [x1,x2='']=x.split('<!--tv-->'),[p1,ptv,p2]=box.children;ptv.hidden=!b||!brOpen;
-  if(p1._h!==x1){p1.innerHTML=x1;p1._h=x1}if(p2._h!==x2){p2.innerHTML=x2;p2._h=x2}
-  if(b&&brOpen&&MKT.length){const eng=innerWidth<=700,L=BR_MK[ed.e].map(s=>({proName:tvOf(s).v,title:tvOf(s).n})),o=symbols=>({colorTheme:mo?'light':'dark',showSymbolLogo:false,symbols});
-    // Schmaler Bildschirm: der Baustein zeigt nur einen Wert, deshalb zwei untereinander
-    tv($('brTv'),'tickers',o(eng?[L[0]]:L));$('brTv2').hidden=!eng;if(eng)tv($('brTv2'),'tickers',o([L[1]]))}
+  if(box._h!==x){box.innerHTML=x;box._h=x}
 }
 $('boxBrief').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='brTog'){brOpen=!brOpen;renderBrief();if(!brOpen)$('boxBrief').scrollIntoView({block:'nearest'});$('brTog')?.focus({preventScroll:true})}

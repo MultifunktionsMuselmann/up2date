@@ -14,7 +14,7 @@ export function cutOf(now, zs) {
   for (let t = Math.floor(now / 36e5) * 36e5; ; t -= 36e5) { const z = zs.find(z => z[0] === +f.format(t)); if (z) return t + (z[1] - z[0]) * 36e5; }
 }
 export const MAX = 140;
-export const inWindow = (i, cut) => i.cat !== 'sq' && i.t <= cut && i.t > cut - 864e5;
+export const inWindow = (i, cut) => (i.cat === 'de' || i.cat === 'en' || i.cat === 'welt') && i.t <= cut && i.t > cut - 864e5;
 // Neue Meldungen und der Vorrat vom letzten Abruf zusammen, je Bereich höchstens MAX
 export function pool(fresh, old, cut, weg = new Set()) {
   const seen = new Set(), n = {}, out = [], alt = old && old.cut === cut ? old.items : [], ab = new Map(alt.map(i => [i.link, i]));

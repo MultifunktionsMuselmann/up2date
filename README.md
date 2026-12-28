@@ -34,7 +34,7 @@ Zeigt auf der Börsenseite, wie sich die wichtigsten Aktien am letzten Handelsta
 
 Auf der Startseite steht ab 06:00 Uhr das Morgenbriefing und ab 18:00 Uhr das Abendbriefing. Von 06:00 bis 09:00 und von 18:00 bis 20:00 Uhr wird es laufend aktualisiert, danach bleibt es stehen (Zeitfenster: `BR_Z` in `index.html`; `scripts/brief.mjs` hebt die Meldungen auf, damit es auch später am Tag vollständig ist).
 
-Oben steht „Das Wichtigste“: bis zu vier Meldungen, bei denen wirklich etwas Großes passiert ist. `briefing.js` wählt nach festen Regeln aus: Zahl der Redaktionen, die berichten, Platz auf den Startseiten von tagesschau, Spiegel, FAZ und BBC (`top` in `config.json`), Stichwörter und Alter. Meinung, Ratgeber, Sport und Liveticker zählen weniger. Was im letzten Briefing stand, kommt nur wieder, wenn mindestens vier Redaktionen Neues melden. Darunter folgen Region, Deutschland, World und Börse. Die Texte stammen unverändert aus den Quellen.
+Oben steht „Das Wichtigste“: bis zu vier Meldungen, bei denen wirklich etwas Großes passiert ist. `briefing.js` wählt nach festen Regeln aus: Zahl der Redaktionen, die berichten, Platz auf den Startseiten von tagesschau, Spiegel, FAZ und BBC (`top` in `config.json`), Stichwörter und Alter. Meinung, Ratgeber, Sport und Liveticker zählen weniger. Was im letzten Briefing stand, kommt nur wieder, wenn mindestens vier Redaktionen Neues melden. Darunter folgen Deutschland und World. Regionales, Kosovo & Albanien und Börse kommen im Briefing nicht vor (`erlaubt`). Die Texte stammen unverändert aus den Quellen.
 
 ## Jede Nachricht nur einmal
 
