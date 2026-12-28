@@ -779,8 +779,8 @@ body[data-mv=boerse] .markt{display:grid;grid-template-columns:minmax(0,1fr);gap
   </div>
 </div>
 
-<script src="gleich.js?v=6"></script>
-<script src="briefing.js?v=5"></script>
+<script src="gleich.js?v=7"></script>
+<script src="briefing.js?v=6"></script>
 <script src="kurven.js?v=1"></script>
 <script>
 {
@@ -1215,7 +1215,7 @@ const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const dayW=t=>{const a=new Date(t),b=new Date(),k=Math.round((new Date(b.getFullYear(),b.getMonth(),b.getDate())-new Date(a.getFullYear(),a.getMonth(),a.getDate()))/864e5);return k===0?'heute':k===1?'gestern':a.toLocaleDateString('de-DE',{weekday:'long'})};
 function briefPick(ed){
   // POOL: Vorrat aus scripts/brief.mjs, falls Meldungen vom Morgen schon aus der Liste gefallen sind
-  const all=new Map((POOL&&Math.abs(POOL.cut-ed.cut)<9e6?POOL.items:[]).map(i=>[i.link,i]));for(const i of items.values()){const o=all.get(i.link);all.set(i.link,o&&o.top!=null&&i.top==null?Object.assign({},i,{top:o.top}):i)}
+  const all=new Map((POOL&&Math.abs(POOL.cut-ed.cut)<9e6?POOL.items:[]).map(i=>[i.link,i]));for(const i of items.values()){const o=all.get(i.link);if(o&&!ed.live)continue;all.set(i.link,o&&o.top!=null&&i.top==null?Object.assign({},i,{top:o.top}):i)} // nach dem Zeitfenster gilt der Stand von damals
   const src=[...all.values()].map(ort).filter(i=>safeUrl(i.link)&&i.cat!=='sport'&&!LEERLAUF.test(i.title)&&!BOE_WEG.test(i.link)&&!SAMMEL.test(i.title));
   return BRIEF.waehlen(src,Math.min(ed.cut,Date.now()),ld('u2d.brOld',[]).filter(o=>o.k!==ed.key).flatMap(o=>o.l.map(i=>({...i,c:o.c}))),0,l=>l.some(i=>textZu(i)));
 }

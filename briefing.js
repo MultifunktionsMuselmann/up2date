@@ -43,7 +43,7 @@ function passt(i) { // Feinabstimmung je Bereich
 }
 // Andere Redaktionen mit derselben Geschichte: höchstens eine Meldung je Haus
 function quellen(i, l) { const H = new Set([haus(i.src)]), o = []; for (const m of l.slice().sort((a, b) => b.t - a.t)) { const h = haus(m.src); if (H.has(h) || EINORD.test(m.title)) continue; H.add(h); o.push({ src: m.src, link: m.link, title: m.title, desc: (m.desc || '').slice(0, 400), cat: m.cat }); if (o.length > 6) break } return o }
-const kurz = (i, cat, n, l = []) => ({ img: i.img, q: quellen(i, l), l: l.map(m => m.link).slice(0, 12), title: i.title, link: i.link, src: i.src, t: i.t, cat: cat || i.cat, n, desc: (i.desc || '').slice(0, 190).replace(/\s+\S*$/, m => (i.desc || '').length > 190 ? ' …' : m) });
+const kurz = (i, cat, n, l = []) => ({ img: i.img || (l.find(m => m.img && (m.cat === 'en') === (i.cat === 'en')) || {}).img, q: quellen(i, l), l: l.map(m => m.link).slice(0, 12), title: i.title, link: i.link, src: i.src, t: i.t, cat: cat || i.cat, n, desc: (i.desc || '').slice(0, 190).replace(/\s+\S*$/, m => (i.desc || '').length > 190 ? ' …' : m) });
 
 /* items: alle Meldungen, cut: Ende des Zeitraums, alt: was in früheren Briefings stand */
 // mehr: so viele Meldungen je Bereich zusätzlich (für die Zusammenfassungen). hat: Gibt es zu dieser Geschichte schon eine Zusammenfassung?
