@@ -25,12 +25,23 @@ jobs:
         with: { node-version: 22 }
       - id: plan
         run: node scripts/texte.mjs pruefen
+      # Das Programm, in dem das Modell läuft (llama.cpp). Einmal geladen, bleibt es im Zwischenspeicher.
+      - if: steps.plan.outputs.neu != '0'
+        uses: actions/cache@v4
+        with: { path: ~/ll, key: llama-1 }
       - if: steps.plan.outputs.neu != '0'
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           mkdir -p ~/ll
-          URL=$(curl -s -H "authorization: Bearer $GH_TOKEN" 'https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=5' | grep -o 'https://[^"]*bin-ubuntu-x64\.tar\.gz' | head -1)
-          curl -sL "$URL" | tar xz -C ~/ll
+          # Ganz neue Ausgaben haben manchmal noch keine Dateien, deshalb der Reihe nach probieren
+          for v in 1 2 3; do
+            [ -n "$(find ~/ll -name llama-server -type f)" ] && break
+            for U in $(curl -s --retry 4 --retry-all-errors -H "authorization: Bearer $GH_TOKEN" 'https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=30' | grep -o 'https://[^"]*bin-ubuntu-x64\.tar\.gz' | head -6); do
+              curl -fsL --retry 3 "$U" -o /tmp/ll.tgz && tar xzf /tmp/ll.tgz -C ~/ll && break
+            done || true
+            sleep 5
+          done
+          [ -n "$(find ~/ll -name llama-server -type f)" ] || { echo "::error::llama.cpp ließ sich nicht laden: $(curl -s -o /dev/null -w '%{http_code}' -H "authorization: Bearer $GH_TOKEN" 'https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=30')"; exit 1; }
           S=$(find ~/ll -name llama-server -type f | head -1)
           LD_LIBRARY_PATH=$(dirname "$S") "$S" -hf "$MODELL" --no-mmproj -c 4096 -t 4 -np 1 --port 8080 --reasoning-budget 0 > /tmp/ki.log 2>&1 &
           for i in $(seq 1 300); do sleep 2; curl -sf http://127.0.0.1:8080/health > /dev/null && break; done
