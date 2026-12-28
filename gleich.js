@@ -71,10 +71,13 @@ function gleich(a, b, X) {
   if (c >= .19 && sel >= 3 && tt >= 2) return c + .15;
   return 0;
 }
-/* Am strengsten: dasselbe Ereignis? Nur solche Meldungen dürfen zusammen in eine Zusammenfassung. */
-function selbe(a, b, X) {
-  if (a === b || a.link === b.link) return true; if (!gleich(a, b, X)) return false;
-  const p = orte(a), q = orte(b); return !(p.size && q.size && ![...p].some(w => b._w.has(w)) && ![...q].some(w => a._w.has(w)));
+/* Am strengsten: Welche Meldungen einer Gruppe berichten sicher über dasselbe Ereignis wie i? Nur die dürfen zusammen in eine Zusammenfassung.
+   Sie müssen direkt zu i passen oder zu zwei anderen, die sicher sind, und dürfen keinen anderen Ort nennen. */
+function selbe(i, l, X) {
+  const fern = b => { const p = orte(i), q = orte(b); return p.size && q.size && ![...p].some(w => b._w.has(w)) && ![...q].some(w => i._w.has(w)) };
+  const o = [i]; let rest = l.filter(m => m !== i && m.link !== i.link && !fern(m));
+  for (let k = 0; k < 2; k++) rest = rest.filter(m => { if (!(gleich(i, m, X) || (k && o.filter(x => gleich(x, m, X)).length > 1))) return true; o.push(m); return false });
+  return o;
 }
 // Beide aus derselben kleineren Stadt: im Briefing reicht eine davon. In Berlin oder Washington passiert zu viel, das zählt nicht.
 const GROSS = new Set('berlin hamburg muenchen koeln frankfurt duesseldorf stuttgart bruessel washington moskau moscow london paris rom rome peking beijing madrid wien vienna genf geneva york angeles manhattan karlsruhe strassburg teheran tehran jerusalem kiew'.split(' ').map(w => stamm(w.replace(/ue/g, 'u').replace(/oe/g, 'o'))));

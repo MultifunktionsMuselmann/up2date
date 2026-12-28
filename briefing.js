@@ -58,7 +58,7 @@ function waehlen(items, cut, alt = [], mehr = 0, hat = () => false) {
   // Dasselbe Land wie bei „Das Wichtigste“ oder Deutschland: nicht noch einmal
   const land = i => [...(out.wichtig || []), ...(out.de || [])].some(w => used.some(u => u.link === w.link && [...u._t].some(x => L.ORT(x) && i._t.has(x))));
   const doppelt = i => used.some(u => u.link === i.link || L.nah(u, i, X) || L.stadt(u, i));
-  const nimm = (cat, i, n, k, l) => { used.push(i); (out[cat] ??= []).push(kurz(i, k, n, l.filter(m => L.selbe(i, m, X)))) };
+  const nimm = (cat, i, n, k, l) => { used.push(i); (out[cat] ??= []).push(kurz(i, k, n, L.selbe(i, l, X))) };
   // 1. Das Wichtigste aus Deutschland und der Welt
   const W = GX.map(g => ({ g, w: wichtig(g, cut, seit) })).filter(x => (x.w.n >= 3 || x.w.p <= 2) && !kennt(x.g));
   for (const { g, w } of W) if (![g.i, ...g.auch].some(i => i.cat !== 'en')) w.v -= w.v >= 8 ? 3 : 99; // nur auf Englisch gemeldet: gehört zu World, außer es ist riesig
