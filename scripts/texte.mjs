@@ -3,13 +3,13 @@
 // Zahlen, die in keiner Quelle stehen, fallen durch.
 // Aufruf: node scripts/texte.mjs pruefen  → schreibt "neu=…" nach GITHUB_OUTPUT (gibt es etwas zu tun?)
 //         node scripts/texte.mjs schreiben → fasst zusammen und legt texte.json nach jeder dritten Meldung im Zweig „texte“ ab
-// texte.json = { t, x: [{ c: 'de'|'en', l: [Links], s: Text, t: Zeit, n: Zahl der Quellen }], ed: { Ausgabe: gezeigte Meldungen } }
+// texte.json = { v, t, x: [{ c: 'de'|'en', l: [Links], s: Text, t: Zeit, n: Zahl der Quellen }], ed: { Ausgabe: gezeigte Meldungen } }
 import fs from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import '../gleich.js';
 import '../briefing.js';
 import * as B from './brief.mjs';
-const { BRIEF } = globalThis, SITE = JSON.parse(await fs.readFile('config.json', 'utf8')).site;
+const { BRIEF, GLEICH } = globalThis, SITE = JSON.parse(await fs.readFile('config.json', 'utf8')).site;
 export const KI = process.env.KI || 'http://127.0.0.1:8080';
 const holen = async (u, ms = 15000) => { const r = await fetch(u, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; up2date-newsreader/1.0)' }, signal: AbortSignal.timeout(ms) }); if (!r.ok) throw new Error('HTTP ' + r.status); return r; };
 const FREI = /(^|\.)(tagesschau\.de|br\.de|dw\.com|zdfheute\.de|deutschlandfunk\.de|n-tv\.de|bbc\.(com|co\.uk)|aljazeera\.com|npr\.org|france24\.com|cbc\.ca|sueddeutsche\.de|spiegel\.de|faz\.net)$/;
@@ -38,7 +38,7 @@ export async function stoff(i) { // Texte zu einer Geschichte sammeln
 // Zahl aus der Zusammenfassung, die in keiner Quelle steht?
 const WORT = { ein: 1, zwei: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, zwölf: 12, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
 const zahlen = s => new Set([...(s.match(/\d+(?:[.,]\d+)*/g) || []).map(z => z.replace(/[.,](?=\d{3}\b)/g, '').replace(',', '.')), ...s.toLowerCase().split(/[^a-zäöüß]+/).map(w => WORT[w]).filter(Boolean).map(String)]);
-export function mangel(s, quelle, en) {
+export function mangel(s, quelle, en, titel = '') {
   const w = s.split(/\s+/).length; if (w < 30) return 'zu kurz'; if (w > 150) return 'zu lang';
   if (/[*#]|^\s*[-•]|zusammenfassung|meldung \d|die texte|der artikel|laut (tagesschau|spiegel|bbc)|the article|the texts|report \d/i.test(s)) return 'Form';
   if (en ? !/\b(the|and|of)\b/i.test(s) : !/\b(der|die|und|das)\b/i.test(s)) return 'Sprache';
@@ -47,6 +47,7 @@ export function mangel(s, quelle, en) {
   const n = x => x.toLowerCase().replace(/[^\p{L}\p{N} ]+/gu, ' ').split(/\s+/).filter(Boolean), a = n(s), q = ' ' + n(quelle).join(' ') + ' ';
   for (let k = 0; k + 12 <= a.length; k++) if (q.includes(' ' + a.slice(k, k + 12).join(' ') + ' ')) return 'abgeschrieben';
   if (en) { const Q = quelle.toLowerCase(); for (const m of s.matchAll(/(?<=[a-z,;] )([A-Z][a-z]{3,})/g)) if (!/^(January|February|March|April|June|July|August|September|October|November|December|(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day)$/.test(m[1]) && !Q.includes(m[1].toLowerCase().replace(/(ian|an|s)$/, ''))) return 'Name ' + m[1]; }
+  if (titel) { const T = new Set(GLEICH.worte(titel)), S = new Set(GLEICH.worte(s)); if ([...T].filter(w => S.has(w)).length < Math.min(2, T.size)) return 'andere Geschichte'; }
   return '';
 }
 // Zweiter Blick: dieselbe KI liest ihren Text noch einmal gegen die Quellen
@@ -62,30 +63,35 @@ export async function frage(system, text, temp, mehr = []) {
 }
 export async function fasse(i) {
   const en = i.cat === 'en', q = await stoff(i); let letzte = '';
-  for (const t of [.2, .5]) { const P = PROMPT[en ? 'en' : 'de'], a = await frage(P, q, t), m = mangel(a.s, q, en);
-    const b = await frage(P, q, .1, [{ role: 'assistant', content: a.s }, { role: 'user', content: PRUEF[en ? 'en' : 'de'] }]), k = mangel(b.s, q, en);
+  for (const t of [.2, .5]) { const P = PROMPT[en ? 'en' : 'de'], a = await frage(P, q, t), m = mangel(a.s, q, en, i.title);
+    const b = await frage(P, q, .1, [{ role: 'assistant', content: a.s }, { role: 'user', content: PRUEF[en ? 'en' : 'de'] }]), k = mangel(b.s, q, en, i.title);
     if (!k) return { s: b.s, vor: a.s, q }; if (!m) return { s: a.s, vor: '', q, k }; letzte = k + ' | ' + b.s; }
   return { fehler: letzte, q };
 }
-export async function auswahl(mehr = 2, alt = []) {
-  const [b, n] = await Promise.all(['brief.json', 'news.json'].map(async f => (await holen(SITE + '/data/' + f + '?t=' + Date.now())).json()));
-  const all = new Map(b.items.map(i => [i.link, i])); for (const i of n.items) if (!all.has(i.link)) all.set(i.link, i);
-  const cut = Math.min(B.cutOf(Date.now(), await B.hours()), Date.now()), p = BRIEF.waehlen([...all.values()], cut, alt, mehr);
+let VORRAT = null;
+export async function auswahl(mehr = 2, alt = [], cut = 0) {
+  if (!VORRAT) { const [b, n] = await Promise.all(['brief.json', 'news.json'].map(async f => (await holen(SITE + '/data/' + f + '?t=' + Date.now())).json()));
+    const all = new Map(b.items.map(i => [i.link, i])); for (const i of n.items) if (!all.has(i.link)) all.set(i.link, i); VORRAT = [...all.values()]; }
+  cut ||= Math.min(B.cutOf(Date.now(), await B.hours()), Date.now()); const p = BRIEF.waehlen(VORRAT.map(i => ({ ...i })), cut, alt, mehr);
   return { cut, p, l: Object.values(p).flat() };
 }
 
 /* ---------- Ablauf auf GitHub ---------- */
 const ROH = 'https://raw.githubusercontent.com/' + (process.env.GITHUB_REPOSITORY || 'MultifunktionsMuselmann/up2date') + '/texte/texte.json';
-const passtZu = (e, i) => e.c === (i.cat === 'en' ? 'en' : 'de') && e.l.some(k => k === i.link || i.l.includes(k));
+const FASSUNG = 2; // erhöhen, wenn alle Zusammenfassungen neu geschrieben werden sollen
+const passtZu = (e, i) => e.c === (i.cat === 'en' ? 'en' : 'de') && (e.l.includes(i.link) || e.l.filter(k => i.l.includes(k)).length > 1); // wie textZu() in index.html
 async function plan() {
-  let alt = { x: [], ed: {} }; try { alt = await (await holen(ROH + '?t=' + Date.now())).json(); } catch { }
-  const ende = B.cutOf(Date.now(), await B.hours()), key = String(ende), frueher = Object.entries(alt.ed || {}).filter(([k]) => k !== key).flatMap(([, l]) => l);
-  const { p } = await auswahl(2, frueher), rest = []; const de = p.de || [], en = p.en || [];
-  for (let k = 0; k < Math.max(de.length, en.length); k++) rest.push(...[de[k], en[k]].filter(Boolean));
-  const L = [...(p.wichtig || []), ...rest];
+  let alt = { x: [], ed: {} }; try { const j = await (await holen(ROH + '?t=' + Date.now())).json(); alt = j.v === FASSUNG ? j : { x: [], ed: j.ed || {} }; } catch { }
+  const now = Date.now(), ende = B.cutOf(now, await B.hours()), ed = { ...alt.ed }, L = [];
+  // Das aktuelle Briefing. Ist sein Zeitfenster vorbei, dazu schon das nächste: So sind morgens um sechs die meisten Texte fertig, auch wenn GitHub später startet.
+  for (const [key, cut] of [[ende, Math.min(ende, now)], ...(now > ende ? [[ende + 1, now]] : [])]) {
+    const frueher = Object.entries(ed).filter(([k]) => +k < key).flatMap(([, l]) => l), { p } = await auswahl(2, frueher, cut), w = p.wichtig || [], de = p.de || [], en = p.en || [];
+    L.push(...w); for (let k = 0; k < Math.max(de.length, en.length); k++) L.push(...[de[k], en[k]].filter(Boolean));
+    if (key === ende) ed[key] = [...w.slice(0, 4), ...de.slice(0, 4), ...en.slice(0, 4)].map(i => ({ title: i.title, link: i.link, desc: i.desc, cat: i.cat, t: i.t, c: cut }));
+  }
+  for (const k of Object.keys(ed).sort((a, b) => b - a).slice(3)) delete ed[k];
   // Neu schreiben, wenn es noch keinen Text gibt oder die Geschichte sich seitdem deutlich weiterentwickelt hat
-  const neu = L.filter(i => { const e = alt.x.find(e => passtZu(e, i)); return !e || i.t > e.t && i.l.filter(k => !e.l.includes(k)).length >= 3; });
-  const ed = Object.fromEntries(Object.entries({ ...alt.ed, [key]: [...(p.wichtig || []).slice(0, 4), ...de.slice(0, 4), ...en.slice(0, 4)].map(i => ({ title: i.title, link: i.link, desc: i.desc, cat: i.cat, t: i.t, c: Math.min(ende, Date.now()) })) }).sort((a, b) => b[0] - a[0]).slice(0, 3));
+  const neu = L.filter((i, k) => L.findIndex(m => m.link === i.link) === k).filter(i => { const e = alt.x.find(e => passtZu(e, i)); return !e || i.t > e.t && i.l.filter(k => !e.l.includes(k)).length >= 3; });
   return { alt, neu, ed, L };
 }
 async function ablegen(o) {
@@ -102,8 +108,8 @@ if (process.argv[2] === 'schreiben') {
   for (const i of neu) { if (Date.now() - start > 15 * 6e4) break;
     try { const a = await fasse(i); if (!a.s) { schlecht.push(i.title.slice(0, 60) + ' → ' + a.fehler.slice(0, 90)); continue; }
       X = [{ c: i.cat === 'en' ? 'en' : 'de', l: [...new Set([i.link, ...i.l])], s: a.s, t: Date.now(), n: Math.max(1, Math.min(6, 1 + i.q.filter(q => (q.cat === 'en') === (i.cat === 'en')).length)) }, ...X.filter(e => !passtZu(e, i))]; n++; offen++;
-      if (offen >= 3) { await ablegen({ t: Date.now(), x: X, ed }); offen = 0; }
+      if (offen >= 3) { await ablegen({ v: FASSUNG, t: Date.now(), x: X, ed }); offen = 0; }
     } catch (e) { schlecht.push(i.title.slice(0, 60) + ' → ' + String(e.message).replaceAll(process.env.GH_TOKEN || '-', '***').slice(0, 200)); } }
-  if (offen || !n) await ablegen({ t: Date.now(), x: X, ed });
+  if (offen || !n) await ablegen({ v: FASSUNG, t: Date.now(), x: X, ed });
   console.log(`::notice title=Zusammenfassungen::${n} neu in ${Math.round((Date.now() - start) / 1e3)} s, ${X.length} gesamt. ${schlecht.length ? 'Ohne Text: ' + schlecht.join(' ;; ') : ''}`);
 }

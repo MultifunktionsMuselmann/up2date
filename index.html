@@ -372,44 +372,51 @@ body.lock{position:fixed;left:0;right:0;overflow:hidden}
 /* Briefing */
 .brief{padding:18px 18px 14px;overflow:hidden}
 .brief{border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
-/* Morgen: Sonnenaufgang mit dunkler Schrift, Abend: Nachthimmel mit heller Schrift */
-.brief[data-e=mo]{--bi:#2e1400;--bm:rgba(46,20,0,.80);--bl:rgba(46,20,0,.20);--bc:rgba(255,255,255,.46);--bu:#075324;--bd:#9b0016;color:var(--bi);
- background:radial-gradient(420px 300px at 88% 0,#fff3b8 0,rgba(255,226,120,.85) 22%,rgba(255,214,90,0) 70%),linear-gradient(200deg,#ffd257 0,#ffb13d 30%,#ff9440 62%,#ff7d4d 100%);
- box-shadow:0 16px 44px rgba(255,140,50,.28),inset 0 1px 0 rgba(255,255,255,.55)}
-.brief[data-e=ab]{--bi:#f4f2ff;--bm:rgba(226,222,255,.78);--bl:rgba(200,190,255,.20);--bc:rgba(10,8,40,.42);--bu:#4be37a;--bd:#ff8a83;color:var(--bi);
- background:radial-gradient(1.5px 1.5px at 72% 16px,#fff,transparent),radial-gradient(2px 2px at 79% 34px,#fff,transparent),radial-gradient(1.5px 1.5px at 84% 18px,#fff,transparent),radial-gradient(1.5px 1.5px at 88% 60px,#fff,transparent),radial-gradient(2px 2px at 91% 38px,#fff,transparent),radial-gradient(1.5px 1.5px at 95% 22px,#fff,transparent),radial-gradient(1.5px 1.5px at 96% 68px,#fff,transparent),
- radial-gradient(520px 360px at 100% 0,rgba(140,80,235,.60),transparent 72%),linear-gradient(200deg,#3a1f86 0,#221a6b 38%,#121a52 72%,#0c1440 100%);
- box-shadow:0 16px 44px rgba(70,40,190,.38),inset 0 1px 0 rgba(255,255,255,.22)}
+/* Ruhige, dunkle Farben: morgens ein gedämpfter Sonnenaufgang, abends ein stiller Nachthimmel. Karte und Vollbild teilen sie sich. */
+[data-e=mo]{--bi:#fcf0e3;--bm:rgba(253,235,216,.78);--bl:rgba(255,226,196,.17);--bc:rgba(255,226,196,.13);--ba:#edc29b;--bt:#38231a;--bg0:#2a2844;
+ --bg:radial-gradient(600px 380px at 92% -14%,rgba(238,176,120,.55),transparent 72%),linear-gradient(200deg,#8c5e58 0,#6b4857 28%,#48395a 62%,#2a2844 100%)}
+[data-e=ab]{--bi:#efeefa;--bm:rgba(223,221,246,.76);--bl:rgba(206,202,255,.15);--bc:rgba(206,202,255,.11);--ba:#bdb8ea;--bt:#1e1b3e;--bg0:#151731;
+ --bg:radial-gradient(1.5px 1.5px at 74% 18px,rgba(255,255,255,.6),transparent),radial-gradient(1.5px 1.5px at 82% 34px,rgba(255,255,255,.5),transparent),radial-gradient(1.5px 1.5px at 90% 20px,rgba(255,255,255,.55),transparent),radial-gradient(1.5px 1.5px at 94% 58px,rgba(255,255,255,.45),transparent),radial-gradient(560px 360px at 92% -10%,rgba(116,96,186,.42),transparent 72%),linear-gradient(196deg,#35325d 0,#282a53 36%,#1d2043 70%,#151731 100%)}
+.brief[data-e]{color:var(--bi);background:var(--bg)}
 .bh{display:flex;align-items:center;gap:12px}
 .bh i{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--bc)}
 .bh svg{width:23px;height:23px;fill:none;stroke:var(--bi);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.bh h2{font:700 22px/1.2 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.02em;margin:0}
-.bh span{display:block;font-size:13px;color:var(--bm)}
-.bwx{margin:14px 0 0;font-size:15.5px;line-height:1.5}
-.bmk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 4px}
-.bmk button{display:block;text-align:left;border-radius:14px;min-height:0;padding:9px 11px;background:var(--bc);border-color:var(--bl);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-.bmk span{display:block;font-size:12.5px;color:var(--bm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bmk b{font-size:15.5px;font-weight:700;font-variant-numeric:tabular-nums}
-.bs{border-top:1px solid var(--bl);padding:12px 0 2px;margin-top:10px}
-.bs h3{margin:0 0 4px;font:600 13.5px/1.3 -apple-system,Inter,sans-serif;color:var(--bm)}
-.bs a{display:block;padding:7px 0;text-decoration:none;font:600 16px/1.35 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.01em}
-.bs a:hover>span{text-decoration:underline;text-decoration-color:currentColor}
-.bs a small{display:block;font:400 14px/1.45 -apple-system,Inter,sans-serif;letter-spacing:0;color:var(--bm);margin-top:2px}
-.bs a em{font:400 12.5px/1.4 -apple-system,Inter,sans-serif;font-style:normal;color:var(--bm);letter-spacing:0;white-space:nowrap}
-.bs .all{min-height:34px;font-size:13.5px;padding:0 14px;margin:4px 0 8px}
-.bk{border-top:1px solid var(--bl);margin-top:14px;padding-top:12px}.bk h3{margin:0;font:600 14.5px/1.3 -apple-system,Inter,sans-serif;color:var(--bm)}
-.bk a{display:block;padding:11px 0;text-decoration:none;border-bottom:1px solid var(--bl)}.bk a:last-child{border-bottom:0}
-.bk a span{display:block;font:700 18.5px/1.32 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.015em}.bk a:first-of-type span{font-size:22px;line-height:1.26}
-.bk a:hover span{text-decoration:underline;text-decoration-color:currentColor}.bk a small{display:block;font:400 15.5px/1.45 -apple-system,Inter,sans-serif;color:var(--bm);margin-top:4px}
-.bk a em{display:block;font:400 14px/1.4 -apple-system,Inter,sans-serif;color:var(--bm);margin-top:4px}
-.bf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px}
-.bf p{margin:0;font-size:12.5px;color:var(--bm);flex:1 1 200px}
-.brief a{color:var(--bi)}.bmk button{color:var(--bi)}.bmk .up{color:var(--bu)}.bmk .dn{color:var(--bd)}
-.brief .bf .pri,.brief .all{background:var(--bi);border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-.brief .bf .pri{color:#fff}.brief .all{background:var(--bc);color:var(--bi);font-weight:600}
-.brief[data-e=ab] .bf .pri{color:#1c1660}.brief :focus-visible{outline-color:var(--bi)}
+.bh h2{font:700 24px/1.2 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+.bh span{display:block;font-size:14.5px;color:var(--bm)}
+.bwx{margin:14px 0 0;font-size:16.5px;line-height:1.5}
+.brief .btop,.brief .btop:hover{display:block;width:100%;margin:16px 0 0;padding:0;border:0;border-radius:20px;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;filter:none;text-align:left;color:var(--bi);white-space:normal}
+.btop img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:20px;margin:0 0 14px;background:var(--bc)}
+.btop span{display:block;font:700 23px/1.26 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.018em;text-wrap:pretty}
+.bf{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}
+.bf p{margin:4px 0 0;font-size:14.5px;line-height:1.45;color:var(--bm);flex:1 1 100%}
+.brief .bf button,.brief .bf button:hover,.bv button,.bv button:hover{border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;filter:none;min-height:52px;font-size:17px;font-weight:600;background:var(--bc);color:var(--bi);display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 20px;white-space:nowrap}
+.brief .bf .pri,.brief .bf .pri:hover,.bv .pri,.bv .pri:hover{background:var(--ba)!important;color:var(--bt)}
+.brief .bf .pri{flex:1 1 auto}.brief :focus-visible,.bv :focus-visible{outline:2px solid var(--bi);outline-offset:3px}
+.bf svg,.bv svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.bf svg.v,.bv svg.v{fill:currentColor;stroke-width:1.2}
+
+/* Briefing zum Durchwischen: eine Meldung je Seite */
+.bv{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;color:var(--bi);background:var(--bg) var(--bg0);padding:max(12px,env(safe-area-inset-top)) 0 max(12px,env(safe-area-inset-bottom))}
+.bv[hidden]{display:none}
+.sth{flex:none;width:min(100%,720px);margin:0 auto;padding:0 18px}
+.stb{display:flex;gap:4px;height:4px}.stb i{flex:1;border-radius:2px;background:var(--bl);transition:background .25s}.stb i.on{background:var(--ba)}
+.stn{display:flex;align-items:center;gap:12px;margin:8px 0 6px}.stn span{flex:1;min-width:0;font-size:15px;font-weight:600;color:var(--bm);font-variant-numeric:tabular-nums}
+.bv #stX,.bv #stX:hover{width:44px;min-height:44px;padding:0;border-radius:50%}
+.stw{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none;outline-offset:-3px!important}.stw::-webkit-scrollbar{display:none}
+.stp{flex:0 0 100%;width:100%;height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;scroll-snap-align:start;scroll-snap-stop:always;scrollbar-width:none;-webkit-mask:linear-gradient(#000 calc(100% - 34px),transparent);mask:linear-gradient(#000 calc(100% - 34px),transparent)}.stp::-webkit-scrollbar{display:none}
+.stp>div{width:min(100%,720px);min-height:100%;margin:0 auto;padding:2px 18px 40px}
+.stp img{display:block;width:100%;height:clamp(140px,20vh,330px);object-fit:cover;border-radius:22px;background:var(--bc);margin:0 0 18px}
+.stp h2{margin:0 0 12px;font:700 calc(26px*var(--fs))/1.2 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.022em;text-wrap:pretty;overflow-wrap:break-word;hyphens:manual}
+.stp .stz{margin:0;font-size:calc(18px*var(--fs));line-height:1.48;overflow-wrap:break-word}.stp .stz b{display:block;font-size:calc(15px*var(--fs));font-weight:600;color:var(--bm)}.stp .stz+.stz{margin-top:12px}
+.bv.liest .stz span,.bv.liest h2{transition:opacity .25s}.bv.liest .stp.jetzt .stz span:not(.on),.bv.liest .stp.jetzt h2:not(.on){opacity:.55}
+.stq{margin:16px 0 0;font-size:calc(14.5px*var(--fs));line-height:1.5;color:var(--bm)}.stq a{color:var(--bi)}
+.stp .voll{display:inline-flex;align-items:center;min-height:46px;margin:16px 0 0;padding:0 18px;border-radius:23px;background:var(--bc);color:var(--bi);font-size:calc(16px*var(--fs));font-weight:600;text-decoration:none}
+.stp.ende>div{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:12vh}
+.stp.ende i{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--bc);margin-bottom:22px}.stp.ende svg{width:40px;height:40px}
+.stp.ende p{margin:0 0 26px;font-size:calc(17px*var(--fs));line-height:1.5;color:var(--bm);max-width:24em}
+.stf{flex:none;display:flex;gap:10px;width:min(100%,720px);margin:0 auto;padding:10px 18px 0}
+.bv .stf button{min-height:54px;border-radius:27px}.bv #stP{width:54px;padding:0}.bv #stV,.bv #stG{flex:1 1 0;padding:0 12px}.bv button:disabled{opacity:.35;cursor:default}
+@media(min-width:700px){.stp h2{font-size:calc(32px*var(--fs))}.stp .stz{font-size:calc(20px*var(--fs))}.stp img{height:clamp(200px,34vh,380px)}}
 .lh{font:700 20px/1.2 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.01em;margin:8px 0 0}
-@media(max-width:700px){.bmk{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Live-Kurse */
 .tvx{position:relative;min-height:60px}.tvx iframe{color-scheme:light;display:block}
@@ -553,9 +560,7 @@ body[data-mv=news]::before{background:radial-gradient(420px 280px at 24% 10px,rg
 
 /* Briefing, Blätter, Meldung */
 .brief,.brief[data-e]{border-radius:28px;padding:20px 20px 16px}
-.brief[data-e=mo]{box-shadow:0 0 0 .5px rgba(0,0,0,.5),inset 0 1.2px .6px rgba(255,255,255,.75),0 18px 40px -14px rgba(255,140,50,.5)}
-.brief[data-e=ab]{box-shadow:0 0 0 .5px rgba(0,0,0,.8),inset 0 0 0 .5px rgba(214,204,255,.2),inset 0 1.2px .6px rgba(255,255,255,.42),0 18px 40px -14px rgba(84,50,210,.6)}
-.brief .bf .pri,.brief .bf .pri:hover{background:var(--bi)!important;box-shadow:none;min-height:46px;padding:0 20px;filter:none}
+.brief[data-e]{box-shadow:0 0 0 .5px rgba(0,0,0,.7),inset 0 0 0 .5px var(--bl),inset 0 1px .5px rgba(255,255,255,.18)}
 .dsheet{border:0;box-shadow:var(--gsh),0 30px 80px rgba(0,0,0,.7);background:radial-gradient(420px 260px at 100% 0,rgba(94,92,230,.34),transparent 70%),radial-gradient(400px 240px at 0 0,rgba(47,123,255,.3),transparent 70%),#0b0e16}
 .panel.glass{background:linear-gradient(180deg,#171b26,#0d1018);box-shadow:var(--gsh)}.phead{background:#171b26;border-bottom-color:rgba(200,214,255,.12)}
 .seg button.on,.side button.on{background:var(--orb)}
@@ -603,10 +608,6 @@ body[data-mv=news]::before{background:radial-gradient(420px 280px at 24% 10px,rg
 .hint{font-size:14px;color:var(--mute);margin:0 0 8px}
 
 /* Startseite */
-.bh span{font-size:14.5px}.bh h2{font-size:24px}.bwx{font-size:16.5px}
-.bs h3{font-size:14.5px}
-.bs a{font-size:17.5px}.bs a small{font-size:15.5px}.bs a em{font-size:14px;display:block;margin-top:3px}.bf p{font-size:14px}.bs .all{min-height:42px;font-size:15px}
-.brief .bf .pri,.brief .bf .pri:hover{min-height:50px;font-size:16.5px}
 #boxTop .kgrid{margin-top:0}.kgrid .tvt .tvx,.kgrid .tvt:last-child .tvx{height:112px}.tvt>button{font-size:17px}
 
 /* Blase „Vortag“ */
@@ -725,6 +726,11 @@ body[data-mv=boerse] .markt{display:grid;grid-template-columns:minmax(0,1fr);gap
 <nav class="side glass" id="side"><button data-m="top"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>Start</span></button><button data-m="news"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9h10M7 13h10M7 17h6"/></svg><span>Nachrichten</span></button><button data-m="boerse"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Börse</span></button><button data-m="voc"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6M9 12h4"/></svg><span>Vokabeln</span></button></nav>
 <div class="notch"></div>
 <div class="toast" id="toast" role="status" hidden></div>
+<div class="bv" id="st" role="dialog" aria-modal="true" aria-label="Briefing" hidden>
+  <div class="sth"><div class="stb" id="stB" aria-hidden="true"></div><div class="stn"><span id="stN" aria-live="polite"></span><button id="stX" aria-label="Briefing schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
+  <div class="stw" id="stW" tabindex="-1"></div>
+  <div class="stf"><button id="stP" aria-label="Zurück zur vorigen Meldung"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="stV"></button><button class="pri" id="stG"></button></div>
+</div>
 <div class="dv" id="dv" hidden><div class="dsheet" role="dialog" aria-modal="true" aria-labelledby="dName">
   <div class="dtop"><button id="dBack" class="ib" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dti"><div id="dName"></div><div id="dSub"></div></div></div>
   <div class="tagb glass" id="tagD"><button data-tg="-1" aria-label="Tag davor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><label class="tagm"><b></b><small></small><input type="date" aria-label="Tag wählen"></label><button data-tg="1" aria-label="Tag danach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button class="th" data-tg="0">Heute</button></div>
@@ -772,8 +778,8 @@ body[data-mv=boerse] .markt{display:grid;grid-template-columns:minmax(0,1fr);gap
   </div>
 </div>
 
-<script src="gleich.js?v=4"></script>
-<script src="briefing.js?v=3"></script>
+<script src="gleich.js?v=5"></script>
+<script src="briefing.js?v=4"></script>
 <script src="kurven.js?v=1"></script>
 <script>
 {
@@ -1210,21 +1216,36 @@ function briefPick(ed){
   // POOL: Vorrat aus scripts/brief.mjs, falls Meldungen vom Morgen schon aus der Liste gefallen sind
   const all=new Map((POOL&&Math.abs(POOL.cut-ed.cut)<9e6?POOL.items:[]).map(i=>[i.link,i]));for(const i of items.values()){const o=all.get(i.link);all.set(i.link,o&&o.top!=null&&i.top==null?Object.assign({},i,{top:o.top}):i)}
   const src=[...all.values()].map(ort).filter(i=>safeUrl(i.link)&&i.cat!=='sport'&&!LEERLAUF.test(i.title)&&!BOE_WEG.test(i.link)&&!SAMMEL.test(i.title));
-  return BRIEF.waehlen(src,Math.min(ed.cut,Date.now()),ld('u2d.brOld',[]).filter(o=>o.k!==ed.key).flatMap(o=>o.l.map(i=>({...i,c:o.c}))));
+  return BRIEF.waehlen(src,Math.min(ed.cut,Date.now()),ld('u2d.brOld',[]).filter(o=>o.k!==ed.key).flatMap(o=>o.l.map(i=>({...i,c:o.c}))),0,l=>l.some(i=>textZu(i)));
 }
-let BR=ld('u2d.brief8',null),brOpen=false,brKey=edition().key,brSig='';
+let BR=ld('u2d.brief9',null),brKey=edition().key,brSig='';
 function buildBrief(){
   const ed=edition();
-  if(BR&&BR.key===ed.key&&(BR.done||brOpen&&Date.now()-BR.b<12e5)){if(!BR.wx.length&&RG.wx.length){BR.wx=briefWx(ed);sv('u2d.brief8',BR)}return} // beim Lesen nichts umstellen
-  const sig=[ed.key,ed.live,lastNewsT,liveT,RG.wx.length].join();if(!newsReady||sig===brSig&&BR?.key===ed.key)return;brSig=sig;
+  if(BR&&BR.key===ed.key&&BR.done){if(!BR.wx.length&&RG.wx.length){BR.wx=briefWx(ed);sv('u2d.brief9',BR)}return}
+  const sig=[ed.key,ed.live,lastNewsT,liveT,RG.wx.length,TX.t].join();if(!newsReady||sig===brSig&&BR?.key===ed.key)return;brSig=sig;
   const p=briefPick(ed);if(!Object.values(p).some(l=>l.length))return;
   // Fertig, sobald nach dem Ende des Zeitfensters frisch abgerufen wurde. Danach bleibt das Briefing unverändert.
   const dt=Math.max(lastNewsT,liveT);
-  BR={key:ed.key,e:ed.e,cut:ed.cut,done:!ed.live&&lastNewsT>=ed.cut&&liveT>0,b:Date.now(),dt:Math.min(dt,ed.cut),p,wx:briefWx(ed)};sv('u2d.brief8',BR);
+  BR={key:ed.key,e:ed.e,cut:ed.cut,done:!ed.live&&lastNewsT>=ed.cut&&liveT>0,b:Date.now(),dt:Math.min(dt,ed.cut),p,wx:briefWx(ed)};sv('u2d.brief9',BR);
   sv('u2d.brOld',[...ld('u2d.brOld',[]).filter(o=>o.k!==ed.key).slice(-2),{k:ed.key,c:Math.min(ed.cut,Date.now()),l:Object.values(p).flat().map(i=>({title:i.title,link:i.link,desc:i.desc,cat:i.cat,t:i.t}))}]);
 }
 function briefWx(ed){const d=new Date(ed.cut);if(ed.e==='ab')d.setDate(d.getDate()+1);const k=ymd(d);
   return RG.wx.map(w=>{const x=(w.days||[]).find(y=>y.d===k);return x&&{n:w.n,hi:x.hi,lo:x.lo,c:x.c}}).filter(Boolean)}
+/* Zusammenfassungen: schreibt scripts/texte.mjs auf GitHub, sie liegen im Zweig „texte“ */
+const TXU='https://raw.githubusercontent.com/MultifunktionsMuselmann/up2date/texte/texte.json';
+let TX=ld('u2d.tx',{t:0,x:[]}),txT=0;
+async function texte(){if(Date.now()-txT<24e4)return;try{const j=JSON.parse(await grab(TXU+'?t='+Math.floor(Date.now()/3e5),9000));if(!Array.isArray(j.x))return;txT=Date.now();if(j.t===TX.t)return;TX={t:j.t,x:j.x.filter(e=>typeof e.s==='string'&&Array.isArray(e.l)).map(({c,l,s,t,n})=>({c,l,s,t,n}))};sv('u2d.tx',TX);renderBrief()}catch(e){}}
+function textZu(i){const c=i.cat==='en'?'en':'de',L=[i.link,...i.l||[]];let b=null,n=0;for(const e of TX.x){if(e.c!==c)continue;const k=e.l.filter(x=>L.includes(x)).length;if((k>1||e.l.includes(i.link))&&(k>n||k===n&&e.t>b.t)){b=e;n=k}}return b}
+/* Reihenfolge: zuerst das Wichtigste, danach Deutschland und World bunt gemischt. Gemischt wird je Ausgabe einmal, damit sich beim Lesen nichts verschiebt. */
+function brListe(b){
+  const w=x=>{let h=2166136261;for(const c of b.key+x)h=Math.imul(h^c.charCodeAt(0),16777619);return(h^h>>>13)>>>0},R=[...b.p.de||[],...b.p.en||[]].sort((x,y)=>w(x.link)-w(y.link)),o=[];
+  while(R.length){const l=o.slice(-2),k=l.length>1&&l[0].cat===l[1].cat?R.findIndex(i=>i.cat!==l[0].cat):0;o.push(R.splice(Math.max(0,k),1)[0])} // höchstens zwei aus demselben Bereich hintereinander
+  return [...b.p.wichtig||[],...o]}
+const brGel=()=>{const g=ld('u2d.brGel',{});return g.k===BR?.key?g.l:[]},gel=(i,G)=>G.includes(i.link)||(i.l||[]).some(l=>G.includes(l));
+const ueber=i=>i.title.replace(/^[A-ZÄÖÜ][^:–?!]{2,42} - (?=\S)/,/^Deutschlandfunk/.test(i.src)?'':'$&'); // Ortsmarke vom Deutschlandfunk weglassen
+const haus=s=>BRIEF.haus(s).replace(/ (Ausland|Inland|Politik|Wirtschaft|Unternehmen|Finanzen|Business|World)$/,'').replace(/^NYT$/,'New York Times').replace(/^SZ$/,'Süddeutsche Zeitung').replace(/^DW$/,'Deutsche Welle');
+const IC={an:'<svg class="v" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l10.500-6.500z"/></svg>',aus:'<svg class="v" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 5.500h3v13h-3zM13.500 5.500h3v13h-3z"/></svg>',ok:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>'};
+const SPR=window.speechSynthesis&&window.SpeechSynthesisUtterance?speechSynthesis:null;
 function renderBrief(){
   if(mv!=='top')return;buildBrief();
   const box=$('boxBrief'),ed=edition(),b=BR&&BR.key===ed.key?BR:null;box.dataset.e=ed.e;
@@ -1233,28 +1254,86 @@ function renderBrief(){
   let x=`<div class="bh"><i><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg></i><div><h2>${ed.n}</h2><span>${new Date(ed.cut).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}</span></div></div>`;
   if(!b)x+=`<p class="bwx">${loadErr?'Das Briefing braucht Internet. Drücke oben auf „Aktualisieren“, sobald du verbunden bist.':'Dein Briefing wird zusammengestellt …'}</p>`;
   else{
-    if(b.wx.length)x+=`<p class="bwx">${mo||new Date().getDate()!==new Date(ed.cut).getDate()?'Wetter heute':'Wetter morgen'}: ${b.wx.map(w=>`${w.n} ${r(w.lo)}° bis ${r(w.hi)}°, ${WC(w.c)}`).join('. ')}.</p>`;
-    const A=BR_AREAS.filter(([c])=>b.p[c]?.length);
-    const quelle=i=>`${esc(i.src.replace(/ (Ausland|Inland|Politik|Wirtschaft|Unternehmen|Finanzen|Business|World)$/,''))}, ${dayW(i.t)==='heute'?'':dayW(i.t)+' '}${hm(i.t)} Uhr`,top=b.p.wichtig||[];
-    x+=`<div class="bk${mo?' mo':''}"><h3>Das Wichtigste${ed.live?' gerade':mo?' vom Morgen':' vom Abend'}</h3>${top.map(i=>`<a href="${esc(i.link)}" target="_blank" rel="noopener"${i.cat==='en'?' lang="en"':''}><span>${esc(i.title)}</span>${brOpen&&i.desc&&i.desc!==i.title?`<small>${esc(i.desc)}</small>`:''}<em>${quelle(i)}${i.n>2?`, ${i.n} Quellen`:''}</em></a>`).join('')}</div>`;
-    if(brOpen)x+=A.filter(([c])=>c!=='wichtig').map(([c,l])=>`<div class="bs"><h3>${esc(l)}</h3>${b.p[c].map(i=>`<a href="${esc(i.link)}" target="_blank" rel="noopener"${i.cat==='en'?' lang="en"':''}><span>${esc(i.title)}</span>${i.desc&&i.desc!==i.title?`<small>${esc(i.desc)}</small>`:''}<em>${quelle(i)}</em></a>`).join('')}<button class="all" data-go="${c}">Mehr aus ${esc(l)}</button></div>`).join('');
-    x+=`<div class="bf"><button class="pri" id="brTog" aria-expanded="${brOpen}">${brOpen?'Weniger anzeigen':'Ganzes Briefing lesen'}</button><p>${ed.live?`Stand ${hm(b.dt)} Uhr. Wird bis ${uh(BR_Z[ed.e][1])} laufend aktualisiert.`:`Stand ${dayW(b.dt)==='heute'?'':dayW(b.dt)+', '}${hm(b.dt)} Uhr.${brOpen?` Nächstes Briefing ${mo?'heute ab '+uh(BR_Z.ab[0]):(new Date().getHours()>=BR_Z.ab[0]?'morgen':'heute')+' ab '+uh(BR_Z.mo[0])}.`:''}`}</p></div>`;
+    const L=brListe(b),G=brGel(),rest=L.filter(i=>!gel(i,G)),i=rest[0]||L[0],fertig=!rest.length,min=l=>Math.max(1,Math.round(l.length*.45)),bild=i.img&&safeUrl(i.img);
+    if(b.wx.length&&!fertig)x+=`<p class="bwx">${mo||new Date().getDate()!==new Date(ed.cut).getDate()?'Wetter heute':'Wetter morgen'}: ${b.wx.map(w=>`${w.n} ${r(w.lo)}° bis ${r(w.hi)}°, ${WC(w.c)}`).join('. ')}.</p>`;
+    if(!fertig)x+=`<button class="btop" data-br="auf"${i.cat==='en'?' lang="en"':''}>${bild?`<img src="${esc(i.img)}" alt="" referrerpolicy="no-referrer">`:''}<span>${esc(ueber(i))}</span></button>`;
+    x+=`<div class="bf">${fertig?`<button data-br="neu">Nochmal lesen</button><p>Du hast alle ${L.length} Meldungen gelesen.${ed.live?` Bis ${uh(BR_Z[ed.e][1])} können neue dazukommen.`:''}</p>`
+      :`<button class="pri" data-br="auf">${rest.length<L.length?'Weiterlesen':'Briefing starten'}</button>${SPR?`<button data-br="vor">${IC.an}Vorlesen</button>`:''}<p>${rest.length<L.length?`Noch ${rest.length} von ${L.length} Meldungen`:`${L.length} Meldungen`}, etwa ${min(rest)} ${min(rest)===1?'Minute':'Minuten'}. ${ed.live?`Stand ${hm(b.dt)} Uhr, wird bis ${uh(BR_Z[ed.e][1])} aktualisiert.`:`Stand ${dayW(b.dt)==='heute'?'':dayW(b.dt)+', '}${hm(b.dt)} Uhr.`}</p>`}</div>`;
   }
   if(box._h!==x){box.innerHTML=x;box._h=x}
 }
-$('boxBrief').onclick=e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.id==='brTog'){brOpen=!brOpen;renderBrief();if(!brOpen)$('boxBrief').scrollIntoView({block:'nearest'});$('brTog')?.focus({preventScroll:true})}
-  else if(b.dataset.s)openDetail(b.dataset.s);
-  else if(b.dataset.go){const c=b.dataset.go;if(c==='boerse')mv='boerse';else{mv='news';nsub=c;if(c==='region')chip='alle';sv('u2d.nsub',nsub)}sv('u2d.mv2',mv);applyMv(true)}};
+$('boxBrief').onclick=e=>{const b=e.target.closest('[data-br]');if(b)stAuf(b.dataset.br)};
+document.addEventListener('error',e=>{if(e.target.matches?.('.btop img,.stp img'))e.target.remove()},true);
+
+/* Vollbild: wischen, Pfeiltasten oder „Weiter“ */
+let ST=[],stI=0,stUhr,stZiel=-1;
+// Sätze trennen, ohne bei „3. Dezember“, „z. B.“ oder „U.S.“ zu stolpern
+function saetze(t){const o=[];let a=0;for(const m of t.matchAll(/[.!?…]["“”»)]*\s+(?=["„“(«»]?[A-ZÄÖÜ0-9])/g)){const v=t.slice(a,m.index+1);if(m[0][0]==='.'&&/(^|[\s.(])(\d{1,2}|[A-Za-zÄÖÜ]|Dr|Prof|St|Mr|Mrs|Ms|Nr|ca|bzw|etwa|Mio|Mrd|Jan|Feb|Aug|Sept?|Okt|Oct|Nov|Dez|Dec|Gov|Sen|Gen|Rep|No)\.$/.test(v))continue;o.push(t.slice(a,m.index+m[0].length));a=m.index+m[0].length}if(a<t.length)o.push(t.slice(a));return o}
+function stSeite(i,k){
+  const en=i.cat==='en',e=textZu(i),bild=i.img&&safeUrl(i.img),q=(i.q||[]).filter(m=>safeUrl(m.link)&&haus(m.src)!==haus(i.src)),sp=t=>saetze(t).map(z=>`<span>${esc(z)}</span>`).join('');
+  let h=`${bild?`<img src="${esc(i.img)}" alt="" ${k>1?'loading="lazy" ':''}referrerpolicy="no-referrer">`:''}<h2>${esc(ueber(i))}</h2>`;
+  if(e)h+=`<p class="stz">${sp(e.s)}</p><p class="stq">${en?`Summary written by AI from ${e.n===1?'one report':e.n+' reports'} at ${hm(e.t)}. It can contain mistakes.`:`Zusammenfassung von einer KI aus ${e.n===1?'einem Bericht':e.n+' Berichten'}, ${hm(e.t)} Uhr. Fehler sind möglich.`}</p>`;
+  else{ // noch keine Zusammenfassung: zeigen, was die Redaktionen selbst schreiben
+    const D=[[haus(i.src),i.desc&&i.desc!==i.title?i.desc:''],...q.filter(m=>(m.cat==='en')===en).map(m=>[haus(m.src),m.desc])].filter(d=>(d[1]||'').length>40).slice(0,3);
+    h+=D.map(([s,t])=>`<p class="stz"><b>${esc(s)}</b>${sp(t)}</p>`).join('')+`<p class="stq">${en?'The summary is not ready yet.'+(D.length?' This is what the newsrooms write.':''):'Die Zusammenfassung ist noch nicht fertig.'+(D.length?' So schreiben es die Redaktionen.':'')}</p>`}
+  h+=`<a class="voll" href="${esc(i.link)}" target="_blank" rel="noopener">${en?'Full article at':'Ganzer Artikel bei'} ${esc(haus(i.src))}</a>`;
+  if(q.length)h+=`<p class="stq">${en?'More sources':'Weitere Quellen'}: ${q.slice(0,5).map(m=>`<a href="${esc(m.link)}" target="_blank" rel="noopener">${esc(haus(m.src))}</a>`).join(', ')}</p>`;
+  return `<article class="stp" lang="${en?'en':'de'}" data-k="${k}"><div>${h}</div></article>`;
+}
+function stAuf(art){
+  const b=BR;if(!b)return;const ed=edition(),G=brGel(),L=brListe(b),alt=art==='neu'?[]:L.filter(i=>gel(i,G));
+  ST=[...alt,...L.filter(i=>!alt.includes(i))];const k=alt.length>=ST.length?0:alt.length; // schon Gelesenes liegt links, Neues rechts
+  const n=new Date(),nm=n.getHours()<BR_Z.mo[0]?'heute um '+uh(BR_Z.mo[0]):n.getHours()<BR_Z.ab[0]?'heute um '+uh(BR_Z.ab[0]):'morgen um '+uh(BR_Z.mo[0]);
+  $('st').dataset.e=b.e;$('st').setAttribute('aria-label',ed.n);$('stB').innerHTML=ST.map(()=>'<i></i>').join('');
+  $('stW').innerHTML=ST.map(stSeite).join('')+`<section class="stp ende" data-k="${ST.length}"><div><i>${IC.ok}</i><h2>Fertig, du weißt Bescheid.</h2><p>Das nächste Briefing kommt ${nm}.</p><button data-st="0">Von vorne anfangen</button></div></section>`;
+  $('st').hidden=false;lockBg(true);stI=-1;$('stW').scrollLeft=k*$('stW').clientWidth;stDa(k);$('stW').focus({preventScroll:true});if(art==='vor')stLies(k);
+}
+function stDa(k){ // diese Seite ist jetzt zu sehen
+  k=Math.max(0,Math.min(ST.length,k));if(k===stI)return;stI=k;const ende=k===ST.length;
+  [...$('stB').children].forEach((x,n)=>x.classList.toggle('on',n<=k));
+  [...$('stW').children].forEach((x,n)=>{x.inert=n!==k;x.classList.toggle('jetzt',n===k)});
+  $('stN').textContent=ende?'Alles gelesen':`${k+1} von ${ST.length}`;$('stP').disabled=!k;
+  $('stG').textContent=ende?'Schließen':k===ST.length-1?'Fertig':'Weiter';stKnopf();
+  if(!ende){const G=brGel(),l=ST[k].link;if(!G.includes(l))sv('u2d.brGel',{k:BR.key,l:[...G,l]});read.add(l);sv('u2d.read',[...read].slice(-600))}
+}
+const stKnopf=()=>{$('stV').hidden=!SPR;$('stV').disabled=stI>=ST.length&&!LIES;$('stV').innerHTML=LIES?IC.aus+'Pause':IC.an+'Vorlesen';$('st').classList.toggle('liest',!!LIES)};
+function stGeh(k){k=Math.max(0,Math.min(ST.length,k));const w=$('stW');stZiel=k;w.scrollTo({left:k*w.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});w.children[k].scrollTop=0}
+$('stW').addEventListener('scroll',()=>{const w=$('stW');if($('st').hidden)return;const k=Math.round(w.scrollLeft/w.clientWidth);
+  if(stZiel<0||k===stZiel)stDa(k);clearTimeout(stUhr);stUhr=setTimeout(()=>{stZiel=-1;stDa(k);if(LIES&&LIES.k!==k){if(k<ST.length)stLies(k);else stStill()}},160)},{passive:true}); // beim Vorlesen weitergewischt: dort weiterlesen
+addEventListener('resize',()=>{if(!$('st').hidden)$('stW').scrollLeft=stI*$('stW').clientWidth});
+function stZu(){stStill();$('st').hidden=true;$('stW').innerHTML='';lockBg(false);renderNews();$('boxBrief').querySelector('.bf button')?.focus({preventScroll:true})}
+$('stX').onclick=stZu;$('stP').onclick=()=>stGeh(stI-1);$('stG').onclick=()=>stI>=ST.length?stZu():stGeh(stI+1);
+$('stW').onclick=e=>{if(e.target.closest('[data-st]'))stGeh(0)};
+$('stV').onclick=()=>LIES?stStill():stLies(stI);
+document.addEventListener('keydown',e=>{if($('st').hidden)return;const k={ArrowLeft:-1,ArrowRight:1}[e.key];
+  if(k){e.preventDefault();stGeh((stZiel<0?stI:stZiel)+k)}else if(e.key==='Escape')stZu();
+  else if(e.key==='Tab'){const F=[...$('st').querySelectorAll('button:not(:disabled),a')].filter(x=>!x.closest('[inert]')&&x.offsetParent),a=document.activeElement;if(e.shiftKey?a===F[0]||a===$('stW'):a===F.at(-1)){e.preventDefault();F.at(e.shiftKey?-1:0).focus()}}});
+
+/* Vorlesen mit der Stimme des Geräts: Deutsch auf Deutsch, World auf Englisch, danach von selbst weiter */
+let LIES=null,liesN=0,liesSatz={k:-1,n:0},WACH=null;
+function stimme(en){const V=(SPR.getVoices()||[]).filter(v=>v.lang.replace('_','-').toLowerCase().startsWith(en?'en':'de')),w=v=>(/premium|enhanced|erweitert|natural|neural|siri/i.test(v.name)?6:0)+(/google|anna|petra|markus|viktor|samantha|daniel|serena|karen|katja|hedda|zira/i.test(v.name)?3:0)+(/^(de-DE|en-GB|en-US)$/i.test(v.lang.replace('_','-'))?2:0)+(v.default?1:0)-(/eddy|flo\b|grandma|grandpa|reed|rocko|sandy|shelley|albert|bad news|bahh|bells|boing|bubbles|cellos|wobble|fred|good news|jester|junior|kathy|organ|superstar|ralph|trinoids|whisper|zarvox/i.test(v.name)?9:0);return V.sort((a,b)=>w(b)-w(a))[0]||null}
+function stLies(k,ab){
+  if(!SPR||k>=ST.length)return;const nr=++liesN;SPR.cancel();LIES={k};const S=[...$('stW').children[k].querySelectorAll('h2,.stz span')],en=ST[k].cat==='en';
+  let n=ab??(liesSatz.k===k?liesSatz.n:0);if(n>=S.length)n=0;stKnopf();wach(true);
+  const weiter=()=>{if(nr!==liesN)return;S.forEach((x,m)=>x.classList.toggle('on',m===n));liesSatz={k,n};
+    if(n>=S.length){liesSatz={k:-1,n:0};if(k+1>=ST.length){stStill();stGeh(k+1);return}LIES={k:k+1};stGeh(k+1);setTimeout(()=>{if(nr===liesN)stLies(k+1,0)},700);return}
+    const x=S[n];if(n)x.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
+    const u=new SpeechSynthesisUtterance(x.textContent.trim());u.lang=en?'en-GB':'de-DE';const v=stimme(en);if(v){u.voice=v;u.lang=v.lang}
+    u.onend=()=>{if(nr!==liesN)return;n++;setTimeout(weiter,n===1?250:60)};u.onerror=e=>{if(nr===liesN&&!/cancel|interrupt/.test(e.error)){stStill();toast('Vorlesen geht auf diesem Gerät gerade nicht.')}};LIES.u=u;SPR.speak(u)};
+  setTimeout(weiter,0)}
+function stStill(){if(!LIES)return;liesN++;LIES=null;SPR.cancel();for(const x of $('stW').querySelectorAll('.on'))x.classList.remove('on');stKnopf();wach(false)}
+async function wach(an){try{if(an){if(!WACH&&navigator.wakeLock){WACH=await navigator.wakeLock.request('screen');WACH.addEventListener('release',()=>{WACH=null});if(!LIES)WACH.release()}}else if(WACH)await WACH.release()}catch(e){}} // Bildschirm bleibt beim Vorlesen an
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&LIES)setTimeout(()=>{if(LIES&&!SPR.speaking)stLies(LIES.k);else wach(true)},400)});
+addEventListener('pagehide',()=>SPR?.cancel());
 /* Neue Ausgabe ab 06:00 und 18:00 Uhr. Im Zeitfenster holt die offene App alle 5 Minuten Neues, mit Schlüssel auch über GitHub */
 async function briefFresh(){
   const ed=edition();brKey=ed.key;
   const l=ld('u2d.brReq2',0);if(ld(TOK,'')&&Date.now()-l>27e5&&(lastNewsT<ed.ab||ed.live&&Date.now()-lastNewsT>27e5||!ed.live&&lastNewsT<ed.cut&&l<ed.cut)){sv('u2d.brReq2',Date.now());await refresh(true)}
 }
-setInterval(()=>{if(edition().key!==brKey){brKey=edition().key;brOpen=false;if(mv==='top')applyMv(false);frisch()}
+setInterval(()=>{if(edition().key!==brKey){brKey=edition().key;if(mv==='top')applyMv(false);frisch()}
   else if(!document.hidden&&edition().live&&Date.now()-frischT>3e5&&scrollY<500)frisch()},15e3);
 let frischT=0;
-async function frisch(){if(busy)return;frischT=Date.now();await load();await Promise.all([live(),regio()]);await briefFresh()}
+async function frisch(){if(busy)return;frischT=Date.now();texte();await load();await Promise.all([live(),regio()]);await briefFresh()}
 // App wieder geöffnet: neue Meldungen holen, wenn die alten älter als 10 Minuten sind
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-frischT>6e5)frisch()});
 const navClick=e=>{const b=e.target.closest('[data-m]');if(!b)return;mv=b.dataset.m;sv('u2d.mv2',mv);applyMv(true)};
@@ -1393,7 +1472,7 @@ new ResizeObserver(()=>renderDetail()).observe($('dFig'));
 /* Hintergrund sperren, solange ein Blatt offen ist (iOS) */
 let lockY=0;
 function lockBg(on){const b=document.body;if(on&&!b.classList.contains('lock')){lockY=scrollY;b.style.top=-lockY+'px';b.classList.add('lock')}
-  else if(!on&&b.classList.contains('lock')&&$('ov').hidden&&$('dv').hidden){b.classList.remove('lock');b.style.top='';scrollTo(0,lockY)}}
+  else if(!on&&b.classList.contains('lock')&&$('ov').hidden&&$('dv').hidden&&$('st').hidden){b.classList.remove('lock');b.style.top='';scrollTo(0,lockY)}}
 const closeSet=()=>{$('ov').hidden=true;lockBg(false)};
 $('bSet').onclick=()=>{fillSet();$('ov').hidden=false;$('ov').querySelector('.panel').scrollTop=0;lockBg(true)};
 $('bClose').onclick=closeSet;$('bBack').onclick=closeSet;
