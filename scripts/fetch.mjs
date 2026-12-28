@@ -52,14 +52,14 @@ const EN = /\b(the|of|and|with|for|after|are|was|were|from|to|by|that|it|its|his
 const SQ = /[ëç]|(^|\s)(e|i|të|në|me|nga|për|dhe|do|një|se|u|ka|nuk|pas|si|janë|po|ja|kundër|de|drejt|ndaj|mbi)(\s|$)/i;
 // Nur Nachrichten: kein Klatsch, keine Werbung, keine Ratgeber, Rätsel und Gewinnspiele, auch wenn eine seriöse Quelle sie führt
 const LEICHT_URL = /\/(leute|panorama\/leute|promis?|stars?|people|royals|unterhaltung|entertainment|showbiz|show-?biz|celebrit\w*|lifestyle|life-?style|leben|liebe|stil|style|mode|fashion|beauty|ratgeber|service|besser-leben|shopping|deals|gutschein\w*|angebote|anzeigen?|advertorial|sponsored|promotion|partner|horoskop\w*|raetsel|quiz|spiele|games|gewinnspiel\w*|kreuzwort\w*|reise|travel|auto|kochen|rezepte|food|genuss|tv|fernsehen|podcasts?|videos?|bilder|fotostrecke\w*|multimedia|fun|magazina|horoskopi|argetim|yjet|kuriozitete|roze|opinions?|meinung|kolumnen?|kommentare?|tv-shows|in-eigener-sache)(\/|-\d|$)|\/(werbung|in-eigener-sache|ratgeber)-/i;
-const LEICHT = /(\banzeige\b|horoskop|gewinnspiel|kreuzworträtsel|\bquiz\b|\brätsel\b|lottozahlen|gutschein|rabatt|schnäppchen|black friday|dschungelcamp|\bbachelor|bauer sucht frau|let's dance|big brother|germany's next|promi\b|promis\b|so sexy|nackt-|heißes foto|das sind die (besten|schönsten)|die besten .*(angebote|tipps)|live im tv|im free-tv|im live-?stream|tv-programm|tagesschau \d\d:\d\d uhr|tagesschau in 100|podcast\b|webinar|in eigener sache|newsletter|bilder des (tages|jahres)|latest news bulletin|in pictures|your pictures|quiz of the|karikatura e dit|übersicht für eilige|nachrichten des tages|news-überblick|testen sie ihr wissen|jahresquiz)/i;
+const LEICHT = /(\banzeige\b|horoskop|gewinnspiel|kreuzworträtsel|\bquiz\b|\brätsel\b|lottozahlen|gutschein|rabatt|schnäppchen|black friday|dschungelcamp|\bbachelor|bauer sucht frau|let's dance|big brother|germany's next|promi\b|promis\b|so sexy|nackt-|heißes foto|das sind die (besten|schönsten)|die besten .*(angebote|tipps)|live im tv|im free-tv|im live-?stream|tv-programm|tagesschau \d\d:\d\d uhr|tagesschau in 100|podcast\b|webinar|in eigener sache|newsletter|bilder des (tages|jahres)|latest news bulletin|^here.s the latest|br24 retro|in pictures|your pictures|quiz of the|karikatura e dit|übersicht für eilige|nachrichten des tages|news-überblick|testen sie ihr wissen|jahresquiz)/i;
 // Rubriken und Schlagwörter, die eine Quelle selbst vergibt
 const LEICHT_KAT = /^(lifestyle|horoskopi?|show-?biz\w*|magazina|argëtim|roze|kuriozitete|fun|leute|promis?|unterhaltung|ratgeber|anzeige|werbung|gewinnspiele?)$/i;
-const SPORT_URL = /\/(sports?|fussball|football|soccer|nfl|nba)\//i;
+const SPORT_URL = /\/(sports?|fussball|football|soccer|nfl|nba|futboll|basketboll)\//i;
 const SPORT = /(bundesliga|premier league|champions league|tabellenende|spieltag|elfmeter|dfb|handball|darts|vierschanzen|biathlon|weltcup|grand slam|transfer.*(fc|klub))/i;
 // Telegrafi mischt viel Klatsch und Fußball darunter: nur Politik, Land und Leute, Wirtschaft, Welt
 const TEL_JA = /(kosov|shqip[eë]ri|serbi|maqedoni|mal i zi|bosnj|evrop|bashkimi evropian|\bbe\b|shba|ukrain|rusi|\biran|izrael|gaza|lindja e mesme|gjermani|zvic|franc|itali|greqi|turqi|kub[eë]|kin[eë]|nato|qeveri|kuvend|parlament|zgjedh|kryemin|presiden|minist|polici|gjykat|prokuror|specialj?a|aksident|tërmet|zjarr|ekonomi|energj|rrym|bank|çmim|lokale|komuna|trump|zelensk|putin|kurti|osmani|rama\b)/i;
-const TEL_NEIN = /(premier league|serie a|la liga|bundesliga|champions|ligue 1|futboll|transfer|chelsea|arsenal|milan|napoli|juventus|inter\b|barcelona|real madrid|tottenham|manchester|man utd|man city|liverpool|besiktas|roma\b|dua lipa|rita ora|big brother|vip\b|netflix|hollywood|aktor|këngëtar|\bmoti\b|flok[eë]|recet|shampo)/i;
+const TEL_NEIN = /(premier league|serie a|la liga|bundesliga|champions|ligue 1|futboll|transfer|chelsea|arsenal|milan|napoli|juventus|inter\b|barcelona|real madrid|tottenham|manchester|man utd|man city|liverpool|besiktas|roma\b|dua lipa|rita ora|big brother|vip\b|netflix|hollywood|\baktor|këngëtar|\bmoti\b|flok[eë]|recet|shampo)/i;
 function seriös(title, link, feed) {
   let p = ''; try { p = new URL(link).pathname; } catch { }
   return !(LEICHT.test(title) || LEICHT_URL.test(p));
@@ -100,7 +100,7 @@ function parseFeed(xml, feed) {
     let desc = feed.url.includes('news.google.com') ? '' : strip(val(el.description) || val(el.summary) || val(el['content:encoded']) || val(el.content));
     if (desc.length > 400) desc = desc.slice(0, 400).replace(/\s+\S*$/, '') + ' …';
     // Sport nur, wenn er auf einer Startseite steht, also eine große Nachricht ist
-    if ((feed.cat === 'de' || feed.cat === 'en') && SPORT_URL.test(link) && !(feed.top && platz < 12)) { globalThis.WEG?.push([feed.name, title, link]); continue; }
+    if (feed.cat !== 'region' && SPORT_URL.test(link) && !(feed.top && platz < 12)) { globalThis.WEG?.push([feed.name, title, link]); continue; }
     if (!goodTitle(title, feed, link, kat)) { globalThis.WEG?.push([feed.name, title, link]); continue; }
     // BR24 mischt Bayern mit Welt und Sport: nur Bayern-Meldungen gehören zur Region.
     let cat = feed.cat, r = feed.r;
@@ -130,7 +130,7 @@ for (const f of [...cfg.feeds].sort((a, b) => (a.top ? 1 : 0) - (b.top ? 1 : 0))
 // Meldungen sammeln: Manche Quellen führen nur die letzten ein bis zwei Stunden, GitHub ruft aber oft seltener ab.
 for (const it of (await prev('news.json'))?.items || []) {
   const f = cfg.feeds.find(x => x.name === it.src) || (/news\.google/.test(it.link) && cfg.feeds.find(x => x.url.includes('news.google') && x.r === it.r && it.src.toLowerCase().includes(x.name.toLowerCase().split(' ')[0])));
-  if (!f || !goodTitle(it.title, f, it.link) || ((it.cat === 'de' || it.cat === 'en') && it.top == null && SPORT_URL.test(it.link)) || /\.(jpe?g|png|webp)(\?|$)/i.test(it.link)) continue;
+  if (!f || !goodTitle(it.title, f, it.link) || (it.cat !== 'region' && it.top == null && SPORT_URL.test(it.link)) || /\.(jpe?g|png|webp)(\?|$)/i.test(it.link)) continue;
   if (it.src === 'Telegrafi' && !it.k) continue; // vor der Umstellung gesammelt, Schlagwörter unbekannt
   delete it.top; if (it.cat === 'welt') it.cat = 'de';
   const o = seen.get(it.link);
