@@ -1,7 +1,11 @@
 // Schreibt Zusammenfassungen für das Briefing: Ein kleines offenes Sprachmodell läuft dafür auf dem GitHub-Rechner (llama-server, siehe texte.yml).
 // Es liest mehrere Redaktionen zu derselben Geschichte und fasst sie in eigenen Worten zusammen. Danach wird geprüft:
-// Zahlen, die in keiner Quelle stehen, fallen durch. Ergebnis: texte.json = { t, m: Modell, x: [{ l: [Links], s: Text, t, n }], alt: […] }
+// Zahlen, die in keiner Quelle stehen, fallen durch.
+// Aufruf: node scripts/texte.mjs pruefen  → schreibt "neu=…" nach GITHUB_OUTPUT (gibt es etwas zu tun?)
+//         node scripts/texte.mjs schreiben → fasst zusammen und legt texte.json nach jeder dritten Meldung im Zweig „texte“ ab
+// texte.json = { t, x: [{ c: 'de'|'en', l: [Links], s: Text, t: Zeit, n: Zahl der Quellen }], ed: { Ausgabe: gezeigte Meldungen } }
 import fs from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
 import '../gleich.js';
 import '../briefing.js';
 import * as B from './brief.mjs';
@@ -26,10 +30,10 @@ const PROMPT = {
 export async function stoff(i) { // Texte zu einer Geschichte sammeln
   const l = [{ src: i.src, link: i.link, title: i.title, desc: i.desc }, ...i.q.filter(q => (q.cat === 'en') === (i.cat === 'en'))].slice(0, 6), o = []; let voll = 0;
   for (const m of l) { let t = '';
-    if (voll < 3 && FREI.test(new URL(m.link).hostname)) try { t = absatz(await (await holen(m.link)).text(), voll ? 900 : 1500); } catch { }
+    if (voll < 3 && FREI.test(new URL(m.link).hostname)) try { t = absatz(await (await holen(m.link)).text(), voll ? 750 : 1300); } catch { }
     if (t.length > 300) voll++; else t = m.desc || '';
     o.push(`Meldung ${o.length + 1}: ${m.title}\n${t}`); }
-  return o.join('\n\n').slice(0, 5200);
+  return o.join('\n\n').slice(0, 4200);
 }
 // Zahl aus der Zusammenfassung, die in keiner Quelle steht?
 const WORT = { ein: 1, zwei: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, zwölf: 12, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
@@ -42,18 +46,25 @@ export function mangel(s, quelle, en) {
   // Nichts abschreiben: höchstens 11 Wörter am Stück wie in einer Quelle
   const n = x => x.toLowerCase().replace(/[^\p{L}\p{N} ]+/gu, ' ').split(/\s+/).filter(Boolean), a = n(s), q = ' ' + n(quelle).join(' ') + ' ';
   for (let k = 0; k + 12 <= a.length; k++) if (q.includes(' ' + a.slice(k, k + 12).join(' ') + ' ')) return 'abgeschrieben';
-  if (en) { const Q = quelle.toLowerCase(); for (const m of s.matchAll(/(?<=[a-z,;] )([A-Z][a-z]{3,})/g)) if (!Q.includes(m[1].toLowerCase().replace(/(ian|an|s)$/, ''))) return 'Name ' + m[1]; }
+  if (en) { const Q = quelle.toLowerCase(); for (const m of s.matchAll(/(?<=[a-z,;] )([A-Z][a-z]{3,})/g)) if (!/^(January|February|March|April|June|July|August|September|October|November|December|(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day)$/.test(m[1]) && !Q.includes(m[1].toLowerCase().replace(/(ian|an|s)$/, ''))) return 'Name ' + m[1]; }
   return '';
 }
-export async function frage(system, text, temp) {
+// Zweiter Blick: dieselbe KI liest ihren Text noch einmal gegen die Quellen
+const PRUEF = {
+  de: 'Prüfe deine Zusammenfassung jetzt streng, Satz für Satz, gegen die Meldungen oben. Achte besonders auf falsche Zusammenhänge: Wer hat was getan, was ist wo passiert, was war Ursache, was gehört zu einem anderen Ereignis. Streiche oder berichtige alles, was nicht genau so in den Meldungen steht. Verbessere auch Grammatik und holprige Sätze; schreibe einfaches, gutes Deutsch in kurzen Sätzen. Gib nur die fertige Zusammenfassung aus, 50 bis 90 Wörter, ohne Kommentar.',
+  en: 'Now check your summary strictly, sentence by sentence, against the reports above. Look especially for wrong connections: who did what, what happened where, what caused what, what belongs to a different event. Remove or correct anything the reports do not say exactly like that. Also fix grammar and clumsy sentences; use plain English and short sentences. Output only the finished summary, 50 to 90 words, no comments.'
+};
+export async function frage(system, text, temp, mehr = []) {
   const r = await fetch(KI + '/v1/chat/completions', { method: 'POST', headers: { 'content-type': 'application/json' }, signal: AbortSignal.timeout(240000),
-    body: JSON.stringify({ messages: [{ role: 'system', content: system }, { role: 'user', content: text }], temperature: temp, top_p: .9, max_tokens: 260, chat_template_kwargs: { enable_thinking: false } }) });
+    body: JSON.stringify({ messages: [{ role: 'system', content: system }, { role: 'user', content: text }, ...mehr], temperature: temp, top_p: .9, max_tokens: 260, chat_template_kwargs: { enable_thinking: false } }) });
   if (!r.ok) throw new Error('KI ' + r.status + ' ' + (await r.text()).slice(0, 200)); const j = await r.json();
   return { s: (j.choices[0].message.content || '').replace(/<think>[\s\S]*?<\/think>/g, '').replace(/\s+/g, ' ').trim(), u: j.usage, z: j.timings };
 }
 export async function fasse(i) {
   const en = i.cat === 'en', q = await stoff(i); let letzte = '';
-  for (const t of [.2, .5]) { const a = await frage(PROMPT[en ? 'en' : 'de'], q, t), m = mangel(a.s, q, en); if (!m) return { s: a.s, u: a.u, z: a.z, q }; letzte = m + ' | ' + a.s; }
+  for (const t of [.2, .5]) { const P = PROMPT[en ? 'en' : 'de'], a = await frage(P, q, t), m = mangel(a.s, q, en);
+    const b = await frage(P, q, .1, [{ role: 'assistant', content: a.s }, { role: 'user', content: PRUEF[en ? 'en' : 'de'] }]), k = mangel(b.s, q, en);
+    if (!k) return { s: b.s, vor: a.s, q }; if (!m) return { s: a.s, vor: '', q, k }; letzte = k + ' | ' + b.s; }
   return { fehler: letzte, q };
 }
 export async function auswahl(mehr = 2, alt = []) {
@@ -61,4 +72,38 @@ export async function auswahl(mehr = 2, alt = []) {
   const all = new Map(b.items.map(i => [i.link, i])); for (const i of n.items) if (!all.has(i.link)) all.set(i.link, i);
   const cut = Math.min(B.cutOf(Date.now(), await B.hours()), Date.now()), p = BRIEF.waehlen([...all.values()], cut, alt, mehr);
   return { cut, p, l: Object.values(p).flat() };
+}
+
+/* ---------- Ablauf auf GitHub ---------- */
+const ROH = 'https://raw.githubusercontent.com/' + (process.env.GITHUB_REPOSITORY || 'MultifunktionsMuselmann/up2date') + '/texte/texte.json';
+const passtZu = (e, i) => e.c === (i.cat === 'en' ? 'en' : 'de') && e.l.some(k => k === i.link || i.l.includes(k));
+async function plan() {
+  let alt = { x: [], ed: {} }; try { alt = await (await holen(ROH + '?t=' + Date.now())).json(); } catch { }
+  const ende = B.cutOf(Date.now(), await B.hours()), key = String(ende), frueher = Object.entries(alt.ed || {}).filter(([k]) => k !== key).flatMap(([, l]) => l);
+  const { p } = await auswahl(2, frueher), rest = []; const de = p.de || [], en = p.en || [];
+  for (let k = 0; k < Math.max(de.length, en.length); k++) rest.push(...[de[k], en[k]].filter(Boolean));
+  const L = [...(p.wichtig || []), ...rest];
+  // Neu schreiben, wenn es noch keinen Text gibt oder die Geschichte sich seitdem deutlich weiterentwickelt hat
+  const neu = L.filter(i => { const e = alt.x.find(e => passtZu(e, i)); return !e || i.t > e.t && i.l.filter(k => !e.l.includes(k)).length >= 3; });
+  const ed = Object.fromEntries(Object.entries({ ...alt.ed, [key]: [...(p.wichtig || []).slice(0, 4), ...de.slice(0, 4), ...en.slice(0, 4)].map(i => ({ title: i.title, link: i.link, desc: i.desc, cat: i.cat, t: i.t, c: Math.min(ende, Date.now()) })) }).sort((a, b) => b[0] - a[0]).slice(0, 3));
+  return { alt, neu, ed, L };
+}
+async function ablegen(o) {
+  const d = process.env.RUNNER_TEMP + '/texte'; await fs.rm(d, { recursive: true, force: true }); await fs.mkdir(d, { recursive: true }); await fs.writeFile(d + '/texte.json', JSON.stringify(o));
+  const g = (...a) => execFileSync('git', ['-c', 'user.name=github-actions[bot]', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com', ...a], { cwd: d, stdio: 'pipe' });
+  g('init', '-q', '-b', 'texte'); g('add', '.'); g('commit', '-qm', 'Zusammenfassungen für das Briefing'); // immer nur ein Stand, keine Geschichte
+  g('push', '-qf', `https://x-access-token:${process.env.GH_TOKEN}@github.com/${process.env.GITHUB_REPOSITORY}.git`, 'texte');
+}
+if (process.argv[2] === 'pruefen') {
+  const { neu, L } = await plan(); console.log(L.length + ' Meldungen, neu: ' + neu.length); if (process.env.GITHUB_OUTPUT) await fs.appendFile(process.env.GITHUB_OUTPUT, 'neu=' + neu.length + '\n');
+}
+if (process.argv[2] === 'schreiben') {
+  const { alt, neu, ed } = await plan(), start = Date.now(), jung = e => Date.now() - e.t < 36 * 36e5; let X = alt.x.filter(jung), n = 0, offen = 0, schlecht = [];
+  for (const i of neu) { if (Date.now() - start > 15 * 6e4) break;
+    try { const a = await fasse(i); if (!a.s) { schlecht.push(i.title.slice(0, 60) + ' → ' + a.fehler.slice(0, 90)); continue; }
+      X = [{ c: i.cat === 'en' ? 'en' : 'de', l: [...new Set([i.link, ...i.l])], s: a.s, t: Date.now(), n: Math.max(1, Math.min(6, 1 + i.q.filter(q => (q.cat === 'en') === (i.cat === 'en')).length)) }, ...X.filter(e => !passtZu(e, i))]; n++; offen++;
+      if (offen >= 3) { await ablegen({ t: Date.now(), x: X, ed }); offen = 0; }
+    } catch (e) { schlecht.push(i.title.slice(0, 60) + ' → ' + String(e.message).replaceAll(process.env.GH_TOKEN || '-', '***').slice(0, 200)); } }
+  if (offen || !n) await ablegen({ t: Date.now(), x: X, ed });
+  console.log(`::notice title=Zusammenfassungen::${n} neu in ${Math.round((Date.now() - start) / 1e3)} s, ${X.length} gesamt. ${schlecht.length ? 'Ohne Text: ' + schlecht.join(' ;; ') : ''}`);
 }

@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        modell: ['ggml-org/gemma-3-4b-it-GGUF:Q4_K_M','unsloth/gemma-4-E4B-it-GGUF:Q4_K_M','unsloth/Qwen3.5-4B-GGUF:Q4_K_M','Qwen/Qwen3-8B-GGUF:Q4_K_M','unsloth/Qwen3.5-9B-GGUF:Q4_K_M']
+        modell: ['unsloth/gemma-4-E4B-it-GGUF:Q4_K_M','unsloth/Qwen3.5-9B-GGUF:Q4_K_M']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
