@@ -46,7 +46,8 @@ function quellen(i, l) { const H = new Set([haus(i.src)]), o = []; for (const m 
 const kurz = (i, cat, n, l = []) => ({ img: i.img, q: quellen(i, l), l: l.map(m => m.link).slice(0, 12), title: i.title, link: i.link, src: i.src, t: i.t, cat: cat || i.cat, n, desc: (i.desc || '').slice(0, 190).replace(/\s+\S*$/, m => (i.desc || '').length > 190 ? ' …' : m) });
 
 /* items: alle Meldungen, cut: Ende des Zeitraums, alt: was in früheren Briefings stand */
-function waehlen(items, cut, alt = [], mehr = 0) { // mehr: so viele Meldungen je Bereich zusätzlich (für die Zusammenfassungen)
+// mehr: so viele Meldungen je Bereich zusätzlich (für die Zusammenfassungen). hat: Gibt es zu dieser Geschichte schon eine Zusammenfassung?
+function waehlen(items, cut, alt = [], mehr = 0, hat = () => false) {
   const L = G(), src = items.filter(i => erlaubt(i) && i.t <= cut && i.t > cut - 864e5), out = {}, used = [];
   if (!src.length) return out;
   const GX = L.gruppen(src, { sprachen: true }), GR = L.gruppen(src), X = L.vorbereiten([...src, ...alt]);
@@ -56,18 +57,19 @@ function waehlen(items, cut, alt = [], mehr = 0) { // mehr: so viele Meldungen j
   const seit = alt.length ? Math.max(...alt.map(u => u.c || u.t)) : 0; // was davor schon alt war, zählt weniger
   // Dasselbe Land wie bei „Das Wichtigste“ oder Deutschland: nicht noch einmal
   const land = i => [...(out.wichtig || []), ...(out.de || [])].some(w => used.some(u => u.link === w.link && [...u._t].some(x => L.ORT(x) && i._t.has(x))));
-  const doppelt = i => used.some(u => u.link === i.link || L.nah(u, i, X));
-  const nimm = (cat, i, n, k, l) => { used.push(i); (out[cat] ??= []).push(kurz(i, k, n, l)) };
+  const doppelt = i => used.some(u => u.link === i.link || L.nah(u, i, X) || L.stadt(u, i));
+  const nimm = (cat, i, n, k, l) => { used.push(i); (out[cat] ??= []).push(kurz(i, k, n, l.filter(m => L.selbe(i, m, X)))) };
   // 1. Das Wichtigste aus Deutschland und der Welt
   const W = GX.map(g => ({ g, w: wichtig(g, cut, seit) })).filter(x => (x.w.n >= 3 || x.w.p <= 2) && !kennt(x.g));
   for (const { g, w } of W) if (![g.i, ...g.auch].some(i => i.cat !== 'en')) w.v -= w.v >= 8 ? 3 : 99; // nur auf Englisch gemeldet: gehört zu World, außer es ist riesig
+  for (const { g, w } of W) if (hat([g.i, ...g.auch])) w.v += .8;
   W.sort((a, b) => b.w.v - a.w.v);
   const wer = {};
   for (const { g, w } of W) { if (w.v < -20 || (out.wichtig || []).length >= BEREICHE[0][2] + mehr || (w.v < 5 && (out.wichtig || []).length >= 3)) break;
     const i = fassung([g.i, ...g.auch], cut, '', wer); if (doppelt(i) || land(i) || [g.i, ...g.auch].some(m => used.some(u => u.link === m.link))) continue; wer[haus(i.src)] = (wer[haus(i.src)] || 0) + 1; nimm('wichtig', i, w.n, '', [g.i, ...g.auch]) }
   // 2. Je Bereich das Wichtigste, das oben noch nicht steht
   const A = GR.map(g => { const l = [g.i, ...g.auch], w = wichtig(g, cut, seit), c = {}; for (const i of l) c[i.cat] = (c[i.cat] || 0) + 1;
-    const cat = Object.keys(c).sort((a, b) => c[b] - c[a])[0], i = fassung(l, cut, cat); return { g, l, i, cat, w, v: passt(i) + w.v * .6 - (w.alt ? 2 : 0) - (LEICHT.test(i.title) ? 5 : 0) } }).sort((a, b) => b.v - a.v);
+    const cat = Object.keys(c).sort((a, b) => c[b] - c[a])[0], i = fassung(l, cut, cat); return { g, l, i, cat, w, v: passt(i) + w.v * .6 - (w.alt ? 2 : 0) - (LEICHT.test(i.title) ? 5 : 0) - (TICKER.test(i.title) ? 4 : 0) + (hat(l) ? .8 : 0) } }).sort((a, b) => b.v - a.v);
   for (const [cat, , n] of BEREICHE.slice(1)) { const per = {};
     for (const { g, l, i: i0, w, v } of A.filter(a => a.cat === cat)) { if ((out[cat] || []).length >= n + mehr || (v < 0 && out[cat])) break;
       const frei = l.filter(m => !per[haus(m.src)]); if (!frei.length) continue; // jede Redaktion nur einmal je Bereich

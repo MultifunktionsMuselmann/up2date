@@ -30,6 +30,10 @@ function worte(s) {
 const ALLG = new Set(['#weihnacht', '#usa', '#deutschland', '#polizei', '#minister', '#premier', '#praesident', '#eu', '#albanien', '#kosovo']);
 const LAND = new Set('ukraine russland israel libanon gaza iran irak syrien tuerkei china taiwan japan korea indien usa trump putin grossbritannien frankreich deutschland italien spanien polen finnland schweiz oesterreich serbien kosovo albanien kamerun belgien niederlande kuba venezuela pakistan afghanistan libyen kongo peru bolivien australien aegypten griechenland ungarn rumaenien mexiko brasilien argentinien kanada schweden norwegen daenemark moldau jemen saudi nepal bangladesch sudan nigeria bulgarien kroatien bosnien mazedonien montenegro eu nato weihnacht polizei minister premier praesident'.split(' ').map(x => '#' + x));
 const ORT = w => LAND.has(w) && !ALLG.has(w) && !/^#(trump|putin|nato|usa)$/.test(w);
+// Orte in der Meldung: „in Leverkusen“, „in Jülich“. Zwei Unglücke in verschiedenen Städten sind zwei Ereignisse, auch wenn sonst viele Wörter gleich sind.
+const KEINORT = new Set('nordrhein baden rheinland sachsen mecklenburg schleswig hessen bayern oberbayern niederbayern thueringen brandenburg niedersachsen saarland europa nahost asien afrika africa asia europe middle east west north south northern southern eastern western central truemmern haft kraft hoehe millionenhoehe milliardenhoehe zukunft gefahr sicherheit not planung arbeit kliniken krankenhaeusern wohnhaus wohnhaeusern flammen brand betrieb bewegung aussicht frage sachen form teilen zeiten januar februar maerz april mai juni juli august september oktober november dezember january february march june july october december'.split(' ').map(w => stamm(w.replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u'))));
+function orte(i) { const o = new Set(), t = String(i.title) + '. ' + String(i.desc || '').slice(0, 260);
+  for (const m of t.matchAll(/\b(?:in|In|im) (?:der Nähe von |San |Los |New |Bad )?([A-ZÄÖÜ][\p{L}]{3,})/gu)) { const w = stamm(glatt(m[1])); if (w[0] !== '#' && !KEINORT.has(w) && !LEER.has(w)) o.add(w) } return o }
 const SPR = c => c === 'en' ? 'en' : c === 'sq' ? 'sq' : 'de';
 /* Bereitet alle Meldungen vor: gewichtete Wörter je Meldung */
 function vorbereiten(list, X) {
@@ -67,6 +71,14 @@ function gleich(a, b, X) {
   if (c >= .19 && sel >= 3 && tt >= 2) return c + .15;
   return 0;
 }
+/* Am strengsten: dasselbe Ereignis? Nur solche Meldungen dürfen zusammen in eine Zusammenfassung. */
+function selbe(a, b, X) {
+  if (a === b || a.link === b.link) return true; if (!gleich(a, b, X)) return false;
+  const p = orte(a), q = orte(b); return !(p.size && q.size && ![...p].some(w => b._w.has(w)) && ![...q].some(w => a._w.has(w)));
+}
+// Beide aus derselben kleineren Stadt: im Briefing reicht eine davon. In Berlin oder Washington passiert zu viel, das zählt nicht.
+const GROSS = new Set('berlin hamburg muenchen koeln frankfurt duesseldorf stuttgart bruessel washington moskau moscow london paris rom rome peking beijing madrid wien vienna genf geneva york angeles manhattan karlsruhe strassburg teheran tehran jerusalem kiew'.split(' ').map(w => stamm(w.replace(/ue/g, 'u').replace(/oe/g, 'o'))));
+const stadt = (a, b) => { const q = orte(b); return [...orte(a)].some(w => q.has(w) && !GROSS.has(w)) };
 /* Fasst zusammen. Neueste Fassung wird gezeigt, die anderen hängen als «auch» daran. */
 function gruppen(list, o = {}) {
   const X = api.X = vorbereiten(list), L = [], ix = new Map();
@@ -122,6 +134,6 @@ function nah(a, b, X, ka = thema(a), kb = thema(b)) {
   return !!gleich(a, b, X) || (SPR(a.cat) === SPR(b.cat) && kos(a, b, X) > .2);
 }
 function kos(a, b, X) { let s = 0; for (const [w, x] of a._w) { const y = b._w.get(w); if (y) { const f = X.idf(w); s += x * y * f * f } } return s / (a._n * b._n) }
-const api = { auswahl, nah, thema, gruppen, gleich, vorbereiten, worte, SPR, ORT };
+const api = { auswahl, nah, selbe, stadt, orte, thema, gruppen, gleich, vorbereiten, worte, SPR, ORT };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.GLEICH = api;
 })(typeof window !== 'undefined' ? window : globalThis);

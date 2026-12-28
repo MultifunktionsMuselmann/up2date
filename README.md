@@ -34,7 +34,15 @@ Zeigt auf der Börsenseite, wie sich die wichtigsten Aktien am letzten Handelsta
 
 Auf der Startseite steht ab 06:00 Uhr das Morgenbriefing und ab 18:00 Uhr das Abendbriefing. Von 06:00 bis 09:00 und von 18:00 bis 20:00 Uhr wird es laufend aktualisiert, danach bleibt es stehen (Zeitfenster: `BR_Z` in `index.html`; `scripts/brief.mjs` hebt die Meldungen auf, damit es auch später am Tag vollständig ist).
 
-Oben steht „Das Wichtigste“: bis zu vier Meldungen, bei denen wirklich etwas Großes passiert ist. `briefing.js` wählt nach festen Regeln aus: Zahl der Redaktionen, die berichten, Platz auf den Startseiten von tagesschau, Spiegel, FAZ und BBC (`top` in `config.json`), Stichwörter und Alter. Meinung, Ratgeber, Sport und Liveticker zählen weniger. Was im letzten Briefing stand, kommt nur wieder, wenn mindestens vier Redaktionen Neues melden. Darunter folgen Deutschland und World. Regionales, Kosovo & Albanien und Börse kommen im Briefing nicht vor (`erlaubt`). Die Texte stammen unverändert aus den Quellen.
+Man liest es im Vollbild und wischt von Meldung zu Meldung: Bild, Überschrift, Zusammenfassung, Quellen. Zuerst kommt das Wichtigste, danach stehen Deutschland und World bunt gemischt (`brListe`). „Vorlesen“ benutzt die Stimme des Geräts, Deutsch auf Deutsch und World auf Englisch. Die App merkt sich je Ausgabe, was schon gelesen ist.
+
+`briefing.js` wählt nach festen Regeln aus: Zahl der Redaktionen, die berichten, Platz auf den Startseiten von tagesschau, Spiegel, FAZ und BBC (`top` in `config.json`), Stichwörter und Alter. Meinung, Ratgeber, Sport und Liveticker zählen weniger. Was im letzten Briefing stand, kommt nur wieder, wenn mindestens vier Redaktionen Neues melden. Regionales, Kosovo & Albanien und Börse kommen im Briefing nicht vor (`erlaubt`).
+
+### Zusammenfassungen
+
+`.github/workflows/texte.yml` läuft nach jedem Abruf. Ein offenes Sprachmodell (Gemma 4, 26B) läuft dabei direkt auf dem GitHub-Rechner, kostenlos und ohne Schlüssel. `scripts/texte.mjs` gibt ihm bis zu sechs Berichte über dasselbe Ereignis und lässt sie in eigenen Worten zusammenfassen. Verworfen wird ein Text, wenn darin eine Zahl steht, die keine Quelle nennt, wenn zwölf Wörter am Stück übernommen sind oder wenn er nicht zur Überschrift passt. Trotzdem kann die KI Fehler machen, deshalb steht das bei jeder Meldung dabei, mit Links zu den Quellen.
+
+Das Ergebnis ist `texte.json` im Zweig `texte`. Eine Meldung braucht etwa eine Minute. Solange eine Zusammenfassung fehlt, zeigt die App, was die Redaktionen selbst schreiben. Anderes Modell: `MODELL` in `texte.yml`. Alles neu schreiben: `FASSUNG` in `scripts/texte.mjs` erhöhen.
 
 ## Jede Nachricht nur einmal
 
