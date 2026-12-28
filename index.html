@@ -1219,15 +1219,15 @@ function briefPick(ed){
   const src=[...all.values()].map(ort).filter(i=>safeUrl(i.link)&&i.cat!=='sport'&&!LEERLAUF.test(i.title)&&!BOE_WEG.test(i.link)&&!SAMMEL.test(i.title));
   return BRIEF.waehlen(src,Math.min(ed.cut,Date.now()),ld('u2d.brOld',[]).filter(o=>o.k!==ed.key).flatMap(o=>o.l.map(i=>({...i,c:o.c}))),0,l=>l.some(i=>textZu(i)));
 }
-let BR=ld('u2d.brief9',null),brKey=edition().key,brSig='';
+let BR=ld('u2d.brief10',null),brKey=edition().key,brSig='';
 function buildBrief(){
   const ed=edition();
-  if(BR&&BR.key===ed.key&&BR.done){if(!BR.wx.length&&RG.wx.length){BR.wx=briefWx(ed);sv('u2d.brief9',BR)}return}
+  if(BR&&BR.key===ed.key&&BR.done){if(!BR.wx.length&&RG.wx.length){BR.wx=briefWx(ed);sv('u2d.brief10',BR)}return}
   const sig=[ed.key,ed.live,lastNewsT,liveT,RG.wx.length,TX.t].join();if(!newsReady||sig===brSig&&BR?.key===ed.key)return;brSig=sig;
   const p=briefPick(ed);if(!Object.values(p).some(l=>l.length))return;
   // Fertig, sobald nach dem Ende des Zeitfensters frisch abgerufen wurde. Danach bleibt das Briefing unverändert.
   const dt=Math.max(lastNewsT,liveT);
-  BR={key:ed.key,e:ed.e,cut:ed.cut,done:!ed.live&&lastNewsT>=ed.cut&&liveT>0,b:Date.now(),dt:Math.min(dt,ed.cut),p,wx:briefWx(ed)};sv('u2d.brief9',BR);
+  BR={key:ed.key,e:ed.e,cut:ed.cut,done:!ed.live&&lastNewsT>=ed.cut&&liveT>0,b:Date.now(),dt:Math.min(dt,ed.cut),p,wx:briefWx(ed)};sv('u2d.brief10',BR);
   sv('u2d.brOld',[...ld('u2d.brOld',[]).filter(o=>o.k!==ed.key).slice(-2),{k:ed.key,c:Math.min(ed.cut,Date.now()),l:Object.values(p).flat().map(i=>({title:i.title,link:i.link,desc:i.desc,cat:i.cat,t:i.t}))}]);
 }
 function briefWx(ed){const d=new Date(ed.cut);if(ed.e==='ab')d.setDate(d.getDate()+1);const k=ymd(d);
