@@ -1,0 +1,44 @@
+name: Zusammenfassungen schreiben
+# Läuft nach jedem Abruf. Ein kleines offenes Sprachmodell (Gemma 4) fasst die Meldungen für das Briefing zusammen.
+# Es läuft kostenlos direkt auf dem GitHub-Rechner, ohne Schlüssel. Ergebnis: texte.json im Zweig „texte“.
+on:
+  workflow_run:
+    workflows: ['up2date aktualisieren']
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: texte
+  cancel-in-progress: false
+env:
+  MODELL: unsloth/gemma-4-E4B-it-GGUF:Q4_K_M
+jobs:
+  texte:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - id: plan
+        run: node scripts/texte.mjs pruefen
+      - if: steps.plan.outputs.neu != '0'
+        uses: actions/cache@v4
+        with:
+          path: ~/ki
+          key: ki-gemma4-e4b-1
+      - if: steps.plan.outputs.neu != '0'
+        env: { GH_TOKEN: '${{ github.token }}', LLAMA_CACHE: /home/runner/ki/modell }
+        run: |
+          mkdir -p ~/ki/modell ~/ki/ll
+          if [ -z "$(find ~/ki/ll -name llama-server -type f)" ]; then
+            URL=$(curl -s -H "authorization: Bearer $GH_TOKEN" 'https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=5' | grep -o 'https://[^"]*bin-ubuntu-x64\.tar\.gz' | head -1)
+            curl -sL "$URL" | tar xz -C ~/ki/ll
+          fi
+          S=$(find ~/ki/ll -name llama-server -type f | head -1)
+          LD_LIBRARY_PATH=$(dirname "$S") "$S" -hf "$MODELL" --no-mmproj -c 4096 -t 4 -np 1 --port 8080 --reasoning-budget 0 > /tmp/ki.log 2>&1 &
+          for i in $(seq 1 200); do sleep 2; curl -sf http://127.0.0.1:8080/health > /dev/null && break; done
+          curl -sf http://127.0.0.1:8080/health > /dev/null || { tail -c 1200 /tmp/ki.log | tr '\n' ' ' | sed 's/^/::error::/'; exit 1; }
+          node scripts/texte.mjs schreiben
