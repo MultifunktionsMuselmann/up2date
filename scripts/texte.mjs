@@ -58,7 +58,7 @@ export async function frage(system, text, temp) {
 }
 // Leere Schlusssätze weglassen
 const LEER = /(bleibt (abzuwarten|zu klären|unklar, (ob|wie)|spannend|damit)|wird weiterhin beobachtet|remains to be seen|remains unclear (if|whether|how)|continue to monitor)/i;
-const ohneFloskel = s => { const m = /^(.*[.!?]["“”»)]*)\s+(\S[^]*)$/.exec(s); return m && LEER.test(m[2]) && m[1].split(/\s+/).length >= 18 ? m[1] : s };
+const ohneFloskel = s => { const m = /^(.*[.!?]["“”»)]*)\s+(\S[^]*)$/.exec(s); return m && LEER.test(m[2]) && !/\d\.$/.test(m[1]) && m[1].split(/\s+/).length >= 18 ? m[1] : s };
 export async function fasse(i) {
   const en = i.cat === 'en', q = await stoff(i); let letzte = '';
   for (const t of [.2, .6]) { const a = await frage(PROMPT[en ? 'en' : 'de'], q, t); a.s = ohneFloskel(a.s); const m = mangel(a.s, q, en, i.title); if (!m) return { s: a.s, q }; letzte = m + ' | ' + a.s; }
